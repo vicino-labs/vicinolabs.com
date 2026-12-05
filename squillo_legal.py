@@ -1,8 +1,8 @@
-"""스퀼로(Squillo) 법적 문서 페이지 — vicinolabs.com/squillo/, /squillo/privacy/, /squillo/terms/ (2026-11-26 초안).
+"""스퀼로(Squillo) 법적 문서 페이지 — vicinolabs.com/squillo/, /squillo/privacy/, /squillo/terms/ (2026-12-05 시행).
 
 chiave_legal.py와 같은 틀(nomio_legal.legal_page). 한국어·영어·독일어·이탈리아어,
 #ko/#en/#de/#it. 본문은 squillo_privacy_content.py / squillo_terms_content.py. build.py가 실행한다.
-아직 출시 전이라 스토어 배지 대신 "출시 예정". 본문은 운영자 승인 전 초안(페이지에 초안 표시).
+아직 출시 전이라 스토어 배지 대신 "출시 예정". 본문은 2026-12-05 대표님 승인으로 시행(초안 표시 없음).
 /squillo/ 는 지원 페이지 역할(문의 메일, 방침·약관 링크).
 """
 import os

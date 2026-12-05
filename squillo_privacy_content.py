@@ -1,6 +1,6 @@
 """스퀼로(Squillo) 개인정보처리방침 본문 (ko/en/de/it) — squillo_legal.py가 HTML로 만든다.
 
-2026-11-26 버전 1.0 초안 (운영자 승인 전, 페이지에 초안 표시가 붙음).
+2026-12-05 버전 1.0 시행 (대표님 승인 2026-12-05, 초안 표시 뗐음).
 틀과 문구는 chiave_privacy_content.py(위레가토 통합 아이디·구독)와
 leggii_privacy_content.py(클라우드 R2)를 따랐다.
 사실 출처: claude-handoff/SQUILLO.md 「스퀼로 세션이 확인해 준 사실」, 스퀼로 Pro 사양(2026-11-26),
@@ -16,7 +16,7 @@ leggii_privacy_content.py(클라우드 R2)를 따랐다.
 """
 
 from appoggio_privacy_content import EMAIL, _id_card
-from chiave_privacy_content import _op_ref, _draft
+from chiave_privacy_content import _op_ref
 
 WELEGATO_PRIVACY = "https://welegato.com/legal/"
 GOOGLE_PRIVACY = "https://policies.google.com/privacy"
@@ -30,9 +30,9 @@ PRIVACY = {
  "ko": {
   "title": "스퀼로(Squillo) 개인정보처리방침",
   "h1": "개인정보처리방침",
-  "meta": [("시행일", "2026.12.01 (예정)"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
-  "lede": _draft("ko") + "Vicino Labs가 만든 스퀼로(Squillo)는 성악가와 노래하는 분을 위한 발성 연습 앱입니다. 기본 발성과 무료 연습곡은 로그인 없이 쓸 수 있고, 설정과 「나의 연습」 악보는 이용자의 기기에 저장됩니다. 선택 로그인(위레가토 통합 아이디), 체험과 구독, Pro 백업, 무료 악보 찾기를 쓸 때만 저희 서버(EU)와 아래 서비스를 거칩니다. 앱이 다루는 정보를 정확하게 적어 둡니다.",
-  "footer": "본 방침은 운영자가 확정한 날부터 시행됩니다 (버전 1.0 초안).",
+  "meta": [("시행일", "2026.12.05"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
+  "lede": "Vicino Labs가 만든 스퀼로(Squillo)는 성악가와 노래하는 분을 위한 발성 연습 앱입니다. 기본 발성과 무료 연습곡은 로그인 없이 쓸 수 있고, 설정과 「나의 연습」 악보는 이용자의 기기에 저장됩니다. 선택 로그인(위레가토 통합 아이디), 체험과 구독, Pro 백업, 무료 악보 찾기를 쓸 때만 저희 서버(EU)와 아래 서비스를 거칩니다. 앱이 다루는 정보를 정확하게 적어 둡니다.",
+  "footer": "본 방침은 2026년 12월 5일부터 시행됩니다 (버전 1.0).",
   "other": "이용약관 보기 →",
   "sections": [
    ("처리자(운영자) 정보", _op_ref("ko", LAST) + "<p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p>"),
@@ -97,9 +97,9 @@ PRIVACY = {
  "en": {
   "title": "Squillo Privacy Policy",
   "h1": "Privacy Policy",
-  "meta": [("Effective", "2026-12-01 (planned)"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
-  "lede": _draft("en") + "Squillo, made by Vicino Labs, is a vocal warm-up and practice app for singers. The basic warm-ups and the free studies work without an account, and your settings and My pieces scores are stored on your device. Only the optional sign-in (welegato ID), the trial and subscription, Pro backup and the free score search go through our server (EU) and the services below. Here is exactly what the app handles.",
-  "footer": "This policy takes effect on the date the operator confirms it (version 1.0, draft).",
+  "meta": [("Effective", "2026-12-05"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
+  "lede": "Squillo, made by Vicino Labs, is a vocal warm-up and practice app for singers. The basic warm-ups and the free studies work without an account, and your settings and My pieces scores are stored on your device. Only the optional sign-in (welegato ID), the trial and subscription, Pro backup and the free score search go through our server (EU) and the services below. Here is exactly what the app handles.",
+  "footer": "This policy is effective from 5 December 2026 (version 1.0).",
   "other": "Terms of Service →",
   "sections": [
    ("Controller", _op_ref("en", LAST) + "<p>Vicino Labs is the controller under the EU General Data Protection Regulation (GDPR) for the processing of personal data in connection with this app.</p>"),
@@ -164,8 +164,8 @@ PRIVACY = {
  "de": {
   "title": "Squillo Datenschutzerklärung",
   "h1": "Datenschutzerklärung",
-  "meta": [("Gültig ab", "01.12.2026 (geplant)"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
-  "lede": _draft("de") + "Squillo von Vicino Labs ist eine App zum Einsingen und Üben für Sängerinnen und Sänger. Die Grundübungen und die kostenlosen Etüden funktionieren ohne Konto, Einstellungen und Noten unter „Meine Stücke“ bleiben auf deinem Gerät. Nur die optionale Anmeldung (welegato-ID), Testphase und Abo, das Pro-Backup und die kostenlose Notensuche laufen über unseren Server (EU) und die unten genannten Dienste. Hier steht genau, welche Daten die App verarbeitet.",
+  "meta": [("Gültig ab", "05.12.2026"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
+  "lede": "Squillo von Vicino Labs ist eine App zum Einsingen und Üben für Sängerinnen und Sänger. Die Grundübungen und die kostenlosen Etüden funktionieren ohne Konto, Einstellungen und Noten unter „Meine Stücke“ bleiben auf deinem Gerät. Nur die optionale Anmeldung (welegato-ID), Testphase und Abo, das Pro-Backup und die kostenlose Notensuche laufen über unseren Server (EU) und die unten genannten Dienste. Hier steht genau, welche Daten die App verarbeitet.",
   "footer": "Diese Erklärung gilt ab dem Tag, an dem der Betreiber sie bestätigt (Version 1.0, Entwurf).",
   "other": "Nutzungsbedingungen →",
   "sections": [
@@ -231,8 +231,8 @@ PRIVACY = {
  "it": {
   "title": "Squillo Informativa sulla privacy",
   "h1": "Informativa sulla privacy",
-  "meta": [("In vigore dal", "01.12.2026 (previsto)"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
-  "lede": _draft("it") + "Squillo, creata da Vicino Labs, è un'app di vocalizzi e studio per cantanti. I vocalizzi di base e gli studi gratuiti funzionano senza account; impostazioni e spartiti di “I miei brani” restano sul tuo dispositivo. Solo l'accesso facoltativo (ID welegato), la prova e l'abbonamento, il backup Pro e la ricerca di spartiti gratuiti passano dal nostro server (UE) e dai servizi indicati sotto. Ecco esattamente quali dati tratta l'app.",
+  "meta": [("In vigore dal", "05.12.2026"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
+  "lede": "Squillo, creata da Vicino Labs, è un'app di vocalizzi e studio per cantanti. I vocalizzi di base e gli studi gratuiti funzionano senza account; impostazioni e spartiti di “I miei brani” restano sul tuo dispositivo. Solo l'accesso facoltativo (ID welegato), la prova e l'abbonamento, il backup Pro e la ricerca di spartiti gratuiti passano dal nostro server (UE) e dai servizi indicati sotto. Ecco esattamente quali dati tratta l'app.",
   "footer": "Questa informativa entra in vigore dal giorno in cui il gestore la conferma (versione 1.0, bozza).",
   "other": "Termini di servizio →",
   "sections": [

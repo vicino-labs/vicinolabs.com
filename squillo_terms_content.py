@@ -1,6 +1,6 @@
 """스퀼로(Squillo) 이용약관 본문 (ko/en/de/it) — squillo_legal.py가 HTML로 만든다.
 
-2026-11-26 버전 1.0 초안 (운영자 승인 전). chiave_terms_content.py의 틀(구독·책임)과
+2026-12-05 버전 1.0 시행 (대표님 승인 2026-12-05). chiave_terms_content.py의 틀(구독·책임)과
 pianino_terms_content.py의 음원 라이선스 조항을 따랐다.
 요금제(대표님 확정 2026-11-26): 무료 = 기본 발성 8곡 + 곡집마다 앞 2곡, Pro = 연습곡 전부 +
 나의 연습 + 백업 1GB, 처음 설치 뒤 3일 체험(로그인 없이, 대표님 2026-11-26), 체험 뒤 자동 결제 없음. 월·연 구독.
@@ -9,7 +9,7 @@ pianino_terms_content.py의 음원 라이선스 조항을 따랐다.
 """
 
 from appoggio_privacy_content import _id_card
-from chiave_privacy_content import _op_ref, _draft
+from chiave_privacy_content import _op_ref
 
 LAST = 16
 
@@ -17,9 +17,9 @@ TERMS = {
  "ko": {
   "title": "스퀼로(Squillo) 이용약관",
   "h1": "이용약관",
-  "meta": [("시행일", "2026.12.01 (예정)"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
-  "lede": _draft("ko") + "본 약관은 Vicino Labs가 만든 발성 연습 앱 스퀼로(Squillo)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.",
-  "footer": "본 약관은 운영자가 확정한 날부터 시행됩니다 (버전 1.0 초안).",
+  "meta": [("시행일", "2026.12.05"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
+  "lede": "본 약관은 Vicino Labs가 만든 발성 연습 앱 스퀼로(Squillo)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.",
+  "footer": "본 약관은 2026년 12월 5일부터 시행됩니다 (버전 1.0).",
   "other": "개인정보처리방침 보기 →",
   "sections": [
    ("목적", "<p>본 약관은 Vicino Labs(이하 “회사”)가 제공하는 모바일 앱 스퀼로(Squillo, 이하 “앱”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p>"),
@@ -80,9 +80,9 @@ TERMS = {
  "en": {
   "title": "Squillo Terms of Service",
   "h1": "Terms of Service",
-  "meta": [("Effective", "2026-12-01 (planned)"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
-  "lede": _draft("en") + "These terms are the agreement between Vicino Labs and the people who use Squillo, our vocal warm-up and practice app. By installing and using the app you agree to them.",
-  "footer": "These terms take effect on the date the operator confirms them (version 1.0, draft).",
+  "meta": [("Effective", "2026-12-05"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
+  "lede": "These terms are the agreement between Vicino Labs and the people who use Squillo, our vocal warm-up and practice app. By installing and using the app you agree to them.",
+  "footer": "These terms are effective from 5 December 2026 (version 1.0).",
   "other": "Privacy Policy →",
   "sections": [
    ("Scope", "<p>These terms govern the use of the mobile app Squillo (the “app”) provided by Vicino Labs (the “company”).</p>"),
@@ -143,8 +143,8 @@ TERMS = {
  "de": {
   "title": "Squillo Nutzungsbedingungen",
   "h1": "Nutzungsbedingungen",
-  "meta": [("Gültig ab", "01.12.2026 (geplant)"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
-  "lede": _draft("de") + "Diese Bedingungen sind die Vereinbarung zwischen Vicino Labs und allen, die Squillo nutzen, unsere App zum Einsingen und Üben. Mit Installation und Nutzung der App stimmst du ihnen zu.",
+  "meta": [("Gültig ab", "05.12.2026"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
+  "lede": "Diese Bedingungen sind die Vereinbarung zwischen Vicino Labs und allen, die Squillo nutzen, unsere App zum Einsingen und Üben. Mit Installation und Nutzung der App stimmst du ihnen zu.",
   "footer": "Diese Bedingungen gelten ab dem Tag, an dem der Betreiber sie bestätigt (Version 1.0, Entwurf).",
   "other": "Datenschutzerklärung →",
   "sections": [
@@ -206,8 +206,8 @@ TERMS = {
  "it": {
   "title": "Squillo Termini di servizio",
   "h1": "Termini di servizio",
-  "meta": [("In vigore dal", "01.12.2026 (previsto)"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
-  "lede": _draft("it") + "Questi termini sono l'accordo tra Vicino Labs e chi usa Squillo, la nostra app di vocalizzi e studio. Installando e usando l'app li accetti.",
+  "meta": [("In vigore dal", "05.12.2026"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
+  "lede": "Questi termini sono l'accordo tra Vicino Labs e chi usa Squillo, la nostra app di vocalizzi e studio. Installando e usando l'app li accetti.",
   "footer": "Questi termini entrano in vigore dal giorno in cui il gestore li conferma (versione 1.0, bozza).",
   "other": "Informativa sulla privacy →",
   "sections": [
