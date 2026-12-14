@@ -98,3 +98,6 @@
 
 - 제목과 문구에 콜론(:)을 습관처럼 쓰지 않는다. 독일어 문구에서 Lee 지적. 제목은 가운데점(·)이나 문장 나누기로, 본문은 쉼표와 마침표로 바꾼다. 시간 표기와 주소, 코드처럼 꼭 필요한 경우만 남긴다.
 - 독일어 "die Sprache noch wackelig" 같은 번역투를 피한다. "ich sprach noch kaum Deutsch"처럼 사람이 실제로 말하는 쪽으로 쓴다.
+- 언어마다 정확한 번역이 목표가 아니다(Lee 원칙, 2026-12-14). 사실과 이야기와 위계는 같게 두되, 문장과 순서와 예시는 그 나라 독자를 위해 처음부터 다시 쓴다. 독일어와 영어 페이지는 한국어 문장을 옮긴 것이 아니라 현지 음악인이 쓴 글처럼 읽혀야 한다.
+- 줄임말과 줄인 합성어를 쓰지 않는다. 독일어는 Stellenangebote, Vorsingen, Wettbewerbe처럼 풀어 쓰고, Abo는 Abonnement, Hz는 Hertz로 쓴다. 영어에서도 약어보다 풀어 쓴 말을 우선한다.
+- 독일어 음악계 말: Opernsänger, Vorsingen, Stellenangebote, Wettbewerbe, Korrepetitor, Aufnahmeprüfung, Gesangsstunde, Stundenaufnahme. 영어 음악계 말: voice teacher, accompanist, coach, audition, competition, transpose, breath support.
