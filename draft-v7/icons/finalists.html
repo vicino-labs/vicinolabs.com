@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>아이콘 확정 A — 기존 바탕색 계열, 위레가토 섞기, 중심 정렬</title>
+<title>아이콘 확정 A: 기존 바탕색 계열, 위레가토 섞기, 중심 정렬</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif;background:#f7f5f0;color:#1d1a16;line-height:1.65}
 main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
@@ -34,19 +34,19 @@ details{margin:20px 0}summary{cursor:pointer;font-weight:700;font-size:18px}
 <h1>A로 갑니다.<br>바탕색은 지금 아이콘과 비슷하게</h1>
 <p class="lead">Lee 결정: 아이콘은 <b>A(앱마다 다른 바탕색, 흰 심볼)</b>로 갑니다. 다만 바탕색은 새로 지어내지 않고 <b>지금 쓰고 있는 아이콘 바탕색과 비슷하게</b> 맞췄습니다. 현재 아이콘은 그라데이션이 섞여 있어, 그 색 계열을 평면 한 색으로 정리한 값입니다. 위레가토는 앱 아이콘 통일, 랜딩에서는 버건디 타일 금빛 심볼로 섞고, W 가운데 줄기 정렬을 적용했습니다. J-2(선 없는 밝은 바탕)는 차선으로 아래에 남겼고, 금빛 가운데선 J-1은 뺐습니다. Nomio만 심볼 파일 대기 상태입니다.</p>
 
-<h2>먼저 — 위레가토 심볼 가운데 정렬</h2>
+<h2>먼저: 위레가토 심볼 가운데 정렬</h2>
 <p>지적대로 왼쪽 꼬리(가는 곡선)가 길어서, 윤곽 전체를 가운데 맞추면 W의 가운데 줄기가 오른쪽으로 밀려 보입니다. 실제로 재 봤습니다. 원본 PNG(1024px)에서 가운데 줄기 중심은 x≈580, 캔버스 중심 512보다 <b>약 68px(6.7%) 오른쪽</b>입니다. 이 페이지의 잘라 낸 마스크(256px) 기준으로는 줄기 중심이 150.5/256 지점이라, 심볼 상자를 <b>왼쪽으로 8.8%</b> 옮기면 줄기가 타일 정중앙에 옵니다. 형태는 안 바꾸고 위치만 옮겼고, 아래 모든 위레가토 타일에 적용했습니다.</p>
 <div class="row big" id="recenter"></div>
 <p class="ctx">청록 점선 = 타일 정중앙 · 금빛 점선 = W 가운데 줄기 중심. 왼쪽은 정렬 전(줄기가 중앙보다 오른쪽), 오른쪽은 정렬 후(두 선이 겹침).</p>
 
-<h2>원본 기준 — 금빛 심볼, 어두운 바탕 (위레가토 정렬 적용)</h2>
+<h2>원본 기준: 금빛 심볼, 어두운 바탕 (위레가토 정렬 적용)</h2>
 <div class="landing"><div class="grid" id="ref"></div></div>
 <div class="note"><b>작은 크기에서 솔직히:</b> Leggii(오선+음자리표+음표)와 Pianino(피아노+메트로놈+건반)는 29px에서 세부선이 뭉개지고, Prova(마이크+카메라)도 구분이 약해집니다. Squillo·Chiave·Appoggio·Pausa는 29px에서도 윤곽이 남습니다. 작은 크기용 단순화는 형태 변경이라 Lee 결정이 필요합니다.</div>
 
-<h2>현재 아이콘과 A 확정안 — 바탕색 비교</h2>
+<h2>현재 아이콘과 A 확정안: 바탕색 비교</h2>
 <p>왼쪽 줄이 지금 쓰는 아이콘(그라데이션 바탕, 금빛 심볼), 오른쪽이 A 확정안(같은 색 계열 평면 바탕, 흰 심볼)입니다. Nomio는 지금 바탕이 밝은 아이보리라 흰 심볼이 안 보여, A에서도 밝은 바탕에 먹색 심볼로 예외를 뒀습니다.</p>
 <div class="two"><div class="landing"><h3>현재 아이콘</h3><div class="grid" id="cur"></div></div>
-<div class="landing"><h3>A 확정안 — 기존 바탕색 계열</h3><div class="grid" id="anew"></div></div></div>
+<div class="landing"><h3>A 확정안: 기존 바탕색 계열</h3><div class="grid" id="anew"></div></div></div>
 <div class="note" id="acolors"></div>
 <div id="dirs"></div>
 
@@ -55,7 +55,7 @@ details{margin:20px 0}summary{cursor:pointer;font-weight:700;font-size:18px}
 <div id="ch"></div>
 </details>
 
-<h2>정리 — A 확정, 남은 결정</h2>
+<h2>정리: A 확정, 남은 결정</h2>
 <div class="note">
 <p><b>A로 확정했습니다.</b> 바탕색을 지금 아이콘 계열로 맞추니, 새 아이콘이면서도 기존 사용자에게는 같은 앱으로 읽힙니다. 그라데이션을 평면 한 색으로 정리한 것만으로 훨씬 단정해집니다.</p>
 <p><b>Nomio 예외:</b> 지금 바탕이 밝은 아이보리라 흰 심볼을 쓸 수 없어 먹색 심볼로 뒀습니다. 아홉 개 중 하나만 심볼 색이 다른 셈인데, 바탕색이 제일 밝은 앱이라 오히려 구분이 됩니다. 심볼 파일을 주시면 같은 방식으로 교체합니다.</p>
@@ -92,29 +92,29 @@ function banner(dir,line,note){
 }
 function block(dir,line,title,desc){
  return `<h2>${title}</h2><p>${desc}</p>
- <h3>휴대폰 홈 화면 — 앱 아이콘은 통일 (파우자 포함 9개)</h3>
+ <h3>휴대폰 홈 화면: 앱 아이콘은 통일 (파우자 포함 9개)</h3>
  <div class="phone">${grid(dir,APPS,'icon',line)}</div>
- <h3>랜딩 앱 그리드 — 위레가토만 버건디 타일</h3>
+ <h3>랜딩 앱 그리드: 위레가토만 버건디 타일</h3>
  <div class="landing">${grid(dir,LAND,'landing',line)}</div>
- <h3>히어로 배너 — 버건디 타일</h3>
+ <h3>히어로 배너: 버건디 타일</h3>
  ${banner(dir,line,'유럽과 한국, 음악 선생님·반주자 찾기')}
- <h3>작은 크기 — 40px / 29px (앱 아이콘 기준)</h3>
+ <h3>작은 크기: 40px / 29px (앱 아이콘 기준)</h3>
  <div class="row small">${APPS.map(([k,l])=>cell(dir,k,'40','icon',line)).join('')}</div>
  <div class="row tiny" style="margin-top:10px">${APPS.map(([k,l])=>cell(dir,k,'29','icon',line)).join('')}</div>`;
 }
 document.getElementById('recenter').innerHTML=
- `<div class="cell"><div class="tile" style="background:#6d1f2c"><div class="sym" style="background:#d9b36a;-webkit-mask-image:url(${MASKS.welegato});mask-image:url(${MASKS.welegato})"></div><div class="guide" style="left:50%"></div><div class="guide stem" style="left:56.9%"></div></div><span>정렬 전 — 줄기가 중앙보다 오른쪽</span></div>
-  <div class="cell"><div class="tile" style="background:#6d1f2c"><div class="sym" style="transform:translateX(-8.8%);background:#d9b36a;-webkit-mask-image:url(${MASKS.welegato});mask-image:url(${MASKS.welegato})"></div><div class="guide" style="left:50%"></div><div class="guide stem" style="left:50%"></div></div><span>정렬 후 — W 가운데 줄기가 정중앙</span></div>`;
+ `<div class="cell"><div class="tile" style="background:#6d1f2c"><div class="sym" style="background:#d9b36a;-webkit-mask-image:url(${MASKS.welegato});mask-image:url(${MASKS.welegato})"></div><div class="guide" style="left:50%"></div><div class="guide stem" style="left:56.9%"></div></div><span>정렬 전: 줄기가 중앙보다 오른쪽</span></div>
+  <div class="cell"><div class="tile" style="background:#6d1f2c"><div class="sym" style="transform:translateX(-8.8%);background:#d9b36a;-webkit-mask-image:url(${MASKS.welegato});mask-image:url(${MASKS.welegato})"></div><div class="guide" style="left:50%"></div><div class="guide stem" style="left:50%"></div></div><span>정렬 후: W 가운데 줄기가 정중앙</span></div>`;
 document.getElementById('ref').innerHTML=APPS.map(([k,l])=>{
  const tr=k==='welegato'?' style="transform:translateX(-8.8%)"':'';
  const inner=k==='nomio'?NOMIO.replaceAll('COLOR','#d9b36a'):`<img src="${GOLDS[k]}" alt=""${tr}>`;
  return `<div class="cell"><div class="tile" style="background:#1c1712">${inner}</div><span>${l}</span></div>`}).join('');
 document.getElementById('cur').innerHTML=APPS.map(([k,l])=>`<div class="cell"><div class="tile"><img src="../../apps/${k}.png" alt="" style="inset:0;width:100%;height:100%;object-fit:cover"></div><span>${l}</span></div>`).join('');
 document.getElementById('anew').innerHTML=grid('A',APPS,'icon',false);
-document.getElementById('acolors').innerHTML='<b>A 바탕색 값</b><br>'+APPS.map(([k,l])=>`${l.split(' ·')[0]} — ${A_NOTE[k]}`).join('<br>');
+document.getElementById('acolors').innerHTML='<b>A 바탕색 값</b><br>'+APPS.map(([k,l])=>`${l.split(' ·')[0]}: ${A_NOTE[k]}`).join('<br>');
 document.getElementById('dirs').innerHTML=
- block('A',false,'A · 확정안 — 기존 바탕색 계열, 흰 심볼','앱마다 다른 바탕색이라 홈 화면에서 색으로 찾기 가장 쉽고, 색이 지금 아이콘과 이어져 기존 사용자에게도 낯설지 않습니다. 위레가토 앱 아이콘은 버건디 바탕 흰 심볼로 통일하고, 랜딩에서는 같은 버건디에 금빛 심볼이라 차이만으로 주력이 표시됩니다. 촘촘한 Leggii·Pianino는 흰색 한 색에서 세부선이 뭉개지는 점은 남습니다.')
- +block('J',false,'J-2 · 차선 — 밝은 바탕, 먹색 심볼, 금빛 가운데선 없음','확정안은 아니고 차선으로 남긴 판입니다. 심볼 자체는 또렷하고 시안 7 홈페이지와 같은 계열이지만, 홈 화면에서 색으로 구분하기는 A보다 약합니다.');
+ block('A',false,'A · 확정안: 기존 바탕색 계열, 흰 심볼','앱마다 다른 바탕색이라 홈 화면에서 색으로 찾기 가장 쉽고, 색이 지금 아이콘과 이어져 기존 사용자에게도 낯설지 않습니다. 위레가토 앱 아이콘은 버건디 바탕 흰 심볼로 통일하고, 랜딩에서는 같은 버건디에 금빛 심볼이라 차이만으로 주력이 표시됩니다. 촘촘한 Leggii·Pianino는 흰색 한 색에서 세부선이 뭉개지는 점은 남습니다.')
+ +block('J',false,'J-2 · 차선: 밝은 바탕, 먹색 심볼, 금빛 가운데선 없음','확정안은 아니고 차선으로 남긴 판입니다. 심볼 자체는 또렷하고 시안 7 홈페이지와 같은 계열이지만, 홈 화면에서 색으로 구분하기는 A보다 약합니다.');
 document.getElementById('ch').innerHTML=
  `<h3>C · 오선 위에 심볼</h3><div class="landing">${grid('C',LAND,'landing',false)}</div>
   <h3>H · 딥 틸 타일, 금빛 심볼</h3><div class="landing">${grid('H',LAND,'landing',false)}</div>`;
