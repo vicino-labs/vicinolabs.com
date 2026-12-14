@@ -39,3 +39,4 @@
 - Nomio 심볼 파일이 아직 없습니다. 지금 파일은 가계부 그림으로 임시로 만든 것이고, 원본 심볼을 받으면 교체해야 합니다.
 - 작은 크기용 단순화는 하지 않았습니다. Leggii와 Pianino는 29px에서 세부선이 뭉개지므로, 단순화 여부는 Lee 결정이 필요합니다. 형태 변경이라 임의로 하지 않았습니다.
 - Squillo와 Pausa는 출시 전이라 파일만 미리 만들어 둔 것입니다.
+- icon-composer/ Apple Icon Composer용 .icon 번들 9개입니다. 각 번들은 icon.json과 Assets/symbol.svg로 이뤄져 있습니다. 배경색은 icon.json의 fill에, 심볼은 유리 레이어로 분리했습니다. Xcode 프로젝트에 .icon 폴더를 끌어다 넣고 App Icon 이름을 파일 이름과 맞추면 됩니다. Nomio는 어두운 화면에서 배경과 심볼 색이 바뀌도록 했습니다. 이 파일들은 Linux에서 만들었고 Xcode나 ictool로 검증하지 못했으므로, Icon Composer나 Xcode 26에서 한 번 열어 확인이 필요합니다.
