@@ -118,3 +118,19 @@ footer .footgrid-new{grid-template-columns:minmax(230px,300px) 300px 215px 190px
 footer .footstores{flex-wrap:nowrap}
 @media(max-width:900px){footer .footgrid-new{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){footer .footgrid-new{grid-template-columns:1fr}footer .footstores{flex-wrap:wrap}}
+
+
+/* Language selector next to logo, app nav right, hamburger right on mobile. */
+.navin{gap:16px}
+.navin .logo{flex:none}
+.navin .langmenu{flex:none}
+.navin .navlinks{margin-left:auto}
+.langmenu .langlist{left:0;right:auto}
+@media(max-width:860px){
+.navin{gap:12px}
+details.mobmenu{margin-left:auto}
+.mobmenu .mobpanel{right:24px;width:min(220px,calc(100vw - 48px));padding:6px;border-radius:14px}
+.mobmenu .mobpanel a{min-height:42px;padding:0 12px;font-size:15px;border-radius:9px}
+.langmenu .langlist{left:0;right:auto}
+}
+@media(max-width:560px){.langmenu .langlist{left:0;right:auto}}
