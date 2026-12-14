@@ -66,3 +66,6 @@ footer .footlanglabel{display:block;font-size:12px;letter-spacing:.08em;text-tra
 footer .footbottom{justify-content:space-between}
 @media (max-width:900px){footer .footgrid-new{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){footer .footgrid-new{grid-template-columns:1fr}}
+/* Footer apps in two columns. Language choice stays in header globe menu. */
+footer .footapps{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+@media(max-width:560px){footer .footapps{grid-template-columns:1fr 1fr}}
