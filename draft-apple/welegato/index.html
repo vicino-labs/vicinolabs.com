@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>welegato 위레가토 | Vicino Labs (시안)</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f1e7;--bg2:#efe7d8;--ink:#211a15;--mut:#6f6257;--wine:#7a1f2b;--card:#fffaf0;--line:#ddd0bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{color:inherit}img{max-width:100%}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-size:18px}nav a{text-decoration:none;font-size:14px;color:var(--mut)}nav a:hover{color:var(--wine)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.hero{padding:84px 0 56px;text-align:center}
+.eyebrow{letter-spacing:.18em;font-size:12px;color:var(--wine);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.12;margin:14px 0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--mut);max-width:760px;margin:0 auto}
+.icon{width:92px;height:92px;border-radius:22px;box-shadow:0 18px 40px rgba(60,40,20,.18)}
+.shot{background:#f2ecdf;border-radius:26px;padding:10px;box-shadow:0 24px 60px rgba(60,40,20,.16)}
+.shot img{display:block;width:100%;border-radius:18px;object-fit:cover;aspect-ratio:4/3}
+.shot.wide img{aspect-ratio:16/9}
+.crop img{transform:scale(1.035)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;display:block}
+.card img{width:64px;height:64px;border-radius:15px}
+.card h3{margin:12px 0 6px;font-size:21px}.card p{color:var(--mut);margin:0}
+.badge{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:middle}
+.badge.soon{background:#8a7a68}
+section.block{padding:64px 0}
+.scenes{position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;max-width:1120px;margin:auto;padding:70px 20px 40px;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateY(18px)}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+.scene p{color:var(--mut);font-size:18px}
+.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#cbbda6;cursor:pointer;padding:0}
+.dots button.on{background:var(--wine);transform:scale(1.25)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.plan .amt{font-size:34px;font-weight:800}.plan ul{padding-left:18px;color:var(--mut)}
+button.cta,.cta{display:inline-block;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.checkout{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;max-width:680px;margin:30px auto}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.steps span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--mut)}
+.steps span.on{background:var(--wine);color:#fff;font-weight:700}
+.note{background:#fbf3df;border:1px dashed #c9a86a;border-radius:18px;padding:20px 24px;margin:34px 0;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:36px 0 54px;color:var(--mut);font-size:14px}
+.badges img{height:46px;margin:6px}
+@media(max-width:760px){.scene{grid-template-columns:1fr;gap:16px;padding-top:76px;align-content:center}.scene h2{font-size:29px}.scene p{font-size:16px}.hero{padding:52px 0 36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{position:static;height:auto}.scene{position:static;opacity:1;pointer-events:auto;transform:none;min-height:0}.dots{display:none}.scenes{height:auto!important}}
+</style></head><body><nav><div class="in"><b>Vicino Labs</b><a href="../">홈</a><a href="../famiglia/">Famiglia</a><a href="../welegato/">welegato</a><a href="../leggii/">Leggii</a><a href="../chiave/">Chiave</a><a href="../prova/">Prova</a><a href="../squillo/">Squillo</a><a href="../appoggio/">Appoggio</a><a href="../pianino/">Pianino</a><a href="../nomio/">Nomio</a></div></nav>
+<header class="hero wrap"><img class="icon" src="../../apps/welegato.png" alt="welegato 위레가토 아이콘">
+<p class="eyebrow">Vicino Labs · Famiglia Vicino</p><h1>선생님을 찾고,<br>내 언어로 말하세요</h1><p class="lead">유럽과 한국에서 음악 선생님·반주자·연주자를 찾습니다. 채팅은 자동으로 번역되니, 언어가 달라도 먼저 말을 걸 수 있어요.</p></header>
+
+<section class="block wrap"><h2>welegato 위레가토가 해 주는 일</h2><div class="grid"><div class="card"><h3>선생님·반주자 찾기</h3><p>유럽과 한국에서 음악 선생님, 반주자, 연주자를 찾습니다</p></div><div class="card"><h3>자동 번역 채팅</h3><p>내 언어로 쓰면 상대 언어로 번역되어 닿습니다</p></div><div class="card"><h3>하나의 아이디</h3><p>welegato 아이디 하나로 Vicino Labs 앱들을 잇고, 구독과 클라우드가 이어집니다</p></div></div></section>
+<section class="block wrap"><p><a class="cta" href="https://welegato.com">welegato.com에서 시작하기</a></p></section>
+<section class="block"><div class="wrap"><h2>자주 묻는 질문</h2><details><summary>학생은 무료인가요?</summary><p>가격 정책 표시는 확정 후 이 자리에 넣습니다. (시안 메모 참조)</p></details></div></section>
+<div class="wrap"><div class="note"><b>시안 메모 — Lee 결정 필요</b><ul><li>welegato 상세 문구·가격 표시는 welegato.com 기준으로 확정 필요. 이 시안에는 확인된 사실만 넣었습니다.</li><li>스크린샷 자산이 저장소에 없어 아이콘만 썼습니다.</li></ul></div></div>
+
+<footer><div class="wrap">Vicino Labs · Famiglia Vicino — 임시 시안(draft-apple)입니다. 실제 서비스 페이지가 아닙니다.</div></footer>
+<script>
+document.querySelectorAll('.scenes').forEach(function(box){
+ var scenes=box.querySelectorAll('.scene'),dots=box.querySelectorAll('.dots button');
+ function set(i){scenes.forEach(function(s,j){s.classList.toggle('on',i===j)});dots.forEach(function(d,j){d.classList.toggle('on',i===j)})}
+ set(0);
+ function onScroll(){var r=box.getBoundingClientRect(),total=box.offsetHeight-innerHeight;if(total<=0)return;var p=Math.min(.999,Math.max(0,-r.top/total));set(Math.floor(p*scenes.length))}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ dots.forEach(function(d,i){d.addEventListener('click',function(){var top=box.offsetTop+(box.offsetHeight-innerHeight)*(i/(scenes.length-1||1));scrollTo({top:top,behavior:'smooth'})})});
+});
+</script></body></html>

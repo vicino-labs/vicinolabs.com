@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leggii 렛지 | Vicino Labs (시안)</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f1e7;--bg2:#efe7d8;--ink:#211a15;--mut:#6f6257;--wine:#7a1f2b;--card:#fffaf0;--line:#ddd0bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{color:inherit}img{max-width:100%}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-size:18px}nav a{text-decoration:none;font-size:14px;color:var(--mut)}nav a:hover{color:var(--wine)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.hero{padding:84px 0 56px;text-align:center}
+.eyebrow{letter-spacing:.18em;font-size:12px;color:var(--wine);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.12;margin:14px 0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--mut);max-width:760px;margin:0 auto}
+.icon{width:92px;height:92px;border-radius:22px;box-shadow:0 18px 40px rgba(60,40,20,.18)}
+.shot{background:#f2ecdf;border-radius:26px;padding:10px;box-shadow:0 24px 60px rgba(60,40,20,.16)}
+.shot img{display:block;width:100%;border-radius:18px;object-fit:cover;aspect-ratio:4/3}
+.shot.wide img{aspect-ratio:16/9}
+.crop img{transform:scale(1.035)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;display:block}
+.card img{width:64px;height:64px;border-radius:15px}
+.card h3{margin:12px 0 6px;font-size:21px}.card p{color:var(--mut);margin:0}
+.badge{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:middle}
+.badge.soon{background:#8a7a68}
+section.block{padding:64px 0}
+.scenes{position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;max-width:1120px;margin:auto;padding:70px 20px 40px;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateY(18px)}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+.scene p{color:var(--mut);font-size:18px}
+.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#cbbda6;cursor:pointer;padding:0}
+.dots button.on{background:var(--wine);transform:scale(1.25)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.plan .amt{font-size:34px;font-weight:800}.plan ul{padding-left:18px;color:var(--mut)}
+button.cta,.cta{display:inline-block;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.checkout{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;max-width:680px;margin:30px auto}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.steps span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--mut)}
+.steps span.on{background:var(--wine);color:#fff;font-weight:700}
+.note{background:#fbf3df;border:1px dashed #c9a86a;border-radius:18px;padding:20px 24px;margin:34px 0;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:36px 0 54px;color:var(--mut);font-size:14px}
+.badges img{height:46px;margin:6px}
+@media(max-width:760px){.scene{grid-template-columns:1fr;gap:16px;padding-top:76px;align-content:center}.scene h2{font-size:29px}.scene p{font-size:16px}.hero{padding:52px 0 36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{position:static;height:auto}.scene{position:static;opacity:1;pointer-events:auto;transform:none;min-height:0}.dots{display:none}.scenes{height:auto!important}}
+</style></head><body><nav><div class="in"><b>Vicino Labs</b><a href="../">홈</a><a href="../famiglia/">Famiglia</a><a href="../welegato/">welegato</a><a href="../leggii/">Leggii</a><a href="../chiave/">Chiave</a><a href="../prova/">Prova</a><a href="../squillo/">Squillo</a><a href="../appoggio/">Appoggio</a><a href="../pianino/">Pianino</a><a href="../nomio/">Nomio</a></div></nav>
+<header class="hero wrap"><img class="icon" src="../../apps/leggii.png" alt="Leggii 렛지 아이콘">
+<p class="eyebrow">Vicino Labs · Famiglia Vicino</p><h1>악보 보며 녹음하고,<br>AI로 정리까지</h1><p class="lead">태블릿에 맞춰 만든 악보 앱입니다. 녹음한 레슨을 다시 들을 때 악보가 저절로 따라 넘어가고, AI는 지적과 숙제를 시간·페이지와 함께 적어 둡니다.</p><p class="badges"><img src="../../badges/google-play-ko-nb.png" alt="Google Play"><img src="../../badges/app-store-ko.svg" alt="App Store"></p></header>
+<div class="scenes" style="height:500vh"><div class="sticky"><article class="scene"><div><p class="eyebrow">악보 보관함</p><h2>악보를 한곳에</h2><p>PDF·카메라·IMSLP에서 가져와 한곳에 모읍니다. 출판사·가사 언어·편곡자를 보고 판본을 골라 받을 수도 있습니다.</p></div><div class="shot crop"><img src="../../leggii/shots/ko/t1.webp" alt="렛지 악보 보관함" loading="lazy"></div></article><article class="scene"><div><p class="eyebrow">녹음</p><h2>녹음하면 악보가 따라 넘어갑니다</h2><p>악보를 보다가 녹음 버튼만 누르면 됩니다. 화면을 꺼도 녹음은 계속되고, 어느 쪽을 언제 넘겼는지도 함께 저장됩니다. 다시 들으면 그때 보던 쪽이 저절로 따라 넘어갑니다.</p></div><div class="shot crop"><img src="../../leggii/shots/ko/t3.webp" alt="렛지 녹음 재생" loading="lazy"></div></article><article class="scene"><div><p class="eyebrow">AI 레슨 노트</p><h2>들은 말을 시간과 페이지로</h2><p>레슨에서 나온 말을 핵심·지적·숙제로 나눠 정리합니다. 외국어로 배우다 놓친 말도, 끝나고 다시 읽으면 됩니다.</p></div><div class="shot crop"><img src="../../leggii/shots/ko/d4.webp" alt="렛지 AI 레슨 노트" loading="lazy"></div></article><article class="scene"><div><p class="eyebrow">필기</p><h2>연필처럼 적습니다</h2><p>펜·형광펜·음악 기호 스탬프, Apple Pencil. 악보 위에 메트로놈과 건반이 떠 있어 악보를 가리지 않습니다.</p></div><div class="shot crop"><img src="../../leggii/shots/ko/t2.webp" alt="렛지 필기" loading="lazy"></div></article><article class="scene"><div><p class="eyebrow">위레가토 아이디와 클라우드</p><h2>기기를 바꿔도 그대로</h2><p>위레가토 아이디로 로그인하면 Pro와 AI 시간이 모든 기기에서 이어집니다. 로그인하지 않아도 기본 기능은 다 쓸 수 있습니다.</p></div><div class="shot crop"><img src="../../leggii/shots/ko/d5.webp" alt="렛지 클라우드 설정" loading="lazy"></div></article><div class="dots"><button aria-label="장면 1"></button><button aria-label="장면 2"></button><button aria-label="장면 3"></button><button aria-label="장면 4"></button><button aria-label="장면 5"></button></div></div></div>
+<section class="block wrap"><h2>Leggii 렛지가 해 주는 일</h2><div class="grid"><div class="card"><h3>악보를 한곳에</h3><p>PDF·카메라·IMSLP에서 가져와 한곳에</p></div><div class="card"><h3>연필처럼 적습니다</h3><p>펜·형광펜·음악 기호 스탬프, Apple Pencil</p></div><div class="card"><h3>녹음하면 따라 넘어갑니다</h3><p>어느 쪽을 언제 넘겼는지 함께 저장됩니다</p></div><div class="card"><h3>들은 말을 시간과 페이지로</h3><p>핵심·지적·숙제를 시간과 페이지로</p></div><div class="card"><h3>판본을 골라서 받습니다</h3><p>출판사·가사 언어·편곡자를 보고 골라 받기</p></div><div class="card"><h3>메트로놈과 건반을 악보 위에</h3><p>악보를 가리지 않고 그 위에 떠 있습니다</p></div><div class="card"><h3>물어보면 찾아 줍니다</h3><p>물어보면 찾아 주고 실행 버튼까지</p></div><div class="card"><h3>기기를 바꿔도 그대로</h3><p>Pro와 AI 시간, 클라우드가 기기마다 그대로</p></div></div></section>
+
+<section class="block wrap"><h2>요금제</h2><p class="lead" style="margin:0 0 24px">레슨이 끝나면 핵심과 지적, 숙제가 정리되어 있습니다. 악보와 필기, 녹음은 어느 기기에서나 그대로입니다.</p>
+<div class="price">
+<div class="plan"><h3>무료</h3><div class="amt">0원</div><ul><li>악보 보기·가져오기·IMSLP</li><li>기본 필기·녹음</li><li>연주목록 3개</li></ul></div>
+<div class="plan"><h3>Pro</h3><div class="amt">€–</div><p>한 번 구매 · 출시 기념가 · 평생 사용</p><ul><li>무료의 모든 기능</li><li>펜·스탬프·링크·페이지 편집·내보내기·피아노</li><li>페달로 넘기기, 연주목록 제한 없음, 광고 없음, 깔끔한 스캔</li></ul><button class="cta" data-plan="Pro (한 번 구매)">Pro 담기</button></div>
+<div class="plan"><h3>Plus</h3><div class="amt">€–</div><p>구독 · 2개월 무료</p><ul><li>Pro의 모든 기능</li><li>AI 레슨 분석 매월 5시간</li><li>클라우드 10GB</li></ul><button class="cta" data-plan="Plus 구독">Plus 담기</button></div>
+</div><p>처음 설치하면 7일 동안 Pro 기능을 무료로 쓰실 수 있어요. 매월 AI 5시간은 한 시간짜리 레슨 다섯 번 분량이고, 클라우드 10GB에는 녹음이 100시간 넘게 들어갑니다. 레슨 한 번 값이면 Plus를 일 년 씁니다.</p>
+<div class="checkout" id="checkout"><h3>결제 (시안)</h3>
+<div class="steps"><span class="on">1 요금제</span><span>2 주문 확인</span><span>3 결제 수단</span><span>4 로그인</span></div>
+<div class="cstep"><p>위에서 요금제를 담아 주세요. 로그인은 마지막 단계에서만 묻습니다.</p></div>
+<div class="cstep" style="display:none"><p>주문 확인</p><p><b id="sum-plan">Plus 구독</b> · 금액 €– (가격 확정 후 표시)</p><button class="cta" onclick="showStep(3)">결제 수단으로</button> <button class="cta ghost" onclick="showStep(1)">요금제 다시 고르기</button></div>
+<div class="cstep" style="display:none"><p>결제 수단 (시안 자리 — 실제 결제는 일어나지 않습니다)</p><p>카드 · 간편결제 등 실제 수단 연결은 교체 작업에서 붙입니다.</p><button class="cta" onclick="showStep(4)">결제하기</button></div>
+<div class="cstep" style="display:none"><p>마지막으로, 위레가토 아이디로 로그인해 주세요.</p><p>구독을 계정에 연결하기 위한 단계입니다. 이미 로그인되어 있으면 이 단계는 건너뜁니다.</p><button class="cta" onclick="showStep(1)">처음으로 (시안 종료)</button></div>
+</div></section>
+<script>
+var plan='Plus 구독',step=1;
+function showStep(n){step=n;document.querySelectorAll('.cstep').forEach(function(el,i){el.style.display=(i===n-1)?'block':'none'});document.querySelectorAll('.steps span').forEach(function(el,i){el.classList.toggle('on',i===n-1)});document.getElementById('sum-plan').textContent=plan}
+document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){plan=b.dataset.plan;showStep(2);document.getElementById('checkout').scrollIntoView({behavior:'smooth'})})});
+</script>
+
+<section class="block"><div class="wrap"><h2>자주 묻는 질문</h2><details><summary>녹음은 어디에 저장되나요?</summary><p>클라우드를 쓰지 않으면 악보와 녹음은 기기에만 남습니다. Plus 클라우드를 쓰면 쓰시는 모든 기기에서 똑같이 볼 수 있습니다.</p></details><details><summary>로그인 없이 쓸 수 있나요?</summary><p>네. 로그인하지 않아도 렛지의 기본 기능은 다 쓸 수 있습니다. Pro와 AI 시간, 클라우드는 위레가토 아이디로 이어집니다.</p></details><details><summary>AI 분석은 언제 돌아가나요?</summary><p>요청할 때만 돌아가고, 쓸 시간을 먼저 보여 드립니다.</p></details></div></section>
+<div class="wrap"><div class="note"><b>시안 메모 — Lee 결정 필요</b><ul><li>가격은 €– 자리입니다. Pro/Plus 실제 가격 확정 후 넣어야 합니다.</li><li>스크린샷은 한국어(ko) 원본을 크림색 프레임 안에 넣고 살짝 확대해 태블릿 검은 테두리를 줄였습니다. 원본 파일은 건드리지 않았습니다. 독일어·영어 페이지에서는 de/en 스크린샷으로 바꿔야 합니다.</li><li>결제 흐름 순서: 요금제 담기 → 주문 확인 → 결제 수단 → 로그인은 마지막(미로그인일 때만). 실제 결제 연결은 교체 작업에서.</li></ul></div></div>
+
+<footer><div class="wrap">Vicino Labs · Famiglia Vicino — 임시 시안(draft-apple)입니다. 실제 서비스 페이지가 아닙니다.</div></footer>
+<script>
+document.querySelectorAll('.scenes').forEach(function(box){
+ var scenes=box.querySelectorAll('.scene'),dots=box.querySelectorAll('.dots button');
+ function set(i){scenes.forEach(function(s,j){s.classList.toggle('on',i===j)});dots.forEach(function(d,j){d.classList.toggle('on',i===j)})}
+ set(0);
+ function onScroll(){var r=box.getBoundingClientRect(),total=box.offsetHeight-innerHeight;if(total<=0)return;var p=Math.min(.999,Math.max(0,-r.top/total));set(Math.floor(p*scenes.length))}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ dots.forEach(function(d,i){d.addEventListener('click',function(){var top=box.offsetTop+(box.offsetHeight-innerHeight)*(i/(scenes.length-1||1));scrollTo({top:top,behavior:'smooth'})})});
+});
+</script></body></html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Famiglia Vicino | Vicino Labs (시안)</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f1e7;--bg2:#efe7d8;--ink:#211a15;--mut:#6f6257;--wine:#7a1f2b;--card:#fffaf0;--line:#ddd0bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{color:inherit}img{max-width:100%}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-size:18px}nav a{text-decoration:none;font-size:14px;color:var(--mut)}nav a:hover{color:var(--wine)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.hero{padding:84px 0 56px;text-align:center}
+.eyebrow{letter-spacing:.18em;font-size:12px;color:var(--wine);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.12;margin:14px 0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--mut);max-width:760px;margin:0 auto}
+.icon{width:92px;height:92px;border-radius:22px;box-shadow:0 18px 40px rgba(60,40,20,.18)}
+.shot{background:#f2ecdf;border-radius:26px;padding:10px;box-shadow:0 24px 60px rgba(60,40,20,.16)}
+.shot img{display:block;width:100%;border-radius:18px;object-fit:cover;aspect-ratio:4/3}
+.shot.wide img{aspect-ratio:16/9}
+.crop img{transform:scale(1.035)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;display:block}
+.card img{width:64px;height:64px;border-radius:15px}
+.card h3{margin:12px 0 6px;font-size:21px}.card p{color:var(--mut);margin:0}
+.badge{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:middle}
+.badge.soon{background:#8a7a68}
+section.block{padding:64px 0}
+.scenes{position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;max-width:1120px;margin:auto;padding:70px 20px 40px;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateY(18px)}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+.scene p{color:var(--mut);font-size:18px}
+.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#cbbda6;cursor:pointer;padding:0}
+.dots button.on{background:var(--wine);transform:scale(1.25)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.plan .amt{font-size:34px;font-weight:800}.plan ul{padding-left:18px;color:var(--mut)}
+button.cta,.cta{display:inline-block;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.checkout{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;max-width:680px;margin:30px auto}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.steps span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--mut)}
+.steps span.on{background:var(--wine);color:#fff;font-weight:700}
+.note{background:#fbf3df;border:1px dashed #c9a86a;border-radius:18px;padding:20px 24px;margin:34px 0;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:36px 0 54px;color:var(--mut);font-size:14px}
+.badges img{height:46px;margin:6px}
+@media(max-width:760px){.scene{grid-template-columns:1fr;gap:16px;padding-top:76px;align-content:center}.scene h2{font-size:29px}.scene p{font-size:16px}.hero{padding:52px 0 36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{position:static;height:auto}.scene{position:static;opacity:1;pointer-events:auto;transform:none;min-height:0}.dots{display:none}.scenes{height:auto!important}}
+</style></head><body><nav><div class="in"><b>Vicino Labs</b><a href="../">홈</a><a href="../famiglia/">Famiglia</a><a href="../welegato/">welegato</a><a href="../leggii/">Leggii</a><a href="../chiave/">Chiave</a><a href="../prova/">Prova</a><a href="../squillo/">Squillo</a><a href="../appoggio/">Appoggio</a><a href="../pianino/">Pianino</a><a href="../nomio/">Nomio</a></div></nav>
+<header class="hero wrap"><p class="eyebrow">Vicino Labs presenta</p><h1>Famiglia Vicino</h1>
+<p class="lead">일곱 개의 목소리, 하나의 음악. 악보에서 악기마다 자기 줄이 있듯, 앱마다 맡은 마디가 있습니다. 마디마다 다른 앱이 이끌고, 나머지가 받쳐 줍니다.</p>
+<p class="eyebrow">Stagione 2026 · Frankfurt–Seoul</p></header>
+<section class="block wrap"><h2>음악가의 모든 순간을 위해</h2>
+<div class="grid"><div class="card"><p class="eyebrow">1 · Andante</p><h3>찾기</h3><p>새 도시에서 선생님을 찾고 계신가요? welegato에서 선생님·반주자·앙상블을 찾고, 내 언어로 쓰면 채팅이 양쪽으로 번역됩니다.</p></div><div class="card"><p class="eyebrow">2 · Moderato</p><h3>준비하기</h3><p>그 곡이 다른 조성으로만 있나요? Leggii에 레슨 필기가 남은 악보가 있고, Chiave로 사진을 찍어 내 조성으로 옮기고 고칩니다. 선생님과 반주자도 같은 조성으로 봅니다.</p></div><div class="card"><p class="eyebrow">Intervallo</p><h3>숨 고르기</h3><p>Appoggio로 호흡을 세우고, Squillo(출시 예정)로 피아노 반주에 맞춰 발성 연습을 합니다. 먼저 Panofka 연습곡, Concone과 Vaccai가 뒤를 잇습니다.</p></div><div class="card"><p class="eyebrow">4 · Allegro</p><h3>연습하기</h3><p>피아노가 없어도 Pianino가 피아노·메트로놈·튜너를 한 앱에 담았습니다. 오케스트라의 443Hz도, 바로크의 415Hz도 기준음을 맞춰 씁니다.</p></div><div class="card"><p class="eyebrow">5 · Tranquillo</p><h3>녹음하고 돌아보기</h3><p>선생님이 뭐라고 하셨더라. Prova로 레슨과 연습을 녹음하면 AI가 잘된 곳과 다음에 할 일을 정리합니다.</p></div><div class="card"><p class="eyebrow">D.C. · Ancora</p><h3>그리고 다음 레슨</h3><p>한 주 동안 다듬은 것을 들고 다시 레슨으로. 새 선생님이나 무대가 필요하면 welegato가 다음 문을 엽니다. 음악이 legato로, 끊기지 않게.</p></div></div></section>
+<section class="block" style="background:var(--bg2)"><div class="wrap"><h2>따로도 강하고, 함께면 더 좋습니다</h2>
+<div class="grid">
+<div class="card"><h3>하나의 아이디</h3><p>welegato 아이디 하나로 앱들을 잇습니다. 안드로이드와 애플에서 구독 하나를 함께 쓰고, 클라우드로 이어집니다.</p></div>
+<div class="card"><h3>같은 손맛</h3><p>앱마다 조작이 같고, 같은 언어를 말하고, 기준음은 a′=415–466Hz 같은 범위에서 맞춥니다.</p></div>
+<div class="card"><h3>무료로 시작</h3><p>모든 앱은 무료로 시작할 수 있고, 많은 기능은 계정 없이 됩니다. 더 필요한 것만 그때 더하세요.</p></div>
+</div></div></section>
+<div class="wrap"><div class="note"><b>시안 메모 — Lee 결정 필요</b><ul><li>현재 페이지의 “Frankfurt–Seoul”을 그대로 뒀습니다. Lee는 도르트문트에 계시므로 의도한 표기인지 결정이 필요합니다.</li><li>Squillo는 출시 예정으로 표시했습니다.</li><li>Nomio는 일상 앱이라 Famiglia 일곱 앱에는 넣지 않았습니다. 현재 페이지와 같은 구성입니다.</li></ul></div></div>
+
+<footer><div class="wrap">Vicino Labs · Famiglia Vicino — 임시 시안(draft-apple)입니다. 실제 서비스 페이지가 아닙니다.</div></footer>
+<script>
+document.querySelectorAll('.scenes').forEach(function(box){
+ var scenes=box.querySelectorAll('.scene'),dots=box.querySelectorAll('.dots button');
+ function set(i){scenes.forEach(function(s,j){s.classList.toggle('on',i===j)});dots.forEach(function(d,j){d.classList.toggle('on',i===j)})}
+ set(0);
+ function onScroll(){var r=box.getBoundingClientRect(),total=box.offsetHeight-innerHeight;if(total<=0)return;var p=Math.min(.999,Math.max(0,-r.top/total));set(Math.floor(p*scenes.length))}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ dots.forEach(function(d,i){d.addEventListener('click',function(){var top=box.offsetTop+(box.offsetHeight-innerHeight)*(i/(scenes.length-1||1));scrollTo({top:top,behavior:'smooth'})})});
+});
+</script></body></html>

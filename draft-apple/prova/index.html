@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova 프로바 | Vicino Labs (시안)</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f1e7;--bg2:#efe7d8;--ink:#211a15;--mut:#6f6257;--wine:#7a1f2b;--card:#fffaf0;--line:#ddd0bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{color:inherit}img{max-width:100%}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-size:18px}nav a{text-decoration:none;font-size:14px;color:var(--mut)}nav a:hover{color:var(--wine)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.hero{padding:84px 0 56px;text-align:center}
+.eyebrow{letter-spacing:.18em;font-size:12px;color:var(--wine);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.12;margin:14px 0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--mut);max-width:760px;margin:0 auto}
+.icon{width:92px;height:92px;border-radius:22px;box-shadow:0 18px 40px rgba(60,40,20,.18)}
+.shot{background:#f2ecdf;border-radius:26px;padding:10px;box-shadow:0 24px 60px rgba(60,40,20,.16)}
+.shot img{display:block;width:100%;border-radius:18px;object-fit:cover;aspect-ratio:4/3}
+.shot.wide img{aspect-ratio:16/9}
+.crop img{transform:scale(1.035)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;display:block}
+.card img{width:64px;height:64px;border-radius:15px}
+.card h3{margin:12px 0 6px;font-size:21px}.card p{color:var(--mut);margin:0}
+.badge{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:middle}
+.badge.soon{background:#8a7a68}
+section.block{padding:64px 0}
+.scenes{position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;max-width:1120px;margin:auto;padding:70px 20px 40px;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateY(18px)}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+.scene p{color:var(--mut);font-size:18px}
+.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#cbbda6;cursor:pointer;padding:0}
+.dots button.on{background:var(--wine);transform:scale(1.25)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.plan .amt{font-size:34px;font-weight:800}.plan ul{padding-left:18px;color:var(--mut)}
+button.cta,.cta{display:inline-block;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.checkout{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;max-width:680px;margin:30px auto}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.steps span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--mut)}
+.steps span.on{background:var(--wine);color:#fff;font-weight:700}
+.note{background:#fbf3df;border:1px dashed #c9a86a;border-radius:18px;padding:20px 24px;margin:34px 0;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:36px 0 54px;color:var(--mut);font-size:14px}
+.badges img{height:46px;margin:6px}
+@media(max-width:760px){.scene{grid-template-columns:1fr;gap:16px;padding-top:76px;align-content:center}.scene h2{font-size:29px}.scene p{font-size:16px}.hero{padding:52px 0 36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{position:static;height:auto}.scene{position:static;opacity:1;pointer-events:auto;transform:none;min-height:0}.dots{display:none}.scenes{height:auto!important}}
+</style></head><body><nav><div class="in"><b>Vicino Labs</b><a href="../">홈</a><a href="../famiglia/">Famiglia</a><a href="../welegato/">welegato</a><a href="../leggii/">Leggii</a><a href="../chiave/">Chiave</a><a href="../prova/">Prova</a><a href="../squillo/">Squillo</a><a href="../appoggio/">Appoggio</a><a href="../pianino/">Pianino</a><a href="../nomio/">Nomio</a></div></nav>
+<header class="hero wrap"><img class="icon" src="../../apps/prova.png" alt="Prova 프로바 아이콘">
+<p class="eyebrow">Vicino Labs · Famiglia Vicino</p><h1>AI가 내 연주를<br>듣고 짚어 줘요</h1><p class="lead">같은 구간을 여러 번 녹음하면 1번째, 2번째로 번호가 붙어요. 지난번 녹음과 함께 들어보세요. 제출 영상은 카메라로 찍어 두고 보내기 전에 점검해요.</p><p class="badges"><img src="../../badges/google-play-ko-nb.png" alt="Google Play"><img src="../../badges/app-store-ko.svg" alt="App Store"></p></header>
+<div class="scenes" style="height:300vh"><div class="sticky"><article class="scene"><div><p class="eyebrow">연습 녹음</p><h2>지난번 녹음과 함께 들어보세요</h2><p>같은 구간을 여러 번 녹음하면 번호가 붙고, 두 녹음을 함께 틀면 무엇이 달라졌는지 귀로 바로 알아요.</p></div><div class="shot crop"><img src="../../prova/shots/en/dp4.webp" alt="프로바 녹음 비교" loading="lazy"></div></article><article class="scene"><div><p class="eyebrow">AI 연주 점검</p><h2>잘된 곳과 다듬을 곳을 짚어 줘요</h2><p>음정·박자·템포·음색·셈여림·프레이징·호흡·발음을 마디와 시간으로 짚어 줘요. 초록은 잘된 곳, 주황은 연습할 곳이에요.</p></div><div class="shot crop"><img src="../../prova/shots/en/dp2.webp" alt="프로바 AI 점검" loading="lazy"></div></article><article class="scene"><div><p class="eyebrow">넓은 화면</p><h2>아이패드에서는 양쪽으로 펼쳐 봐요</h2><p>녹음은 폰으로 하고, 집에 와서 아이패드로 열면 왼쪽에 목록, 오른쪽에 열린 녹음이 놓여요.</p></div><div class="shot crop"><img src="../../prova/shots/en/dwide.webp" alt="프로바 넓은 화면" loading="lazy"></div></article><div class="dots"><button aria-label="장면 1"></button><button aria-label="장면 2"></button><button aria-label="장면 3"></button></div></div></div>
+<section class="block wrap"><h2>Prova 프로바가 해 주는 일</h2><div class="grid"><div class="card"><h3>레슨과 리허설</h3><p>선생님 시범과 지적, 지휘자의 지시까지 소리로 또는 영상으로</p></div><div class="card"><h3>AI 레슨 노트</h3><p>짚어 주신 곳, 칭찬, 숙제가 시간과 함께 적혀요</p></div><div class="card"><h3>두 녹음 비교</h3><p>지난번 녹음과 함께 틀어 무엇이 달라졌는지 봐요</p></div><div class="card"><h3>AI 연주 점검</h3><p>음정·박자·템포·음색·셈여림·프레이징을 마디와 시간으로</p></div><div class="card"><h3>제출 영상</h3><p>오디션·콩쿠르 영상을 0.6·1·2배 줌으로 찍고 보내기 전에 점검해요</p></div><div class="card"><h3>내 성부와 기준음</h3><p>성부와 악기, 기준음을 정해 두면 AI가 그 기준으로 들어요</p></div></div></section>
+<section class="block wrap"><h2>요금제</h2><p>녹음과 녹화, 듣기와 비교는 로그인 없이 써요. Plus는 AI와 클라우드예요.</p>
+<div class="price"><div class="plan"><h3>무료</h3><div class="amt">0원</div><ul><li>녹음과 녹화</li><li>듣고 두 녹음 함께 틀기</li><li>곡과 구간별 보관함</li></ul></div>
+<div class="plan"><h3>Plus</h3><div class="amt">€–</div><p>구독 · 2개월 무료</p><ul><li>무료의 모든 기능</li><li>AI 레슨 노트와 AI 연주 점검 매월 10시간</li><li>클라우드 10GB</li></ul></div>
+<div class="plan"><h3>Plus 50GB</h3><div class="amt">€–</div><p>영상이 쌓이면</p><ul><li>Plus의 모든 기능</li><li>클라우드 50GB</li><li>AI 시간은 10시간으로 같아요</li></ul></div></div>
+<p>위레가토 아이디로 처음 로그인하면 AI 30분을 7일 동안 무료로 써 보실 수 있어요. 레슨 한 번 값이면 Plus를 일 년 써요.</p></section>
+<section class="block"><div class="wrap"><h2>자주 묻는 질문</h2><details><summary>녹음은 어디에 남나요?</summary><p>녹음과 영상은 기기에 저장돼요. AI 분석에는 소리만 보내고, 분석이 끝나면 지워요. 영상의 화면은 보내지 않아요.</p></details><details><summary>레슨 녹음 전에 무엇을 해야 하나요?</summary><p>선생님과 함께 녹음되는 분들의 동의를 먼저 받아 주세요. 18세 미만이면 보호자 동의도 필요해요.</p></details></div></section>
+<div class="wrap"><div class="note"><b>시안 메모 — Lee 결정 필요</b><ul><li>가격은 €– 자리입니다.</li><li>스크린샷이 영어(en) 원본뿐이라 한국어 페이지와 언어가 맞지 않습니다. ko 스크린샷 제작 필요 여부를 결정해 주세요.</li></ul></div></div>
+
+<footer><div class="wrap">Vicino Labs · Famiglia Vicino — 임시 시안(draft-apple)입니다. 실제 서비스 페이지가 아닙니다.</div></footer>
+<script>
+document.querySelectorAll('.scenes').forEach(function(box){
+ var scenes=box.querySelectorAll('.scene'),dots=box.querySelectorAll('.dots button');
+ function set(i){scenes.forEach(function(s,j){s.classList.toggle('on',i===j)});dots.forEach(function(d,j){d.classList.toggle('on',i===j)})}
+ set(0);
+ function onScroll(){var r=box.getBoundingClientRect(),total=box.offsetHeight-innerHeight;if(total<=0)return;var p=Math.min(.999,Math.max(0,-r.top/total));set(Math.floor(p*scenes.length))}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ dots.forEach(function(d,i){d.addEventListener('click',function(){var top=box.offsetTop+(box.offsetHeight-innerHeight)*(i/(scenes.length-1||1));scrollTo({top:top,behavior:'smooth'})})});
+});
+</script></body></html>
