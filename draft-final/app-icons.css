@@ -107,3 +107,14 @@ footer .storepill small{font-size:8.5px}
 footer .storepill strong{font-size:12.5px}
 .badges img{width:140px;height:42px}
 @media(max-width:420px){footer .footcol a.storepill,footer a.storepill,.badges img{width:140px;flex-basis:140px}}
+
+/* Header menu reset, footer proportions, badges side by side. */
+details.mobmenu,details.langmenu{padding:0;margin:0;border:0;background:transparent;border-radius:0}
+details.mobmenu{display:none!important}
+.mobmenu summary::marker,.langmenu summary::marker{content:''}
+.mobmenu summary,.langmenu summary{list-style:none}
+@media(max-width:860px){details.mobmenu{display:block!important;margin-left:auto}}
+footer .footgrid-new{grid-template-columns:minmax(230px,300px) 300px 215px 190px;max-width:1120px;justify-content:start;gap:36px}
+footer .footstores{flex-wrap:nowrap}
+@media(max-width:900px){footer .footgrid-new{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .footgrid-new{grid-template-columns:1fr}footer .footstores{flex-wrap:wrap}}
