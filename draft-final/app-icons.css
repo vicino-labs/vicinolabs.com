@@ -85,3 +85,25 @@ footer .storepill small,footer .storepill strong{white-space:nowrap}
 .badges{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .badges img{width:172px;height:52px;box-sizing:border-box;object-fit:contain;background:#000;border-radius:9px;padding:3px 6px}
 @media(max-width:420px){footer .footcol a.storepill,footer a.storepill,.badges img{width:158px;flex-basis:158px}}
+
+/* Mobile menu, smaller store badges, footer columns not stretched. */
+.mobmenu{display:none}
+@media(max-width:860px){
+.navin{position:relative}
+.mobmenu{display:block;margin-left:auto}
+.mobmenu summary{list-style:none;width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;border:1px solid #ddd2bd;border-radius:999px;background:rgba(255,253,248,.72)}
+.mobmenu summary::-webkit-details-marker{display:none}
+.mobmenu summary span{display:block;width:18px;height:2px;background:#1d1a16;border-radius:2px}
+.mobmenu .mobpanel{position:absolute;right:16px;top:calc(100% + 8px);width:min(320px,calc(100vw - 32px));background:#fffdf8;border:1px solid #ddd2bd;border-radius:16px;padding:8px;box-shadow:0 18px 44px rgba(29,26,22,.16);z-index:70}
+.mobmenu .mobpanel a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;color:#1d1a16;text-decoration:none;font-size:16px}
+.mobmenu .mobpanel a:hover{background:#f3eee3}
+}
+footer .footgrid-new{grid-template-columns:minmax(230px,320px) 190px 210px 190px;justify-content:start;gap:38px}
+@media(max-width:900px){footer .footgrid-new{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .footgrid-new{grid-template-columns:1fr}}
+footer .footcol a.storepill,footer a.storepill{width:140px;height:42px;flex-basis:140px;padding:5px 10px;gap:7px}
+footer .storepill svg{width:16px;height:16px}
+footer .storepill small{font-size:8.5px}
+footer .storepill strong{font-size:12.5px}
+.badges img{width:140px;height:42px}
+@media(max-width:420px){footer .footcol a.storepill,footer a.storepill,.badges img{width:140px;flex-basis:140px}}
