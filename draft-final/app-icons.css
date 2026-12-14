@@ -46,3 +46,9 @@ footer .footbottom{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:36px;padd
 footer{border-top:1px solid #ddd2bd}
 footer .footbrand .logo{font-size:19px}
 footer .footcol h3{color:#a67c3d}
+
+/* Footer split. Landing and Famiglia are company level. App pages stand alone. */
+footer .footgrid-company,footer .footgrid-app{grid-template-columns:1.7fr 1fr 1.1fr}
+footer .footbrand .aic{width:44px;height:44px;border-radius:12px;vertical-align:middle;margin-right:8px}
+@media (max-width:900px){footer .footgrid-company,footer .footgrid-app{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){footer .footgrid-company,footer .footgrid-app{grid-template-columns:1fr}}

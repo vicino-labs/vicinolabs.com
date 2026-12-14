@@ -28,3 +28,8 @@ The homepage will expand to eight languages like the current site. Korean, Engli
 The header language selector is a globe menu with the current language code, following the current vicinolabs.com selector instead of the three language pill. The menu lists native language names and marks the current language. Adding a language means adding one menu entry and one footer language entry per page, in the same order as the current site.
 Each language is written natively for its readers. Exact translation across languages is not the goal. Facts, story and hierarchy stay the same, sentences are written from scratch.
 Legal links per language. Impressum and Datenschutzerklärung stay the German legal pages for every language, with the label translated where a native label exists. App terms and app privacy link to the existing folders until localized legal pages exist. Do not invent localized legal URLs.
+
+
+## Footer principle
+
+Landing and Famiglia footers are company level only, with the slogan in the spirit of Apps für Musik und Alltag, contact, Impressum, privacy and language. Each app page footer stands alone so the page can move to its own domain as a complete homepage, with only that app terms and privacy, company Impressum and privacy, contact, store names and a link back to Vicino Labs. No representative or city lines in footers. Spielen wir legato? stays.
