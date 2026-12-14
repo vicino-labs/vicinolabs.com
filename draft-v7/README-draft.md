@@ -30,3 +30,9 @@
 
 ## Lee 결정 필요
 실제 가격, 아이콘 방향 J/K/L, Squillo 출시일, 파우자 공개 시점, 솔직한 현황 문구 유지 여부, 독일어·영어 문구 방식, Frankfurt–Seoul 표기(v7에는 없음).
+
+## 링크·법적 페이지·언어 (2026-12-14 추가)
+- welegato 외부 링크: 랜딩 히어로 버튼 + 전용 배너, welegato 소개 페이지 히어로 버튼, famiglia 1·5번 카드, 모든 페이지 푸터에 `https://welegato.com ↗` 명시. 내부 소개 페이지 링크와 구분됨.
+- 푸터(모든 draft-v7 페이지): 회사 소개(현재 사이트 루트), Impressum(`../impressum/`), Datenschutz(`../datenschutz/`), 앱별 약관·개인정보(Leggii·Chiave·Prova·Squillo·Appoggio·Pianino·Nomio의 기존 `terms/`·`privacy/`), 제품 페이지는 자기 약관·개인정보를 따로 한 번 더 표시. welegato 약관은 저장소에 폴더가 없어 welegato.com으로만 연결.
+- 언어: 한국어(기본) + 영어 `en/` + 독일어 `de/`. 우선 랜딩·Leggii·welegato 세 페이지만 EN/DE 제작, 상단 언어 전환(KO/EN/DE)으로 연결. 번역 안 된 페이지(Chiave·Prova·Squillo·Appoggio·Pianino·Nomio·Famiglia·아이콘)는 EN/DE 랜딩으로 연결됨.
+- TODO: 나머지 페이지 EN/DE, 이탈리아어·프랑스어·스페인어·러시아어·중국어, 실제 가격, welegato 약관 페이지 연결(생기면), 회사 소개 전용 페이지(생기면 루트 링크 교체).
