@@ -17,3 +17,14 @@ Screenshot reshoots. Production webfonts. welegato terms page. Company intro pag
 ## Icon assets
 Final icon files live in draft-v7/icons/final in this repo and in the zip Lee received.
 App Store 1024, Google Play 512, SVG, PNG sizes and Icon Composer .icon bundles are included there.
+
+## Footer and legal structure
+Footer on every draft-final page has five groups. Company block with owner Jeong-Hwan Lee and Dortmund, as already public in the Impressum, plus contact@vicinolabs.com and welegato.com. App links. Legal links to the existing impressum and datenschutz folders. App terms links to each existing terms folder. App privacy links to each existing privacy folder. Bottom row has the copyright year, Spielen wir legato, and the draft note.
+Existing legal folders in the repo. impressum, datenschutz, and terms plus privacy for Leggii, Chiave, Prova, Squillo, Appoggio, Pianino and Nomio. Pausa and caffevicino legal folders also exist but stay off the homepage footer while unpublished.
+Missing legal items. welegato has no terms or privacy folder in this repo, so the footer links out to welegato.com only. A dedicated company intro page does not exist yet, so the company block does not link to one. Contact uses the public mail address from the current footer and Impressum. The welegato.com footer itself could not be verified in this pass, so no welegato legal URLs were guessed.
+
+## Languages
+The homepage will expand to eight languages like the current site. Korean, English, German, Italian, French, Spanish, Russian and Simplified Chinese. Only Korean, English and German pages exist in draft-final now. No empty language pages were added.
+The header language selector is a globe menu with the current language code, following the current vicinolabs.com selector instead of the three language pill. The menu lists native language names and marks the current language. Adding a language means adding one menu entry and one footer language entry per page, in the same order as the current site.
+Each language is written natively for its readers. Exact translation across languages is not the goal. Facts, story and hierarchy stay the same, sentences are written from scratch.
+Legal links per language. Impressum and Datenschutzerklärung stay the German legal pages for every language, with the label translated where a native label exists. App terms and app privacy link to the existing folders until localized legal pages exist. Do not invent localized legal URLs.
