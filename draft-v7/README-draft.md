@@ -13,7 +13,7 @@
 - index.html 랜딩 (welegato 먼저, 주력 Leggii·Chiave·Prova·Squillo, 보조 Appoggio·Pianino·Nomio)
 - famiglia/ 한 주의 흐름
 - 제품 8개: welegato, leggii(고정 장면 3+요금제+결제 목업+FAQ), chiave, prova(고정 장면 3+요금제+결제+FAQ), squillo(출시 예정), appoggio, pianino, nomio
-- icons/ 아홉 개(파우자 포함, 보드에만). 위레가토는 원본 파일 그대로. 파우자·노미오는 바탕색 계열 구분. 방향 J(추천)/K/L
+- icons/ 아홉 개(파우자 포함, 보드에만). 위레가토는 원본 파일 그대로. 파우자·노미오는 바탕색 계열 구분. 방향 J(추천)/K/L/M/N
 - 결제 순서: 담기 → 주문 확인 → 결제 수단 → 로그인 마지막. 가격 €– 자리.
 
 ## 스크린샷 재촬영 목록
@@ -36,3 +36,8 @@
 - 푸터(모든 draft-v7 페이지): 회사 소개(현재 사이트 루트), Impressum(`../impressum/`), Datenschutz(`../datenschutz/`), 앱별 약관·개인정보(Leggii·Chiave·Prova·Squillo·Appoggio·Pianino·Nomio의 기존 `terms/`·`privacy/`), 제품 페이지는 자기 약관·개인정보를 따로 한 번 더 표시. welegato 약관은 저장소에 폴더가 없어 welegato.com으로만 연결.
 - 언어: 한국어(기본) + 영어 `en/` + 독일어 `de/`. 우선 랜딩·Leggii·welegato 세 페이지만 EN/DE 제작, 상단 언어 전환(KO/EN/DE)으로 연결. 번역 안 된 페이지(Chiave·Prova·Squillo·Appoggio·Pianino·Nomio·Famiglia·아이콘)는 EN/DE 랜딩으로 연결됨.
 - TODO: 나머지 페이지 EN/DE, 이탈리아어·프랑스어·스페인어·러시아어·중국어, 실제 가격, welegato 약관 페이지 연결(생기면), 회사 소개 전용 페이지(생기면 루트 링크 교체).
+
+## 아이콘 추가 방향 M/N (2026-12-14)
+- M · 대각선 투톤, 크게 잘린 그림: 대담하고 눈에 띄지만 잘린 그림 인식률 확인 필요.
+- N · 동전 메달리온 이중 고리: 금빛 검증 배지 모티프, 가족감 강함, 29px에서 고리 뭉개짐 확인 필요.
+- 위레가토는 두 방향 모두 Lee 벡터 원본 형태 그대로, 파우자·노미오는 색 계열로 구분. 의견: 실사용 안전성은 J, 주목도는 M, 격식은 N.
