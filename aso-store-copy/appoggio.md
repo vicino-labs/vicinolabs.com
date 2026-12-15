@@ -582,3 +582,79 @@ Appoggio 是我跟教授学来的呼吸方法。到现在我每天自己练，�
 - 독일어와 영어, 한국어 이름의 줄표(`–`)를 콜론으로 바꿀지 정할 것. 이탈리아어 이름은 `Respiro nel canto`에서 `Respirazione e canto`로 바꾸는 안이라, respirazione canto 검색 신호를 생각해 결정할 것.
 - 한국어 이름을 `Appoggio` 로마자로 유지할지 `아포조`로 바꿀지 정할 것. 지금 안은 유지입니다.
 - 「기록은 기기에만 남아요」 문장을 개인정보 처리방침과 맞출 것.
+
+
+## ASO Studio 키워드 자료 (2026-12-15 추출)
+무료 체험 기간에 ASO Studio에서 읽기만 해서 뽑은 자료입니다. 스토어 글은 바꾸지 않았습니다. 수요·난이도·기회는 0부터 100까지의 상대 지수이며 월 검색수가 아닙니다. 수요가 비어 있으면 그날 읽지 못한 것이지 검색이 없다는 뜻이 아닙니다. 순위는 추출 시점 기준입니다.
+
+### Apple 검색어 수요와 난이도
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| atemübung | 56 | 45 | 55 | 0 | 192 |
+| sänger atmung | 1 | 0 | 10 | 2 | 5 |
+| gesang | 55 | 50 | 52 | 43 | 181 |
+| atemtraining | 64 | 17 | 73 | 12 | 68 |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| 성악 호흡 | 2 | 3 | 14 | 1 | 11 |
+| 호흡 연습 | 7 | 14 | 25 | 18 | 97 |
+| 발성 호흡 | 4 | 5 | 19 | 5 | 39 |
+| 호흡 | 76 | 55 | 58 | 38 | 192 |
+
+#### 이탈리아 (it)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| respirazione canto | 2 | 1 | 14 | 2 | 13 |
+| esercizi respirazione | 16 | 24 | 35 | 125 | 190 |
+| tecnica vocale | 2 | 2 | 14 | 0 | 13 |
+| respiro | 64 | 41 | 61 | 117 | 183 |
+
+### Google Play 검색어 수요와 난이도, 상위 앱
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| atemübung | 14 | 59 | 24 | 0 | 1. Open Breathwork Freely Breathe, 2. Breath Ball: Breathing & HRV, 3. Simple Habit: Meditation, 4. Atemübungen - Calma, 5. AtemFlow: Atemübungen & Ruhe |
+| sänger atmung | 14 | 미확인 | 미확인 | 0 | 1. Learn to Sing - Sing Sharp, 2. Vocalista: Learn to Sing, 3. Voice Training - Learn To Sing, 4. Singing Lessons: Learn to Sing, 5. 7 Minute Vocal Warm Up |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| 성악 호흡 | 5 | 미확인 | 미확인 | 0 | 1. Wim Hof Method: Breathwork, 2. Open Breathwork Freely Breathe, 3. Rhythmic Breathing. Meditation, 4. Lung Breathing Exercise, 5. Breathing Zone |
+| 호흡 연습 | 7 | 미확인 | 미확인 | 0 | 1. Open Breathwork Freely Breathe, 2. Lung Breathing Exercise, 3. Rhythmic Breathing. Meditation, 4. Pranaria - Breathing exercises, 5. Prana Breath: Meditation, Calm |
+
+### 지금 순위가 잡힌 검색어
+
+#### Apple 독일 (de)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 독일 (de)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+#### Apple 한국 (kr)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 한국 (kr)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+#### Apple 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+### 경쟁 앱 (독일 기준)
+
+#### Apple
+경쟁 앱 자료가 없습니다. 추적 중인 검색어가 없어 스윕이 돌지 않았을 수 있습니다. 미확인입니다.
+
+#### Google Play
+경쟁 앱 자료가 없습니다. 위 Google Play 검색어 표의 상위 앱이 경쟁 앱 자료를 대신합니다.
+
+### 추적 중인 검색어
+- Apple: []
+- Google Play: No Google Play terms are tracked for this app yet. Add some with play_track_keywords.

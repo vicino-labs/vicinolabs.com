@@ -559,3 +559,79 @@ Pianino 把钢琴、节拍器和调音器放在一个应用里，三者共用同
 4. 설명 마지막 welegato 문장에 한국을 넣을지, 문장 자체를 뺄지.
 - Apple 현재값은 「Apple 현재값 확정」 절 기준입니다. 수정안과 겹치는 말을 적용 전에 다시 정리할 것.
 6. 적용 뒤 재측정 시점. 7일과 28일 안과 이전의 2주와 4주 안 중 하나로 정해야 합니다.
+
+
+## ASO Studio 키워드 자료 (2026-12-15 추출)
+무료 체험 기간에 ASO Studio에서 읽기만 해서 뽑은 자료입니다. 스토어 글은 바꾸지 않았습니다. 수요·난이도·기회는 0부터 100까지의 상대 지수이며 월 검색수가 아닙니다. 수요가 비어 있으면 그날 읽지 못한 것이지 검색이 없다는 뜻이 아닙니다. 순위는 추출 시점 기준입니다.
+
+### Apple 검색어 수요와 난이도
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| klavier app | 16 | 47 | 29 | 0 | 180 |
+| metronom | 67 | 63 | 50 | 0 | 159 |
+| stimmgerät | 63 | 62 | 49 | 0 | 162 |
+| klaviertastatur | 28 | 45 | 39 | 0 | 153 |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| 피아노 앱 | 64 | 44 | 60 | 0 | 174 |
+| 메트로놈 | 100 | 58 | 65 | 19 | 173 |
+| 튜너 | 100 | 58 | 65 | 46 | 183 |
+| 건반 | 92 | 59 | 61 | 134 | 176 |
+
+#### 이탈리아 (it)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| pianoforte | 84 | 59 | 59 | 0 | 162 |
+| metronomo | 67 | 50 | 58 | 0 | 171 |
+| accordatore | 84 | 64 | 55 | 0 | 174 |
+| tastiera | 81 | 69 | 50 | 0 | 187 |
+
+### Google Play 검색어 수요와 난이도, 상위 앱
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| klavier app | 48 | 59 | 44 | 0 | 1. Mini Piano Lite, 2. Perfect Piano, 3. flowkey: Learn piano, 4. Simply Piano: Learn Piano Fast, 5. Easy Piano Keyboard - Piano88 |
+| metronom | 14 | 미확인 | 미확인 | 0 | 1. Metronome Beats, 2. Tuner & Metronome, 3. Pro Metronome, 4. Natural Metronome: Tempo & BPM, 5. Easy Metronome |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| 피아노 앱 | 52 | 미확인 | 미확인 | 0 | 1. Mini Piano Lite, 2. Perfect Piano, 3. Simply Piano: Learn Piano Fast, 4. Piano - Simple Piano, 5. PianoKiwis: AI Piano Practice |
+| 메트로놈 | 100 | 미확인 | 미확인 | 0 | 1. Metronome Beats, 2. Metronome: Tempo Lite, 3. Tuner & Metronome, 4. Easy Metronome, 5. The Metronome by Soundbrenner |
+
+### 지금 순위가 잡힌 검색어
+
+#### Apple 독일 (de)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 독일 (de)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+#### Apple 한국 (kr)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 한국 (kr)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+#### Apple 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+### 경쟁 앱 (독일 기준)
+
+#### Apple
+경쟁 앱 자료가 없습니다. 추적 중인 검색어가 없어 스윕이 돌지 않았을 수 있습니다. 미확인입니다.
+
+#### Google Play
+경쟁 앱 자료가 없습니다. 위 Google Play 검색어 표의 상위 앱이 경쟁 앱 자료를 대신합니다.
+
+### 추적 중인 검색어
+- Apple: []
+- Google Play: No Google Play terms are tracked for this app yet. Add some with play_track_keywords.

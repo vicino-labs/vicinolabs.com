@@ -743,3 +743,78 @@ Squillo нужен в те дни, когда рядом нет ни рояля,
 - en-US 이름 철자를 `Vocalizes`로 바꿀지 정할 것. 바꾸면 en-GB와 이름이 갈라집니다.
 - Edition welegato와 Pro, 무료 범위를 설명에 어디까지 적을지. 지금 Play 설명의 값을 그대로 쓸지 출시 시점에 다시 확인할 것.
 - 합창 파트 연습을 이름이나 부제에 넣을 언어와 넣지 않을 언어를 정할 것. 지금 안은 한국어 부제에만 넣었습니다.
+
+
+## ASO Studio 키워드 자료 (2026-12-15 추출)
+무료 체험 기간에 ASO Studio에서 읽기만 해서 뽑은 자료입니다. 스토어 글은 바꾸지 않았습니다. 수요·난이도·기회는 0부터 100까지의 상대 지수이며 월 검색수가 아닙니다. 수요가 비어 있으면 그날 읽지 못한 것이지 검색이 없다는 뜻이 아닙니다. 순위는 추출 시점 기준입니다.
+
+### Apple 검색어 수요와 난이도
+
+#### 독일 (de)
+자료 없음. 미확인.
+
+#### 한국 (kr)
+자료 없음. 미확인.
+
+#### 이탈리아 (it)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| vocalizzi | 3 | 5 | 17 | 0 | 36 |
+| esercizi di canto | 12 | 28 | 29 | 0 | 174 |
+| riscaldamento vocale | 3 | 7 | 17 | 0 | 30 |
+| tecnica vocale | 2 | 2 | 14 | 0 | 13 |
+
+### Google Play 검색어 수요와 난이도, 상위 앱
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| 미확인 | 미확인 | 미확인 | 미확인 | 미확인 | 미확인 |
+| gesangsübungen | 14 | 미확인 | 미확인 | 0 | 1. Simply Sing: My Singing App, 2. Learn to Sing - Sing Sharp, 3. Sawti - Learn to sing in tune, 4. Singing Lessons: Learn to Sing, 5. Singing Coach AI |
+| stimmbildung | 14 | 미확인 | 미확인 | 0 | 1. Vocal Image: Speaking Coach, 2. Appcompanist: Vocal Training, 3. Amsel – Train your Voice, 4. Learn to Sing - Sing Sharp, 5. BoldVoice - Accent Training |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| 발성 연습 | 88 | 미확인 | 미확인 | 0 | 1. 허밍업 - 노래, 음정, 발성, 2. VocalUp : Vocal Training Coach, 3. TTOBAKK: Korean Speech Trainer, 4. Learn to Sing - Sing Sharp, 5. Perfect Ear: Music & Rhythm |
+| 성악 연습 | 14 | 미확인 | 미확인 | 0 | 1. 허밍업 - 노래, 음정, 발성, 2. VocalUp : Vocal Training Coach, 3. Appcompanist: Vocal Training, 4. Learn to Sing - Sing Sharp, 5. Singing Lessons, Learn to Sing |
+| 발성 | 92 | 미확인 | 미확인 | 0 | 1. 허밍업 - 노래, 음정, 발성, 2. VocalUp : Vocal Training Coach, 3. Learn to Sing - Sing Sharp, 4. Vocal Image: Speaking Coach, 5. Sung: Vocal Training & Warm Up |
+
+#### 이탈리아 (it)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| vocalizzi | 14 | 미확인 | 미확인 | 0 | 1. Vocal Image: Speaking Coach, 2. Vocalizzo - Vocal Warm-up, 3. Vocalizzo Lite - Vocal Warm-up, 4. Vocalise - Smart Singing, 5. Vocal Warm-Ups for Singers |
+| esercizi di canto | 6 | 미확인 | 미확인 | 0 | 1. Simply Sing: My Singing App, 2. Learn to Sing - Sing Sharp, 3. Singing Lessons: Learn to Sing, 4. Riyaz: Practice, Learn to Sing, 5. SolFaMe: Voice tuner & singing |
+| riscaldamento vocale | 35 | 미확인 | 미확인 | 0 | 1. 7 Minute Vocal Warm Up, 2. 7 Minute Vocal Warm Up, 3. Learn to Sing - Sing Sharp, 4. VocalUp : Vocal Training Coach, 5. Vocal Warm-Up & Voice Coach |
+
+### 지금 순위가 잡힌 검색어
+
+#### Apple 독일 (de)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 독일 (de)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+#### Apple 한국 (kr)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 한국 (kr)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+#### Apple 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+### 경쟁 앱 (독일 기준)
+
+#### Apple
+경쟁 앱 자료가 없습니다. 추적 중인 검색어가 없어 스윕이 돌지 않았을 수 있습니다. 미확인입니다.
+
+#### Google Play
+경쟁 앱 자료가 없습니다. 위 Google Play 검색어 표의 상위 앱이 경쟁 앱 자료를 대신합니다.
+
+### 추적 중인 검색어
+- Apple: []
+- Google Play: No Google Play terms are tracked for this app yet. Add some with play_track_keywords.

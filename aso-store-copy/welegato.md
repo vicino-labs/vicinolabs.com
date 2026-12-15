@@ -705,3 +705,106 @@ SAFETY
 welegato is a service by Vicino Labs.
 Terms of Use: https://welegato.com/legal/terms/ · Privacy Policy: https://welegato.com/legal/
 ```
+
+
+## ASO Studio 키워드 자료 (2026-12-15 추출)
+무료 체험 기간에 ASO Studio에서 읽기만 해서 뽑은 자료입니다. 스토어 글은 바꾸지 않았습니다. 수요·난이도·기회는 0부터 100까지의 상대 지수이며 월 검색수가 아닙니다. 수요가 비어 있으면 그날 읽지 못한 것이지 검색이 없다는 뜻이 아닙니다. 순위는 추출 시점 기준입니다.
+
+### Apple 검색어 수요와 난이도
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| musiklehrer | 52 | 15 | 66 | 4 | 23 |
+| gesangsunterricht | 76 | 22 | 77 | 28 | 34 |
+| klavierlehrer | 13 | 49 | 26 | 0 | 179 |
+| musikunterricht | 4 | 17 | 18 | 24 | 42 |
+| gesangslehrer | 1 | 7 | 10 | 2 | 3 |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| 음악 레슨 | 13 | 31 | 30 | 20 | 187 |
+| 성악 레슨 | 3 | 7 | 17 | 5 | 38 |
+| 피아노 레슨 | 64 | 39 | 62 | 0 | 180 |
+| 반주자 | 1 | 3 | 10 | 0 | 5 |
+| 음악 선생님 | 6 | 18 | 22 | 5 | 79 |
+| 성악 선생님 | 2 | 4 | 14 | 2 | 14 |
+
+#### 이탈리아 (it)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| lezioni di canto | 81 | 49 | 64 | 0 | 168 |
+| insegnante di musica | 7 | 18 | 24 | 0 | 87 |
+| lezioni di pianoforte | 12 | 45 | 26 | 0 | 175 |
+| accompagnatore | 2 | 6 | 14 | 0 | 12 |
+| insegnante di canto | 2 | 5 | 14 | 0 | 19 |
+
+### Google Play 검색어 수요와 난이도, 상위 앱
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| musiklehrer | 10 | 미확인 | 미확인 | 1 | 1. welegato: Find music teachers, 2. Yousician: Learn & Play Guitar, 3. Musikschule.GES Musik erleben!, 4. tonestro - Music Lessons, 5. Rhythm Trainer |
+| 미확인 | 미확인 | 미확인 | 미확인 | 미확인 | 미확인 |
+| klavierlehrer | 14 | 61 | 23 | 0 | 1. Simply Piano: Learn Piano Fast, 2. Piano Academy - Learn Piano, 3. Piano by Yousician, 4. flowkey: Learn piano, 5. Perfect Piano |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| 음악 레슨 | 76 | 미확인 | 미확인 | 0 | 1. Musora: The Music Lessons App, 2. AKBONARA (Sheet Music/Score), 3. flowkey: Learn piano, 4. Suno - AI Music & Songs Maker, 5. Skoove: Learn Piano |
+| 미확인 | 미확인 | 미확인 | 미확인 | 미확인 | 미확인 |
+| 피아노 레슨 | 64 | 미확인 | 미확인 | 0 | 1. Skoove: Learn Piano, 2. flowkey: Learn piano, 3. Simply Piano: Learn Piano Fast, 4. PianoKiwis: AI Piano Practice, 5. Piano Marvel |
+
+#### 이탈리아 (it)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| lezioni di canto | 19 | 미확인 | 미확인 | 0 | 1. Learn to Sing - Sing Sharp, 2. Singing Lessons: Learn to Sing, 3. Riyaz: Practice, Learn to Sing, 4. Simply Sing: My Singing App, 5. Sight Singing Pro - Solfege |
+| insegnante di musica | 14 | 미확인 | 미확인 | 0 | 1. BandLab – Music Making Studio, 2. Yousician: Learn & Play Guitar, 3. Simply Read Notes, 4. Groovepad - Music Maker, 5. Stingray Music - 100s of DJs |
+| 미확인 | 미확인 | 미확인 | 미확인 | 미확인 | 미확인 |
+
+### 지금 순위가 잡힌 검색어
+
+#### Apple 독일 (de)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 독일 (de)
+| 검색어 | 순위 | 수요 | 난이도 | 기회 |
+|---|---:|---:|---:|---:|
+| musiklehrer | 1 | 10 | 미확인 | 미확인 |
+| welegato | 1 | 미확인 | 미확인 | 미확인 |
+
+#### Apple 한국 (kr)
+| 검색어 | 순위 | 수요 | 난이도 | 기회 |
+|---|---:|---:|---:|---:|
+| welegato | 1 | 3 | 11 | 16 |
+| 연주자 찾기 | 1 | 2 | 24 | 12 |
+| 레슨 선생님 | 6 | 8 | 24 | 25 |
+| music teacher | 12 | 42 | 26 | 56 |
+| 유럽 음악 | 17 | 10 | 39 | 25 |
+| 음악 레슨 | 20 | 11 | 31 | 28 |
+| 음악 찾기 | 75 | 71 | 17 | 77 |
+| 음악 이론 | 78 | 62 | 27 | 67 |
+
+수요는 있는데 순위가 없는 검색어: 선생님 (수요 49, 난이도 53, 기회 48), 독일어 이탈리아어 (수요 11, 난이도 40, 기회 26)
+
+#### Google Play 한국 (kr)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+#### Apple 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 스윕이 아직 돌지 않았을 수 있어 미확인입니다.
+
+#### Google Play 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+### 경쟁 앱 (독일 기준)
+
+#### Apple
+경쟁 앱 자료가 없습니다. 추적 중인 검색어가 없어 스윕이 돌지 않았을 수 있습니다. 미확인입니다.
+
+#### Google Play
+경쟁 앱 자료가 없습니다. 위 Google Play 검색어 표의 상위 앱이 경쟁 앱 자료를 대신합니다.
+
+### 추적 중인 검색어
+- Apple: []
+- Google Play: No Google Play terms are tracked for this app yet. Add some with play_track_keywords.

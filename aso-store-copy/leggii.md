@@ -1093,3 +1093,127 @@ Terms of use: https://vicinolabs.com/leggii/terms/
 Privacy policy: https://vicinolabs.com/leggii/privacy/
 Apple standard licence agreement (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
+
+
+## ASO Studio 키워드 자료 (2026-12-15 추출)
+무료 체험 기간에 ASO Studio에서 읽기만 해서 뽑은 자료입니다. 스토어 글은 바꾸지 않았습니다. 수요·난이도·기회는 0부터 100까지의 상대 지수이며 월 검색수가 아닙니다. 수요가 비어 있으면 그날 읽지 못한 것이지 검색이 없다는 뜻이 아닙니다. 순위는 추출 시점 기준입니다.
+
+### Apple 검색어 수요와 난이도
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| noten app | 28 | 34 | 43 | 0 | 176 |
+| noten lesen | 25 | 44 | 37 | 0 | 179 |
+| partitur | 11 | 46 | 24 | 133 | 160 |
+| imslp | 84 | 26 | 79 | 32 | 34 |
+| noten scanner | 27 | 39 | 41 | 0 | 179 |
+| noten blättern | 2 | 3 | 14 | 2 | 8 |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| 악보 앱 | 76 | 37 | 69 | 21 | 183 |
+| 악보 | 84 | 58 | 59 | 0 | 177 |
+| 악보 뷰어 | 5 | 24 | 19 | 23 | 59 |
+| 무료 악보 | 76 | 40 | 68 | 25 | 198 |
+| imslp | 88 | 22 | 83 | 27 | 33 |
+| 악보 스캔 | 73 | 15 | 79 | 6 | 61 |
+
+#### 이탈리아 (it)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 경쟁 앱 수 |
+|---|---:|---:|---:|---:|---:|
+| spartiti | 59 | 56 | 51 | 0 | 183 |
+| lettore spartiti | 16 | 22 | 35 | 0 | 42 |
+| partiture | 12 | 27 | 30 | 0 | 168 |
+| imslp | 77 | 23 | 77 | 29 | 38 |
+| scanner spartiti | 4 | 12 | 19 | 0 | 39 |
+| leggere spartiti | 7 | 11 | 25 | 0 | 96 |
+
+### Google Play 검색어 수요와 난이도, 상위 앱
+
+#### 독일 (de)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| noten app | 52 | 56 | 48 | 0 | 1. Notan: Grade Calculator, 2. Notenapp - digital school tool, 3. NotenTracker - Abitur & Noten, 4. MuseScore: Music Chords & Tabs, 5. Notein：Handwriting Notes & PDF |
+| noten lesen | 26 | 미확인 | 미확인 | 0 | 1. Learn Music Notes, 2. Simply Read Notes, 3. Read Notes: Sight Reading, 4. Note Names: Read Sheet Music, 5. NoteRider – Sight Reading |
+| partitur | 24 | 50 | 35 | 0 | 1. MuseScore: Music Chords & Tabs, 2. Flat: Music Score & Tab Editor, 3. Tomplay Sheet Music, 4. Score Creator: Sheet Music, 5. Music Writer - Music Composer |
+
+#### 한국 (kr)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| 악보 앱 | 76 | 미확인 | 미확인 | 0 | 1. MuseScore: Music Chords & Tabs, 2. mymusic5: Sheet Music & Piano, 3. Tomplay Sheet Music, 4. AKBONARA (Sheet Music/Score), 5. IMSLP |
+| 악보 | 92 | 미확인 | 미확인 | 0 | 1. MuseScore: Music Chords & Tabs, 2. Tomplay Sheet Music, 3. 악보바다, 4. mymusic5: Sheet Music & Piano, 5. AKBONARA (Sheet Music/Score) |
+| 악보 뷰어 | 76 | 미확인 | 미확인 | 0 | 1. ScorePDF: Sheet Music Viewer, 2. Tomplay Sheet Music, 3. Sheet Music Pro - Page Turner, 4. MuseScore: Music Chords & Tabs, 5. MobileSheets Trial |
+
+#### 이탈리아 (it)
+| 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
+|---|---:|---:|---:|---:|---|
+| spartiti | 28 | 미확인 | 미확인 | 0 | 1. MuseScore: Music Chords & Tabs, 2. Tomplay Sheet Music, 3. MobileSheets, 4. Flat: Music Score & Tab Editor, 5. Sheet Music Pro - Page Turner |
+| lettore spartiti | 16 | 미확인 | 미확인 | 0 | 1. Tomplay Sheet Music, 2. ScorePDF: Sheet Music Viewer, 3. MuseScore: Music Chords & Tabs, 4. IMSLP, 5. MobileSheets |
+| partiture | 14 | 미확인 | 미확인 | 0 | 1. Tomplay Sheet Music, 2. IMSLP, 3. MuseScore: Music Chords & Tabs, 4. Flat: Music Score & Tab Editor, 5. MobileSheets |
+
+### 지금 순위가 잡힌 검색어
+
+#### Apple 독일 (de)
+| 검색어 | 순위 | 수요 | 난이도 | 기회 |
+|---|---:|---:|---:|---:|
+| leggii | 1 | 3 | 34 | 14 |
+| scanner leggii | 1 | 3 | 4 | 17 |
+| musiknoten scanner leggii | 1 | 2 | 4 | 14 |
+| musik noten scanner | 22 | 32 | 32 | 47 |
+| imslp | 32 | 76 | 26 | 75 |
+| musiknoten scanner | 37 | 70 | 27 | 71 |
+| musiknoten | 67 | 73 | 50 | 60 |
+| quartet | 82 | 45 | 33 | 55 |
+| partitur | 133 | 10 | 46 | 23 |
+
+수요는 있는데 순위가 없는 검색어: music player (수요 90, 난이도 51, 기회 66), sheet music (수요 72, 난이도 46, 기회 62), record scanner (수요 53, 난이도 29, 기회 61), scorecloud express (수요 45, 난이도 22, 기회 59), musik (수요 97, 난이도 69, 기회 55), musik noten (수요 11, 난이도 47, 기회 24), ki analysezeit (수요 0, 난이도 0, 기회 0), leggii cloud (수요 0, 난이도 0, 기회 0), music (수요 80, 난이도 75, 기회 45), noten scanner (수요 46, 난이도 39, 기회 53), scoresheet (수요 91, 난이도 36, 기회 76), score sheet (수요 71, 난이도 29, 기회 71), cloud ai (수요 96, 난이도 60, 기회 62), meine notizen (수요 43, 난이도 44, 기회 49), scannen (수요 63, 난이도 69, 기회 44)
+
+#### Google Play 독일 (de)
+| 검색어 | 순위 | 수요 | 난이도 | 기회 |
+|---|---:|---:|---:|---:|
+| leggii | 1 | 미확인 | 미확인 | 미확인 |
+
+#### Apple 한국 (kr)
+| 검색어 | 순위 | 수요 | 난이도 | 기회 |
+|---|---:|---:|---:|---:|
+| 레슨 리허설 | 1 | 3 | 3 | 17 |
+| 리허설 녹음 | 1 | 3 | 3 | 17 |
+| 레슨 선생님 | 19 | 8 | 24 | 25 |
+| ai 분석 | 42 | 10 | 42 | 24 |
+| 녹음 ai | 45 | 12 | 48 | 25 |
+| 음악 레슨 | 49 | 11 | 31 | 28 |
+
+수요는 있는데 순위가 없는 검색어: notes (수요 74, 난이도 58, 기회 56), ai analysis (수요 33, 난이도 21, 기회 51)
+
+#### Google Play 한국 (kr)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+#### Apple 이탈리아 (it)
+| 검색어 | 순위 | 수요 | 난이도 | 기회 |
+|---|---:|---:|---:|---:|
+| leggii | 1 | 3 | 30 | 14 |
+| reader leggii | 1 | 2 | 0 | 14 |
+| music reader leggii | 1 | 1 | 0 | 10 |
+| sheet music reader | 10 | 9 | 37 | 24 |
+| imslp | 29 | 64 | 23 | 70 |
+| music reader | 39 | 12 | 37 | 27 |
+| sheet music | 102 | 42 | 44 | 48 |
+
+수요는 있는데 순위가 없는 검색어: music player (수요 89, 난이도 51, 기회 66), musica (수요 85, 난이도 62, 기회 57), musicali (수요 13, 난이도 54, 기회 24), musicale (수요 13, 난이도 65, 기회 21), folders setlists (수요 3, 난이도 0, 기회 17), leggii cloud (수요 0, 난이도 0, 기회 0), notes and recordings (수요 0, 난이도 0, 기회 0), accidentals articulation fingering (수요 0, 난이도 0, 기회 0), music (수요 67, 난이도 78, 기회 38), ai analysis (수요 39, 난이도 26, 기회 54), page turns (수요 12, 난이도 12, 기회 32), live scores (수요 11, 난이도 50, 기회 23), reader (수요 12, 난이도 63, 기회 21), tempo reale (수요 9, 난이도 55, 기회 20), accidentals articulation (수요 2, 난이도 3, 기회 14)
+
+#### Google Play 이탈리아 (it)
+순위가 잡힌 검색어 자료가 없습니다. 미확인입니다.
+
+### 경쟁 앱 (독일 기준)
+
+#### Apple
+경쟁 앱 자료가 없습니다. 추적 중인 검색어가 없어 스윕이 돌지 않았을 수 있습니다. 미확인입니다.
+
+#### Google Play
+경쟁 앱 자료가 없습니다. 위 Google Play 검색어 표의 상위 앱이 경쟁 앱 자료를 대신합니다.
+
+### 추적 중인 검색어
+- Apple: []
+- Google Play: No Google Play terms are tracked for this app yet. Add some with play_track_keywords.
