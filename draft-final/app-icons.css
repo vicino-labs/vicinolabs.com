@@ -156,3 +156,23 @@ footer a.footbig span{color:#6d1f2c}
 footer .footbrand .footstores{margin-top:16px}
 footer .footcol .footlang{margin-top:16px}
 footer .footcol>p{margin:10px 0 0}
+
+/* Footer polish. Clean baselines, no stray rules from global nav styling. */
+footer nav{position:static;border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+footer{padding:52px 0 44px}
+footer .footgrid-new{grid-template-columns:1.35fr 1fr .95fr .85fr;gap:24px 44px;align-items:start}
+footer .footcol{gap:10px;font-size:14.5px;line-height:1.45}
+footer .footcol .footbig,footer .footcol h3.footbig{min-height:28px;display:flex;align-items:center;margin:0 0 6px}
+footer .footbrand a.footbig{font-size:21px;letter-spacing:-.02em;text-transform:none}
+footer .footcol h3.footbig{font-size:13px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#a67c3d}
+footer .footcol h3.footbig a{color:inherit}
+footer .footbrand p{line-height:1.6;max-width:31ch}
+footer .footbrand .footstores{margin-top:18px;gap:8px;align-items:center}
+footer .footcol .footlang{margin-top:14px}
+footer .footlanglabel{margin-bottom:7px}
+footer .footlangs{gap:6px 16px;align-items:baseline}
+footer .footapps{gap:10px 26px}
+footer .footcol>p{margin:2px 0 0}
+footer .footbottom{margin-top:44px;padding-top:20px;align-items:baseline;font-size:13px;line-height:1.5}
+@media(max-width:900px){footer .footgrid-new{grid-template-columns:1fr 1fr;gap:36px 40px}}
+@media(max-width:560px){footer{padding:44px 0 36px}footer .footgrid-new{grid-template-columns:1fr;gap:34px}footer .footbrand .footstores{flex-wrap:nowrap}footer .footbottom{flex-direction:column;gap:6px;margin-top:36px}}
