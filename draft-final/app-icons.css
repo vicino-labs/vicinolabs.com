@@ -176,3 +176,8 @@ footer .footcol>p{margin:2px 0 0}
 footer .footbottom{margin-top:44px;padding-top:20px;align-items:baseline;font-size:13px;line-height:1.5}
 @media(max-width:900px){footer .footgrid-new{grid-template-columns:1fr 1fr;gap:36px 40px}}
 @media(max-width:560px){footer{padding:44px 0 36px}footer .footgrid-new{grid-template-columns:1fr;gap:34px}footer .footbrand .footstores{flex-wrap:nowrap}footer .footbottom{flex-direction:column;gap:6px;margin-top:36px}}
+
+/* Store badges single frame. No inner box, no double border. */
+.badges img{background:transparent;padding:0;border:0;border-radius:0;box-shadow:none;width:140px;height:auto;object-fit:contain}
+footer .footcol a.storepill,footer a.storepill{border:0;box-shadow:none;outline:none}
+footer .storepill span{border:0;background:transparent}
