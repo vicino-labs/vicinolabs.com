@@ -1,7 +1,7 @@
 # 아포조 Appoggio — 스토어 문구 현황과 수정안 (2026-12-15, 직접 수정 안 함)
 
 - 상태 요약: Google Play 현재 문구는 4개 언어(en-US, de-DE, it-IT, ko-KR) 전문을 1절에 그대로 실었습니다. Apple 공개 스토어(de/kr/gb) 제목과 설명 전문은 2절에 실었습니다. Apple ID 6832364161, 버전 1.2.10. 이 문서는 클로드 인수인계용이며, 스토어에서 직접 수정한 것은 없습니다.
-- 미확인: Apple 부제와 키워드는 App Store Connect 키가 거부되어 현재 값을 확인하지 못했습니다(미확인). 2절에 실은 부제·키워드는 2026-12-13 파일(`3-__-___-_-.md`) 기준의 2차 자료입니다. Apple 언어 코드는 EN, DE, IT, KO 네 가지뿐이라 fr, es, ru, zh, en-GB 현지화는 없는 것으로 보이며, en-GB 전용 문구가 있는지는 미확인입니다(gb 가게 제목·설명은 en-US와 같은 글로 보입니다).
+- Apple 현재값 확정: 2026-12-15 ASC 재조회로 이름, 부제, 키워드, 홍보 문구, 설명 전문을 확인했습니다. 현지화 칸은 4개(de-DE, en-US, it, ko)이고 en-GB 칸은 없습니다. 확정값과 2026-12-13 기록과 다른 곳은 아래 「Apple 현재값 확정」 절이 기준입니다.
 - 자료와 날짜: Play는 2026-12-15 조회본(`/tmp/aso/play-appoggio.json`), Apple 공개본은 같은 날 조회본(`/tmp/aso/apple-appoggio*.json`), 그 밖의 언어와 부제·키워드는 2026-12-13 파일 기준입니다. 기존 수정안(`답-뮤즈-현지말투-2차수정본.md` 5절, 설명문 첫부분 수정본 2종)을 재사용하되 2026-12-15 포지셔닝(교수님께 배운 호흡법, 본인이 매일 쓰고 학생들에게 가르침, 매일 연습, 무료, 회원가입 없음, 기록은 기기에 남음)에 맞춰 손봤습니다. ru와 zh 수정안은 기존 수정안에 없어 이번에 새로 썼습니다.
 - 어긋나는 곳: Apple 설명과 Play 긴 설명은 de, ko, en 세 언어 모두 글자까지 같습니다. 제목도 같습니다. 2026-12-13 파일의 Play 문구와 2026-12-15 Play 조회본도 같습니다. 어긋남은 언어 구성뿐입니다. Play와 Apple 모두 네 언어만 있고, 앱이 지원하는 여덟 언어 중 fr, es, ru, zh 문구가 스토어에 없습니다.
 
@@ -140,7 +140,9 @@ Appoggio(아포조)는 이탈리아어로 "지지하다"라는 뜻으로, 벨칸
 
 ## 2. 현재 문구 — Apple
 
-공개 스토어(de/kr/gb)에서 확인한 제목과 설명 전문입니다. 부제와 키워드는 미확인이며, 아래 2-2의 값은 2026-12-13 파일 기준입니다.
+> 2026-12-15 ASC 재조회로 확정된 현재값은 아래 「Apple 현재값 확정」 절이 기준입니다. 이 절에 남은 미확인 표시는 재조회 전 기록입니다.
+
+공개 스토어(de/kr/gb)에서 확인한 제목과 설명 전문입니다. 아래 2-2의 값은 2026-12-13 파일 기준이고, 확정된 현재 부제와 키워드는 「Apple 현재값 확정」 절에 있습니다.
 
 | 가게 | 이름 (자) | 설명 자수 | 버전 |
 |---|---|---|---|
@@ -243,7 +245,7 @@ Note: breathing exercises do not replace medical advice or lessons with a qualif
 
 ### 2-2. 그 밖의 언어와 부제·키워드 (2026-12-13 파일 기준, 2차 자료)
 
-아래는 `3-__-___-_-.md`(2026-12-13)의 앱스토어 절을 그대로 옮긴 것입니다. it 설명 전문이 포함되어 있습니다. 현재 값과 같은지는 미확인입니다.
+아래는 `3-__-___-_-.md`(2026-12-13)의 앱스토어 절을 그대로 옮긴 것입니다. it 설명 전문이 포함되어 있습니다. 현재 값과 같은지는 「Apple 현재값 확정」 절의 대조를 보십시오.
 
 ```text
 ### 앱스토어 de-DE
@@ -304,6 +306,189 @@ Cerchi un insegnante di canto? welegato, la piattaforma di lezioni di musica di 
 
 Nota: gli esercizi di respirazione non sostituiscono il parere medico né le lezioni con un insegnante qualificato. In caso di capogiri, fermati e respira normalmente.
 ```
+
+## Apple 현재값 확정 (2026-12-15 ASC 재조회, 읽기만 함)
+
+- App Store Connect 키를 새로 넣은 뒤 ASO Studio로 다시 읽었습니다. 스토어 글은 수정하지 않았습니다.
+- Apple ID `6832364161`, 번들 `com.vicinolabs.appoggio`, appInfo 상태 `READY_FOR_SALE`, 최신 버전 `1.2.10` 상태 `READY_FOR_SALE` 플랫폼 `IOS`입니다.
+- Apple 현지화 칸은 4개입니다: `de-DE`, `en-US`, `it`, `ko`. en-GB 칸은 없습니다.
+
+| 언어 | 이름 (자) | 부제 (자) | 키워드 (자) | 홍보 문구 (자) | 설명 (자) |
+|---|---|---|---:|---:|---:|
+| de-DE | Atemtraining Gesang – Appoggio (30) | Belcanto-Atemübungen (20) | 100 | 0 | 1751 |
+| en-US | Breath for Singers – Appoggio (29) | Bel canto breathing trainer (27) | 97 | 0 | 1636 |
+| it | Respiro nel canto – Appoggio (28) | Respirazione del belcanto (25) | 99 | 0 | 1767 |
+| ko | 성악 호흡 훈련 – Appoggio (19) | 성악가를 위한 벨칸토 호흡 훈련 (17) | 57 | 0 | 877 |
+
+### 2026-12-13 기록과 다른 곳
+
+- `de-DE`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `en-US`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `it`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `ko`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+
+### 언어별 현재값 전문
+
+#### de-DE
+
+- 이름 (30자): Atemtraining Gesang – Appoggio
+- 부제 (20자): Belcanto-Atemübungen
+- 키워드 (100자): `Atmung,Stimme,Oper,Chor,Zwerchfell,Einsingen,Sänger,Sängerin,Stimmbildung,Atemtechnik,singen,Klassik`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (71자): Leggii öffnet sich jetzt in der App-Liste von Vicino Labs im App Store.
+- 마케팅 URL: https://vicinolabs.com/appoggio/
+- 지원 URL: https://vicinolabs.com/appoggio/
+- 설명 (1751자):
+
+```text
+„Appoggio" ist italienisch für „Stütze" – die Belcanto-Technik, die Stimme mit dem Atem zu stützen. Die App bietet Atemtraining für klassische Sängerinnen und Sänger, Musical- und Popgesang, angehende Profis und alle, die besser singen möchten.
+
+■ 4 TRAININGSMETHODEN
+• Verlängertes Einatemtraining – Atemstütze durch lange, ruhige Einatmung
+• Grundlegende Atemstütze – langsames Ein- und Ausatmen im Gleichgewicht
+• Zwerchfell-Aufwärmen – schnelle Atemzüge wecken das Zwerchfell
+• Gesangs-Atem-Simulation – kurz einatmen, lange ausatmen, wie beim Singen
+
+■ STUFEN
+Anfänger, Mittel, Fortgeschritten oder eine eigene Einstellung mit Ihren Sekunden. Vor dem Start sehen Sie die Sekunden jedes Schritts.
+
+■ TIMER SCHRITT FÜR SCHRITT
+Einatmen → Öffnen → Ausatmen → Loslassen: Sie sehen immer, in welchem Schritt Sie sind. Ton- und Vibrationssignale markieren jeden Wechsel, der Bildschirm bleibt während des Trainings an. 5 Timer-Stile (Kreis, Balken, Welle, Ring, Equalizer).
+
+■ VERLAUF & ERINNERUNGEN
+Serie, Trainingstage gesamt und ein Fortschrittskalender, der sich füllt, wenn Sie an einem Tag alle vier Methoden abschließen. Bis zu 5 tägliche Erinnerungen.
+
+■ ANZEIGE
+Koreanisch, Englisch, Deutsch und Italienisch, Dunkelmodus und 3 Farbthemen (Navy, Bordeaux, Anthrazit).
+
+■ ALLES KOSTENLOS
+Kein Konto, keine Käufe. Ihr Trainingsverlauf bleibt auf Ihrem Gerät, wir erheben keine personenbezogenen Daten.
+
+Auf der Suche nach Gesangsunterricht? welegato, die Plattform für Musikunterricht von Vicino Labs (dem Team hinter Appoggio), verbindet Sie mit Lehrkräften in Deutschland und Österreich.
+
+Hinweis: Atemübungen ersetzen weder ärztlichen Rat noch Unterricht bei einer qualifizierten Lehrkraft. Bei Schwindel bitte aufhören und normal weiteratmen.
+```
+
+#### en-US
+
+- 이름 (29자): Breath for Singers – Appoggio
+- 부제 (27자): Bel canto breathing trainer
+- 키워드 (97자): `singing,vocal,voice,opera,choir,diaphragm,exercise,warmup,lesson,classical,lungs,vocalist,musical`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (65자): Leggii now opens in the App Store from the Vicino Labs apps list.
+- 마케팅 URL: https://vicinolabs.com/appoggio/
+- 지원 URL: https://vicinolabs.com/appoggio/
+- 설명 (1636자):
+
+```text
+Appoggio is Italian for "support" — the bel canto technique of supporting the voice with the breath. This app is breath training for classical singers, musical theater and contemporary vocalists, aspiring singers, and anyone who wants to sing better.
+
+■ 4 TRAINING METHODS
+• Extended Inhale Training — build breath support with long, steady inhalations
+• Foundational Breath Support — balance a slow inhale and exhale
+• Diaphragm Agility Warm-up — wake up the diaphragm with quick breaths
+• Real Singing Breath Simulation — a short inhale and a long exhale, just like singing
+
+■ LEVELS
+Beginner, intermediate, advanced, or a custom level with your own seconds. You see the seconds for each step before you start.
+
+■ STEP-BY-STEP TIMER
+Inhale → open the throat → exhale → release: always see which step you're in. Sound and vibration cues mark each change, and the screen stays on while you train. 5 timer styles (circle, bar, wave, ring, equalizer).
+
+■ HISTORY & REMINDERS
+Current streak, total days, and a progress calendar that fills in when you complete all four methods in a day. Up to 5 daily reminders.
+
+■ DISPLAY
+Korean, English, German and Italian, dark mode, and 3 color themes (navy, bordeaux, charcoal).
+
+■ EVERYTHING FREE
+No sign-up, no purchases. Your training history stays on your device, and we collect no personal data.
+
+Looking for a singing teacher? welegato, the music-lesson platform by Vicino Labs (the makers of Appoggio), connects you with teachers in Germany and Austria.
+
+Note: breathing exercises do not replace medical advice or lessons with a qualified teacher. If you feel dizzy, stop and breathe normally.
+```
+
+#### it
+
+- 이름 (28자): Respiro nel canto – Appoggio
+- 부제 (25자): Respirazione del belcanto
+- 키워드 (99자): `voce,lirica,coro,diaframma,vocalizzi,cantante,opera,esercizi,fiato,tecnica,lezione,musical,classica`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (68자): Leggii ora si apre nell'App Store dall'elenco delle app Vicino Labs.
+- 마케팅 URL: https://vicinolabs.com/appoggio/
+- 지원 URL: https://vicinolabs.com/appoggio/
+- 설명 (1767자):
+
+```text
+L'appoggio è la tecnica del belcanto che sostiene la voce con il respiro. Questa app offre allenamento del respiro per cantanti lirici, di musical e di musica leggera, aspiranti cantanti e chiunque voglia cantare meglio.
+
+■ 4 METODI DI ALLENAMENTO
+• Allenamento all'inspirazione prolungata — sostegno respiratorio con inspirazioni lunghe e regolari
+• Sostegno respiratorio di base — equilibrio tra inspirazione ed espirazione lente
+• Riscaldamento di agilità diaframmatica — respiri rapidi per risvegliare il diaframma
+• Simulazione del respiro nel canto reale — inspirazione breve ed espirazione lunga, come quando si canta
+
+■ LIVELLI
+Principiante, intermedio, avanzato o personalizzato con i tuoi secondi. Prima di iniziare vedi i secondi di ogni fase.
+
+■ TIMER PASSO PASSO
+Inspirare → aprire la gola → espirare → rilasciare: vedi sempre in quale fase sei. Suoni e vibrazioni segnalano ogni cambio e lo schermo resta acceso durante l'allenamento. 5 stili del timer (cerchio, barra, onda, anello, equalizzatore).
+
+■ STORICO E PROMEMORIA
+Serie di giorni, giorni totali e un calendario che si riempie quando completi tutti e quattro i metodi in un giorno. Fino a 5 promemoria giornalieri.
+
+■ SCHERMO
+Coreano, inglese, tedesco e italiano, modalità scura e 3 temi colore (blu notte, bordeaux, antracite).
+
+■ TUTTO GRATIS
+Nessun account, nessun acquisto. Lo storico resta sul tuo dispositivo e non raccogliamo dati personali.
+
+Cerchi un insegnante di canto? welegato, la piattaforma di lezioni di musica di Vicino Labs (gli autori di Appoggio), ti mette in contatto con insegnanti in Germania e Austria.
+
+Nota: gli esercizi di respirazione non sostituiscono il parere medico né le lezioni con un insegnante qualificato. In caso di capogiri, fermati e respira normalmente.
+```
+
+#### ko
+
+- 이름 (19자): 성악 호흡 훈련 – Appoggio
+- 부제 (17자): 성악가를 위한 벨칸토 호흡 훈련
+- 키워드 (57자): `발성,노래,복식호흡,횡격막,보컬,합창,오페라,가수,호흡법,발성연습,뮤지컬,레슨,음대입시,클래식,성악레슨`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (36자): 함께 쓰면 좋은 앱 목록에서 렛지가 App Store로 열립니다.
+- 마케팅 URL: https://vicinolabs.com/appoggio/
+- 지원 URL: https://vicinolabs.com/appoggio/
+- 설명 (877자):
+
+```text
+Appoggio(아포조)는 이탈리아어로 "지지하다"라는 뜻으로, 벨칸토 발성에서 호흡으로 목소리를 받치는 기술을 말합니다. 성악가는 물론 뮤지컬·실용음악 보컬, 가수 지망생, 그리고 노래를 더 잘 부르고 싶은 모든 분을 위한 호흡 훈련 앱입니다.
+
+■ 4가지 훈련 방법
+• 들숨 확장 훈련 — 들숨을 길게 유지하며 호흡 지지력을 기릅니다
+• 기초 호흡 지지력 훈련 — 들숨과 날숨을 균형 있게 조절합니다
+• 횡격막 민첩성 워밍업 — 빠른 들숨·날숨으로 횡격막을 깨웁니다
+• 실전 노래 호흡 시뮬레이션 — 실제 노래처럼 짧게 들이쉬고 길게 내쉽니다
+
+■ 레벨
+초급·중급·고급과 원하는 초 수를 정하는 커스텀 레벨. 시작 전에 단계별 초 수를 미리 보여줍니다.
+
+■ 단계별 타이머
+들이마시기 → 목 열기 → 내쉬기 → 빨리 내쉬기, 지금 어느 단계인지 한눈에 보입니다. 소리·진동으로 단계가 바뀌는 순간을 알려주고, 훈련 중에는 화면이 꺼지지 않습니다. 타이머 스타일 5종(원형·막대·물결·링·이퀄라이저).
+
+■ 기록과 리마인더
+연속 훈련일, 총 훈련일, 하루 4가지 방법을 모두 마치면 채워지는 진행 달력. 하루 최대 5번까지 훈련 리마인더.
+
+■ 화면
+한국어·영어·독일어·이탈리아어, 다크 모드, 색상 테마 3종(네이비·보르도·차콜).
+
+■ 모든 기능 무료
+회원가입도, 결제도 없습니다. 훈련 기록은 기기 안에만 저장되며 저희는 어떤 개인정보도 수집하지 않습니다.
+
+성악 레슨 선생님을 찾고 계신가요? Appoggio를 만든 Vicino Labs의 음악 레슨 플랫폼 welegato(위레가토)에서 독일·오스트리아의 선생님을 만나보세요.
+
+※ 호흡 훈련은 의학적 진단·치료나 전문 선생님의 지도를 대신하지 않습니다. 어지러움이 느껴지면 바로 멈추고 평소대로 호흡하세요.
+```
+
 
 ## 3. 진단
 
@@ -392,7 +577,7 @@ Appoggio 是我跟教授学来的呼吸方法。到现在我每天自己练，�
 
 ## 5. 클로드와 정할 것
 
-- Apple 부제·키워드 현재 값을 App Store Connect에서 확인해 2절의 미확인을 지울 것.
+- Apple 현재값은 「Apple 현재값 확정」 절 기준입니다. en-GB를 따로 만들지는 함께 정할 것.
 - fr, es, ru, zh를 Play와 Apple에 추가할 순서. 수정안은 네 언어 모두 준비되어 있습니다. en-GB를 따로 만들지도 함께 정할 것.
 - 독일어와 영어, 한국어 이름의 줄표(`–`)를 콜론으로 바꿀지 정할 것. 이탈리아어 이름은 `Respiro nel canto`에서 `Respirazione e canto`로 바꾸는 안이라, respirazione canto 검색 신호를 생각해 결정할 것.
 - 한국어 이름을 `Appoggio` 로마자로 유지할지 `아포조`로 바꿀지 정할 것. 지금 안은 유지입니다.

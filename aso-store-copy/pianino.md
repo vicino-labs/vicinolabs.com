@@ -6,7 +6,7 @@
 
 - Google Play 패키지 `com.vicinolabs.pianino`, 기본 언어 en-US, 현재 언어 5개(en-US, de-DE, fr-FR, it-IT, ko-KR)입니다. 원자료는 `/tmp/aso/play-pianino.json`입니다.
 - Apple 앱 ID 6832363954, 버전 1.0.2, 지원 언어 표기 EN, FR, DE, IT, KO, RU, ZH, ES입니다. 원자료는 `/tmp/aso/apple-pianino.json`(de), `apple-pianino-kr.json`, `apple-pianino-gb.json`입니다.
-- Apple 부제와 키워드, 언어별 설명 전문은 미확인입니다. App Store Connect 키가 거절되어 ASO Studio로 읽지 못했고, 공개 목록 자료에는 부제와 키워드가 없습니다.
+- Apple 현재값 확정: 2026-12-15 ASC 재조회로 이름, 부제, 키워드, 홍보 문구, 설명 전문을 확인했습니다. 현지화 칸은 5개(de-DE, en-US, fr-FR, it, ko)이고 en-GB 칸은 없습니다. 확정값과 2026-12-13 기록과 다른 곳은 아래 「Apple 현재값 확정」 절이 기준입니다.
 - Play에 es, ru, zh, en-GB 글이 없습니다. 앱 자체는 8개 언어를 지원한다고 현재 설명에 적혀 있습니다.
 - 핵심은 단순한 피아노와 메트로놈, 튜너입니다. 기준음 A4를 415부터 466 Hz까지 바꿀 수 있고, 광고나 게임 같은 복잡함이 없이 대기실과 연습실에서 바로 쓰는 도구라는 점을 앞세웠습니다.
 - 이전 자료는 2026-12-13자 `~/workspace/user/files/3-__-___-_-.md`, `~/workspace/your_files/aso/답-뮤즈-현지말투-2차수정본.md`, 설명문 첫부분 파일 두 개입니다. 아래 수정안은 그 2차수정본을 이어받되 글자수를 다시 셌고, en-GB를 새로 나눴습니다.
@@ -203,13 +203,270 @@ A4를 415부터 466 Hz까지 정할 수 있습니다(438·440·442·443·444 바
 
 ## 2. 현재 Apple
 
+> 2026-12-15 ASC 재조회로 확정된 현재값은 아래 「Apple 현재값 확정」 절이 기준입니다. 이 절에 남은 미확인 표시는 재조회 전 기록입니다.
+
 공개 목록에서 확인한 것만 적습니다. 이름은 목록 주소와 변경 이력에서 확인했습니다.
 
 | 가게 | 이름 | 버전 | 확인한 것 | 미확인 |
 |---|---|---|---|---|
 | de | Metronom Stimmgerät: Pianino (28) | 1.0.2 | 지원 언어 EN, FR, DE, IT, KO, RU, ZH, ES. 새 소식은 Leggii가 건반 위 앱 목록에서 App Store로 열린다는 내용 | 부제, 키워드, 설명 전문 |
 | kr | 피아노·메트로놈·튜너: Pianino (20) | 1.0.2 | 검색 자료에서 평점 1개, 5점 | 부제, 키워드, 설명 전문 |
-| gb | Piano Metronome Tuner: Pianino (30) | 1.0.2 | 영국 가게에 영어 이름으로 노출됨. en-GB 현지화 칸이 따로 있는지는 미확인 | 부제, 키워드, 설명 전문, en-GB 칸 유무 |
+| gb | Piano Metronome Tuner: Pianino (30) | 1.0.2 | 영국 가게에 영어 이름으로 노출됨. ASC 확인 결과 en-GB 현지화 칸은 없습니다 | 없음. 확정값은 아래 절 참조 |
+
+## Apple 현재값 확정 (2026-12-15 ASC 재조회, 읽기만 함)
+
+- App Store Connect 키를 새로 넣은 뒤 ASO Studio로 다시 읽었습니다. 스토어 글은 수정하지 않았습니다.
+- Apple ID `6832363954`, 번들 `com.vicinolabs.pianino`, appInfo 상태 `READY_FOR_SALE`, 최신 버전 `1.0.2` 상태 `READY_FOR_SALE` 플랫폼 `IOS`입니다.
+- Apple 현지화 칸은 5개입니다: `de-DE`, `en-US`, `fr-FR`, `it`, `ko`. en-GB 칸은 없습니다.
+
+| 언어 | 이름 (자) | 부제 (자) | 키워드 (자) | 홍보 문구 (자) | 설명 (자) |
+|---|---|---|---:|---:|---:|
+| de-DE | Metronom Stimmgerät: Pianino (28) | Klavier im eigenen Kammerton (28) | 95 | 0 | 2115 |
+| en-US | Piano Metronome Tuner: Pianino (30) | Practice at your concert pitch (30) | 95 | 0 | 1986 |
+| fr-FR | Métronome Accordeur: Pianino (28) | Le piano à votre diapason (25) | 93 | 0 | 2160 |
+| it | Metronomo Accordatore: Pianino (30) | Pianoforte al tuo diapason (26) | 95 | 0 | 2150 |
+| ko | 피아노·메트로놈·튜너: Pianino (20) | 내 기준음으로 연습하는 피아노 (16) | 57 | 0 | 1081 |
+
+### 2026-12-13 기록과 다른 곳
+
+- `de-DE`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `en-US`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `fr-FR`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `it`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `ko`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+
+### 언어별 현재값 전문
+
+#### de-DE
+
+- 이름 (28자): Metronom Stimmgerät: Pianino
+- 부제 (28자): Klavier im eigenen Kammerton
+- 키워드 (95자): `Klavier,Piano,Tuner,stimmen,A4,442,443,Gesang,chromatisch,Takt,Tempo,Vibrato,Intonation,Cembalo`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (68자): Leggii öffnet sich jetzt über die Apps über den Tasten im App Store.
+- 마케팅 URL: https://vicinolabs.com/pianino/
+- 지원 URL: https://vicinolabs.com/pianino/
+- 설명 (2115자):
+
+```text
+Pianino vereint drei Werkzeuge für das tägliche Üben in einer kleinen App: Klavier, Metronom und Stimmgerät. Alle drei teilen sich einen Kammerton – stimmt Ihr Orchester auf 442 oder 443 Hz, folgen Klaviertasten und Stimmgerät demselben A.
+
+EIN KAMMERTON FÜR ALLES
+A4 frei von 415 bis 466 Hz (Schnellwahl 438, 440, 442, 443 und 444). Barock auf 415, das Opernhaus auf 443, Bayreuth auf 444: Ein gewöhnliches Klavier lässt sich kaum so hoch stimmen – Pianino klingt genau in der Tonhöhe, in der Sie singen und spielen.
+
+KLAVIER
+• Spielen im Querformat, auf einer oder zwei Tastenreihen, mit Haltepedal
+• Mit der Übersichtsleiste oder den Oktavtasten durch alle sechs Oktaven gleiten
+• 6 Klänge: zwei Konzertflügel, ein Klavier, ein Vintage-E-Piano, ein E-Flügel und ein Cembalo
+• Jedes Sample gemessen und auf gleichstufige Stimmung korrigiert, auf ein Cent genau
+• Tastenbeschriftung: C D E, Do Re Mi (Fa Sol oder Fa So La Ti), deutsch (H), koreanisch
+• Auf dem iPad liegen die Tasten unter einem glänzend schwarzen Flügeldeckel
+
+METRONOM
+• Tempo, Taktart und Tipp-Tempo
+• Betonung für jeden Schlag: stark, normal oder stumm
+• Unterteilungen und 4 Klickklänge
+• Tickt weiter, während Sie Klavier spielen, und lässt sich direkt am Klavier einstellen
+
+STIMMGERÄT
+• Für Stimme und alle Instrumente, vom fünfsaitigen Bass bis zur Piccoloflöte
+• Ton und Cent auf der Nadel, dazu ein Tonhöhenverlauf, der Intonation und Vibrato der letzten Sekunden zeigt
+• Referenzton zum Mitsingen und Stimmen, auf einer kleinen Tastatur gewählt
+• Transponierende Instrumente: B, Es und F
+• Hört nur auf Ihrem Gerät zu; nichts wird aufgenommen oder gesendet
+
+ANZEIGE
+3 Farbthemen (Smaragd, Wein, Mitternachtsblau), Dunkelmodus und 8 Sprachen: Deutsch, Englisch, Koreanisch, Italienisch, Französisch, Spanisch, Chinesisch und Russisch.
+
+Ohne Konto und ohne Käufe: Alle Funktionen sind kostenlos. Ihre Einstellungen bleiben auf Ihrem Gerät.
+
+Sie suchen eine Gesangs- oder Klavierlehrkraft? welegato, die Musikunterrichts-Plattform von Vicino Labs (den Machern von Pianino), bringt Sie mit Lehrkräften und Musikern in ganz Europa zusammen.
+```
+
+#### en-US
+
+- 이름 (30자): Piano Metronome Tuner: Pianino
+- 부제 (30자): Practice at your concert pitch
+- 키워드 (95자): `keyboard,pitch,A4,442,443,singing,vocal,chromatic,bpm,tempo,vibrato,intonation,harpsichord,beat`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (63자): Leggii now opens in the App Store from the apps above the keys.
+- 마케팅 URL: https://vicinolabs.com/pianino/
+- 지원 URL: https://vicinolabs.com/pianino/
+- 설명 (1986자):
+
+```text
+Pianino puts three everyday practice tools in one small app: a piano, a metronome and a tuner. All three share one concert pitch, so if your orchestra tunes to 442 or 443 Hz, the piano keys and the tuner follow the same A.
+
+ONE CONCERT PITCH FOR EVERYTHING
+Set A4 anywhere from 415 to 466 Hz (quick buttons for 438, 440, 442, 443 and 444). Baroque at 415, the opera house at 443, Bayreuth at 444: an ordinary upright piano can rarely be tuned that high, but Pianino plays at exactly the pitch you sing and play at.
+
+PIANO
+• Play in landscape, on one row of keys or two, with a sustain pedal
+• Slide along all six octaves with the range strip or the octave buttons
+• 6 sounds: two concert grands, an upright, a vintage electric piano, an electric grand and a harpsichord
+• Every sample is measured and corrected to equal temperament, within a cent
+• Note names on the keys: C D E, Do Re Mi (Fa Sol or Fa So La Ti), German (H), Korean
+• On iPad the keys sit under a polished black grand piano lid
+
+METRONOME
+• Tempo, time signature and tap tempo
+• Accents for every beat: strong, normal or silent
+• Subdivisions and 4 click sounds
+• Keeps ticking while you play the piano, and you can set it right from the piano
+
+TUNER
+• For voice and every instrument, from a five-string bass to the piccolo
+• Note and cents on a needle, plus a pitch graph that shows your intonation and vibrato over the last seconds
+• Reference tone to sing or tune against, picked on a small keyboard
+• Transposing instruments: Bb, Eb and F
+• Listens only on your device; nothing is recorded or sent
+
+DISPLAY
+3 colour themes (emerald, wine, midnight blue), dark mode, and 8 languages: English, Korean, German, Italian, French, Spanish, Chinese and Russian.
+
+No sign-up and no purchases: every feature is free. Your settings stay on your device.
+
+Looking for a singing or piano teacher? welegato, the music-lesson platform by Vicino Labs (the makers of Pianino), connects you with teachers and musicians across Europe.
+```
+
+#### fr-FR
+
+- 이름 (28자): Métronome Accordeur: Pianino
+- 부제 (25자): Le piano à votre diapason
+- 키워드 (93자): `piano,clavier,diapason,La4,442,443,chant,justesse,vibrato,tempo,bpm,clavecin,chromatique,voix`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (80자): Leggii s'ouvre désormais dans l'App Store depuis les apps au-dessus des touches.
+- 마케팅 URL: https://vicinolabs.com/pianino/
+- 지원 URL: https://vicinolabs.com/pianino/
+- 설명 (2160자):
+
+```text
+Pianino réunit dans une petite appli trois outils pour le travail de tous les jours : un piano, un métronome et un accordeur. Les trois partagent le même diapason : si votre orchestre s'accorde à 442 ou 443 Hz, les touches du piano et l'accordeur suivent le même La.
+
+UN SEUL DIAPASON POUR TOUT
+Réglez le La 4 de 415 à 466 Hz (choix rapide 438, 440, 442, 443 et 444). Le baroque à 415, l'opéra à 443, Bayreuth à 444 : un piano droit s'accorde rarement aussi haut, mais Pianino joue exactement à la hauteur où vous chantez et jouez.
+
+PIANO
+• Jeu à l'horizontale, sur une ou deux rangées de touches, avec pédale de sustain
+• Parcourez les six octaves avec la bande du clavier ou les boutons d'octave
+• 6 sons : deux pianos à queue de concert, un piano droit, un piano électrique vintage, un piano à queue électrique et un clavecin
+• Chaque échantillon mesuré et corrigé au tempérament égal, à un cent près
+• Noms des notes sur les touches : Do Ré Mi, C D E, allemand (H), coréen
+• Sur iPad, les touches se trouvent sous le couvercle noir laqué d'un piano à queue
+
+MÉTRONOME
+• Tempo, mesure et tap tempo
+• Accent pour chaque temps : fort, normal ou muet
+• Subdivisions et 4 sons de clic
+• Continue de battre pendant que vous jouez du piano, et se règle directement depuis le piano
+
+ACCORDEUR
+• Pour la voix et tous les instruments, de la basse à cinq cordes au piccolo
+• Note et cents sur l'aiguille, plus une courbe de hauteur qui montre justesse et vibrato des dernières secondes
+• Note de référence pour chanter ou s'accorder, choisie sur un petit clavier
+• Instruments transpositeurs : Sib, Mib et Fa
+• N'écoute que sur votre appareil ; rien n'est enregistré ni envoyé
+
+AFFICHAGE
+3 thèmes de couleur (émeraude, bordeaux, bleu nuit), mode sombre et 8 langues : français, anglais, allemand, coréen, italien, espagnol, chinois et russe.
+
+Sans compte et sans achat : toutes les fonctions sont gratuites. Vos réglages restent sur votre appareil.
+
+Vous cherchez un professeur de chant ou de piano ? welegato, la plateforme de cours de musique de Vicino Labs (les créateurs de Pianino), vous met en relation avec des professeurs et des musiciens dans toute l'Europe.
+```
+
+#### it
+
+- 이름 (30자): Metronomo Accordatore: Pianino
+- 부제 (26자): Pianoforte al tuo diapason
+- 키워드 (95자): `pianoforte,tastiera,piano,diapason,La4,442,443,canto,intonazione,vibrato,tempo,bpm,clavicembalo`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (58자): Leggii ora si apre nell'App Store dalle app sopra i tasti.
+- 마케팅 URL: https://vicinolabs.com/pianino/
+- 지원 URL: https://vicinolabs.com/pianino/
+- 설명 (2150자):
+
+```text
+Pianino riunisce in una piccola app tre strumenti per lo studio di ogni giorno: un pianoforte, un metronomo e un accordatore. Tutti e tre condividono lo stesso diapason: se la tua orchestra accorda a 442 o 443 Hz, i tasti del pianoforte e l'accordatore seguono lo stesso La.
+
+UN SOLO DIAPASON PER TUTTO
+Imposta il La4 da 415 a 466 Hz (scelta rapida 438, 440, 442, 443 e 444). Il barocco a 415, il teatro d'opera a 443, Bayreuth a 444: un pianoforte verticale difficilmente si accorda così in alto, Pianino invece suona esattamente all'altezza in cui canti e suoni.
+
+PIANOFORTE
+• Si suona in orizzontale, su una o due file di tasti, con il pedale di risonanza
+• Scorri tutte e sei le ottave con la barra della tastiera o i tasti d'ottava
+• 6 suoni: due gran coda da concerto, un verticale, un piano elettrico vintage, un gran coda elettrico e un clavicembalo
+• Ogni campione misurato e corretto sul temperamento equabile, entro un centesimo
+• Nomi delle note sui tasti: Do Re Mi, C D E, tedesco (H), coreano
+• Su iPad i tasti stanno sotto il coperchio nero lucido di un pianoforte a coda
+
+METRONOMO
+• Tempo, metro e tap tempo
+• Accento per ogni battito: forte, normale o muto
+• Suddivisioni e 4 suoni di click
+• Continua a battere mentre suoni il pianoforte, e si regola direttamente dal pianoforte
+
+ACCORDATORE
+• Per la voce e ogni strumento, dal basso a cinque corde all'ottavino
+• Nota e centesimi sull'ago, più un grafico dell'altezza che mostra intonazione e vibrato degli ultimi secondi
+• Nota di riferimento da cantare o su cui accordare, scelta su una piccola tastiera
+• Strumenti traspositori: Sib, Mib e Fa
+• Ascolta solo sul tuo dispositivo; nulla viene registrato o inviato
+
+ASPETTO
+3 temi di colore (smeraldo, vino, blu notte), modalità scura e 8 lingue: italiano, inglese, tedesco, coreano, francese, spagnolo, cinese e russo.
+
+Niente registrazione e niente acquisti: ogni funzione è gratuita. Le impostazioni restano sul tuo dispositivo.
+
+Cerchi un insegnante di canto o di pianoforte? welegato, la piattaforma di lezioni di musica di Vicino Labs (chi ha creato Pianino), ti mette in contatto con insegnanti e musicisti in tutta Europa.
+```
+
+#### ko
+
+- 이름 (20자): 피아노·메트로놈·튜너: Pianino
+- 부제 (16자): 내 기준음으로 연습하는 피아노
+- 키워드 (57자): `피아노건반,조율,음정,기준음,442,443,성악,노래,박자,템포,비브라토,크로마틱,하프시코드,연습,건반`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (32자): 건반 위 앱 목록에서 렛지가 App Store로 열립니다.
+- 마케팅 URL: https://vicinolabs.com/pianino/
+- 지원 URL: https://vicinolabs.com/pianino/
+- 설명 (1081자):
+
+```text
+Pianino(피아니노)는 매일 연습에 필요한 피아노, 메트로놈, 튜너를 하나로 담은 앱입니다. 세 가지가 하나의 기준음을 함께 쓰기 때문에, 오케스트라가 442나 443 Hz로 맞춘다면 피아노 건반과 튜너도 같은 A로 맞춰집니다.
+
+기준음 하나로 모두
+A4를 415부터 466 Hz까지 정할 수 있습니다(438·440·442·443·444 바로 고르기). 바로크는 415, 오페라 극장은 443, 바이로이트는 444. 보통 업라이트 피아노는 그렇게 높게 조율하기 어렵지만, Pianino는 노래하고 연주하는 바로 그 음높이로 소리를 냅니다.
+
+피아노
+• 가로 화면으로 연주, 건반 한 줄 또는 두 줄, 서스테인 페달
+• 음역 띠나 옥타브 버튼으로 6옥타브를 부드럽게 이동
+• 소리 6가지: 그랜드 피아노 2종, 업라이트 피아노, 빈티지 전자 피아노, 일렉트릭 그랜드, 하프시코드
+• 모든 음원을 하나하나 재서 평균율에 1센트 안으로 맞췄습니다
+• 건반 음이름: 도레미(기본), C D E, Do Re Mi, 독일식(H), 한국식(다라마)
+• iPad에서는 광택 나는 검은 그랜드 피아노 뚜껑 아래에 건반이 놓입니다
+
+메트로놈
+• 템포, 박자, 탭 템포
+• 박마다 강세 선택: 강하게·보통·소리 없음
+• 분할 박자와 클릭 소리 4가지
+• 피아노를 치는 동안에도 계속 울리고, 피아노 화면에서 바로 설정할 수 있습니다
+
+튜너
+• 노래와 모든 악기용, 5현 베이스부터 피콜로까지
+• 바늘로 음이름과 센트를 보여 주고, 음높이 그래프로 최근 몇 초의 음정과 비브라토를 보여 줍니다
+• 작은 건반에서 골라 듣는 기준음, 따라 부르거나 맞출 때
+• 이조 악기: Bb, Eb, F
+• 소리는 기기 안에서만 듣고, 녹음하거나 보내지 않습니다
+
+화면
+테마 색 3가지(에메랄드·와인·미드나이트 블루), 다크 모드, 8개 언어(한국어·영어·독일어·이탈리아어·프랑스어·스페인어·중국어·러시아어).
+
+회원가입도, 결제도 없이 모든 기능이 무료입니다. 설정은 기기 안에만 저장됩니다.
+
+성악·피아노 선생님을 찾고 계신가요? Pianino를 만든 Vicino Labs의 음악 레슨 플랫폼 welegato(위레가토)에서 유럽의 선생님과 연주자를 만나 보세요.
+```
+
 
 ## 3. 진단
 
@@ -300,5 +557,5 @@ Pianino 把钢琴、节拍器和调音器放在一个应用里，三者共用同
 2. en-GB 키워드에 독일어와 한국어 말을 섞는 시험을 피아니노에서 할지, 다른 앱에서 먼저 할지.
 3. Play에 es, ru, zh를 한 번에 추가할지, es부터 추가할지.
 4. 설명 마지막 welegato 문장에 한국을 넣을지, 문장 자체를 뺄지.
-5. Apple 부제와 키워드 현재값을 확인한 뒤, 수정안과 겹치는 말을 다시 정리할 것. App Store Connect 키 문제는 README를 보십시오.
+- Apple 현재값은 「Apple 현재값 확정」 절 기준입니다. 수정안과 겹치는 말을 적용 전에 다시 정리할 것.
 6. 적용 뒤 재측정 시점. 7일과 28일 안과 이전의 2주와 4주 안 중 하나로 정해야 합니다.

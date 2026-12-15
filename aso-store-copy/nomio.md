@@ -6,7 +6,7 @@
 
 - Google Play 패키지 `app.nomio.finance`, 기본 언어 en-US, 현재 언어 3개(en-US, de-DE, ko-KR)입니다. 원자료는 `/tmp/aso/play-nomio.json`입니다.
 - Apple 앱 ID 6834145069, 번들 `com.nomio.nomio`, 버전 1.6.1입니다. 원자료는 `/tmp/aso/apple-nomio.json`(de), `apple-nomio-kr.json`, `apple-nomio-gb.json`입니다. 앱이 표기하는 지원 언어는 26개입니다.
-- Apple 부제와 키워드, 언어별 설명 전문은 미확인입니다. App Store Connect 키가 거절되어 ASO Studio로 읽지 못했습니다.
+- Apple 현재값 확정: 2026-12-15 ASC 재조회로 이름, 부제, 키워드, 홍보 문구, 설명 전문을 확인했습니다. 현지화 칸은 3개(de-DE, en-US, ko)이고 en-GB 칸은 없습니다. 확정값과 2026-12-13 기록과 다른 곳은 아래 「Apple 현재값 확정」 절이 기준입니다.
 - 노미오는 리 님이 회사 등록 전에 시작한 첫 앱입니다. 독일 계좌와 한국 계좌처럼 여러 나라 통화를 한 화면에서 합쳐 보는 것이 핵심입니다.
 - 현재 Play 영어와 독일어 제목 `Nomio - Global Finance`, `Nomio - Globale Finanzen`에는 budget, Haushaltsbuch, 가계부 같은 핵심 말이 없습니다. 수정 방향은 다통화 예산과 가계부를 제목 영역으로 올리는 것입니다.
 - 가격과 프리미엄 구성의 현재값은 미확인입니다. 현재 설명에는 프리미엄이 일회성 구매이고 광고 제거와 무제한 계좌 등을 푼다고 적혀 있지만, 금액은 적지 않았습니다. 수정안에도 금액을 넣지 않았습니다.
@@ -109,15 +109,155 @@ Nomio는 여러 나라 통화를 오가며 생활하는 사람을 위한 글로�
 
 ## 2. 현재 Apple
 
+> 2026-12-15 ASC 재조회로 확정된 현재값은 아래 「Apple 현재값 확정」 절이 기준입니다. 이 절에 남은 미확인 표시는 재조회 전 기록입니다.
+
 공개 목록에서 확인한 것만 적습니다. 이름은 목록 주소와 검색 자료에서 확인했습니다.
 
 | 가게 | 이름 | 버전 | 확인한 것 | 미확인 |
 |---|---|---|---|---|
 | de | Nomio - Haushaltsbuch Global (28) | 1.6.1 | 검색 자료에서 평점 0개. 지원 언어 26개 표기 | 부제, 키워드, 설명 전문 |
 | kr | 노미오 - 글로벌 가계부 (13) | 1.6.1 | 지원 언어 26개 표기 | 부제, 키워드, 설명 전문 |
-| gb | Nomio - Global Finance (22) | 1.6.1 | 영국 가게에 미국식 이름으로 노출됨. en-GB 현지화 칸이 따로 있는지는 미확인 | 부제, 키워드, 설명 전문, en-GB 칸 유무 |
+| gb | Nomio - Global Finance (22) | 1.6.1 | 영국 가게에 영어 이름으로 노출됨. ASC 확인 결과 en-GB 현지화 칸은 없습니다 | 없음. 확정값은 아래 절 참조 |
 
 독일 Apple 이름에는 Haushaltsbuch가 있지만 Play 독일어 제목에는 없습니다. 두 가게의 이름이 서로 다른 상태입니다.
+
+## Apple 현재값 확정 (2026-12-15 ASC 재조회, 읽기만 함)
+
+- App Store Connect 키를 새로 넣은 뒤 ASO Studio로 다시 읽었습니다. 스토어 글은 수정하지 않았습니다.
+- Apple ID `6834145069`, 번들 `com.nomio.nomio`, appInfo 상태 `READY_FOR_SALE`, 최신 버전 `1.6.1` 상태 `READY_FOR_SALE` 플랫폼 `IOS`입니다.
+- Apple 현지화 칸은 3개입니다: `de-DE`, `en-US`, `ko`. en-GB 칸은 없습니다.
+
+| 언어 | 이름 (자) | 부제 (자) | 키워드 (자) | 홍보 문구 (자) | 설명 (자) |
+|---|---|---|---:|---:|---:|
+| de-DE | Nomio - Haushaltsbuch Global (28) | Budget in jeder Währung (23) | 92 | 121 | 1534 |
+| en-US | Nomio - Global Finance (22) | Budget in every currency (24) | 96 | 119 | 1464 |
+| ko | 노미오 - 글로벌 가계부 (13) | 여러 나라 돈을 한 장부에 (14) | 41 | 66 | 746 |
+
+### 2026-12-13 기록과 다른 곳
+
+- `de-DE`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `en-US`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `ko`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+
+### 언어별 현재값 전문
+
+#### de-DE
+
+- 이름 (28자): Nomio - Haushaltsbuch Global
+- 부제 (23자): Budget in jeder Währung
+- 키워드 (92자): `Budget,Ausgaben,Finanzen,Geld,Währung,Wechselkurs,Reise,Ausland,Sparen,Konto,Kassenbuch,Euro`
+- 홍보 문구 (121자): Sicherung in iCloud oder Google Drive, bis zu 36 Währungen zu aktuellen Kursen und Ihr ganzes Geld in einer Basiswährung.
+- 마케팅 URL: https://vicinolabs.com/nomio/
+- 지원 URL: https://vicinolabs.com/nomio/
+- 설명 (1534자):
+
+```text
+Nomio ist ein Haushaltsbuch für alle, die mit mehr als einer Währung leben: Konten im Ausland, Reisekosten, Einnahmen von Kunden in anderen Ländern.
+
+ALLE WÄHRUNGSKONTEN AN EINEM ORT
+Verwalten Sie Guthaben in bis zu 36 Währungen. Aktuelle Wechselkurse rechnen alles in Ihre Basiswährung um, so sehen Sie immer Ihr echtes Vermögen. Die Kurse bleiben auch offline verfügbar.
+
+SCHNELL EINGETRAGEN
+Eine Ausgabe in wenigen Schritten erfassen, ein Belegfoto anhängen und die Buchungen nach Tagen sehen.
+
+VERLÄUFE
+Monatliche Einnahmen und Ausgaben als Diagramm und die Ausgaben nach Kategorie als Ringdiagramm.
+
+DAUERAUFTRÄGE
+Miete, Abos oder Gehalt einmal einrichten, Nomio bucht sie in jedem Zeitraum automatisch.
+
+BUDGETS UND SPARZIELE
+Budgets pro Kategorie festlegen und den Fortschritt verfolgen oder Sparziele setzen und wachsen sehen.
+
+IHRE DATEN BLEIBEN BEI IHNEN
+Ohne Konto. Ihre Einträge bleiben auf Ihrem iPhone. Sicherung in iCloud, in Ihrem eigenen Google Drive oder als Datei, und die App lässt sich mit Face ID sperren.
+
+DESIGN
+Ruhiges, klassisches Design mit Dunkelmodus und mehreren Farbthemen, in 26 Sprachen.
+
+KOSTENLOS UND PREMIUM
+Kostenlos: 3 Währungen, 3 Konten, 3 eigene Kategorien, 2 Daueraufträge und der Verlauf der letzten 6 Monate, mit Werbung. Sicherung, CSV-Export und App-Sperre sind immer kostenlos.
+Premium ist ein Einmalkauf, kein Abo: alle 36 Währungen, unbegrenzt Konten, Kategorien und Daueraufträge, der gesamte Verlauf mit 12-Monats-Diagramm, PDF-Berichte, Sparziele, Budget-Übertrag und keine Werbung.
+```
+
+#### en-US
+
+- 이름 (22자): Nomio - Global Finance
+- 부제 (24자): Budget in every currency
+- 키워드 (96자): `budget,expense,tracker,money,currency,exchange,travel,expat,spending,savings,ledger,multi,wallet`
+- 홍보 문구 (119자): Back up to iCloud or Google Drive, track up to 36 currencies at live rates and see all your money in one base currency.
+- 마케팅 URL: https://vicinolabs.com/nomio/
+- 지원 URL: https://vicinolabs.com/nomio/
+- 설명 (1464자):
+
+```text
+Nomio is a personal finance tracker for anyone who lives with more than one currency: accounts abroad, travel costs, income from clients in other countries.
+
+ALL YOUR CURRENCY ACCOUNTS IN ONE PLACE
+Track balances in up to 36 currencies. Live exchange rates convert everything to your base currency, so you always see your real net worth. Rates are kept for offline use.
+
+FAST ENTRY
+Add an expense in a few taps, attach a receipt photo, and see your transactions grouped by day.
+
+TRENDS
+Monthly income and expense trends on a chart, and spending by category on a donut chart.
+
+RECURRING TRANSACTIONS
+Set up rent, subscriptions or salary once, and Nomio logs them every cycle.
+
+BUDGETS AND SAVINGS GOALS
+Set budgets per category and follow your progress, or set savings goals and watch them grow.
+
+YOUR DATA STAYS YOURS
+No sign-up. Your records stay on your iPhone. Back up to iCloud, to your own Google Drive or to a file, and lock the app with Face ID.
+
+DESIGN
+A calm classic design with dark mode and several colour themes, in 26 languages.
+
+FREE AND PREMIUM
+Free: 3 currencies, 3 accounts, 3 custom categories, 2 recurring transactions and the last 6 months of trends, with ads. Backups, CSV export and app lock are always free.
+Premium is a one-time purchase, no subscription: all 36 currencies, unlimited accounts, categories and recurring transactions, your full history in trends with a 12-month chart, PDF reports, savings goals, budget rollover and no ads.
+```
+
+#### ko
+
+- 이름 (13자): 노미오 - 글로벌 가계부
+- 부제 (14자): 여러 나라 돈을 한 장부에
+- 키워드 (41자): `가계부,지출,환율,외화,통화,해외,유학,여행경비,예산,저축,자산,Nomio`
+- 홍보 문구 (66자): iCloud·Google Drive 백업, 최대 36개 통화 실시간 환율, 모든 돈을 기준 통화 하나로 한눈에 보세요.
+- 마케팅 URL: https://vicinolabs.com/nomio/
+- 지원 URL: https://vicinolabs.com/nomio/
+- 설명 (746자):
+
+```text
+노미오는 여러 나라 돈을 오가며 사는 분을 위한 가계부입니다. 해외 계좌, 여행 경비, 외국 거래처 수입까지 통화가 달라도 한 앱에서 관리하세요.
+
+통화가 달라도 한 곳에서
+최대 36개 통화를 지원하고, 실시간 환율로 기준 통화로 바꿔 진짜 순자산을 보여 줍니다. 환율은 오프라인에서도 쓸 수 있게 저장됩니다.
+
+빠른 입력
+몇 번만 누르면 지출이 기록되고, 영수증 사진도 붙일 수 있습니다. 거래는 날짜별로 묶어 보여 줍니다.
+
+추이 분석
+월별 수입·지출 추이는 그래프로, 카테고리별 지출은 도넛 차트로 봅니다.
+
+반복 거래 자동 기록
+월세, 구독료, 월급을 한 번만 정해 두면 주기마다 알아서 기록됩니다.
+
+예산과 저축 목표
+카테고리별 예산을 정해 진행 상황을 보고, 저축 목표를 세워 쌓여 가는 걸 확인하세요.
+
+내 기록은 내 기기에
+회원가입이 없습니다. 기록은 iPhone에만 남고, iCloud, 내 Google Drive, 파일로 백업할 수 있습니다. Face ID로 앱을 잠글 수도 있습니다.
+
+디자인
+차분한 클래식 디자인, 다크 모드와 여러 색 테마, 26개 언어.
+
+무료와 프리미엄
+무료: 통화 3개, 계좌 3개, 내 카테고리 3개, 반복 거래 2개, 최근 6개월 추이, 광고 있음. 백업, CSV 내보내기, 앱 잠금은 언제나 무료입니다.
+프리미엄은 한 번 구매, 구독 없음: 36개 통화 전부, 계좌·카테고리·반복 거래 무제한, 12개월 그래프와 전체 기간 추이, PDF 리포트, 저축 목표, 예산 이월, 광고 없음.
+```
+
 
 ## 3. 진단
 
@@ -208,5 +348,5 @@ Nomio 是为在多种货币之间生活的人准备的记账本。如果你在�
 2. 프리미엄 일회성 구매의 금액과 무료 범위. 확인되기 전에는 설명에 금액을 넣지 않습니다.
 3. Play 제목 교체를 영어와 독일어, 한국어만 먼저 할지, it, fr, es, ru, zh 추가까지 한 번에 묶을지.
 4. en-GB 키워드에 독일어와 한국어 말을 섞는 시험을 노미오에서 할지.
-5. Apple 부제와 키워드 현재값을 확인한 뒤 수정안과 겹치는 말을 다시 정리할 것.
+- Apple 현재값은 「Apple 현재값 확정」 절 기준입니다. 수정안과 겹치는 말을 적용 전에 다시 정리할 것.
 6. 적용 뒤 재측정 시점. 7일과 28일 안과 이전의 2주와 4주 안 중 하나로 정해야 합니다.

@@ -6,7 +6,7 @@
 
 - Google Play 패키지: `app.welegato.welegato`, 기본 언어 de-DE, 등록 언어 de-DE, en-US, ko-KR (3개). 아래 1장의 Play 문구는 2026-12-15에 읽은 현재값이에요.
 - Apple 앱 ID: 6832262905. 공개 자료(de·kr·gb)에서 확인한 것은 버전과 릴리스 노트, 이름 변경 기록뿐이에요.
-- **Apple 부제·키워드·설명 전문은 미확인이에요.** App Store Connect 키가 거부됐어요('App Store Connect did not accept the key', get_localizations 'not on a connected account'). 공개 자료 파일에도 이름·설명 전문이 들어 있지 않았어요. 그래서 2장의 Apple 문구는 2026-12-13 기록 파일(`3-현재-스토어-글-전체.md`, 앱스토어 API·플레이 API에서 읽음)을 출처로 옮겼고, 언어마다 출처와 날짜를 적어 뒀어요. 12-13 이후 Apple 문구가 바뀌었는지는 미확인이에요.
+- Apple 현재값 확정: 2026-12-15 ASC 재조회로 이름, 부제, 키워드, 홍보 문구, 설명 전문을 확인했습니다. 현지화 칸은 3개(de-DE, en-US, ko)이고 en-GB 칸은 없습니다. 확정값과 2026-12-13 기록과 다른 곳은 아래 「Apple 현재값 확정」 절이 기준입니다.
 - 서비스 지역: 유럽과 한국에서만 서비스해요. 미국·중국·러시아에서는 서비스하지 않으므로, 영어 문구는 유럽에 사는 영어 사용자와 영국 가게를 위한 것이고 미국 가게를 겨냥한 말이 아니에요. 러시아어·중국어 스토어 칸은 새로 만들지 않는 쪽으로 제안해요. 앱 안 언어 지원과 스토어 칸은 다른 문제예요.
 - 글자수 제한: 이름·부제·Play 제목 30자, 키워드 100자, Play 짧은 설명 80자. 수정안 글자수는 모두 Python으로 셌어요.
 - 수정안 규칙: 언어마다 현지에서 쓴 글처럼 쓰고, 번역투와 줄표 남발, 부풀린 형용사, 대칭 슬로건, 세 개 나열을 피했어요. 한국어는 해요체에 이름에서 띄어쓰기(악보 앱, 악보 편집), 붙인 형태는 키워드에서만 써요. 독일어는 Sie, Lee를 가리킬 때 Opernsänger, Studierende, Südkorea를 쓰고 습관적인 콜론을 피했어요. 이탈리아어는 tu, 프랑스어는 vous, 스페인어는 tú(스페인 기준, 미국용 es-MX는 따로), 러시아어는 вы, 중국어는 중립 말투예요. 키워드는 쉼표만 쓰고 공백이 없으며 이름·부제 낱말을 되풀이하지 않았어요.
@@ -153,13 +153,15 @@ welegato는 Vicino Labs가 운영해요.
 
 ## 2. 현재 문구 — Apple
 
-공개 자료(de·kr·gb)에는 이름·설명 전문이 들어 있지 않았어요. 이름은 변경 기록에 남은 것만 적었고, 나머지는 미확인이에요. 부제·키워드·설명 전문은 2026-12-13 기록이 출처예요. Play 현재값과 대조하면 제목·짧은 설명은 12-13 기록과 같았어요. Apple 쪽이 그 뒤 바뀌었는지는 미확인이에요.
+> 2026-12-15 ASC 재조회로 확정된 현재값은 아래 「Apple 현재값 확정」 절이 기준입니다. 이 절에 남은 미확인 표시는 재조회 전 기록입니다.
+
+아래는 2026-12-13 기록입니다. ASC 재조회로 확정한 현재값과 대조 결과는 「Apple 현재값 확정」 절에 있습니다.
 
 - Apple de 가게: 버전 1.0.27, 이름(변경 기록) welegato: Musiklehrer finden, 릴리스 노트 첫 줄: - Benachrichtigungen lassen sich bei der Anmeldung mit einem Tippen einschalten – so erfahren Sie sofort, wenn eine Lehrkraft schreibt
 - Apple kr 가게: 버전 1.0.27, 이름(변경 기록) 위레가토: 음악 레슨·선생님·연주자 찾기, 릴리스 노트 첫 줄: - 가입할 때 알림을 한 번에 켤 수 있어요. 선생님이 연락하면 바로 알려 드려요
-- Apple gb 가게: 버전 1.0.27, 이름(변경 기록) 미확인 (공개 자료에 이름 기록 없음), 릴리스 노트 첫 줄: - Turn on notifications in one tap when you sign up, so you hear right away when a teacher writes
+- Apple gb 가게: 버전 1.0.27, 이름은 확정 절 참조, 릴리스 노트 첫 줄: - Turn on notifications in one tap when you sign up, so you hear right away when a teacher writes
 
-### Apple de-DE (출처 2026-12-13 기록, 현재값 미확인)
+### Apple de-DE (출처 2026-12-13 기록, 확정값은 아래 절 참조)
 
 - 이름: welegato: Musiklehrer finden (28자)
 - 부제: Lehrkräfte & Korrepetition (26자)
@@ -206,7 +208,7 @@ welegato ist ein Dienst von Vicino Labs.
 Nutzungsbedingungen: https://welegato.com/legal/terms/ · Datenschutz: https://welegato.com/legal/
 ```
 
-### Apple en-US (출처 2026-12-13 기록, 현재값 미확인)
+### Apple en-US (출처 2026-12-13 기록, 확정값은 아래 절 참조)
 
 - 이름: welegato: Find music teachers (29자)
 - 부제: Music teachers & coaches (24자)
@@ -253,7 +255,7 @@ welegato is a service by Vicino Labs.
 Terms of Use: https://welegato.com/legal/terms/ · Privacy Policy: https://welegato.com/legal/
 ```
 
-### Apple ko (출처 2026-12-13 기록, 현재값 미확인)
+### Apple ko (출처 2026-12-13 기록, 확정값은 아래 절 참조)
 
 - 이름: 위레가토: 음악 레슨·선생님·연주자 찾기 (22자)
 - 부제: 한국·유럽 음악 레슨·선생님·연주자 찾기 유학 준비 (28자)
@@ -309,6 +311,185 @@ welegato는 Vicino Labs가 운영해요.
 ```
 
 Apple 이탈리아어·프랑스어·스페인어 칸은 12-13 기록에도 없어요. en-GB 칸도 없어요.
+
+## Apple 현재값 확정 (2026-12-15 ASC 재조회, 읽기만 함)
+
+- App Store Connect 키를 새로 넣은 뒤 ASO Studio로 다시 읽었습니다. 스토어 글은 수정하지 않았습니다.
+- Apple ID `6832262905`, 번들 `app.welegato.welegato`, appInfo 상태 `READY_FOR_SALE`, 최신 버전 `1.0.27` 상태 `READY_FOR_SALE` 플랫폼 `IOS`입니다.
+- Apple 현지화 칸은 3개입니다: `de-DE`, `en-US`, `ko`. en-GB 칸은 없습니다.
+
+| 언어 | 이름 (자) | 부제 (자) | 키워드 (자) | 홍보 문구 (자) | 설명 (자) |
+|---|---|---|---:|---:|---:|
+| de-DE | welegato: Musiklehrer finden (28) | Lehrkräfte & Korrepetition (26) | 91 | 0 | 2197 |
+| en-US | welegato: Find music teachers (29) | Music teachers & coaches (24) | 97 | 0 | 1932 |
+| ko | 위레가토: 음악 레슨·선생님·연주자 찾기 (22) | 한국·유럽 음악 레슨·선생님·연주자 찾기 유학 준비 (28) | 75 | 0 | 1253 |
+
+### 2026-12-13 기록과 다른 곳
+
+- `de-DE`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `en-US`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `ko`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+
+### 언어별 현재값 전문
+
+#### de-DE
+
+- 이름 (28자): welegato: Musiklehrer finden
+- 부제 (26자): Lehrkräfte & Korrepetition
+- 키워드 (91자): `Musikunterricht,Gesangsunterricht,Musikschule,Musiktheorie,Gesangslehrer,Klavier,Geige,Oper`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (134자): - Benachrichtigungen lassen sich bei der Anmeldung mit einem Tippen einschalten – so erfahren Sie sofort, wenn eine Lehrkraft schreibt
+- 마케팅 URL: https://welegato.com/
+- 지원 URL: https://welegato.com/
+- 설명 (2197자):
+
+```text
+welegato verbindet Musiklehrkräfte, Musikerinnen und Musiker mit allen, die Musik lernen möchten – Kinder, Jugendliche und Erwachsene, vor Ort oder online.
+
+SO FINDEN SIE DIE PASSENDE LEHRKRAFT
+• Suche nach Bereich, Stadt oder Hauptfach: Gesang, Instrument, Musiktheorie, Korrepetition & Begleitung, Musiker & Ensembles sowie Sprachunterricht
+• Online-Unterricht: auch Lehrkräfte aus anderen Ländern finden
+• Profile mit Ausbildung, Erfahrung und Unterrichtssprachen
+• Verifizierungsabzeichen: Ausbildung und Werdegang wurden von uns geprüft
+• Gesuche: Beschreiben Sie, welchen Unterricht Sie suchen – Lehrkräfte melden sich bei Ihnen
+
+BERATUNG UND CHAT
+• Beratungsanfragen sind für Lernende und Eltern kostenlos
+• Sobald die Lehrkraft zusagt, öffnet sich der Chat
+• Automatische Übersetzung: Nachrichten und Profiltexte in anderen Sprachen lesen Sie in Ihrer Sprache (8 Sprachen)
+
+MUSIKKALENDER
+• Wettbewerbe, Aufnahmeprüfungen und Konzerte im Überblick
+• Stellenangebote und Vorsingen für Musikerinnen und Musiker
+• Wöchentliche Klassik-News
+
+FÜR LEHRKRÄFTE, MUSIKERINNEN UND MUSIKER
+• Kostenlos als Profi registrieren und Lernende vor Ort und online erreichen
+• Öffentliches Profil: Ihren Profil-Link in sozialen Medien teilen
+• Unterrichtsinhalte, Zeiten und Preise vereinbaren Sie direkt mit Ihren Schülerinnen und Schülern
+
+PUNKTE UND PRO+ (FÜR LEHRKRÄFTE)
+• Mit Punkten nehmen Sie Beratungsanfragen an oder kontaktieren Lernende zuerst. Für Lernende bleibt alles kostenlos.
+• Pro+ (monatlich oder jährlich): jeden Monat 150 Punkte und 20 % Bonus bei jedem Kauf
+• Pro+ ist ein Abo mit automatischer Verlängerung. Die Zahlung erfolgt über Ihren Apple Account. Das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Kündigen können Sie in den Einstellungen > Apple Account > Abonnements.
+
+SICHERHEIT
+• Profile von Lehrkräften sind nur für Mitglieder sichtbar, außer die Lehrkraft macht ihr Profil öffentlich
+• Melden- und Blockieren-Funktion in Chat und Profil
+• Telefonnummer-Bestätigung für alle Mitglieder
+
+welegato ist ein Dienst von Vicino Labs.
+Nutzungsbedingungen: https://welegato.com/legal/terms/ · Datenschutz: https://welegato.com/legal/
+```
+
+#### en-US
+
+- 이름 (29자): welegato: Find music teachers
+- 부제 (24자): Music teachers & coaches
+- 키워드 (97자): `singing lessons,piano teacher,voice coach,accompanist,violin,cello,flute,music theory,opera,tutor`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (97자): - Turn on notifications in one tap when you sign up, so you hear right away when a teacher writes
+- 마케팅 URL: https://welegato.com/
+- 지원 URL: https://welegato.com/
+- 설명 (1932자):
+
+```text
+welegato connects music teachers and musicians with people who want to learn – children, teenagers and adults, in person or online.
+
+FIND THE RIGHT TEACHER
+• Search by field, city or major: voice, instruments, music theory, music coaching & accompaniment, musicians & ensembles, plus language tutoring
+• Online lessons: find teachers from other countries too
+• Profiles with education, experience and teaching languages
+• Verified badge: education and career checked by us
+• Requests: describe the lessons you are looking for and let teachers contact you
+
+CONSULTATIONS AND CHAT
+• Consultation requests are free for students and parents
+• Once the teacher accepts, the chat opens
+• Automatic translation: read messages and profiles written in other languages in your own (8 languages)
+
+MUSIC CALENDAR
+• Competitions, entrance exams and concerts at a glance
+• Job openings and auditions for musicians
+• Weekly classical music news
+
+FOR TEACHERS AND MUSICIANS
+• Register as a pro for free and reach students near you and online
+• Public profile: share your profile link on social media
+• Agree on content, times and prices directly with your students
+
+POINTS AND PRO+ (FOR TEACHERS)
+• Teachers use points to accept consultation requests or to contact students first. Everything stays free for students.
+• Pro+ (monthly or yearly): 150 points every month and a 20% bonus on every top-up
+• Pro+ is an auto-renewing subscription. Payment is charged to your Apple Account, and it renews automatically unless cancelled at least 24 hours before the end of the current period. Cancel in Settings > Apple Account > Subscriptions.
+
+SAFETY
+• Teacher profiles are visible only to members unless the teacher makes them public
+• Report and block in chat and on profiles
+• Phone number verification for every member
+
+welegato is a service by Vicino Labs.
+Terms of Use: https://welegato.com/legal/terms/ · Privacy Policy: https://welegato.com/legal/
+```
+
+#### ko
+
+- 이름 (22자): 위레가토: 음악 레슨·선생님·연주자 찾기
+- 부제 (28자): 한국·유럽 음악 레슨·선생님·연주자 찾기 유학 준비
+- 키워드 (75자): `성악레슨,피아노레슨,과외,음악학원,음악유학,독일유학,입시,바이올린,첼로,플루트,음악이론,레슨,유럽,성악,피아노,반주,오페라,음대,콩쿠르`
+- 홍보 문구 (0자): (비어 있음)
+- 릴리스 노트 (45자): - 가입할 때 알림을 한 번에 켤 수 있어요. 선생님이 연락하면 바로 알려 드려요
+- 마케팅 URL: https://welegato.com/
+- 지원 URL: https://welegato.com/
+- 설명 (1253자):
+
+```text
+위레가토(welegato)는 한국과 유럽의 음악 선생님·연주자와 배우고 싶은 분을 이어 주는 서비스예요. 직접 만나서도, 온라인으로도 레슨할 수 있어요.
+
+이런 분께 좋아요
+• 한국에서 음대 입시를 준비하는 학생: 우리 동네에서 입시 레슨 선생님과 반주자를 찾아요
+• 한국에서 유럽 음대 유학을 준비하는 분: 유럽에서 공부하고 활동한 선생님께 입시곡·딕션·어학을 미리 배워요
+• 유럽에서 공부하는 유학생: 가까운 곳에서 레슨 선생님·반주자·연습실을 찾아요
+• 아이 레슨을 찾는 부모님, 취미로 음악을 다시 시작하는 어른
+• 학생을 만나고 싶은 선생님·연주자
+
+딱 맞는 선생님 찾기
+• 한국 도시와 유럽 도시별로 찾기
+• 분야: 성악, 악기, 음악이론, 반주·음악 코칭, 연주자·앙상블, 독일어·이탈리아어·영어 과외, 연습실, 통역·유럽 정착 도움
+• 온라인 레슨: 한국에서도 유럽에 있는 선생님께 배울 수 있어요
+• 학력·경력·레슨 가능한 언어가 나온 프로필
+• 인증 배지: 학력과 경력을 저희가 확인했어요
+• 찾아요 글: 원하는 레슨을 올려 두면 선생님이 먼저 연락해요
+
+상담과 채팅
+• 학생의 상담 요청은 무료예요
+• 선생님이 수락하면 바로 채팅이 열려요
+• 자동 번역: 독일어·이탈리아어 등 다른 언어로 쓴 메시지와 소개도 한국어로 읽을 수 있어요(8개 언어)
+
+음악 일정과 소식
+• 국내·유럽 음대 입시 마감·콩쿠르·공연 일정
+• 극장·오케스트라·합창단 채용·오디션 공고
+• 매주 나오는 클래식 소식
+
+선생님·연주자라면
+• 누구나 무료로 프로 사용자로 등록하고 한국과 유럽, 온라인에서 학생을 만나요
+• 공개 프로필: 내 프로필 링크를 SNS에 공유
+• 레슨 내용·시간·요금은 학생과 직접 정해요
+
+포인트와 Pro+ (선생님용)
+• 포인트로 상담 요청을 수락하거나 학생에게 먼저 연락해요. 학생은 계속 무료예요.
+• Pro+ (월간·연간): 매달 150포인트, 충전할 때마다 20% 보너스
+• Pro+는 자동 갱신 구독이에요. 결제는 Apple 계정으로 되고, 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 가격으로 자동 갱신돼요. 해지는 설정 > Apple 계정 > 구독에서 할 수 있어요.
+
+안전
+• 선생님 프로필은 회원에게만 보여요(선생님이 공개를 선택한 경우 제외)
+• 채팅·프로필에서 신고·차단
+• 모든 회원 휴대폰 인증
+
+welegato는 Vicino Labs가 운영해요.
+이용약관: https://welegato.com/legal/terms/ · 개인정보처리방침: https://welegato.com/legal/
+```
+
 
 ## 3. 진단
 
@@ -390,12 +571,12 @@ La solicitud de consulta es gratuita: cuando el profesor acepta, se abre el chat
 - 이탈리아어·프랑스어·스페인어 칸을 한 번에 열지, 이탈리아어부터 열지. 스크린샷 현지화까지 같이 할지도 정해야 해요.
 - 영어 이름을 en-US와 en-GB에서 다르게 가져갈지. 이 안은 en-GB를 `Teachers near you`로 바꿔 가까운 선생님 찾기를 앞세웠어요. 브랜드 일관성을 택하면 en-US와 같은 이름으로 되돌리고 키워드만 다르게 하면 돼요.
 - 러시아어·중국어 스토어 칸을 만들지 않을지 확정. 서비스 지역이 유럽·한국이라 만들지 않는 쪽을 제안해요.
-- Apple 부제·키워드 현재값을 ASC에서 다시 읽어 이 파일 2장과 대조하기. 키 거부 문제가 풀리면 그때 확정해요.
+- Apple 현재값은 「Apple 현재값 확정」 절 기준입니다. 수정안과 겹치는 말을 적용 전에 다시 정리할 것.
 - 적용 순서와 재측정 시점. Play부터 바꾸고, Apple 이름·부제·키워드는 새 판 제출에 묶는 기존 제안이 있어요. 바꾼 뒤 7일·28일에 같은 검색어로 다시 재는 안도 있었어요.
 
 
 ## 부록. Apple 공개 스토어 현재값 대조 (2026-12-15 ASO Studio 공개 자료)
-ASC 키 오류로 부제·키워드는 미확인이나, 공개 스토어 이름·설명은 아래와 같이 확인했습니다.
+ASC 재조회로 부제와 키워드까지 확정했습니다. 확정값은 「Apple 현재값 확정」 절을 보십시오. 아래는 공개 스토어 이름과 설명 대조 기록입니다.
 ### de — welegato: Musiklehrer finden (설명 2197자)
 
 ```text

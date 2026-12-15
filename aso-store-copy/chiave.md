@@ -6,7 +6,7 @@
 
 - Google Play 패키지: `com.vicinolabs.chiave`, 기본 언어 en-US, 등록 언어 en-US, de-DE, fr-FR, it-IT, ko-KR (5개). 아래 1장의 Play 문구는 2026-12-15에 읽은 현재값이에요.
 - Apple 앱 ID: 6833407293. 공개 자료(de·kr·gb)에서 확인한 것은 버전과 릴리스 노트, 이름 변경 기록뿐이에요.
-- **Apple 부제·키워드·설명 전문은 미확인이에요.** App Store Connect 키가 거부됐어요('App Store Connect did not accept the key', get_localizations 'not on a connected account'). 공개 자료 파일에도 이름·설명 전문이 들어 있지 않았어요. 그래서 2장의 Apple 문구는 2026-12-13 기록 파일(`3-현재-스토어-글-전체.md`, 앱스토어 API·플레이 API에서 읽음)을 출처로 옮겼고, 언어마다 출처와 날짜를 적어 뒀어요. 12-13 이후 Apple 문구가 바뀌었는지는 미확인이에요.
+- Apple 현재값 확정: 2026-12-15 ASC 재조회로 이름, 부제, 키워드, 홍보 문구, 설명 전문을 확인했습니다. 현지화 칸은 5개(de-DE, en-US, fr-FR, it, ko)이고 en-GB 칸은 없습니다. 확정값과 2026-12-13 기록과 다른 곳은 아래 「Apple 현재값 확정」 절이 기준입니다.
 - 서비스 지역: 중국을 빼고 전 세계에서 팔려요. 중국어 간체 칸은 중국 가게용이 아니라 미국 등 다른 가게가 함께 읽는 칸과 중국 밖 중국어 사용자를 위한 것이에요. 2026-12-04 출시한 앱이라 설명이 언어마다 길고, 첫 문단이 장면 묘사로 길게 이어지는 편이에요.
 - 글자수 제한: 이름·부제·Play 제목 30자, 키워드 100자, Play 짧은 설명 80자. 수정안 글자수는 모두 Python으로 셌어요.
 - 수정안 규칙: 언어마다 현지에서 쓴 글처럼 쓰고, 번역투와 줄표 남발, 부풀린 형용사, 대칭 슬로건, 세 개 나열을 피했어요. 한국어는 해요체에 이름에서 띄어쓰기(악보 앱, 악보 편집), 붙인 형태는 키워드에서만 써요. 독일어는 Sie, Lee를 가리킬 때 Opernsänger, Studierende, Südkorea를 쓰고 습관적인 콜론을 피했어요. 이탈리아어는 tu, 프랑스어는 vous, 스페인어는 tú(스페인 기준, 미국용 es-MX는 따로), 러시아어는 вы, 중국어는 중립 말투예요. 키워드는 쉼표만 쓰고 공백이 없으며 이름·부제 낱말을 되풀이하지 않았어요.
@@ -368,13 +368,15 @@ Vicino Labs가 만들었어요. 음악 하는 사람들을 위한 앱을 만들�
 
 ## 2. 현재 문구 — Apple
 
-공개 자료(de·kr·gb)에는 이름·설명 전문이 들어 있지 않았어요. 이름은 변경 기록에 남은 것만 적었고, 나머지는 미확인이에요. 부제·키워드·설명 전문은 2026-12-13 기록이 출처예요. Play 현재값과 대조하면 제목·짧은 설명은 12-13 기록과 같았어요. Apple 쪽이 그 뒤 바뀌었는지는 미확인이에요.
+> 2026-12-15 ASC 재조회로 확정된 현재값은 아래 「Apple 현재값 확정」 절이 기준입니다. 이 절에 남은 미확인 표시는 재조회 전 기록입니다.
 
-- Apple de 가게: 버전 1.0, 이름(변경 기록) Musiknoten-Programm: Chiave, 릴리스 노트 첫 줄: 미확인 (비어 있음)
-- Apple kr 가게: 버전 1.0, 이름(변경 기록) 악보편집 + 사진·PDF·녹음, 조옮김: 끼아베, 릴리스 노트 첫 줄: 미확인 (비어 있음)
-- Apple gb 가게: 버전 1.0, 이름(변경 기록) 미확인 (공개 자료에 이름 기록 없음), 릴리스 노트 첫 줄: 미확인 (비어 있음)
+아래는 2026-12-13 기록입니다. ASC 재조회로 확정한 현재값과 대조 결과는 「Apple 현재값 확정」 절에 있습니다.
 
-### Apple de-DE (출처 2026-12-13 기록, 현재값 미확인)
+- Apple de 가게: 버전 1.0, 이름(변경 기록) Musiknoten-Programm: Chiave, 릴리스 노트: 비어 있음
+- Apple kr 가게: 버전 1.0, 이름(변경 기록) 악보편집 + 사진·PDF·녹음, 조옮김: 끼아베, 릴리스 노트: 비어 있음
+- Apple gb 가게: 버전 1.0, 이름은 확정 절 참조, 릴리스 노트: 비어 있음
+
+### Apple de-DE (출처 2026-12-13 기록, 확정값은 아래 절 참조)
 
 - 이름: Musiknoten-Programm: Chiave (27자)
 - 부제: Einfach scannen und bearbeiten (30자)
@@ -447,7 +449,7 @@ Fragen? Schreiben Sie uns.
 Von Vicino Labs. Wir machen Apps für Menschen, die Musik machen.
 ```
 
-### Apple en-US (출처 2026-12-13 기록, 현재값 미확인)
+### Apple en-US (출처 2026-12-13 기록, 확정값은 아래 절 참조)
 
 - 이름: Sheet Music Editor: Chiave (26자)
 - 부제: Scan, record, edit. Made easy. (30자)
@@ -520,7 +522,7 @@ Questions? Just write to us.
 Made by Vicino Labs. We make apps for people who make music.
 ```
 
-### Apple fr-FR (출처 2026-12-13 기록, 현재값 미확인)
+### Apple fr-FR (출처 2026-12-13 기록, 확정값은 아래 절 참조)
 
 - 이름: Éditeur de partitions: Chiave (29자)
 - 부제: Facile à scanner et à modifier (30자)
@@ -593,7 +595,7 @@ Une question ? Écrivez-nous.
 Par Vicino Labs. Nous faisons des apps pour celles et ceux qui font de la musique.
 ```
 
-### Apple it (출처 2026-12-13 기록, 현재값 미확인)
+### Apple it (출처 2026-12-13 기록, 확정값은 아래 절 참조)
 
 - 이름: Editor di spartiti: Chiave (26자)
 - 부제: Scansiona e modifica, è facile (30자)
@@ -666,7 +668,7 @@ Hai una domanda? Scrivici pure.
 Da Vicino Labs. Facciamo app per chi fa musica.
 ```
 
-### Apple ko (출처 2026-12-13 기록, 현재값 미확인)
+### Apple ko (출처 2026-12-13 기록, 확정값은 아래 절 참조)
 
 - 이름: 악보편집 + 사진·PDF·녹음, 조옮김: 끼아베 (26자)
 - 부제: 찍어도, 노래해도 고칠 수 있는 악보가 돼요 (24자)
@@ -754,6 +756,415 @@ Vicino Labs가 만들었어요. 음악 하는 사람들을 위한 앱을 만들�
 ```
 
 Apple 스페인어·러시아어·중국어 칸은 12-13 기록에도 없어요. en-GB 칸도 없어요.
+
+## Apple 현재값 확정 (2026-12-15 ASC 재조회, 읽기만 함)
+
+- App Store Connect 키를 새로 넣은 뒤 ASO Studio로 다시 읽었습니다. 스토어 글은 수정하지 않았습니다.
+- Apple ID `6833407293`, 번들 `com.vicinolabs.chiave`, appInfo 상태 `READY_FOR_SALE`, 최신 버전 `1.0` 상태 `READY_FOR_SALE` 플랫폼 `IOS`입니다.
+- Apple 현지화 칸은 5개입니다: `de-DE`, `en-US`, `fr-FR`, `it`, `ko`. en-GB 칸은 없습니다.
+
+| 언어 | 이름 (자) | 부제 (자) | 키워드 (자) | 홍보 문구 (자) | 설명 (자) |
+|---|---|---|---:|---:|---:|
+| de-DE | Musiknoten-Programm: Chiave (27) | Einfach scannen und bearbeiten (30) | 99 | 116 | 3709 |
+| en-US | Sheet Music Editor: Chiave (26) | Scan, record, edit. Made easy. (30) | 98 | 120 | 3220 |
+| fr-FR | Éditeur de partitions: Chiave (29) | Facile à scanner et à modifier (30) | 92 | 137 | 3797 |
+| it | Editor di spartiti: Chiave (26) | Scansiona e modifica, è facile (30) | 100 | 128 | 3558 |
+| ko | 악보편집 + 사진·PDF·녹음, 조옮김: 끼아베 (26) | 찍어도, 노래해도 고칠 수 있는 악보가 돼요 (24) | 87 | 83 | 1864 |
+
+### 2026-12-13 기록과 다른 곳
+
+- `de-DE`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `en-US`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `fr-FR`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `it`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+- `ko`: 2026-12-13 기록과 이름, 부제, 키워드, 홍보 문구, 설명이 모두 같습니다.
+
+### 언어별 현재값 전문
+
+#### de-DE
+
+- 이름 (27자): Musiknoten-Programm: Chiave
+- 부제 (30자): Einfach scannen und bearbeiten
+- 키워드 (99자): `Notenprogramm,Notensatz,Noten,Notenscanner,transponieren,Partitur,MusicXML,Komponieren,Chor,Klavier`
+- 홍보 문구 (116자): Neu: 1.548 freie Noten. Schuberts „Die Forelle“, Mozarts Streichquartette: öffnen, anpassen, in Ihre Tonart bringen.
+- 마케팅 URL: https://vicinolabs.com/chiave/
+- 지원 URL: https://vicinolabs.com/chiave/
+- 설명 (3709자):
+
+```text
+Das vergilbte Heft aus der Klavierbank.
+Noten voller Bleistift, von einer Lehrerin, die Sie vor Jahren hatten.
+Es fehlt nur hier und da etwas. Alles neu abschreiben kostet einen Nachmittag, und ein Notenprogramm will erst einmal gelernt sein.
+
+Chiave fängt mit einem Foto dieser Seite an.
+Fotografieren Sie die Noten oder öffnen Sie ein PDF, und daraus werden Noten, die Sie bearbeiten können. Das Ergebnis liegt neben dem Original, Takt für Takt zum Vergleichen. Ein falscher Ton? Antippen, ändern, fertig.
+
+Oder Sie beginnen mit leeren Notenlinien.
+Mit dem Apple Pencil gezeichnete Noten bleiben Noten. Auf der Bildschirm-Klaviatur tippen geht auch. Oder Sie sagen einfach: „Takt 5, Gesang, mf.“ Sie sehen die Änderung, bevor sie übernommen wird.
+
+Eine Melodie, die Ihnen nicht aus dem Kopf geht? Summen Sie sie. Am Klavier spielen oder eine vorhandene Aufnahme wählen geht genauso, am Ende steht sie im System.
+MusicXML- und MuseScore-Dateien öffnen sich einfach.
+
+Lieber gleich spielen als korrigieren? 1.548 freie Noten warten: Lieder von Schubert und Brahms, Streichquartette von Haydn und Mozart.
+
+
+Bitte einen halben Ton tiefer
+
+Falls Sie das schon einmal am Tag vor der Gesangsstunde zu Ihrer Begleitung gesagt haben.
+Chiave hat ein Sänger gemacht. Hinterlegen Sie Ihren Stimmumfang, und er steht direkt neben dem Umfang des Stücks. Schieben Sie Halbton für Halbton nach unten und hören Sie vorher hinein. Die Begleitung geht mit.
+Passt es? Dann geht das PDF an Ihre Pianistin.
+
+
+Am Abend vor der Chorprobe
+
+Für jede Stimme eigene Noten zu machen, kostete früher den ganzen Abend.
+In Chiave wählen Sie eine Stimme und bekommen nur diese Zeile als PDF. Ausdrucken oder als Bild in den Gruppenchat stellen.
+Jemand im Chor arbeitet mit einem anderen Programm? Schicken Sie MusicXML. Das öffnet sich in MuseScore, Sibelius, Finale und Dorico. Ihre Noten bleiben nie in einer App gefangen.
+Das PDF öffnet sich auch direkt in der Noten-App Leggii.
+
+Zum Üben einfach abspielen lassen und mitsingen oder mitspielen. Die schwere Stelle wiederholen, einzählen lassen, die eigene Stimme lauter. Der Stimmton reicht von A4 = 440 bis 444, für alle, die in Orchesterstimmung proben.
+
+Nicht weiter? Tippen Sie in der App auf „Chiave fragen“. Chiave weiß, auf welchem Bildschirm Sie gerade sind.
+
+Auf Handy und Tablet mit derselben welegato-ID nutzen. Noten wandern als PDF oder MusicXML von Gerät zu Gerät.
+
+
+Kostenlos und ohne Konto
+- Jede Partitur öffnen, bearbeiten, abspielen und als PDF oder MusicXML exportieren. Importierte und freie Noten in jeder Länge
+- Neue Noten bis 20 Takte
+- Wiedergabe mit Klavier, Stimme und Streichensemble. Instrumente, die in importierten Noten schon stehen, klingen wie notiert
+- 1 umgewandelte Seite pro Monat
+- Während der kostenlosen Testphase bis zu 3 Seiten, ohne Takt- und Instrumentgrenze
+
+Pro, monatlich oder jährlich
+- 20 umgewandelte Seiten und 30 Minuten Aufnahmen in Noten pro Monat
+- Keine Takt- und Instrumentgrenze, kein Banner
+
+Pro+, monatlich oder jährlich
+- 50 umgewandelte Seiten und 90 Minuten Aufnahmen in Noten pro Monat
+- Alles aus Pro
+
+Abonnements werden über Ihren Apple Account abgerechnet und verlängern sich automatisch um denselben Zeitraum, wenn Sie nicht mindestens 24 Stunden vor Ablauf kündigen. Verwalten und kündigen können Sie in den Einstellungen Ihres Apple Accounts. Die Preise sehen Sie vor dem Abschluss in der App, sie können je nach Land abweichen.
+Nutzungsbedingungen: https://welegato.com/legal/terms/
+Datenschutz: https://welegato.com/legal/
+
+Auf Deutsch, Englisch, Koreanisch, Italienisch, Französisch, Chinesisch, Spanisch und Russisch.
+
+Fragen? Schreiben Sie uns.
+
+Von Vicino Labs. Wir machen Apps für Menschen, die Musik machen.
+```
+
+#### en-US
+
+- 이름 (26자): Sheet Music Editor: Chiave
+- 부제 (30자): Scan, record, edit. Made easy.
+- 키워드 (98자): `notation,score,import,composer,transpose,musicxml,compose,piano,choir,lyrics,practice,parts,export`
+- 홍보 문구 (120자): 1,548 free scores just landed. Schubert's The Trout, Mozart's quartets: open one, fix what you need, put it in your key.
+- 마케팅 URL: https://vicinolabs.com/chiave/
+- 지원 URL: https://vicinolabs.com/chiave/
+- 설명 (3220자):
+
+```text
+The old book from the piano bench.
+A score covered in pencil from a teacher you had years ago.
+It only needs a few changes. Copying it out by hand takes an afternoon, and notation software wants you to read the manual first.
+
+Chiave starts with a photo of that page.
+Take a picture or open a PDF and it becomes a score you can edit. The result sits next to the original, so you can check it bar by bar. Wrong note? Tap it and fix it. Done.
+
+Or start on an empty staff.
+Draw notes with Apple Pencil and they stay notes. Tap them in on the on-screen piano. Or just say "add mf to the voice in bar 5". You see the change before it happens.
+
+Got a tune stuck in your head? Hum it. Play it on the piano, or pick a recording you already have, and it ends up on the staff.
+MusicXML and MuseScore files simply open.
+
+And if you'd rather play than fix, there are 1,548 free scores to choose from: Schubert and Brahms songs, Haydn and Mozart string quartets.
+
+
+Half a step down, please
+
+If you've ever said that to your accompanist the day before a lesson.
+Chiave was built by a singer. Set your range and it sits right next to the range of the piece. Move it down a semitone at a time and listen first. The accompaniment comes along.
+Happy with it? Send the PDF to your pianist.
+
+
+The night before choir
+
+Making a part for every singer used to take the whole evening.
+In Chiave you pick a part and get just that line as a PDF. Print it, or drop it into the group chat as an image.
+Someone in the choir uses other software? Send MusicXML. It opens in MuseScore, Sibelius, Finale and Dorico. Your scores never get stuck in one app.
+The PDF also opens straight in the score reader Leggii.
+
+When you practise, let it play and sing or play along. Loop the hard bit, add a count-in, turn your own part up. Tuning goes from A4 = 440 to 444, for those who rehearse at orchestra pitch.
+
+Stuck? Tap Ask Chiave inside the app. It knows which screen you're on.
+
+Use it on your phone and your tablet with the same welegato ID. Move scores between devices as PDF or MusicXML.
+
+
+Free, no account needed
+- Open, edit, play back and export any score as PDF or MusicXML. Imported and free scores open at any length
+- New scores up to 20 bars
+- Playback with piano, voice and string ensemble. Instruments already written in an imported score play as written
+- 1 scanned page a month
+- During the free trial: up to 3 pages, no bar or instrument limits
+
+Pro, monthly or yearly
+- 20 scanned pages and 30 minutes of recordings into notes a month
+- No bar or instrument limits, no banner
+
+Pro+, monthly or yearly
+- 50 scanned pages and 90 minutes of recordings into notes a month
+- Everything in Pro
+
+Subscriptions are charged to your Apple Account and renew automatically for the same period unless cancelled at least 24 hours before the end of the current period. Manage or cancel them in your Apple Account settings. Prices are shown in the app before you subscribe and may vary by country.
+Terms of Use: https://welegato.com/legal/terms/
+Privacy Policy: https://welegato.com/legal/
+
+In English, German, Korean, Italian, French, Chinese, Spanish and Russian.
+
+Questions? Just write to us.
+
+Made by Vicino Labs. We make apps for people who make music.
+```
+
+#### fr-FR
+
+- 이름 (29자): Éditeur de partitions: Chiave
+- 부제 (30자): Facile à scanner et à modifier
+- 키워드 (92자): `partition,notation,solfège,transposer,musicxml,écriture,chorale,piano,chant,paroles,composer`
+- 홍보 문구 (137자): 1 548 partitions libres viennent d'arriver. La Truite de Schubert, les quatuors de Mozart : ouvrez, corrigez, mettez dans votre tonalité.
+- 마케팅 URL: https://vicinolabs.com/chiave/
+- 지원 URL: https://vicinolabs.com/chiave/
+- 설명 (3797자):
+
+```text
+La vieille partition rangée dans le banc du piano.
+Celle couverte de crayon, du temps de votre prof au conservatoire.
+Il n'y a que deux ou trois choses à changer. Tout recopier à la main prend un après-midi, et les logiciels de partition demandent d'abord de lire le mode d'emploi.
+
+Chiave commence par une photo de cette page.
+Prenez-la en photo ou ouvrez un PDF, et elle devient une partition modifiable. Le résultat reste à côté de l'original pour vérifier mesure par mesure. Une fausse note ? On la touche, on la corrige. C'est fait.
+
+Ou partez d'une portée vide.
+Les notes dessinées à l'Apple Pencil restent des notes. On peut aussi les taper sur le clavier à l'écran. Ou simplement dire : « mesure 5, voix, mf ». Vous voyez le changement avant qu'il soit appliqué.
+
+Un air qui vous trotte dans la tête ? Fredonnez-le. Jouez-le au piano ou choisissez un enregistrement que vous avez déjà : il arrive sur la portée.
+Les fichiers MusicXML et MuseScore s'ouvrent, tout simplement.
+
+Plus envie de jouer que de corriger ? 1 548 partitions libres vous attendent : mélodies de Schubert et Brahms, quatuors à cordes de Haydn et Mozart.
+
+
+Un demi-ton plus bas, s'il vous plaît
+
+Si vous l'avez déjà demandé à votre pianiste la veille d'un cours.
+Chiave a été conçue par un chanteur. Indiquez votre tessiture, elle s'affiche juste à côté de celle du morceau. Descendez demi-ton par demi-ton et écoutez avant de choisir. L'accompagnement suit.
+Ça vous va ? Envoyez le PDF au pianiste.
+
+
+La veille de la répétition
+
+Préparer la partie de chaque pupitre prenait toute la soirée.
+Dans Chiave, vous choisissez une partie et vous n'obtenez que cette ligne en PDF. Imprimez-la, ou postez-la en image dans le groupe du chœur.
+Quelqu'un utilise un autre logiciel ? Envoyez le MusicXML. Il s'ouvre dans MuseScore, Sibelius, Finale et Dorico. Vos partitions ne restent jamais enfermées dans une app.
+Le PDF s'ouvre aussi directement dans Leggii, l'app de lecture de partitions.
+
+Pour travailler, lancez la lecture et chantez ou jouez avec. Bouclez le passage difficile, ajoutez un décompte, montez votre partie. Le diapason va de A4 = 440 à 444, pour ceux qui répètent au diapason de l'orchestre.
+
+Vous bloquez ? Touchez « Demander à Chiave » dans l'app. Chiave sait sur quel écran vous êtes.
+
+Utilisez-la sur téléphone et tablette avec le même identifiant welegato. Les partitions passent d'un appareil à l'autre en PDF ou en MusicXML.
+
+
+Gratuit, sans compte
+- Ouvrir, modifier, écouter et exporter n'importe quelle partition en PDF ou MusicXML. Partitions importées et libres de toute longueur
+- Nouvelles partitions jusqu'à 20 mesures
+- Lecture au piano, à la voix et à l'ensemble à cordes. Les instruments déjà écrits dans une partition importée jouent tels qu'écrits
+- 1 page par mois depuis une photo ou un PDF
+- Pendant l'essai gratuit : jusqu'à 3 pages, sans limite de mesures ni d'instruments
+
+Pro, au mois ou à l'année
+- 20 pages converties et 30 minutes d'enregistrements en notes par mois
+- Sans limite de mesures ni d'instruments, sans bannière
+
+Pro+, au mois ou à l'année
+- 50 pages converties et 90 minutes d'enregistrements en notes par mois
+- Tout ce qu'offre Pro
+
+Les abonnements sont facturés sur votre compte Apple et se renouvellent automatiquement pour la même durée, sauf résiliation au moins 24 heures avant la fin de la période en cours. Gérez-les ou résiliez-les dans les réglages de votre compte Apple. Les prix sont affichés dans l'app avant l'abonnement et peuvent varier selon le pays.
+Conditions d'utilisation : https://welegato.com/legal/terms/
+Confidentialité : https://welegato.com/legal/
+
+En français, anglais, allemand, coréen, italien, chinois, espagnol et russe.
+
+Une question ? Écrivez-nous.
+
+Par Vicino Labs. Nous faisons des apps pour celles et ceux qui font de la musique.
+```
+
+#### it
+
+- 이름 (26자): Editor di spartiti: Chiave
+- 부제 (30자): Scansiona e modifica, è facile
+- 키워드 (100자): `spartito,notazione,partitura,trasporre,musicxml,solfeggio,coro,pianoforte,canto,testo,parti,comporre`
+- 홍보 문구 (128자): Sono arrivati 1.548 spartiti liberi. La trota di Schubert, i quartetti di Mozart: aprili, sistemali, portali nella tua tonalità.
+- 마케팅 URL: https://vicinolabs.com/chiave/
+- 지원 URL: https://vicinolabs.com/chiave/
+- 설명 (3558자):
+
+```text
+Lo spartito ingiallito dentro la panca del pianoforte.
+Quello pieno di segni a matita della maestra del conservatorio.
+Basterebbe cambiare due o tre cose. Ricopiarlo a mano è un pomeriggio intero, e i programmi di notazione vogliono prima che impari il manuale.
+
+Chiave comincia da una foto di quella pagina.
+Scatti una foto o apri un PDF, e diventa uno spartito che puoi modificare. Il risultato resta accanto all'originale, così lo controlli battuta per battuta. Una nota sbagliata? La tocchi e la correggi. Fatto.
+
+Oppure parti dal pentagramma vuoto.
+Le note disegnate con Apple Pencil restano note. Puoi anche toccarle sulla tastiera dello schermo. O dire semplicemente: "battuta 5, voce, mf". Vedi la modifica prima che venga applicata.
+
+Hai una melodia in testa? Canticchiala. Suonala al pianoforte o scegli una registrazione che hai già: finisce sul pentagramma.
+I file MusicXML e MuseScore si aprono e basta.
+
+Se hai più voglia di suonare che di correggere, ci sono 1.548 spartiti liberi: Lieder di Schubert e Brahms, quartetti d'archi di Haydn e Mozart.
+
+
+Me lo abbassi di mezzo tono?
+
+Se l'hai mai chiesto al pianista il giorno prima della lezione.
+Chiave l'ha fatta un cantante. Imposti la tua estensione e la vedi accanto a quella del brano. Scendi di un semitono alla volta e ascolti prima di decidere. L'accompagnamento viene giù con te.
+Ti piace? Mandi il PDF al pianista.
+
+
+La sera prima della prova del coro
+
+Preparare la parte di ogni voce si mangiava tutta la serata.
+In Chiave scegli una parte e ottieni solo quella linea in PDF. La stampi o la mandi come immagine nella chat del coro.
+Qualcuno nel coro usa un altro programma? Mandagli il MusicXML. Si apre in MuseScore, Sibelius, Finale e Dorico. I tuoi spartiti non restano mai chiusi in un'app.
+Il PDF si apre anche direttamente in Leggii, l'app per leggere gli spartiti.
+
+Per studiare, lascialo suonare e canta o suona insieme. Ripeti il passaggio difficile, aggiungi il conteggio, alza la tua parte. Il diapason va da A4 = 440 a 444, per chi prova all'intonazione dell'orchestra.
+
+Ti sei bloccato? Tocca "Chiedi a Chiave" nell'app. Sa in quale schermata ti trovi.
+
+Usala su telefono e tablet con lo stesso ID welegato. Gli spartiti passano da un dispositivo all'altro in PDF o MusicXML.
+
+
+Gratis, senza account
+- Apri, modifica, ascolta ed esporta qualsiasi spartito in PDF o MusicXML. Spartiti importati e liberi di qualsiasi lunghezza
+- Nuove partiture fino a 20 battute
+- Riproduzione con pianoforte, voce e archi. Gli strumenti già scritti in uno spartito importato suonano come sono scritti
+- 1 pagina al mese da foto o PDF
+- Durante la prova gratuita: fino a 3 pagine, senza limiti di battute e strumenti
+
+Pro, mensile o annuale
+- 20 pagine da foto o PDF e 30 minuti di registrazioni in note al mese
+- Nessun limite di battute e strumenti, nessun banner
+
+Pro+, mensile o annuale
+- 50 pagine da foto o PDF e 90 minuti di registrazioni in note al mese
+- Tutto quello che c'è in Pro
+
+Gli abbonamenti vengono addebitati sul tuo Account Apple e si rinnovano automaticamente per lo stesso periodo, a meno che non li disdica almeno 24 ore prima della fine del periodo in corso. Puoi gestirli o disdirli nelle impostazioni del tuo Account Apple. I prezzi sono indicati nell'app prima dell'abbonamento e possono variare da paese a paese.
+Condizioni d'uso: https://welegato.com/legal/terms/
+Privacy: https://welegato.com/legal/
+
+In italiano, inglese, tedesco, coreano, francese, cinese, spagnolo e russo.
+
+Hai una domanda? Scrivici pure.
+
+Da Vicino Labs. Facciamo app per chi fa musica.
+```
+
+#### ko
+
+- 이름 (26자): 악보편집 + 사진·PDF·녹음, 조옮김: 끼아베
+- 부제 (24자): 찍어도, 노래해도 고칠 수 있는 악보가 돼요
+- 키워드 (87자): `악보편집기,기보,작곡,조옮김,이조,음역,가사,합창,반주,피아노,성악,파트보,MusicXML,악보스캔,오선지,편곡,무료악보,연습,가곡,악보앱,작곡앱,피아노악보`
+- 홍보 문구 (83자): 무료 악보 1,548곡이 들어왔어요. 슈베르트·브람스 가곡과 하이든·모차르트 현악 사중주를 바로 열어 고치고, 조를 옮기고, 들으면서 연습해 보세요.
+- 마케팅 URL: https://vicinolabs.com/chiave/
+- 지원 URL: https://vicinolabs.com/chiave/
+- 설명 (1864자):
+
+```text
+아이패드와 휴대폰에서 쉽게 쓰고 고치는 악보 편집기예요.
+빈 오선에서 시작해도 되고, 종이 악보를 찍거나, 노래하거나, 파일을 열거나, 무료 악보를 골라 시작해도 돼요. 다 고친 악보는 PDF로, 파트보로, 그림으로, MusicXML로 내보내요.
+쓰고 고치고 듣고 내보내는 일은 모두 무료예요. 계정도 필요 없어요.
+
+
+설명서 없이 고쳐요
+
+음표, 쉼표, 붙임줄, 이음줄, 셈여림, 도돌이표, 가사, 손가락 번호까지.
+애플 펜슬로 그리거나, 오선을 손가락으로 짚거나, 화면 건반을 눌러 넣어요. 음표를 복사해 붙일 수도 있어요.
+고칠 것을 말로 적으면 끼아베가 미리 보여 주고, 확인한 뒤에 바꿔요.
+
+
+어떤 악보든 들여와요
+
+직접 한 음씩 써요. 펜, 손가락, 화면 건반 무엇으로든요.
+종이 악보를 카메라로 찍거나 사진·PDF를 골라요. 읽은 악보는 원본 옆에 두고 한 마디씩 맞춰 볼 수 있어요.
+마이크에 노래하거나 피아노를 치면 음표로 적혀요. 녹음해 둔 파일을 골라도 돼요.
+MusicXML과 MuseScore 파일을 열어요.
+무료 악보 1,548곡에서 시작해도 돼요. 슈베르트, 슈만, 브람스의 가곡과 하이든, 모차르트의 현악 사중주가 들어 있어요.
+
+
+어디로든 내보내요
+
+파트보를 따로 뽑아요. 합창이나 앙상블에서 사람마다 자기 줄만 받아 연습할 수 있어요.
+A4, 레터, A3, B4, A5로, 세로나 가로로, 크게나 작게 PDF를 만들어요. 바로 인쇄해도 돼요.
+한 장을 그림으로 메신저나 메일로 보내요.
+MusicXML과 압축 .mxl은 MuseScore, 시벨리우스, 피날레, 도리코에서 그대로 열려요. 내 악보가 한 앱에 묶이지 않아요.
+PDF로 저장하면 악보 보기 앱 렛지에서 바로 열려요.
+
+
+내 조, 내 음역으로
+
+노래하는 사람이 만든 앱이라, 내 음역을 정해 두면 곡의 음역과 나란히 보여 줘요.
+반음씩 또는 조를 골라 옮겨요. 먼저 들어 보고 정하면 돼요. 반주도 함께 따라와요.
+
+
+듣고 연습해요
+
+악보 전체를 재생하고, 한 구간을 되풀이하고, 예비박을 넣고, 내 파트를 크게 들을 수 있어요.
+A4 = 440부터 444 Hz까지 맞춰요.
+
+
+끼아베에게 물어보기
+
+쓰다가 막히면 앱 안에서 물어보세요. 지금 보고 있는 화면을 알고 답해요.
+
+
+무료로, Pro는 필요할 때만
+
+무료로, 계정 없이:
+• 어떤 악보든 열고, 고치고, 재생하고, PDF나 MusicXML로 내보내요. 가져온 악보와 무료 악보는 길이와 상관없이 열려요.
+• 새로 만드는 악보는 20마디까지예요.
+• 재생 악기는 피아노, 목소리, 현악 합주예요. 가져온 악보에 이미 적힌 악기는 그대로 울려요.
+• 사진·PDF 변환은 한 달에 1쪽이에요.
+• 무료 체험 기간 동안은 3쪽까지 변환하고, 마디와 악기 제한이 없어요.
+
+Pro (월 또는 연):
+• 한 달 20쪽 변환
+• 한 달 30분 녹음을 악보로
+• 마디·재생 악기 제한 없음, 배너 없음
+
+Pro+ (월 또는 연):
+• 한 달 50쪽 변환
+• 한 달 90분 녹음을 악보로
+• Pro의 모든 것
+
+구독료는 Apple 계정으로 결제돼요. 지금 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 기간으로 자동 갱신돼요. 관리와 해지는 Apple 계정 설정에서 할 수 있어요. 가격은 구독 전에 앱에서 보여 드리고, 나라마다 다를 수 있어요.
+이용약관: https://welegato.com/legal/terms/
+개인정보처리방침: https://welegato.com/legal/
+
+휴대폰에서도 태블릿에서도 같은 위레가토 아이디로 로그인해요. 악보는 PDF나 MusicXML로 기기 사이에 옮길 수 있어요.
+
+8개 언어: 한국어, 영어, 독일어, 이탈리아어, 프랑스어, 중국어, 스페인어, 러시아어.
+
+Vicino Labs가 만들었어요. 음악 하는 사람들을 위한 앱을 만들어요.
+```
+
 
 ## 3. 진단
 
@@ -850,12 +1261,12 @@ Chiave 能把照片、PDF 或录音变成可以逐小节修改的乐谱，原稿
 - 무료 악보 1,548곡이 지금 수치인지 확인.
 - en-GB 이름을 `Music Notation Editor`로 en-US와 다르게 가져갈지. 같은 이름으로 통일하고 키워드만 다르게 하는 방법도 있어요.
 - 러시아어·중국어 칸을 스페인어와 같은 판에 열지, 다음으로 미룰지.
-- Apple 부제·키워드 현재값을 ASC에서 다시 읽어 이 파일 2장과 대조하기. 키 거부 문제가 풀리면 그때 확정해요.
+- Apple 현재값은 「Apple 현재값 확정」 절 기준입니다. 수정안과 겹치는 말을 적용 전에 다시 정리할 것.
 - 적용 순서와 재측정 시점. Play부터 바꾸고, Apple 이름·부제·키워드는 새 판 제출에 묶는 기존 제안이 있어요. 바꾼 뒤 7일·28일에 같은 검색어로 다시 재는 안도 있었어요.
 
 
 ## 부록. Apple 공개 스토어 현재값 대조 (2026-12-15 ASO Studio 공개 자료)
-ASC 키 오류로 부제·키워드는 미확인이나, 공개 스토어 이름·설명은 아래와 같이 확인했습니다.
+ASC 재조회로 부제와 키워드까지 확정했습니다. 확정값은 「Apple 현재값 확정」 절을 보십시오. 아래는 공개 스토어 이름과 설명 대조 기록입니다.
 ### de — Musiknoten-Programm: Chiave (설명 3709자)
 
 ```text
