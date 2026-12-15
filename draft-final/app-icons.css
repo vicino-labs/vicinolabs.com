@@ -193,3 +193,13 @@ footer .storepill span{border:0;background:transparent}
 .badges img{height:46px;width:auto;display:block;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0;object-fit:contain}
 .footstores a.storebadge img{height:42px;width:auto;display:block;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0;object-fit:contain}
 footer .footbrand a.footbig span{margin-left:.22em}
+
+/* Google Play badge corners rounded like the App Store badge. */
+.badges a,.footstores a.storebadge{border-radius:8px;overflow:hidden}
+.badges img[src*="google-play"],.footstores a.storebadge img[src*="google-play"]{border-radius:8px;overflow:hidden;clip-path:inset(0 round 8px)}
+/* Footer language label matches the other footer column titles. */
+footer .footlanglabel{font-size:13px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#a67c3d;margin-bottom:7px}
+/* Header language selector, desktop only. Mobile keeps hamburger and footer language links. */
+.navin .langmenu{margin-left:18px;flex:none}
+.navin .langmenu .langlist{right:0;left:auto}
+@media(max-width:860px){.navin .langmenu{display:none!important}}
