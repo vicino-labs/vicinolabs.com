@@ -65,3 +65,11 @@ Product page store links follow the page language country.
 Google Play product links use the app package name with the same country intent. Play has no country path segment, the storefront follows the visitor account country, so the package link itself is the same for every language. Do not add a country parameter that Play does not use.
 
 Current state. Product page badges still link the company developer page for most apps. App specific Apple IDs are known for welegato, Leggii and Prova and those product badges now link the app itself in the page country. Apple IDs for Chiave, Squillo, Appoggio, Pianino and Nomio are 미확인, and Google Play package names for every app are 미확인. Do not invent app IDs or package names. When Lee supplies them, replace the developer page badge links on product pages with app links following the table above. Squillo is unreleased, its store link waits for release.
+
+## Landing app section positioning, 2026-12-15
+
+Lee corrected the landing app cards in Korean, English and German. No main app or supporting app labels in user facing copy, and no internal strategy wording such as the weekly listings being an entry door. The weekly job, audition and competition information on welegato is written only as a user benefit.
+
+Positioning to keep. welegato finds teachers, musicians and accompanists. Leggii is first a score reading app with free scores and IMSLP search importing into the app, recording and notes are secondary and also serve professionals in ensemble and orchestra rehearsals. Prova is lesson and student centred, records audio and video, and analysis sends audio only to the server. Chiave is first a score editor that began from transposition. Squillo covers Panofka, Concone for entrance exams, Vaccai and Marchesi, MusicXML from Chiave and choir part practice. Appoggio is the breathing method Lee learned from his teacher and teaches his students. Pianino stays simple against complex, ad filled, game like piano apps. Nomio was Lee's first app, begun before the company, combining several currencies in one view.
+
+Edition welegato is a paid feature in Leggii, Chiave and Squillo with scores Lee edited himself, German and Italian songs first. Leggii reads them as PDF, Chiave edits and transposes them, Squillo practices them.
