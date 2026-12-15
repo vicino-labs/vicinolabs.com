@@ -181,3 +181,9 @@ footer .footbottom{margin-top:44px;padding-top:20px;align-items:baseline;font-si
 .badges img{background:transparent;padding:0;border:0;border-radius:0;box-shadow:none;width:140px;height:auto;object-fit:contain}
 footer .footcol a.storepill,footer a.storepill{border:0;box-shadow:none;outline:none}
 footer .storepill span{border:0;background:transparent}
+
+/* Footer badges use original official badge images, same as hero. Equal height, no extra frame. */
+.footstores{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.footstores a.storebadge{display:inline-block;line-height:0;background:transparent;border:0;padding:0;box-shadow:none}
+.footstores a.storebadge img{height:42px;width:auto;display:block;border:0;border-radius:0;box-shadow:none;background:transparent;padding:0}
+.badges img{height:46px;width:auto;border:0;border-radius:0;box-shadow:none;background:transparent;padding:0}
