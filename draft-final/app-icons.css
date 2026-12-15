@@ -203,3 +203,8 @@ footer .footlanglabel{font-size:13px;font-weight:750;letter-spacing:.09em;text-t
 .navin .langmenu{margin-left:18px;flex:none}
 .navin .langmenu .langlist{right:0;left:auto}
 @media(max-width:860px){.navin .langmenu{display:none!important}}
+/* Mobile menu left aligned, narrower panel, compact one-row language links. */
+.mobmenu .mobpanel{right:16px;left:auto;width:min(180px,calc(100vw - 32px));padding:6px}
+.mobmenu .mobpanel a{justify-content:flex-start;text-align:left;min-height:40px;padding:0 10px;font-size:15px}
+.mobmenu .moblangs{flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:7px 2px 2px}
+.mobmenu .mobpanel .moblangs a{min-height:34px;padding:0 7px;font-size:13.5px;white-space:nowrap}
