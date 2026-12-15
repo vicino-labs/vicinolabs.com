@@ -149,3 +149,10 @@ footer .footlangs a.on{font-weight:700;color:#6d1f2c;text-decoration:underline;t
 .mobmenu .mobpanel{right:24px;left:auto}
 .mobmenu .mobpanel a{justify-content:flex-end;text-align:right}
 .mobmenu .moblangs{justify-content:flex-end}
+
+/* Footer Vicino Labs title matches header colours. Badges under slogan, language under legato, email under contact. */
+footer a.footbig{color:var(--ink,#1d1a16)}
+footer a.footbig span{color:#6d1f2c}
+footer .footbrand .footstores{margin-top:16px}
+footer .footcol .footlang{margin-top:16px}
+footer .footcol>p{margin:10px 0 0}
