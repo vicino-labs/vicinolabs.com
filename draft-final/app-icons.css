@@ -187,3 +187,9 @@ footer .storepill span{border:0;background:transparent}
 .footstores a.storebadge{display:inline-block;line-height:0;background:transparent;border:0;padding:0;box-shadow:none}
 .footstores a.storebadge img{height:42px;width:auto;display:block;border:0;border-radius:0;box-shadow:none;background:transparent;padding:0}
 .badges img{height:46px;width:auto;border:0;border-radius:0;box-shadow:none;background:transparent;padding:0}
+
+/* Official store badge images only. No border, background box, padding or shadow. */
+.badges a,.footstores a.storebadge{display:inline-block;line-height:0;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0}
+.badges img{height:46px;width:auto;display:block;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0;object-fit:contain}
+.footstores a.storebadge img{height:42px;width:auto;display:block;background:transparent;border:0;padding:0;box-shadow:none;border-radius:0;object-fit:contain}
+footer .footbrand a.footbig span{margin-left:.22em}
