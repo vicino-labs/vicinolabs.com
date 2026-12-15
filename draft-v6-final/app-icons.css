@@ -208,3 +208,34 @@ footer .footlanglabel{font-size:13px;font-weight:750;letter-spacing:.09em;text-t
 .mobmenu .mobpanel a{justify-content:flex-start;text-align:left;min-height:40px;padding:0 10px;font-size:15px}
 .mobmenu .moblangs{flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:7px 2px 2px}
 .mobmenu .mobpanel .moblangs a{min-height:34px;padding:0 7px;font-size:13.5px;white-space:nowrap}
+
+/* Wordmark spacing: flex gap must not sit between Vicino and Labs. */
+.logo{gap:0!important}
+.logo .vlmark{margin-right:9px}
+.logo>span:not(.vlmark){margin-left:.18em}
+footer .footbrand a.footbig span{margin-left:0}
+
+/* v6 dark theme: shared light-theme rules overridden for contrast. */
+.langmenu summary{color:#f4ead8!important;border-color:rgba(201,162,75,.55)!important;background:transparent!important}
+.langmenu summary:hover,.langmenu[open] summary{color:#fff!important;border-color:#e8c87a!important;background:rgba(201,162,75,.12)!important}
+.langmenu .langlist{background:#1c0a1c!important;border-color:rgba(201,162,75,.55)!important;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.langmenu .langlist a{color:#f4ead8!important}
+.langmenu .langlist a:hover{background:#2a1030!important}
+.langmenu .langlist a.on{background:rgba(201,162,75,.18)!important;color:#e8c87a!important}
+.mobmenu summary{border-color:rgba(201,162,75,.55)!important;background:transparent!important}
+.mobmenu summary span{background:#f4ead8!important}
+.mobmenu .mobpanel{background:#1c0a1c!important;border-color:rgba(201,162,75,.55)!important;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.mobmenu .mobpanel a{color:#f4ead8!important}
+.mobmenu .mobpanel a:hover{background:#2a1030!important}
+.mobmenu .moblangs{border-top-color:rgba(201,162,75,.35)!important}
+.mobmenu .moblangs a.on{color:#e8c87a!important;background:rgba(201,162,75,.18)!important}
+footer{border-top-color:rgba(201,162,75,.35)!important}
+footer .footcol h3,footer .footlanglabel{color:#e8c87a!important}
+footer .footbrand p,footer .footbottom{color:#c9b896!important}
+
+footer a.footbig{color:#f4ead8!important}
+footer a.footbig span{color:#e8c87a!important}
+footer .footlangs a.on{color:#e8c87a!important}
+footer a{color:#e6d9bd}
+.tag.soon{color:#e8c87a!important;background:rgba(201,162,75,.16)!important;border:1px solid rgba(201,162,75,.45)}
+.aic{filter:none!important;opacity:1!important;image-rendering:auto;border:1px solid rgba(201,162,75,.35);box-shadow:0 6px 18px rgba(0,0,0,.45)}

@@ -208,3 +208,9 @@ footer .footlanglabel{font-size:13px;font-weight:750;letter-spacing:.09em;text-t
 .mobmenu .mobpanel a{justify-content:flex-start;text-align:left;min-height:40px;padding:0 10px;font-size:15px}
 .mobmenu .moblangs{flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:7px 2px 2px}
 .mobmenu .mobpanel .moblangs a{min-height:34px;padding:0 7px;font-size:13.5px;white-space:nowrap}
+
+/* Wordmark spacing: flex gap must not sit between Vicino and Labs. */
+.logo{gap:0!important}
+.logo .vlmark{margin-right:9px}
+.logo>span:not(.vlmark){margin-left:.18em}
+footer .footbrand a.footbig span{margin-left:0}
