@@ -39,3 +39,29 @@ welegato.com structure checked 2026-12-14. The root serves German, other languag
 draft-final root index.html is the German landing with a small detection script in the head. It reads the stored manual choice localStorage vicinolabs-lang first, then navigator.languages. Korean goes to ko/, English to en/, German stays on the root. Italian, French, Spanish, Russian and Chinese have no pages yet and fall back to German for now. When those pages exist, add them to the available list in the script and they route the same way, giving eight languages in total. The language selector on the landing pages stores the manual choice, so a chosen language is not overridden and there is no redirect loop. Detection runs only on the root.
 Korean landing lives at ko/index.html. Korean product pages stay in their app folders. English and German landings stay at en/ and de/. Root canonical points to itself with hreflang de, en, ko and x-default de.
 GitHub Pages is static, so detection is client side JavaScript from the browser language. A visitor in Korea with a Korean browser lands on Korean. True country detection needs server side Accept-Language or geo routing in production, which a static host cannot do. Keep the German root as the fallback either way.
+
+
+## Store link rules
+
+Two kinds of store links. Company pages link to the developer page. Product pages link to that app in the store country of the page language.
+
+Availability, confirmed by Lee on 2026-12-15. welegato is Europe and Korea only, not the USA, China or Russia. The other apps are available in 174 countries, everywhere except China. Unsupported countries fall back to the German store.
+
+Company landing and Famiglia developer page links stay as they are now. Korean pages link the Korean developer page, German and English pages link the German developer page. English never links the US store, because welegato is not serviced there.
+
+Product page store links follow the page language country.
+
+| Page language | App Store country | welegato | Other apps |
+| --- | --- | --- | --- |
+| Korean | kr | kr | kr |
+| German | de | de | de |
+| English | gb | gb, Europe | gb |
+| Italian, future | it | it | it |
+| French, future | fr | fr | fr |
+| Spanish, future | es | es | es |
+| Russian, future | de fallback | de, not serviced in Russia | ru |
+| Simplified Chinese, future | de fallback | de, not serviced in China | de, not available in China |
+
+Google Play product links use the app package name with the same country intent. Play has no country path segment, the storefront follows the visitor account country, so the package link itself is the same for every language. Do not add a country parameter that Play does not use.
+
+Current state. Product page badges still link the company developer page for most apps. App specific Apple IDs are known for welegato, Leggii and Prova and those product badges now link the app itself in the page country. Apple IDs for Chiave, Squillo, Appoggio, Pianino and Nomio are 미확인, and Google Play package names for every app are 미확인. Do not invent app IDs or package names. When Lee supplies them, replace the developer page badge links on product pages with app links following the table above. Squillo is unreleased, its store link waits for release.
