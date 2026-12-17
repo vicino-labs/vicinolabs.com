@@ -555,8 +555,16 @@ body.lang-ko .hero h1 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.22; 
   margin-bottom: 10px;
 }
 .acard h3 { font-size: 20px; margin-bottom: 8px; }
-.acard p { color: var(--mut); font-size: 14.2px; line-height: 1.7; }
-.acard-go { margin-top: auto; font-family: var(--mono); color: var(--gold); font-size: 16px; transition: transform .25s ease; }
+.acard p {
+  color: var(--mut);
+  font-size: 14.2px;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.acard-go { margin-top: auto; padding-top: 14px; font-family: var(--mono); color: var(--gold); font-size: 16px; transition: transform .25s ease; }
 .acard:hover .acard-go { transform: translateX(4px); }
 
 /* ── 8. Famiglia · 하나의 ID ─────────────────────────────────────────── */
@@ -1119,6 +1127,7 @@ dialog.vlck .or::before, dialog.vlck .or::after { background: var(--line); }
   body { font-size: 16px; }
   main > section { padding-block: clamp(40px, 10vw, 64px); }
   .acards { grid-template-columns: 1fr; }
+  .acard p { -webkit-line-clamp: 6; }
   .fgrid { grid-template-columns: 1fr; }
   .plans { grid-template-columns: 1fr; }
   .gallery-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
