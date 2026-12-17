@@ -790,7 +790,7 @@ body.lang-ko .price small { font-family: var(--sans); font-size: 13px; letter-sp
 
 /* ── 15. 자주 묻는 질문 ──────────────────────────────────────────────── */
 main section:has(details) { }
-details {
+main details {
   border: 0;
   border-bottom: 1px solid var(--line);
   background: transparent;
@@ -798,8 +798,8 @@ details {
   padding: 20px 0;
   margin: 0;
 }
-details:first-of-type { border-top: 1px solid var(--line); }
-summary {
+main details:first-of-type { border-top: 1px solid var(--line); }
+main summary {
   position: relative;
   list-style: none;
   cursor: pointer;
@@ -812,9 +812,9 @@ summary {
   transition: color .2s ease;
 }
 body.lang-ko summary { font-family: var(--sans); font-size: 17px; font-weight: 600; }
-summary::-webkit-details-marker { display: none; }
-summary:hover { color: var(--wine); }
-summary::after {
+main summary::-webkit-details-marker { display: none; }
+main summary:hover { color: var(--wine); }
+main summary::after {
   content: "";
   position: absolute;
   right: 8px;
@@ -827,8 +827,8 @@ summary::after {
   transform: rotate(45deg);
   transition: transform .3s ease;
 }
-details[open] summary::after { transform: rotate(-135deg); }
-details p { color: var(--mut); margin-top: 14px; max-width: 48em; font-size: 16px; }
+main details[open] summary::after { transform: rotate(-135deg); }
+main details p { color: var(--mut); margin-top: 14px; max-width: 48em; font-size: 16px; }
 
 /* ── 16. 기타 앱 페이지 조각 ─────────────────────────────────────────── */
 .honest + .conv, .honest + p { margin-top: 26px; }
