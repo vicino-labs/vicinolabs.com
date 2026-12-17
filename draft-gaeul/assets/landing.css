@@ -978,9 +978,9 @@ body.lang-ko .finale-copy h2 { line-height: 1.24; }
   .finale-identity, .stage-door { padding: 22px 18px; border-radius: 15px; }
   .finale-identity h3, .stage-door h3 { font-size: 21px; }
   .stage-door .conv .cta { width: 100%; justify-content: center; text-align: center; }
-  .app-dock { gap: 0; padding: 8px 6px; border-radius: 18px; }
-  .dock-app { min-width: 58px; padding: 7px 4px 5px; font-size: 9.5px; }
-  .dock-app img { width: 40px; height: 40px; border-radius: 10px; }
+  .app-dock { gap: 0; padding: 8px 5px; border-radius: 18px; max-width: 100%; }
+  .dock-app { min-width: 40px; padding: 6px 1px 4px; gap: 4px; font-size: 8.5px; letter-spacing: 0; }
+  .dock-app img { width: 34px; height: 34px; border-radius: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
