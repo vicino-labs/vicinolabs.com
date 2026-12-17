@@ -26,7 +26,7 @@
   /* 한 번 구매(렛지 Pro, 애플 가격 €12.99, 2026-12-17). 아이디에 붙어 모든 기기에서 열린다. */
   var ONCE = { leggii: { pro: { name: "Pro", cents: 1299 } } };
   var T = {
-    ko: { once: "한 번 구매", forever: "평생 사용", buy: "구매하기", waiver1: "지금 바로 이용을 시작하는 데 동의하며, 그에 따라 청약철회권이 사라진다는 점을 확인합니다(독일 민법 제356조 제5항).", agree1: "구매하시면 {terms}과 {privacy}에 동의하시는 것으로 봅니다.", oneNote: "한 번 결제하면 평생 씁니다. 같은 위레가토 아이디로 로그인한 안드로이드와 애플 기기에서 모두 열립니다.", owned: "이 아이디에는 이미 Pro가 있습니다.", ok_h1: "구매가 끝났습니다", ok_p1: "앱에서 같은 위레가토 아이디로 로그인하면 Pro가 열립니다. 영수증은 메일로 보내 드렸습니다.", 
+    ko: { signout: "로그아웃", acct: "위레가토 아이디로 로그인하면 이 사이트의 모든 앱 결제에 그대로 이어집니다.", once: "한 번 구매", forever: "평생 사용", buy: "구매하기", waiver1: "지금 바로 이용을 시작하는 데 동의하며, 그에 따라 청약철회권이 사라진다는 점을 확인합니다(독일 민법 제356조 제5항).", agree1: "구매하시면 {terms}과 {privacy}에 동의하시는 것으로 봅니다.", oneNote: "한 번 결제하면 평생 씁니다. 같은 위레가토 아이디로 로그인한 안드로이드와 애플 기기에서 모두 열립니다.", owned: "이 아이디에는 이미 Pro가 있습니다.", ok_h1: "구매가 끝났습니다", ok_p1: "앱에서 같은 위레가토 아이디로 로그인하면 Pro가 열립니다. 영수증은 메일로 보내 드렸습니다.", 
       s1: "요금제", s2: "위레가토 아이디", s3: "결제", month: "월간", year: "연간", pm: "월", py: "연",
       waiver: "지금 바로 구독을 시작하는 데 동의하며, 그에 따라 청약철회권이 사라진다는 점을 확인합니다(독일 민법 제356조 제5항).",
       vat: "소규모사업자로 부가가치세는 붙지 않습니다(독일 부가가치세법 제19조).",
@@ -42,7 +42,7 @@
       e: { already_owned: "이 아이디에는 이미 Pro가 있습니다.", waiver: "위 항목에 동의해 주세요.", login: "이메일 또는 비밀번호가 맞지 않습니다.", signup: "가입할 수 없습니다.", confirm: "메일로 보내 드린 링크로 인증한 뒤 로그인해 주세요.",
         taken: "이미 가입된 이메일입니다. 로그인해 주세요.", weak: "비밀번호는 여섯 자 이상으로 해 주세요.", too_many: "시도가 너무 잦습니다. 잠시 뒤에 다시 해 주세요.",
         captcha: "사람인지 확인하는 상자를 눌러 주세요.", already_subscribed: "이미 구독 중입니다.", store_subscribed: "앱 스토어에서 이미 구독 중입니다.", other: "잠시 후 다시 시도해 주세요." } },
-    en: { once: "One-time purchase", forever: "yours to keep", buy: "Buy", waiver1: "I want access to start right away and understand that my right of withdrawal lapses (§ 356(5) German Civil Code).", agree1: "By buying you agree to the {terms} and the {privacy}.", oneNote: "Pay once and keep it. It opens on every Android and Apple device where you sign in with the same welegato ID.", owned: "This ID already has Pro.", ok_h1: "Thank you for your purchase", ok_p1: "Sign in to the app with the same welegato ID and Pro opens. We have emailed you a receipt.", 
+    en: { signout: "Sign out", acct: "Sign in once with your welegato ID and it carries over to every app on this site.", once: "One-time purchase", forever: "yours to keep", buy: "Buy", waiver1: "I want access to start right away and understand that my right of withdrawal lapses (§ 356(5) German Civil Code).", agree1: "By buying you agree to the {terms} and the {privacy}.", oneNote: "Pay once and keep it. It opens on every Android and Apple device where you sign in with the same welegato ID.", owned: "This ID already has Pro.", ok_h1: "Thank you for your purchase", ok_p1: "Sign in to the app with the same welegato ID and Pro opens. We have emailed you a receipt.", 
       s1: "Plan", s2: "welegato ID", s3: "Payment", month: "Monthly", year: "Yearly", pm: "a month", py: "a year",
       waiver: "I want the subscription to start right away and understand that my right of withdrawal lapses (§ 356(5) German Civil Code).",
       vat: "No VAT is charged (small business, § 19 German VAT Act).",
@@ -58,7 +58,7 @@
       e: { already_owned: "This ID already has Pro.", waiver: "Please tick the box above first.", login: "That email or password does not match.", signup: "Could not create the account.", confirm: "Open the link we emailed you, then sign in.",
         taken: "That email already has an account. Please sign in.", weak: "Please use at least six characters.", too_many: "Too many attempts. Please wait a moment.",
         captcha: "Please tick the human check box.", already_subscribed: "You are already subscribed.", store_subscribed: "You already subscribe through an app store.", other: "Something went wrong. Please try again." } },
-    de: { once: "Einmalkauf", forever: "dauerhaft Ihres", buy: "Kaufen", waiver1: "Ich verlange ausdrücklich, dass Sie vor Ablauf der Widerrufsfrist mit der Leistung beginnen. Mir ist bekannt, dass ich damit mein Widerrufsrecht verliere (§ 356 Abs. 5 BGB).", agree1: "Mit dem Kauf stimmen Sie den {terms} und der {privacy} zu.", oneNote: "Einmal bezahlen, dauerhaft nutzen. Freigeschaltet auf allen Android- und Apple-Geräten, auf denen Sie sich mit derselben welegato-ID anmelden.", owned: "Diese ID hat bereits Pro.", ok_h1: "Vielen Dank für Ihren Kauf", ok_p1: "Melden Sie sich in der App mit derselben welegato-ID an, dann ist Pro freigeschaltet. Die Quittung haben wir Ihnen gemailt.", 
+    de: { signout: "Abmelden", acct: "Einmal mit der welegato-ID anmelden, dann gilt es für alle Apps auf dieser Seite.", once: "Einmalkauf", forever: "dauerhaft Ihres", buy: "Kaufen", waiver1: "Ich verlange ausdrücklich, dass Sie vor Ablauf der Widerrufsfrist mit der Leistung beginnen. Mir ist bekannt, dass ich damit mein Widerrufsrecht verliere (§ 356 Abs. 5 BGB).", agree1: "Mit dem Kauf stimmen Sie den {terms} und der {privacy} zu.", oneNote: "Einmal bezahlen, dauerhaft nutzen. Freigeschaltet auf allen Android- und Apple-Geräten, auf denen Sie sich mit derselben welegato-ID anmelden.", owned: "Diese ID hat bereits Pro.", ok_h1: "Vielen Dank für Ihren Kauf", ok_p1: "Melden Sie sich in der App mit derselben welegato-ID an, dann ist Pro freigeschaltet. Die Quittung haben wir Ihnen gemailt.", 
       s1: "Tarif", s2: "welegato-ID", s3: "Zahlung", month: "Monatlich", year: "Jährlich", pm: "im Monat", py: "im Jahr",
       waiver: "Ich verlange ausdrücklich, dass Sie vor Ablauf der Widerrufsfrist mit der Leistung beginnen. Mir ist bekannt, dass ich damit mein Widerrufsrecht verliere (§ 356 Abs. 5 BGB).",
       vat: "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmer).",
@@ -74,7 +74,7 @@
       e: { already_owned: "Diese ID hat bereits Pro.", waiver: "Bitte zuerst das Kästchen oben bestätigen.", login: "E-Mail oder Passwort stimmen nicht.", signup: "Das Konto konnte nicht angelegt werden.", confirm: "Bitte den Link aus der E-Mail öffnen und sich dann anmelden.",
         taken: "Für diese E-Mail gibt es schon ein Konto. Bitte anmelden.", weak: "Bitte mindestens sechs Zeichen.", too_many: "Zu viele Versuche. Bitte kurz warten.",
         captcha: "Bitte das Kästchen zur Prüfung antippen.", already_subscribed: "Sie haben bereits ein Abo.", store_subscribed: "Sie haben bereits ein Abo über einen App-Store.", other: "Bitte gleich noch einmal versuchen." } },
-    it: { once: "Acquisto unico", forever: "per sempre", buy: "Acquista", waiver1: "Voglio che l’accesso inizi subito e so che così perdo il diritto di recesso (§ 356 comma 5 del codice civile tedesco).", agree1: "Acquistando accetti i {terms} e l’{privacy}.", oneNote: "Paghi una volta e resta tuo. Si apre su tutti i dispositivi Android e Apple dove accedi con lo stesso ID welegato.", owned: "Questo ID ha già Pro.", ok_h1: "Grazie per l’acquisto", ok_p1: "Accedi all’app con lo stesso ID welegato e Pro si apre. Ti abbiamo mandato la ricevuta per email.", 
+    it: { signout: "Esci", acct: "Accedi una volta con l’ID welegato e vale per tutte le app di questo sito.", once: "Acquisto unico", forever: "per sempre", buy: "Acquista", waiver1: "Voglio che l’accesso inizi subito e so che così perdo il diritto di recesso (§ 356 comma 5 del codice civile tedesco).", agree1: "Acquistando accetti i {terms} e l’{privacy}.", oneNote: "Paghi una volta e resta tuo. Si apre su tutti i dispositivi Android e Apple dove accedi con lo stesso ID welegato.", owned: "Questo ID ha già Pro.", ok_h1: "Grazie per l’acquisto", ok_p1: "Accedi all’app con lo stesso ID welegato e Pro si apre. Ti abbiamo mandato la ricevuta per email.", 
       s1: "Piano", s2: "ID welegato", s3: "Pagamento", month: "Mensile", year: "Annuale", pm: "al mese", py: "all’anno",
       waiver: "Voglio che l’abbonamento inizi subito e so che così perdo il diritto di recesso (§ 356 comma 5 del codice civile tedesco).",
       vat: "IVA non applicata (piccola impresa, § 19 della legge tedesca sull’IVA).",
@@ -90,7 +90,7 @@
       e: { already_owned: "Questo ID ha già Pro.", waiver: "Prima spunta la casella qui sopra.", login: "Email o password non corrispondono.", signup: "Non è stato possibile creare l’account.", confirm: "Apri il link che ti abbiamo mandato per email, poi accedi.",
         taken: "Questa email ha già un account. Accedi.", weak: "Usa almeno sei caratteri.", too_many: "Troppi tentativi. Aspetta un momento.",
         captcha: "Tocca la casella di verifica.", already_subscribed: "Sei già abbonato.", store_subscribed: "Sei già abbonato tramite uno store.", other: "Qualcosa è andato storto. Riprova." } },
-    fr: { once: "Achat unique", forever: "à vous pour toujours", buy: "Acheter", waiver1: "Je demande que l’accès commence immédiatement et je reconnais perdre ainsi mon droit de rétractation (§ 356, al. 5 du Code civil allemand).", agree1: "En achetant, vous acceptez les {terms} et la {privacy}.", oneNote: "Payez une fois, gardez-le. Il s’ouvre sur tous les appareils Android et Apple où vous vous connectez avec le même identifiant welegato.", owned: "Cet identifiant a déjà Pro.", ok_h1: "Merci pour votre achat", ok_p1: "Connectez-vous à l’app avec le même identifiant welegato : Pro s’ouvre. Le reçu vous a été envoyé par e-mail.", 
+    fr: { signout: "Se déconnecter", acct: "Connectez-vous une fois avec votre identifiant welegato : il vaut pour toutes les apps de ce site.", once: "Achat unique", forever: "à vous pour toujours", buy: "Acheter", waiver1: "Je demande que l’accès commence immédiatement et je reconnais perdre ainsi mon droit de rétractation (§ 356, al. 5 du Code civil allemand).", agree1: "En achetant, vous acceptez les {terms} et la {privacy}.", oneNote: "Payez une fois, gardez-le. Il s’ouvre sur tous les appareils Android et Apple où vous vous connectez avec le même identifiant welegato.", owned: "Cet identifiant a déjà Pro.", ok_h1: "Merci pour votre achat", ok_p1: "Connectez-vous à l’app avec le même identifiant welegato : Pro s’ouvre. Le reçu vous a été envoyé par e-mail.", 
       s1: "Formule", s2: "Identifiant welegato", s3: "Paiement", month: "Mensuel", year: "Annuel", pm: "par mois", py: "par an",
       waiver: "Je demande que l’abonnement commence immédiatement et je reconnais perdre ainsi mon droit de rétractation (§ 356, al. 5 du Code civil allemand).",
       vat: "TVA non applicable (petite entreprise, § 19 de la loi allemande sur la TVA).",
@@ -106,7 +106,7 @@
       e: { already_owned: "Cet identifiant a déjà Pro.", waiver: "Cochez d’abord la case ci-dessus.", login: "E-mail ou mot de passe incorrect.", signup: "Impossible de créer le compte.", confirm: "Ouvrez le lien reçu par e-mail, puis connectez-vous.",
         taken: "Cet e-mail a déjà un compte. Connectez-vous.", weak: "Au moins six caractères, s’il vous plaît.", too_many: "Trop d’essais. Patientez un instant.",
         captcha: "Cochez la case de vérification.", already_subscribed: "Vous êtes déjà abonné.", store_subscribed: "Vous êtes déjà abonné via un store.", other: "Un problème est survenu. Réessayez." } },
-    es: { once: "Compra única", forever: "para siempre", buy: "Comprar", waiver1: "Quiero que el acceso empiece ya y sé que así pierdo mi derecho de desistimiento (§ 356, apdo. 5 del Código Civil alemán).", agree1: "Al comprar aceptas las {terms} y la {privacy}.", oneNote: "Pagas una vez y es tuyo. Se abre en todos los dispositivos Android y Apple donde entres con el mismo ID de welegato.", owned: "Este ID ya tiene Pro.", ok_h1: "Gracias por tu compra", ok_p1: "Entra en la app con el mismo ID de welegato y Pro se abre. Te enviamos el recibo por email.", 
+    es: { signout: "Cerrar sesión", acct: "Entra una vez con tu ID de welegato y sirve para todas las apps de este sitio.", once: "Compra única", forever: "para siempre", buy: "Comprar", waiver1: "Quiero que el acceso empiece ya y sé que así pierdo mi derecho de desistimiento (§ 356, apdo. 5 del Código Civil alemán).", agree1: "Al comprar aceptas las {terms} y la {privacy}.", oneNote: "Pagas una vez y es tuyo. Se abre en todos los dispositivos Android y Apple donde entres con el mismo ID de welegato.", owned: "Este ID ya tiene Pro.", ok_h1: "Gracias por tu compra", ok_p1: "Entra en la app con el mismo ID de welegato y Pro se abre. Te enviamos el recibo por email.", 
       s1: "Plan", s2: "ID de welegato", s3: "Pago", month: "Mensual", year: "Anual", pm: "al mes", py: "al año",
       waiver: "Quiero que la suscripción empiece ya y sé que así pierdo mi derecho de desistimiento (§ 356, apdo. 5 del Código Civil alemán).",
       vat: "Sin IVA (pequeña empresa, § 19 de la ley alemana del IVA).",
@@ -231,6 +231,18 @@
       h = head(S.once ? t.ok_h1 : t.ok_h, planLabel()) + '<p>' + esc(S.once ? t.ok_p1 : t.ok_p) + '</p><button class="btn" type="button" data-x>' + esc(t.close) + "</button>";
     } else if (!EU && !S.outOk) {
       h = head(t.out_h, planLabel()) + "<p>" + esc(t.out_p) + '</p><button class="btn" type="button" data-store>' + esc(t.out_btn) + '</button><p class="fine" style="margin-top:14px"><button class="link" type="button" data-out>' + esc(t.out_link) + "</button></p>";
+    } else if (S.step === 9) {
+      var me = session();
+      h = head(t.s2, "") ;
+      if (me) h += "<p>" + esc(t.logged) + ": <b>" + esc(me.email || "") + '</b></p><button class="btn ghost" type="button" data-signout>' + esc(t.signout) + '</button><button class="btn" type="button" data-x>' + esc(t.close) + "</button>";
+      else {
+        h += '<p class="fine" style="margin-top:0">' + esc(t.acct) + "</p>";
+        h += '<input type="email" autocomplete="email" placeholder="' + esc(t.email) + '" data-email><input type="password" autocomplete="' + (S.signup ? "new-password" : "current-password") + '" placeholder="' + esc(t.pw) + '" data-pw>';
+        h += '<div id="vlck-cf" style="margin:4px 0 4px"></div>';
+        h += '<button class="btn" type="button" data-auth' + (S.busy ? " disabled" : "") + ">" + esc(S.signup ? t.signup : t.login) + "</button>";
+        h += '<p class="fine" style="text-align:center"><button class="link" type="button" data-toggle>' + esc(S.signup ? t.toLogin : t.toSignup) + "</button></p>";
+        h += '<p class="or">' + esc(t.or) + '</p><button class="btn ghost" type="button" data-oauth="google">' + esc(t.google) + '</button><button class="btn ghost" type="button" data-oauth="kakao">' + esc(t.kakao) + "</button>";
+      }
     } else if (S.step === 1 && S.once) {
       h = head(planLabel(), t.once) + steps(1);
       h += '<div class="opts" style="grid-template-columns:1fr"><div class="opt on"><small>' + esc(t.once) + "</small><b>" + euro(ONCE[S.app][S.tier].cents) + "</b><small>" + esc(t.forever) + "</small></div></div>";
@@ -272,7 +284,8 @@
     }
     if (S.err) h += '<p class="err">' + esc(S.err) + "</p>";
     dlg.innerHTML = '<div class="in" style="position:relative">' + h + "</div>";
-    if (S.step === 2 && !session()) { cfId = null; cfLoad = null; cfTok = ""; cfReady().catch(function () { }) }
+    nav();
+    if ((S.step === 2 || S.step === 9) && !session()) { cfId = null; cfLoad = null; cfTok = ""; cfReady().catch(function () { }) }
   }
   function open(app, tier) {
     S.once = !!(ONCE[app] && ONCE[app][tier]);
@@ -280,6 +293,7 @@
     render(); if (!dlg.open) dlg.showModal();
   }
   function refresh() {
+    if (S.step === 9 || !S.app) { render(); return Promise.resolve() }
     if (!session()) { S.status = null; render(); return Promise.resolve() }
     return fn("web-checkout", { app: S.app, action: "status" }).then(function (r) {
       if (r.ok) { S.status = r.j; var s = session(); if (s && r.j.email) { s.email = r.j.email; save(s) } }
@@ -322,6 +336,7 @@
     if (b.hasAttribute("data-back")) { S.step = 1; S.err = ""; render(); return }
     if (b.hasAttribute("data-toggle")) { S.signup = !S.signup; S.err = ""; render(); return }
     if (b.hasAttribute("data-auth")) { doAuth(); return }
+    if (b.hasAttribute("data-signout")) { save(null); S.status = null; render(); return }
     if (b.hasAttribute("data-logout")) { save(null); S.status = null; render(); return }
     if (b.hasAttribute("data-pay")) { pay(); return }
     if (b.hasAttribute("data-manage")) {
@@ -329,11 +344,32 @@
       return;
     }
     if (b.hasAttribute("data-oauth")) {
-      try { localStorage.setItem(PKEY, JSON.stringify({ app: S.app, tier: S.tier, every: S.every, once: S.once, waiver: S.waiver })) } catch (er) { }
+      try { localStorage.setItem(PKEY, JSON.stringify(S.step === 9 ? { acct: true } : { app: S.app, tier: S.tier, every: S.every, once: S.once, waiver: S.waiver })) } catch (er) { }
       location.href = SB + "/auth/v1/authorize?provider=" + b.getAttribute("data-oauth") + "&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     }
   });
   dlg.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches("[data-pw],[data-email]")) doAuth() });
+
+  /* 머리줄의 로그인 자리(2026-12-17, 대표님): 한 번 로그인하면 이 사이트의 모든 앱 결제에 이어진다. */
+  var navBtn = null;
+  function nav() {
+    if (!navBtn) return;
+    var me = session();
+    navBtn.textContent = me ? (me.email || t.logged).replace(/@.*/, "") : t.login;
+    navBtn.title = me ? (me.email || "") : t.login;
+    navBtn.classList.toggle("on", !!me);
+  }
+  (function () {
+    var host = document.querySelector(".navin"); if (!host) return;
+    var st3 = document.createElement("style");
+    st3.textContent = ".vlid{margin-left:auto;font:inherit;font-size:14px;color:var(--mut,#655e52);background:none;border:1px solid var(--line,#e7dfd0);border-radius:999px;padding:5px 12px;cursor:pointer;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlid:hover{color:var(--ink,#1d1a16)}.vlid.on{color:var(--ink,#1d1a16)}.vlid+.langmenu,.vlid+.langswitch{margin-left:8px!important}";
+    document.head.appendChild(st3);
+    navBtn = document.createElement("button"); navBtn.type = "button"; navBtn.className = "vlid";
+    var before = host.querySelector(".langmenu,.langswitch,.mobmenu");
+    host.insertBefore(navBtn, before || null);
+    navBtn.addEventListener("click", function () { S.step = 9; S.err = ""; S.busy = false; render(); if (!dlg.open) dlg.showModal() });
+    nav();
+  })();
 
   /* 단추 잇기, 유럽이면 가격 칸에 유로 값 */
   document.addEventListener("click", function (e) {
@@ -351,9 +387,21 @@
 
   /* 돌아왔을 때: 구글·카카오 로그인 뒤, 또는 결제 뒤 */
   var back = fromHash(), pend = null;
+  nav();
+  /* 구글·카카오로 돌아오면 메일 주소가 없다 — 한 번 물어 와 머리줄에 보인다. */
+  (function () {
+    var me = session(); if (!me || me.email) return;
+    token().then(function (x) {
+      if (!x) return nav();
+      return fetch(SB + "/auth/v1/user", { headers: { apikey: KEY, Authorization: "Bearer " + x.access_token } })
+        .then(function (r) { return r.json() }).then(function (u) { var c = session(); if (c && u && u.email) { c.email = u.email; save(c) } nav(); if (dlg.open) render() });
+    }).catch(function () { });
+  })();
   try { pend = JSON.parse(localStorage.getItem(PKEY) || "null") } catch (e) { }
   var q = location.search;
-  if (pend && /[?&]ok=1/.test(q) && pend.paid) {
+  if (pend && back && pend.acct) {
+    localStorage.removeItem(PKEY); S.step = 9; render(); dlg.showModal();
+  } else if (pend && /[?&]ok=1/.test(q) && pend.paid) {
     localStorage.removeItem(PKEY); S.app = pend.app; S.tier = pend.tier; S.once = !!pend.once; S.step = 0; render(); dlg.showModal();
     history.replaceState(null, "", location.pathname + "#plans");
   } else if (pend && back && !pend.paid) {
