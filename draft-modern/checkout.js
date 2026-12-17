@@ -351,23 +351,33 @@
   dlg.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches("[data-pw],[data-email]")) doAuth() });
 
   /* 머리줄의 로그인 자리(2026-12-17, 대표님): 한 번 로그인하면 이 사이트의 모든 앱 결제에 이어진다. */
-  var navBtn = null;
+  var navBtn = null, footBtn = null;
   function nav() {
     if (!navBtn) return;
     var me = session();
-    navBtn.textContent = me ? (me.email || t.logged).replace(/@.*/, "") : t.login;
-    navBtn.title = me ? (me.email || "") : t.login;
-    navBtn.classList.toggle("on", !!me);
+    [navBtn, footBtn].forEach(function (b) {
+      if (!b) return;
+      b.textContent = me ? (me.email || t.logged).replace(/@.*/, "") : t.login;
+      b.title = me ? (me.email || "") : t.login;
+      b.classList.toggle("on", !!me);
+    });
   }
   (function () {
     var host = document.querySelector(".navin"); if (!host) return;
     var st3 = document.createElement("style");
-    st3.textContent = ".vlid{margin-left:auto;font:inherit;font-size:14px;color:var(--mut,#655e52);background:none;border:1px solid var(--line,#e7dfd0);border-radius:999px;padding:5px 12px;cursor:pointer;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlid:hover{color:var(--ink,#1d1a16)}.vlid.on{color:var(--ink,#1d1a16)}.vlid+.langmenu,.vlid+.langswitch{margin-left:8px!important}";
+    st3.textContent = ".vlid{margin-left:auto;flex:none;font:inherit;font-size:14px;color:var(--mut,#655e52);background:none;border:1px solid var(--line,#e7dfd0);border-radius:999px;padding:5px 12px;cursor:pointer;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlid:hover{color:var(--ink,#1d1a16)}.vlid.on{color:var(--ink,#1d1a16)}.navin .mobmenu{margin-left:0!important}.vlfoot{margin-left:auto}.navlinks a{position:relative;padding:6px 10px;border-radius:999px;transition:color .18s,background .18s}.navlinks a::after{content:\"\";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:999px;background:#6d1f2c;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}.navlinks a:hover,.navlinks a:focus-visible{color:#6d1f2c;background:rgba(109,31,44,.08);outline:none}.navlinks a:hover::after,.navlinks a:focus-visible::after{transform:scaleX(1)}.mobmenu .mobpanel a:hover,.mobmenu .mobpanel a:focus-visible{background:rgba(109,31,44,.10);color:#6d1f2c;box-shadow:inset 3px 0 0 #6d1f2c;outline:none}@media(max-width:860px){.navin{gap:10px!important;padding-left:16px!important;padding-right:16px!important}.vlid{margin-left:auto;padding:6px 14px}.navin .mobmenu{margin-left:0!important;flex:none}}";
     document.head.appendChild(st3);
     navBtn = document.createElement("button"); navBtn.type = "button"; navBtn.className = "vlid";
     var before = host.querySelector(".langmenu,.langswitch,.mobmenu");
     host.insertBefore(navBtn, before || null);
-    navBtn.addEventListener("click", function () { S.step = 9; S.err = ""; S.busy = false; render(); if (!dlg.open) dlg.showModal() });
+    function openAcct() { S.step = 9; S.err = ""; S.busy = false; render(); if (!dlg.open) dlg.showModal() }
+    navBtn.addEventListener("click", openAcct);
+    var foot = document.querySelector("footer .footbottom") || document.querySelector("footer");
+    if (foot) {
+      footBtn = document.createElement("button"); footBtn.type = "button"; footBtn.className = "vlid vlfoot";
+      footBtn.addEventListener("click", openAcct);
+      foot.appendChild(footBtn);
+    }
     nav();
   })();
 
