@@ -323,7 +323,12 @@
     var a = e.target.closest("[data-checkout]"); if (!a) return;
     e.preventDefault(); var p = a.getAttribute("data-checkout").split(":"); open(p[0], p[1]);
   });
+  /* 홈페이지에서 팔지 않는 1회 구매는 값만 보여 준다(애플 독일 가격, 2026-12-17 확인). 단추는 그대로 앱 받기. */
+  var ONLY_PRICE = { "leggii-pro": 1299 };
   if (EU) {
+    Object.keys(ONLY_PRICE).forEach(function (k) {
+      var v = document.querySelector('[data-price-slot="' + k + '"] [data-price-value]'); if (v) v.textContent = euro(ONLY_PRICE[k]);
+    });
     document.querySelectorAll("[data-checkout]").forEach(function (a) {
       var p = a.getAttribute("data-checkout").split(":"), c = (PRICE[p[0]] || {})[p[1] + "-month"];
       var v = a.closest(".plan") && a.closest(".plan").querySelector("[data-price-value]");
