@@ -100,6 +100,9 @@ h1,h2,h3,.detail h2,section h2{word-break:keep-all !important;overflow-wrap:norm
 .navin .navlinks a{padding:5px 6px!important;flex:none}
 .navin .vlid{margin-left:0!important}
 .plan .price small{display:block;margin-top:5px;white-space:nowrap;word-break:keep-all}
+/* pricing alignment 2026-12-17 */
+.plans:has(.price small) .price:not(:has(small))::after{content:"";display:block;height:1.5em;margin-top:5px;font-size:14px}
+.plan li{text-wrap:balance}
 .shot{background:#f1ebdd!important}
 @media(max-width:1100px) and (min-width:861px){.navin .navlinks{display:none!important}.navin details.mobmenu{display:block!important;margin-left:0!important}.navin .vlid{margin-left:auto!important}}
 @media(max-width:860px){.navin .vlid{margin-left:auto!important}}
