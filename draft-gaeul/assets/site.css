@@ -106,10 +106,13 @@ body.lang-ko .eyebrow { letter-spacing: .16em; }
 
 /* ── 2. 레이아웃 ─────────────────────────────────────────────────────── */
 .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 28px; }
+main > section { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 28px; }
+main.wrap > section { max-width: none; padding-inline: 0; }
 main { display: block; }
 main > section, main .wrap > section { padding-block: clamp(56px, 7vw, 96px); }
 section + section { border-top: 1px solid var(--line); }
 main > .wrap > section:first-child { padding-top: clamp(40px, 5vw, 64px); }
+main > .hero { padding-inline: 28px; }
 
 main { counter-reset: sec; }
 section:has(> h2) { counter-increment: sec; }
