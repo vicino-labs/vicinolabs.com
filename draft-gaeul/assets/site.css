@@ -145,8 +145,8 @@ section > h2 { margin-bottom: 16px; }
 
 /* ── 3. 헤더 ─────────────────────────────────────────────────────────── */
 header { position: sticky; top: 0; z-index: 60; }
-nav { background: rgba(247, 242, 232, .82); backdrop-filter: blur(16px) saturate(1.1); border-bottom: 1px solid var(--line); transition: box-shadow .3s ease, background .3s ease; }
-body.scrolled nav { background: rgba(247, 242, 232, .95); box-shadow: 0 12px 34px -28px rgba(35, 26, 12, .6); }
+header > nav { background: rgba(247, 242, 232, .82); backdrop-filter: blur(16px) saturate(1.1); border-bottom: 1px solid var(--line); transition: box-shadow .3s ease, background .3s ease; }
+body.scrolled header > nav { background: rgba(247, 242, 232, .95); box-shadow: 0 12px 34px -28px rgba(35, 26, 12, .6); }
 .navin {
   position: relative;
   max-width: 1280px;
