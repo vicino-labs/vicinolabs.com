@@ -20,7 +20,8 @@
   --brass: #a8823c;
   --brass-l: #d9b878;
   --soft: #efe6d2;
-  --serif: "Cormorant Garamond", "Noto Serif KR", "Times New Roman", Georgia, serif;
+  --serif: "Source Serif 4", "Noto Serif KR", Georgia, "Times New Roman", serif;
+  --display: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
   --sans: "Pretendard", "Public Sans", -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --r: 4px;
@@ -64,11 +65,11 @@ h1, h2, h3, h4 {
   text-wrap: balance;
   margin: 0;
 }
-h1 { font-size: clamp(40px, 6.1vw, 76px); line-height: 1.03; }
-body.lang-ko h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.16; font-weight: 600; }
-h1 em { font-style: italic; color: var(--wine); }
-h2 { font-size: clamp(29px, 3.9vw, 50px); line-height: 1.08; }
-body.lang-ko h2 { font-size: clamp(25px, 3.2vw, 38px); line-height: 1.28; }
+h1 { font-size: clamp(32px, 3.8vw, 54px); line-height: 1.08; letter-spacing: -.014em; }
+body.lang-ko h1 { font-size: clamp(31px, 4vw, 50px); line-height: 1.2; font-weight: 600; }
+h1 em { font-family: var(--display); font-style: italic; font-weight: 500; color: var(--wine); letter-spacing: -.005em; }
+h2 { font-size: clamp(25px, 2.9vw, 40px); line-height: 1.12; letter-spacing: -.012em; }
+body.lang-ko h2 { font-size: clamp(23px, 2.6vw, 33px); line-height: 1.32; }
 h3 { font-size: 22px; line-height: 1.2; }
 body.lang-ko h3 { font-size: 20px; line-height: 1.4; }
 strong, b { font-weight: 600; }
@@ -166,7 +167,7 @@ body.scrolled nav { background: rgba(247, 242, 232, .95); box-shadow: 0 12px 34p
   white-space: nowrap;
   flex: none;
 }
-.logo span { color: var(--wine); }
+.logo span { color: var(--wine); font-family: var(--display); font-style: italic; }
 .vlmark {
   display: inline-block;
   width: 34px;
@@ -361,13 +362,13 @@ body.scrolled nav { background: rgba(247, 242, 232, .95); box-shadow: 0 12px 34p
 /* ── 5. 히어로(랜딩) ─────────────────────────────────────────────────── */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
   gap: clamp(28px, 5vw, 64px);
   align-items: center;
-  padding-block: clamp(44px, 6vw, 84px) clamp(40px, 5vw, 72px);
+  padding-block: clamp(40px, 4.4vw, 64px) clamp(36px, 4vw, 56px);
   overflow: clip;
 }
-.hero h1 { max-width: 15em; }
+.hero h1 { max-width: 13.5em; font-size: clamp(33px, 4vw, 58px); }
 body.lang-ko .hero h1 { max-width: 16em; }
 .hero-meta {
   display: flex;
@@ -475,7 +476,7 @@ body.lang-ko .hero h1 { max-width: 16em; }
 .chip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 .grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.dexgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dexgrid { grid-template-columns: repeat(auto-fit, minmax(284px, 1fr)); }
 .card {
   position: relative;
   display: flex;
@@ -657,7 +658,7 @@ body.lang-ko .statline b { font-size: 30px; }
 body.lang-ko .statline span { font-family: var(--sans); font-size: 14px; letter-spacing: 0; text-transform: none; }
 
 /* 앱 페이지의 카드 그리드 */
-main section > .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+main section > .grid:not(.dexgrid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 main section > .grid .card { gap: 0; }
 main section > .grid .card h3 { font-size: 21px; margin-bottom: 10px; }
 body.lang-ko main section > .grid .card h3 { font-size: 18px; }
@@ -898,7 +899,7 @@ footer {
 .chooser { display: grid; justify-items: center; text-align: center; max-width: 760px; }
 .chooser .vlmark.big { margin-bottom: 22px; }
 .chooser h1 { font-size: clamp(44px, 8vw, 86px); letter-spacing: -.02em; }
-.ch-slogan { font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2.2vw, 25px); color: var(--wine); margin-top: 14px; }
+.ch-slogan { font-family: var(--display); font-style: italic; font-size: clamp(19px, 2.2vw, 25px); color: var(--wine); margin-top: 14px; }
 .ch-note { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mut-2); margin-top: 30px; }
 .ch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; width: 100%; }
 .langcard {
@@ -929,7 +930,6 @@ footer {
   .mobmenu { display: block; margin-left: auto; }
   .langmenu { order: 3; }
   .navin { gap: 10px; }
-  .dexgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   main section > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footgrid { grid-template-columns: 1fr 1fr; }
 }
