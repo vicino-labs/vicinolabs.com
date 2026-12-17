@@ -942,7 +942,8 @@ footer {
 }
 @media (max-width: 860px) {
   body { font-size: 16px; }
-  .wrap { padding-inline: 20px; }
+  .wrap, main > section { padding-inline: 20px; }
+  main.wrap > section { padding-inline: 0; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 36px 44px; }
   .hero-art { order: 2; }
   .hero-shot img { max-height: none; }
