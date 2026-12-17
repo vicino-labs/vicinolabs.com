@@ -88,10 +88,10 @@ h1,h2,h3{hyphens:none;overflow-wrap:break-word}
 .pin .shot img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 150px);object-fit:contain}
 .pinwrap+.wrap,.pinwrap+section{position:relative;z-index:2;background:var(--bg)}
 @media(max-width:820px){.pin{align-items:flex-start;padding-top:24px}.pin .shot,.pin .shot img{max-height:54dvh}}
-.shot-real.calendar-shot{max-height:none;display:flex;flex-direction:column;align-items:stretch;container-type:inline-size}
-.cal-stage{position:relative;aspect-ratio:600/1300;background:#f7f3ea;overflow:hidden}
+.shot-real.calendar-shot{width:min(300px,100%);max-height:none;display:flex;flex-direction:column;align-items:stretch;container-type:inline-size}
+.cal-stage{position:relative;width:100%;aspect-ratio:600/1300;background:#f7f3ea;overflow:hidden}
 .calendar-head{position:absolute;top:0;left:0;right:0;z-index:1;text-align:center;padding:11.3% 8% 0;background:transparent}
-.shot-real.calendar-shot img{position:absolute;left:50%;transform:translateX(-50%);top:21.1%;width:81.5%;height:auto;aspect-ratio:auto;object-fit:contain;margin:0;border-radius:0}
+.shot-real.calendar-shot img{position:absolute;left:50%;transform:translateX(-50%);top:21.1%;width:81.5%;height:auto;aspect-ratio:auto;object-fit:contain;margin:0;border-radius:0;clip-path:inset(6.9% 6% 7.2% 6%)}
 .shot-real.calendar-shot figcaption{padding:14px 16px;background:transparent}
 .calendar-head .cal-eyebrow{font-family:Georgia,serif;font-style:italic;color:#a67c3d;font-size:4.3cqw;margin-bottom:2.7cqw}
 .calendar-head .cal-title{font-size:8.3cqw;font-weight:800;line-height:1.28;letter-spacing:-.02em;color:#1d1a16;word-break:keep-all}
