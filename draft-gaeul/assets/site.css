@@ -28,6 +28,12 @@
   --shadow-1: 0 1px 1px rgba(35, 26, 12, .04), 0 10px 30px -18px rgba(35, 26, 12, .28);
   --shadow-2: 0 2px 2px rgba(35, 26, 12, .05), 0 26px 60px -28px rgba(35, 26, 12, .38);
   --maxw: 1140px;
+  /* 이전 이름 그대로 쓰는 곳(파밀리아 악보 등)을 위한 별칭 */
+  --bg: #f7f2e8;
+  --card: #fdfaf3;
+  --acc: #6d1f2c;
+  --acc2: #8a2a3a;
+  --gold: #a8823c;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
