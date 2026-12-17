@@ -33,10 +33,10 @@ h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.2;margin
 .core{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
 .core h3{font-size:28px;letter-spacing:-.03em;margin-bottom:12px}.core p{color:var(--mut)}
 .core ul{margin:16px 0 0 18px;color:var(--mut)}
-.pinwrap{height:260vh;position:relative}
+.pinwrap{height:520vh;position:relative}
 .pin{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center}
 .pinin{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;width:100%}
-.scene{position:absolute;opacity:0;transform:translateY(14px);transition:.45s;pointer-events:none}
+.scene{position:absolute;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
 .scene.on{opacity:1;transform:none;position:relative}
 .dots{display:flex;gap:8px;margin-top:26px}.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#d8cdb6;cursor:pointer}.dots button.on{background:var(--acc)}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--mut);fon
 .mbtn{width:100%;margin-top:22px;background:var(--acc);color:#fff;border:0;padding:15px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer}
 .mbtn.ghost{background:transparent;color:var(--mut)}
 input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;margin-top:10px;font-size:15px;background:#fff}
-@media(max-width:820px){.hero,.core,.pinin{grid-template-columns:1fr}.hero{padding:52px 0 36px}.pinwrap{height:220vh}.fam{padding:34px 24px}.navlinks{display:none}}
+@media(max-width:820px){.hero,.core,.pinin{grid-template-columns:1fr}.hero{padding:52px 0 36px}.pinwrap{height:440vh}.fam{padding:34px 24px}.navlinks{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pinwrap{height:auto}.pin{position:static;height:auto;padding:40px 0}.scene{position:relative;opacity:1;transform:none;margin-bottom:32px}}
 
 .langswitch{display:flex;gap:2px;margin-left:18px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);font-size:13px}
@@ -97,7 +97,8 @@ input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12
 .rowapp b{font-size:16px}.rowapp p{color:var(--mut);font-size:15px}
 .note{border-left:3px solid var(--gold);padding:6px 0 6px 20px;color:var(--mut);margin:34px 0;max-width:46em}
 @media(max-width:820px){.program,.legato{padding:34px 24px}.move{grid-template-columns:44px 1fr}.rowapp{grid-template-columns:44px 1fr}.rowapp p{grid-column:2}}
-.langmenu summary{border:0!important;background:transparent!important;padding:5px 4px!important;color:var(--mut);font-size:14px}.langmenu summary:hover{color:var(--ink)}</style></head><body><a class="skip-link" href="#main">Zum Inhalt springen</a>
+.langmenu summary{border:0!important;background:transparent!important;padding:5px 4px!important;color:var(--mut);font-size:14px}.langmenu summary:hover{color:var(--ink)}.shot-real{width:min(300px,100%);margin:0 auto;background:#fff}.shot-real img{display:block;width:100%;aspect-ratio:600/1300;object-fit:cover}.shot-real figcaption{color:var(--mut);font-size:14px;line-height:1.55;padding:14px 16px}.core-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin:8px 0 10px}.core-strip .eyebrow{margin-bottom:8px}.core-strip p{font-size:19px;line-height:1.65;max-width:46em;margin:0}
+</style></head><body><a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header><nav aria-label="Vicino Labs"><div class="navin">
 <a class="logo" href="../index.html"><span class="vlmark" aria-hidden="true"></span>Vicino<span>Labs</span></a>
 <div class="navlinks"><a href="../welegato/">welegato</a><a href="../leggii/">Leggii</a><a href="../chiave/">Chiave</a><a href="../prova/">Prova</a><a href="../squillo/">Squillo</a><a href="index.html">Famiglia</a><a href="../appoggio/">Appoggio</a><a href="../pianino/">Pianino</a><a href="../nomio/">Nomio</a></div><details class="langmenu"><summary aria-label="Sprache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>DE</span></summary><div class="langlist"><a href="../../famiglia/" hreflang="ko" lang="ko">한국어</a><a href="../../en/famiglia/" hreflang="en" lang="en">English</a><a href="./" hreflang="de" lang="de" class="on" aria-current="true">Deutsch</a></div></details><details class="mobmenu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="mobpanel"><a href="../welegato/">welegato</a><a href="../leggii/">Leggii</a><a href="../chiave/">Chiave</a><a href="../prova/">Prova</a><a href="../squillo/">Squillo</a><a href="../appoggio/">Appoggio</a><a href="../pianino/">Pianino</a><a href="../nomio/">Nomio</a><a href="index.html">Famiglia Vicino</a><a href="https://welegato.com/?lang=de">welegato.com ↗</a><div class="moblangs" aria-label="Sprache"><a href="../../famiglia/" hreflang="ko" lang="ko">한국어</a><a href="../../en/famiglia/" hreflang="en" lang="en">English</a><a href="./" hreflang="de" lang="de" class="on" aria-current="true">Deutsch</a></div></div></details></div></nav></header>
@@ -112,6 +113,6 @@ input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12
 <div class="footcol"><h3 class="footbig">Spielen wir legato?</h3><a href="https://welegato.com/?lang=de" target="_blank" rel="noopener">welegato.com öffnen ↗</a><nav class="footlang" aria-label="Sprache"><span class="footlanglabel">Sprache</span><span class="footlangs"><a href="../../famiglia/" hreflang="ko" lang="ko">한국어</a><a href="../../en/famiglia/" hreflang="en" lang="en">English</a><a href="./" hreflang="de" lang="de" class="on" aria-current="true">Deutsch</a></span></nav></div>
 <nav class="footcol" aria-label="Famiglia Vicino"><h3 class="footbig"><a href="../famiglia/">Famiglia Vicino</a></h3><div class="footapps"><a href="../welegato/">welegato</a><a href="../leggii/">Leggii</a><a href="../chiave/">Chiave</a><a href="../prova/">Prova</a><a href="../squillo/">Squillo</a><a href="../appoggio/">Appoggio</a><a href="../pianino/">Pianino</a><a href="../nomio/">Nomio</a></div></nav>
 <nav class="footcol" aria-label="Rechtliches"><h3 class="footbig">Rechtliches</h3><a href="../../../impressum/">Impressum</a><a href="../../../datenschutz/">Datenschutzerklärung</a><a href="mailto:contact@vicinolabs.com">Kontakt</a><p><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></p></nav>
-</div><div class="wrap footbottom"><span>© 2026 Vicino Labs</span><span>Finaler Entwurf. Nicht für Suchmaschinen bestimmt. Die Preise sind noch Platzhalter.</span></div></footer>
+</div><div class="wrap footbottom"><span>© 2026 Vicino Labs</span><span>Finaler Entwurf. Nicht für Suchmaschinen bestimmt. Die Die Preise unterscheiden sich je nach Land. Maßgeblich ist der Preis, der in Ihrem Land im App Store oder bei Google Play angezeigt wird.</span></div></footer>
 <script>document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});b.classList.add('on');b.setAttribute('aria-selected','true');document.querySelector('[data-p="'+b.dataset.t+'"]').classList.add('on')}})</script>
 </body></html>
