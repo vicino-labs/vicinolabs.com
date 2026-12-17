@@ -609,7 +609,8 @@ body.lang-ko .hero h1 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.22; 
 .stage-door .cta { margin-top: 18px; padding: 11px 22px; font-size: 14px; }
 
 /* ── 9. 앱 독 (하단 무대) ────────────────────────────────────────────── */
-.dock-sec .wrap { display: flex; flex-direction: column; align-items: center; gap: 34px; }
+.dock-sec { padding-block: clamp(24px, 3vw, 44px) clamp(40px, 4.6vw, 66px) !important; }
+.dock-sec .wrap { display: flex; flex-direction: column; align-items: center; gap: 30px; }
 .app-dock {
   display: flex;
   flex-wrap: wrap;
@@ -774,7 +775,7 @@ body.lang-ko .core-strip p { font-size: clamp(17px, 1.45vw, 20px); line-height: 
 }
 
 /* ── 13. 기기 화면 갤러리 ────────────────────────────────────────────── */
-.gallery { display: grid; gap: 16px; }
+.gallery { display: grid; gap: 16px; align-items: start; }
 .gallery-tablet { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 880px; margin-inline: auto; }
 .gallery-phone { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); max-width: 800px; margin: 16px auto 0; }
 .gal { margin: 0; padding: 8px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, .035); }
