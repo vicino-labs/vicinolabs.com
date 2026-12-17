@@ -386,6 +386,7 @@ body.lang-ko .hero h1 { max-width: 16em; }
 .hero-meta b { font-family: var(--serif); font-size: 22px; letter-spacing: 0; color: var(--ink); margin-right: 6px; font-weight: 600; }
 .hero-meta .hm-free { color: var(--wine); }
 
+.hero-copy, .hero-art { min-width: 0; }
 .hero-art { position: relative; align-self: center; }
 .staff {
   position: absolute;
@@ -401,6 +402,9 @@ body.lang-ko .hero h1 { max-width: 16em; }
 .hero-shot {
   position: relative;
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0;
   border: 1px solid var(--line-2);
   border-radius: 6px;
@@ -417,7 +421,7 @@ body.lang-ko .hero h1 { max-width: 16em; }
   z-index: -1;
   pointer-events: none;
 }
-.hero-shot img { display: block; width: 100%; border-radius: 5px; }
+.hero-shot img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: cover; border-radius: 5px; }
 
 /* ── 6. 왜 만들었나 (번호 매긴 이야기) ───────────────────────────────── */
 .why .sub { margin-bottom: 40px; }
@@ -618,6 +622,7 @@ body.lang-ko .honest { font-size: 18px; line-height: 1.7; }
   overflow: hidden;
 }
 .shot img { display: block; width: 100%; height: auto; }
+.shot, .hero .shot { max-width: 100%; min-width: 0; }
 .hero-shot { justify-self: center; width: fit-content; max-width: 100%; }
 .hero-phone { max-width: 330px; }
 .hero-ipad { max-width: min(540px, 100%); }
