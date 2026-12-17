@@ -75,6 +75,7 @@ body.lang-ko .hero3-head h1 {
 .hero3-side { min-width: 0; padding-top: 36px; }
 .hero3-side .lead { margin-top: 0; max-width: 34em; }
 .hero3-side .hero-cta { margin-top: 26px; }
+.hero3-side .hero-cta .cta { font-size: 14px; padding: 11px 20px; }
 .hero3-side .hero-meta { margin-top: 26px; }
 
 .rail-head {
