@@ -1,4 +1,4 @@
-/* Vicino Labs — 가을이판 (draft-gaeul) 공용 스크립트
+/* Vicino Labs — 가을이판 (draft-gaeul) 공용 스크립트 · Concept 1 Dark Concert Hall
    결제 창은 assets/checkout.js 가 따로 맡는다. 여기서는 화면 동작만. */
 (function () {
   "use strict";
@@ -41,82 +41,47 @@
     });
   });
 
-  /* ── 스크롤 장면(앱 페이지) ─────────────────────────────────────── */
-  Array.prototype.forEach.call(document.querySelectorAll(".pinwrap"), function (w) {
-    var scenes = Array.prototype.slice.call(w.querySelectorAll(".scene"));
-    var img = w.querySelector(".pinimg");
-    var dots = w.querySelector(".dots");
-    if (!scenes.length || !dots) return;
-    scenes.forEach(function (s, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      var t = s.querySelector("h2, h3");
-      b.setAttribute("aria-label", (t ? t.textContent : "Scene " + (i + 1)).trim());
+  /* ── Famiglia: 누구에게나 쓰이는 모습 탭 ─────────────────────────── */
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs"), function (tabs) {
+    var btns = Array.prototype.slice.call(tabs.querySelectorAll("button[data-t]"));
+    if (!btns.length) return;
+    btns.forEach(function (b) {
       b.addEventListener("click", function () {
-        var r = w.getBoundingClientRect();
-        var top = window.scrollY + r.top;
-        var span = w.offsetHeight - window.innerHeight;
-        window.scrollTo({ top: top + span * i / Math.max(1, scenes.length - 1), behavior: "smooth" });
+        var key = b.getAttribute("data-t");
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle("on", on);
+          x.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        Array.prototype.forEach.call(document.querySelectorAll(".panel[data-p]"), function (p) {
+          p.classList.toggle("on", p.getAttribute("data-p") === key);
+        });
       });
-      dots.appendChild(b);
     });
-    var db = Array.prototype.slice.call(dots.children);
-    function upd() {
-      var r = w.getBoundingClientRect();
-      var span = Math.max(1, w.offsetHeight - window.innerHeight);
-      var p = Math.min(1, Math.max(0, -r.top / span));
-      var i = Math.round(p * (scenes.length - 1));
-      scenes.forEach(function (s, j) { s.classList.toggle("on", j === i); });
-      db.forEach(function (b, j) { b.classList.toggle("on", j === i); });
-      if (img && scenes[i].dataset.img) img.src = scenes[i].dataset.img;
-    }
-    window.addEventListener("scroll", upd, { passive: true });
-    window.addEventListener("resize", upd);
-    upd();
   });
-
-  /* ── 앱 쇼케이스 필터 ───────────────────────────────────────────── */
-  var filter = document.querySelector(".dex-filter");
-  if (filter) {
-    var chips = Array.prototype.slice.call(filter.querySelectorAll(".chip"));
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".dexgrid .card"));
-    filter.addEventListener("click", function (e) {
-      var chip = e.target.closest(".chip");
-      if (!chip) return;
-      var want = chip.getAttribute("data-filter");
-      chips.forEach(function (c) {
-        var on = c === chip;
-        c.classList.toggle("on", on);
-        c.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      cards.forEach(function (card) {
-        var show = want === "all" || card.getAttribute("data-cat") === want;
-        card.hidden = !show;
-      });
-    });
-  }
 
   /* ── 나타나기 ───────────────────────────────────────────────────── */
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
     var targets = document.querySelectorAll(
-      "main section > h2, main .sub, .story li, .dexgrid .card, .core > div, .detail > div, " +
-      ".plans .plan, .device-shots figure, .fam, .honest, .core-strip");
+      "main .sec-head, .story-grid li, .acard, .family-main, .identity-card, " +
+      ".core-strip, .statline, .fcard, .showcase, .gal, .plan, .faq-list details, " +
+      ".fam-panel, .ens-app, .move, .rowapp, .fam-cards .fcard"
+    );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         en.target.classList.add("in");
         io.unobserve(en.target);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    }, { rootMargin: "0px 0px -7% 0px", threshold: 0.05 });
     Array.prototype.forEach.call(targets, function (el, i) {
-      if (el.closest(".pinwrap") || el.closest(".scene")) return;
       el.classList.add("rv");
-      el.style.transitionDelay = (Math.min(i, 5) * 40) + "ms";
+      el.style.transitionDelay = (Math.min(i, 4) * 45) + "ms";
       io.observe(el);
     });
   }
 
-  /* ── 언어 선택 페이지: 지난번 선택으로 ──────────────────────────── */
+  /* ── 언어 선택 페이지: 지난번 선택 강조 ──────────────────────────── */
   if (document.body.classList.contains("page-chooser")) {
     var saved = null;
     try { saved = localStorage.getItem("vicinolabs-lang"); } catch (_) { }
