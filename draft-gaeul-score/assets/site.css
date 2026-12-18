@@ -401,6 +401,7 @@ html[lang="ko"] .app-hero h1{line-height:1.12}
 /* welegato 제품 페이지 — 통신 목업 화면(베이젤치 투명 PNG) */
 .device-plain{margin:0;position:relative;z-index:1}
 .device-plain img{display:block;width:min(300px,72vw);height:auto;filter:drop-shadow(0 26px 30px rgba(17,17,17,.26))}
+.device-plain.is-tablet img{width:min(470px,86vw)}
 
 /* ── 한눈에 보기 ────────────────────────────────────────────────────── */
 .core-sec{padding:clamp(24px,3.4vw,42px) 0;border-bottom:1px solid var(--hair)}
@@ -433,6 +434,7 @@ html[lang="ko"] .app-hero h1{line-height:1.12}
 .shot-frame.is-tablet img{width:min(400px,82vw)}
 .shot-frame.is-bare{background:transparent;border:0;padding:0}
 .shot-frame.is-bare img{border:0;width:min(300px,68vw);max-height:600px;filter:drop-shadow(0 20px 26px rgba(17,17,17,.24))}
+.shot-frame.is-bare.is-tablet img{width:min(430px,80vw)}
 .shot-frame .shot-head{display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;padding:2px 0 4px;width:100%}
 .sh-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cobalt)}
 .shot-head strong{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.01em}
@@ -486,6 +488,8 @@ html[lang="ko"] .app-hero h1{line-height:1.12}
 .gal figcaption{display:flex;gap:8px;align-items:baseline;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:center}
 .gallery-bare{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:start;justify-items:center}
 .gallery-bare .gal img{display:block;width:100%;max-width:210px;height:auto;border:0;filter:drop-shadow(0 14px 20px rgba(17,17,17,.22))}
+.gallery-bare.gallery-ipad{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,34px) clamp(12px,1.8vw,24px)}
+.gallery-bare.gallery-ipad .gal img{max-width:250px}
 
 /* ── Famiglia 패널 (제품 페이지) ───────────────────────────────────── */
 .fam-panel{position:relative;background:var(--ink);color:var(--paper);padding:clamp(30px,4.6vw,56px);display:block;overflow:hidden}
@@ -697,6 +701,7 @@ body.page-chooser{min-height:100vh;display:flex;align-items:center;justify-conte
   .gallery-tablet .gal img{max-height:420px}
   .gallery-phone .gal img{max-height:340px}
   .gallery-bare{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gallery-bare.gallery-ipad{grid-template-columns:repeat(3,minmax(0,1fr))}
   .score-wrap{box-shadow:8px 8px 0 var(--cobalt-tint);padding:8px}
   .faq-a{padding-left:0}
 }
@@ -723,6 +728,7 @@ body.page-chooser{min-height:100vh;display:flex;align-items:center;justify-conte
   .gallery-tablet .gal img{max-height:360px}
   .gallery-phone .gal img{max-height:320px}
   .gallery-bare{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-bare.gallery-ipad{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shot-frame{padding:12px 12px 10px}
   .shot-frame.is-phone img{width:min(240px,64vw)}
   .shot-frame.is-tablet img{width:min(340px,82vw)}
