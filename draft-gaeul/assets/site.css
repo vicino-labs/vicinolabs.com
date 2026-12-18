@@ -447,6 +447,7 @@ header .vlid.on, footer .vlid.on {
 .cta.gold { background: linear-gradient(180deg, #f4dba6 0%, #e5c17b 100%); color: var(--gold-ink); }
 
 .hero-cta, .conv { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero-note { margin-top: 14px; font-size: 13.5px; line-height: 1.6; color: var(--mut-2); max-width: 34em; }
 .conv { justify-content: center; margin-top: 0; }
 .badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 30px; }
 .badges img { height: 44px; width: auto; display: block; }
