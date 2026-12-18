@@ -554,6 +554,8 @@ body.page-chooser{min-height:100vh;display:flex;align-items:center;justify-conte
   .navlinks{display:none}
   .langswitch{display:none}
   .site-head .navin .mobmenu{display:block;margin-left:auto!important}
+  .site-head .navin .vlid{margin-left:auto!important}
+  .site-head .navin .vlid ~ .mobmenu{margin-left:0!important}
   .brand-word{font-size:11.5px;letter-spacing:.2em}
   .hero-frame{padding:9px}
   .hero-art::after{right:-10px;bottom:-10px;left:10px;top:10px}
@@ -572,8 +574,9 @@ body.page-chooser{min-height:100vh;display:flex;align-items:center;justify-conte
   .fgrid,.fgrid.cols-4,.fgrid.cols-3,.fgrid.cols-2{grid-template-columns:1fr}
   .hero-meta{gap:12px 20px}
   .hero-meta b{font-size:21px}
-  .ensemble-row{display:flex;overflow-x:auto;gap:12px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-  .ens-app{flex:0 0 66px}
+  .ensemble-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px}
+  .ens-app{padding:8px 0 6px}
+  .ens-app img{width:46px;height:46px}
   .move{grid-template-columns:1fr;gap:6px}
   .move-side{flex-direction:row;align-items:baseline;gap:10px}
   .fam-panel{padding:26px 20px}
