@@ -6,6 +6,21 @@
 <title>Vicino Labs · 가을이판</title>
 <meta name="description" content="Vicino Labs — Apps für Musik und Alltag. Draft 가을이판.">
 <meta name="theme-color" content="#0b090d">
+<script>
+(function () {
+  var ok = ["de", "en", "es", "fr", "it", "ko"], pick = null;
+  try { pick = (localStorage.getItem("vicinolabs-lang") || "").toLowerCase().slice(0, 2); } catch (e) { }
+  if (ok.indexOf(pick) < 0) {
+    pick = null;
+    var lists = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < lists.length && !pick; i++) {
+      var c = String(lists[i] || "").toLowerCase().split("-")[0];
+      if (ok.indexOf(c) >= 0) pick = c;
+    }
+  }
+  location.replace((pick || "de") + "/");
+})();
+</script>
 <link rel="alternate" hreflang="de" href="de/">
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="alternate" hreflang="es" href="es/">
@@ -21,7 +36,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../fonts/fonts-v2-latin.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=b0ca5a83">
+<link rel="stylesheet" href="assets/site.css?v=b0ca5a84">
 </head>
 <body class="page-chooser">
 <main class="chooser">
