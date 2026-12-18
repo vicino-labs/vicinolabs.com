@@ -383,17 +383,19 @@ Nomio 是为在多种货币之间生活的人准备的记账本。如果你在�
 
 ### Google Play 검색어 수요와 난이도, 상위 앱
 
+아래 네 묶음은 2026-12-15 일일 한도로 빠졌다가 2026-12-18에 추출했습니다. 현재 순위 0은 Google Play 목록 밖에 있다는 뜻입니다.
+
 #### 독일 (de)
 | 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
 |---|---:|---:|---:|---:|---|
-| 미확인 | 미확인 | 미확인 | 미확인 | 미확인 | 미확인 |
-| 미확인 | 미확인 | 미확인 | 미확인 | 미확인 | 미확인 |
+| haushaltsbuch | 64 | 51 | 56 | 0 | 1. Budget & Expense Tracker Monee, 2. Money manager & expenses, 3. Budgeting App OnePeek, 4. My Budget Book, 5. Money Manager Expense & Budget |
+| ausgaben | 64 | 49 | 57 | 0 | 1. Budget & Expense Tracker Monee, 2. Money Tracker-Expense & Budget, 3. Expense Tracker Money Manager, 4. My Expenses, 5. Money manager & expenses |
 
 #### 한국 (kr)
 | 검색어 | 수요 | 난이도 | 기회 | 현재 순위 | 상위 앱 |
 |---|---:|---:|---:|---:|---|
-| 미확인 | 미확인 | 미확인 | 미확인 | 미확인 | 미확인 |
-| 미확인 | 미확인 | 미확인 | 미확인 | 미확인 | 미확인 |
+| 가계부 | 100 | 56 | 66 | 0 | 1. Money Manager Expense & Budget, 2. Money Tracker-Expense & Budget, 3. Green Ledger: Household Budget, 4. 꿀 가계부 - 자동 가계부, 카드 알림 지출관리, 5. 머니차곡 - 똑똑한 공유 가계부 |
+| 지출 관리 | 74 | 57 | 56 | 0 | 1. Money Manager Expense & Budget, 2. MoneyNote: Expense & Budget, 3. Money Tracker-Expense & Budget, 4. Money manager & expenses, 5. Wallet: Budget Expense Tracker |
 
 ### 지금 순위가 잡힌 검색어
 
