@@ -231,5 +231,12 @@
 
     render(false);
     requestAnimationFrame(function () { track.style.transition = ""; });
+    // 화면이 앉은 뒤 나머지 앱 화면도 미리 받아 두어 스와이프할 때 빈칸이 스치지 않게 한다
+    setTimeout(function () {
+      slides.forEach(function (s) {
+        var im = s.querySelector(":scope > img") || s.querySelector("img");
+        if (im && im.getAttribute("loading") === "lazy") im.setAttribute("loading", "eager");
+      });
+    }, 500);
   });
 })();
