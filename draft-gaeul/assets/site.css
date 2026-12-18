@@ -886,6 +886,7 @@ body.lang-ko .faq-sec summary { font-size: 17.5px; line-height: 1.5; }
 .fam-hero .hero-sub { margin: 14px auto 0; font-size: 14px; color: var(--mut-2); max-width: 40em; }
 
 .ensemble { position: relative; width: 100%; margin-top: clamp(36px, 5vw, 64px); padding: 34px 10px; display: flex; justify-content: center; }
+.ensemble .staff { top: 12%; height: 34px; opacity: .72; }
 .ensemble-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; }
 .ens-app { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 82px; padding: 8px 4px; border-radius: 16px; transition: background .2s ease, transform .2s ease; }
 .ens-app img { width: 52px; height: 52px; border-radius: 14px; display: block; box-shadow: 0 18px 34px -18px #000; }
@@ -1145,7 +1146,9 @@ dialog.vlck .or::before, dialog.vlck .or::after { background: var(--line); }
   .statline { padding: 0 20px; }
   .ch-grid { grid-template-columns: 1fr; }
   .quote-sec blockquote { font-size: clamp(32px, 9vw, 44px); }
-  .ens-app { width: 72px; }
+  .ens-app { width: 74px; }
+  .ensemble-row { gap: 10px 12px; }
+  .ensemble .staff { opacity: .5; }
   .device-frame.is-phone { width: min(270px, 82%); }
   .device-frame.is-tablet { width: min(360px, 94%); }
 }
