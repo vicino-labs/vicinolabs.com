@@ -8,11 +8,41 @@
     document.querySelectorAll("details.mobmenu[open]").forEach(function (d) {
       if (!d.contains(e.target)) d.open = false;
     });
+    document.querySelectorAll("details.prodmenu[open]").forEach(function (d) {
+      if (!d.contains(e.target)) d.open = false;
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll("details.mobmenu[open], details.prodmenu[open]").forEach(function (d) {
+      d.open = false;
+      var s = d.querySelector("summary");
+      if (s) s.focus();
+    });
   });
   document.querySelectorAll(".mobmenu .mobpanel a").forEach(function (a) {
     a.addEventListener("click", function () {
       var d = a.closest("details");
       if (d) d.open = false;
+    });
+  });
+
+  // 데스크톱 제품 메뉴: 마우스를 올리면 열고, 벗어나면 잠시 뒤 닫는다
+  var hoverable = window.matchMedia && window.matchMedia("(min-width:861px) and (hover:hover)").matches;
+  document.querySelectorAll("details.prodmenu").forEach(function (d) {
+    var timer = null;
+    if (hoverable) {
+      d.addEventListener("mouseenter", function () {
+        clearTimeout(timer);
+        d.open = true;
+      });
+      d.addEventListener("mouseleave", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { d.open = false; }, 180);
+      });
+    }
+    d.querySelectorAll(".prodpanel a").forEach(function (a) {
+      a.addEventListener("click", function () { d.open = false; });
     });
   });
 
