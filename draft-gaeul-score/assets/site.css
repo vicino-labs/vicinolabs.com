@@ -88,11 +88,15 @@ h1 em,h2 em{font-style:normal;color:var(--cobalt)}
   max-width:var(--wrap);margin:0 auto;min-height:66px;
   padding:0 var(--pad);display:flex;align-items:center;gap:18px;
 }
-.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
-.brand-mark{width:32px;height:16px;flex:none;display:block}
-.brand-mark .bm-lines{fill:none;stroke:var(--ink);stroke-width:.8;stroke-opacity:.55}
-.brand-mark .bm-v{fill:none;stroke:var(--cobalt);stroke-width:1.7;stroke-linejoin:round}
-.brand-word{font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:.26em;line-height:1;white-space:nowrap;color:var(--ink)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+/* 원래 Vicino Labs 로고 — VL 마크(vlmark.png)는 비율 그대로 마스크로만 쓴다 */
+.vlmark{
+  display:inline-block;width:38px;height:21px;flex:none;background:var(--ink);
+  -webkit-mask:url("vlmark.png") center / contain no-repeat;
+  mask:url("vlmark.png") center / contain no-repeat;
+}
+.vlmark.big{width:104px;height:57px}
+.brand-word{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.012em;line-height:1;white-space:nowrap;color:var(--ink)}
 .brand-word b{font-weight:600;color:var(--cobalt)}
 
 .navlinks{display:flex;align-items:center;gap:2px;margin-left:auto}
@@ -475,7 +479,10 @@ footer .footcol a{text-decoration:none;color:var(--ink-2)}
 footer .footcol a:hover{color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
 footer .footbig{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.012em;line-height:1.2;margin:0 0 6px;color:var(--ink)}
 footer .footbrand .footbig{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase}
-footer .footbrand .footbig span{color:var(--cobalt)}
+footer .footbrand .footbig.footlogo{display:inline-flex;align-items:center;gap:9px;font-family:var(--serif);font-size:20px;letter-spacing:-.012em;text-transform:none}
+footer .footbrand .footbig.footlogo:hover{text-decoration:none}
+footer .footbrand .footbig.footlogo .vlmark{width:31px;height:17px}
+footer .footbrand .footbig.footlogo .brand-word{font-size:inherit;letter-spacing:inherit;white-space:nowrap}
 footer .footbrand p{margin:0 0 10px;max-width:24em;color:var(--muted);font-size:13.5px;line-height:1.62}
 footer .footstores{display:flex;gap:8px;margin:4px 0 10px}
 footer .storebadge img{display:block;height:38px;width:auto}
@@ -501,6 +508,7 @@ body.page-chooser{min-height:100vh;display:flex;align-items:center;justify-conte
 .chooser::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cobalt)}
 .chooser-marks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);padding-bottom:16px;margin-bottom:26px;border-bottom:1px solid var(--hair)}
 .chooser-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cobalt);margin-bottom:14px}
+.chooser .vlmark.big{display:block;margin:0 0 20px}
 .chooser h1{font-size:clamp(46px,8vw,88px);line-height:1;letter-spacing:-.035em;font-weight:600}
 .chooser-sub{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.6}
 .ch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--hair);margin-top:30px}
@@ -556,7 +564,9 @@ body.page-chooser{min-height:100vh;display:flex;align-items:center;justify-conte
   .site-head .navin .mobmenu{display:block;margin-left:auto!important}
   .site-head .navin .vlid{margin-left:auto!important}
   .site-head .navin .vlid ~ .mobmenu{margin-left:0!important}
-  .brand-word{font-size:11.5px;letter-spacing:.2em}
+  .brand{gap:8px}
+  .brand .vlmark{width:31px;height:17px}
+  .brand-word{font-size:18px;letter-spacing:-.012em}
   .hero-frame{padding:9px}
   .hero-art::after{right:-10px;bottom:-10px;left:10px;top:10px}
   .hero-tag{left:-4px;top:-10px}
