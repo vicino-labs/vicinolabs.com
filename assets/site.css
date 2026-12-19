@@ -758,3 +758,7 @@ body.page-chooser{min-height:100vh;display:flex;align-items:center;justify-conte
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
 }
+footer .footsocial{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 4px;padding:0;list-style:none}
+footer .footsocial a{display:inline-flex;align-items:center;gap:5px;font-size:13px;line-height:1.4;color:var(--mut,#655e52);text-decoration:none;transition:color .16s}
+footer .footsocial a:hover,footer .footsocial a:focus-visible{color:var(--acc,#661A26);text-decoration:underline;text-underline-offset:3px}
+footer .footsocial svg{width:14px;height:14px;flex:none;fill:currentColor;opacity:.88}
