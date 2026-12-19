@@ -1,6 +1,6 @@
 /* ==========================================================================
    Vicino Labs · 가을이판 Concept #4-score2 — Swiss Urtext Musical Score Archive
-   warm cream #F7F3EA · ink #1B1917 · burgundy #661A26 · hairline staff grid
+   warm cream #F7F3EA · ink #1B1917 · burgundy #661A26 (welegato) · forest green #2F5D43 (Leggii) · hairline staff grid
    표제: Source Serif 4 / Noto Serif KR · 본문: Public Sans / Pretendard
    카탈로그 번호: IBM Plex Mono
    ========================================================================== */
@@ -24,6 +24,10 @@
   --plate:linear-gradient(160deg,#3A0D16 0%,#52131D 100%);
   --gold-soft:#E5C99B;
   --rose-soft:#E8C6C8;
+  /* Leggii 아이콘(#2f5d43)에서 딴 딥 포레스트 그린 */
+  --leggii:#2F5D43;
+  --leggii-2:#254935;
+  --leggii-soft:#A7D4B8;
   --staff-blue:rgba(102,26,38,.09);
   --staff-ink:rgba(27,25,23,.08);
   --gold:#A9823F;
@@ -95,10 +99,10 @@ h1 em,h2 em{font-style:normal;color:var(--cobalt)}
 }
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
 /* 원래 Vicino Labs 로고 — VL 마크(vlmark.png)는 비율 그대로 마스크로만 쓰고,
-   색은 에스프레소 → 딥 버건디 → 로즈우드 그라디언트(draft-modern 크림·버건디 색감) */
+   색은 draft-modern 원래 로고 그대로 왼쪽 딥 버건디(#6d1f2c) → 오른쪽 따뜻한 골드브라운(#8a6428) */
 .vlmark{
   display:inline-block;width:38px;height:21px;flex:none;
-  background:linear-gradient(122deg,#2a0b12 0%,#4a111c 32%,#661a26 62%,#8a2c3b 100%);
+  background:linear-gradient(100deg,#6d1f2c,#8a6428);
   -webkit-mask:url("vlmark.png") center / contain no-repeat;
   mask:url("vlmark.png") center / contain no-repeat;
 }
@@ -232,10 +236,10 @@ h1 em,h2 em{font-style:normal;color:var(--cobalt)}
 .cta.ghost:hover{border-color:var(--cobalt);color:var(--cobalt);background:transparent}
 .cta.invert{background:#FAF7F0;color:var(--ink);border-color:#FAF7F0}
 .cta.invert:hover{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}
-.cta.cobalt{background:transparent;border-color:rgba(102,26,38,.45);color:var(--cobalt)}
-.cta.cobalt:hover{background:rgba(102,26,38,.05);border-color:var(--cobalt);color:var(--cobalt)}
-.cta.on-dark{background:transparent;color:#FAF7F0;border-color:rgba(250,247,240,.5)}
-.cta.on-dark:hover{background:rgba(250,247,240,.1);border-color:#FAF7F0;color:#FAF7F0}
+.cta.cobalt{background:var(--leggii);border-color:var(--leggii);color:#FAF7F0}
+.cta.cobalt:hover{background:var(--leggii-2);border-color:var(--leggii-2);color:#FAF7F0}
+.cta.on-dark{background:transparent;color:#DCEFE2;border-color:#8FC2A3}
+.cta.on-dark:hover{background:rgba(47,93,67,.45);border-color:var(--leggii-soft);color:#FAF7F0}
 .cap-note{color:var(--muted);letter-spacing:.04em;font-weight:400}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 
