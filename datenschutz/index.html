@@ -25,19 +25,47 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../assets/site.css?v=66a424ff">
 <link rel="stylesheet" href="../assets/legal.css?v=77a460f4">
+
+<style>
+.legal-summary-box{display:none;margin:1.25rem 0 2rem;padding:1.1rem 1.25rem;background:#FFFDF8;border:1px solid rgba(102,26,38,.18);border-left:3px solid #661A26;border-radius:4px;font-size:.94rem;line-height:1.65;color:#2E2624}
+.legal-summary-box.on{display:block}
+.legal-summary-box strong{display:block;font-size:.82rem;letter-spacing:.04em;color:#661A26;margin-bottom:.35rem}
+.legal-summary-box p{margin:.35rem 0 0}
+.legal-summary-box .sum-note{margin-top:.65rem;font-size:.82rem;color:#6E625D}
+.legal-tabs a[data-sum]{cursor:pointer}
+</style>
 </head>
 <body class="lang-de page-legal legal-datenschutz">
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site-head legal-head">
 <nav class="navin" aria-label="Vicino Labs">
 <a class="brand" href="../"><span class="vlmark" aria-hidden="true"></span><span class="brand-word">Vicino <b>Labs</b></span></a>
-<div class="navlinks legal-nav"><a href="../de/">Katalog</a><a href="../de/famiglia/">Famiglia</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
-<nav class="langswitch legal-tabs" aria-label="Sprache"><a href="../ko/">KO</a><a href="../en/">EN</a><a href="../de/" class="on">DE</a><a href="../it/">IT</a></nav>
+<div class="navlinks legal-nav"><a data-nav="cat" href="../de/">Katalog</a><a data-nav="fam" href="../de/famiglia/">Famiglia</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+<nav class="langswitch legal-tabs" aria-label="Sprache"><a href="#ko" data-sum="ko">KO</a><a href="#en" data-sum="en">EN</a><a href="#de" data-sum="de" class="on">DE</a><a href="#it" data-sum="it">IT</a></nav>
 </nav>
 </header>
 <main id="main" class="legal-main legal-single wrap" tabindex="-1">
 <h1>Datenschutzerklärung</h1>
 <p class="lead">Stand: 27.09.2026</p>
+<aside class="legal-summary-box" data-sum="ko" lang="ko">
+<strong>한국어 요약 안내 · 웹사이트 개인정보처리방침 (Datenschutz)</strong>
+<p>이 웹사이트는 GitHub Pages(EU-US Data Privacy Framework 인증)로 호스팅되며, <b>광고·분석 쿠키나 추적 도구, 외부 웹폰트를 전혀 사용하지 않습니다.</b><br>
+유일한 예외는 <a href="/leggii/plus/">Leggii Plus</a> 구독 페이지로, 로그인·결제 시에만 Supabase(EU 프랑크푸르트), Cloudflare Turnstile(봇 방지), Stripe(결제)를 거칩니다. 이메일 문의는 IONOS SE(독일) 메일함으로 처리됩니다.</p>
+<p class="sum-note">각 앱의 상세 개인정보처리방침은 해당 앱 페이지 꼬리말에서 한국어로 보실 수 있습니다. 아래 독일어 원문이 법적 효력을 갖습니다.</p>
+</aside>
+<aside class="legal-summary-box" data-sum="en" lang="en">
+<strong>English Summary · Website Privacy Policy (Datenschutz)</strong>
+<p>This website is hosted on GitHub Pages (certified under the EU-US Data Privacy Framework) and uses <b>no advertising cookies, analytics, tracking, or third-party fonts.</b><br>
+The only exception is the <a href="/leggii/plus/">Leggii Plus</a> subscription page, which uses Supabase (EU Frankfurt), Cloudflare Turnstile, and Stripe only when you sign in or subscribe. Emails are processed via IONOS SE (Germany).</p>
+<p class="sum-note">Each app has its own privacy policy linked in its footer. The German text below is the legally binding version.</p>
+</aside>
+<aside class="legal-summary-box" data-sum="it" lang="it">
+<strong>Riepilogo in italiano · Informativa sulla privacy del sito (Datenschutz)</strong>
+<p>Questo sito è ospitato su GitHub Pages (certificato EU-US Data Privacy Framework) e <b>non utilizza cookie pubblicitari, analisi, tracciamento o font di terze parti.</b><br>
+L’unica eccezione è la pagina <a href="/leggii/plus/">Leggii Plus</a>, che usa Supabase (Francoforte UE), Cloudflare Turnstile e Stripe solo al momento dell’accesso o dell’abbonamento.</p>
+<p class="sum-note">Ogni app ha la propria informativa nel piè di pagina. Il testo tedesco sottostante è la versione legalmente vincolante.</p>
+</aside>
+
 <p>Verantwortlich für diese Website ist Vicino Labs. Anschrift und Kontaktdaten finden Sie <a href="#verantwortlicher">am Ende dieser Seite</a> und im <a href="../impressum/">Impressum</a>.</p>
 <h2>Hosting</h2>
 <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
@@ -63,5 +91,39 @@
 <span>© 2026 Vicino Labs · <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></span>
 <span><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></span>
 </div></footer>
+
+<script>(function(){
+var boxes=[].slice.call(document.querySelectorAll(".legal-summary-box[data-sum]"));
+var tabs=[].slice.call(document.querySelectorAll(".legal-tabs a[data-sum]"));
+var navCat=document.querySelector(".legal-nav a[data-nav="cat"]");
+var navFam=document.querySelector(".legal-nav a[data-nav="fam"]");
+var catLbl={ko:"카탈로그",en:"Catalogue",de:"Katalog",it:"Catalogo"};
+function apply(l){
+  if(["ko","en","de","it"].indexOf(l)===-1)l="de";
+  boxes.forEach(function(b){b.classList.toggle("on",b.getAttribute("data-sum")===l)});
+  tabs.forEach(function(t){t.classList.toggle("on",t.getAttribute("data-sum")===l)});
+  if(navCat){navCat.href="../"+l+"/";navCat.textContent=catLbl[l]||"Katalog";}
+  if(navFam){navFam.href="../"+l+"/famiglia/";}
+  document.documentElement.lang=(l==="de"?"de":l);
+}
+tabs.forEach(function(t){
+  t.addEventListener("click",function(e){
+    e.preventDefault();
+    var l=t.getAttribute("data-sum");
+    apply(l);
+    try{history.replaceState(null,"","#"+l)}catch(_){location.hash=l}
+  });
+});
+var h=(location.hash||"").replace("#","");
+if(["ko","en","de","it"].indexOf(h)===-1){
+  var n=(navigator.language||"de").slice(0,2).toLowerCase();
+  h=["ko","en","de","it"].indexOf(n)!==-1?n:"de";
+}
+apply(h);
+window.addEventListener("hashchange",function(){
+  var nh=(location.hash||"").replace("#","");
+  if(["ko","en","de","it"].indexOf(nh)!==-1)apply(nh);
+});
+})();</script>
 </body>
 </html>
