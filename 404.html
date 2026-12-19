@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>404 · Vicino Labs</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<style>
+  :root{--bg:#F7F2E7;--ink:#1D1916;--mut:#655e52;--acc:#661A26;--line:#DED5C4}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;padding:24px}
+  .card{max-width:460px;width:100%;text-align:center;padding:48px 32px;border:1px solid var(--line);background:#FBF8F1}
+  .mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-bottom:28px}
+  .mark-box{width:34px;height:34px;display:inline-block;background:linear-gradient(100deg,#6d1f2c,#8a6428);-webkit-mask:url(/assets/vlmark.png) center/contain no-repeat;mask:url(/assets/vlmark.png) center/contain no-repeat}
+  .mark-word{font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:-.01em}
+  .code{font-family:Georgia,"Times New Roman",serif;font-size:56px;line-height:1;color:var(--acc);letter-spacing:.04em;margin:0 0 12px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:400;margin:0 0 12px;line-height:1.35}
+  p{font-size:15px;line-height:1.65;color:var(--mut);margin:0 0 28px}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  a.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--acc);color:#fff;background:var(--acc);transition:opacity .15s}
+  a.btn.ghost{background:transparent;color:var(--acc)}
+  a.btn:hover{opacity:.88}
+</style>
+</head>
+<body>
+<main class="card">
+  <a class="mark" id="home-mark" href="/de/">
+    <span class="mark-box" aria-hidden="true"></span>
+    <span class="mark-word">Vicino Labs</span>
+  </a>
+  <div class="code">404</div>
+  <h1 id="t-head">Diese Seite gibt es nicht.</h1>
+  <p id="t-body">Der Link ist vielleicht veraltet oder enthält einen Tippfehler. Zurück zur Startseite oder zu unseren Apps.</p>
+  <div class="actions">
+    <a class="btn" id="btn-home" href="/de/">Zur Startseite</a>
+    <a class="btn ghost" id="btn-fam" href="/de/famiglia/">Alle Apps</a>
+  </div>
+</main>
+<script>
+(function(){
+  var copy = {
+    de: {h:"Diese Seite gibt es nicht.", b:"Der Link ist vielleicht veraltet oder enthält einen Tippfehler. Zurück zur Startseite oder zu unseren Apps.", home:"Zur Startseite", fam:"Alle Apps"},
+    ko: {h:"찾으시는 페이지가 없습니다.", b:"주소가 바뀌었거나 잘못 입력되었을 수 있습니다. 홈이나 전체 앱 목록으로 돌아가 보세요.", home:"홈으로", fam:"전체 앱"},
+    en: {h:"This page doesn’t exist.", b:"The link may be outdated or mistyped. Head back home or browse all apps.", home:"Go Home", fam:"All Apps"},
+    it: {h:"Questa pagina non esiste.", b:"Il link potrebbe essere vecchio o errato. Torna alla home o scopri tutte le app.", home:"Alla home", fam:"Tutte le app"},
+    fr: {h:"Cette page n’existe pas.", b:"Le lien est peut-être ancien ou erroné. Revenez à l’accueil ou parcourez nos apps.", home:"Accueil", fam:"Toutes les apps"},
+    es: {h:"Esta página no existe.", b:"Puede que el enlace sea antiguo o tenga un error. Vuelve al inicio o mira todas las apps.", home:"Inicio", fam:"Todas las apps"}
+  };
+  var langs = (navigator.languages || [navigator.language || "de"]).map(function(x){ return String(x).slice(0,2).toLowerCase(); });
+  var lang = "de";
+  for (var i = 0; i < langs.length; i++) { if (copy[langs[i]]) { lang = langs[i]; break; } }
+  var c = copy[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("t-head").textContent = c.h;
+  document.getElementById("t-body").textContent = c.b;
+  document.getElementById("btn-home").textContent = c.home;
+  document.getElementById("btn-home").href = "/" + lang + "/";
+  document.getElementById("home-mark").href = "/" + lang + "/";
+  document.getElementById("btn-fam").textContent = c.fam;
+  document.getElementById("btn-fam").href = "/" + lang + "/famiglia/";
+})();
+</script>
+</body>
+</html>
