@@ -613,7 +613,7 @@ footer .footcol{display:flex;flex-direction:column;gap:7px;font-size:13.5px;line
 footer .footcol a{text-decoration:none;color:var(--ink-2)}
 footer .footcol a:hover{color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
 footer .footbig{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.012em;line-height:1.2;margin:0 0 6px;color:var(--ink)}
-footer .footbrand .footbig{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase}
+footer .footbrand .footbig{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.012em;text-transform:none}
 footer .footbrand .footbig.footlogo{display:inline-flex;align-items:center;gap:9px;font-family:var(--serif);font-size:20px;letter-spacing:-.012em;text-transform:none}
 footer .footbrand .footbig.footlogo:hover{text-decoration:none}
 footer .footbrand .footbig.footlogo .vlmark{width:31px;height:17px}
@@ -623,7 +623,7 @@ footer .footstores{display:flex;gap:8px;margin:4px 0 10px}
 footer .storebadge img{display:block;height:38px;width:auto}
 footer .storebadge img[src*="google-play"]{border-radius:6.5px;overflow:hidden}
 footer .footlang{display:flex;flex-direction:column;gap:5px;margin-top:6px}
-footer .footlanglabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+footer .footlanglabel{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;line-height:1.35;color:var(--ink-2)}
 footer .footlangs{display:flex;flex-wrap:wrap;gap:3px 12px}
 footer .footlangs a{font-size:13px;color:var(--muted)}
 footer .footlangs a.on{color:var(--cobalt);font-weight:600}
