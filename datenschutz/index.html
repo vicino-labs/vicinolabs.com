@@ -95,8 +95,8 @@ L’unica eccezione è la pagina <a href="/leggii/plus/">Leggii Plus</a>, che us
 <script>(function(){
 var boxes=[].slice.call(document.querySelectorAll(".legal-summary-box[data-sum]"));
 var tabs=[].slice.call(document.querySelectorAll(".legal-tabs a[data-sum]"));
-var navCat=document.querySelector(".legal-nav a[data-nav="cat"]");
-var navFam=document.querySelector(".legal-nav a[data-nav="fam"]");
+var navCat=document.querySelector(".legal-nav a[data-nav=cat]");
+var navFam=document.querySelector(".legal-nav a[data-nav=fam]");
 var catLbl={ko:"카탈로그",en:"Catalogue",de:"Katalog",it:"Catalogo"};
 function apply(l){
   if(["ko","en","de","it"].indexOf(l)===-1)l="de";
