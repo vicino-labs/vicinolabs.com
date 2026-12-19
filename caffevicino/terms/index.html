@@ -1,66 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caffè Vicino Terms of Use — Vicino Labs</title>
 <meta name="description" content="Caffè Vicino Terms of Use">
+<meta name="theme-color" content="#F7F3EA">
 <link rel="canonical" href="https://vicinolabs.com/caffevicino/terms/">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<style>
-:root{--bg:#f7f2ea;--paper:#fffcf7;--ink:#1c1714;--soft:#6b5f56;--line:#e7dcca;--accent:#2a2724;--gold:#8a6a33;--tag:#efe7da}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141110;--paper:#1d1916;--ink:#f1e8da;--soft:#bfb2a2;--line:#2e2823;--accent:#e9d3a6;--gold:#d4b07a;--tag:#26201c}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:var(--gold)}
-/* 줄바꿈(2026-11-17): 한국어는 낱말 중간에서 끊기지 않게, 줄 길이는 고르게. */
-html[lang=ko] body{word-break:keep-all}
-/* 중국어·일본어는 빈칸이 없어 keep-all 을 주면 안 끊긴다. */
-html[lang=zh] body,html[lang=ja] body{word-break:normal;line-break:strict}
-h1,h2,h3{text-wrap:balance}
-.doc p,.doc li,.doc td,.doc th,.lede,.meta .tag{text-wrap:pretty}
-.top{border-bottom:1px solid var(--line)}
-.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.co{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:19px}
-.co img{height:26px;width:auto}
-.langbar{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
-.langbar button{border:0;background:transparent;color:var(--soft);font:600 13px/1 inherit;font-family:inherit;padding:8px 14px;cursor:pointer}
-.langbar button.active{background:var(--ink);color:var(--bg)}
-.page{max-width:1080px;margin:0 auto;padding:0 20px}
-.mast{padding:40px 0 22px;border-bottom:1px solid var(--line)}
-.app{display:inline-flex;align-items:center;gap:10px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px}
-.mark{width:30px;height:30px;border-radius:8px;background:#2a2724;color:#d4b07a;display:grid;place-items:center;font:italic 600 19px Georgia,serif;border:1px solid rgba(212,176,122,.35)}
-h1{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:500;font-size:clamp(30px,5vw,42px);line-height:1.2;margin:16px 0 14px;letter-spacing:-.01em}
-.meta{display:flex;gap:8px;flex-wrap:wrap}
-.tag{background:var(--tag);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--soft)}.tag b{color:var(--ink);font-weight:600}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:44px;padding:30px 0 10px}
-@media(max-width:860px){.layout{grid-template-columns:1fr;gap:10px}.toc{position:static!important;max-height:none!important;border:1px solid var(--line);border-radius:10px;padding:14px 16px!important;background:var(--paper)}}
-.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-top:4px}
-.toc-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-.toc a{display:block;color:var(--soft);text-decoration:none;font-size:13.5px;padding:4px 0;line-height:1.4}.toc a:hover{color:var(--ink)}
-article{min-width:0;max-width:720px}
-.lede{font-size:17px;color:var(--soft);margin:0 0 8px}
-section{padding-top:14px}
-h2{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:500;font-size:23px;margin:28px 0 10px;scroll-margin-top:16px}
-p,li{font-size:15.5px}ul,ol{padding-left:22px}li{margin:4px 0}
-.summary-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 20px}
-.id-card{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:6px 0 12px;font-size:15px}
-.id-card dt{color:var(--soft)}.id-card dd{margin:0}
-@media(max-width:520px){.id-card{grid-template-columns:1fr}.id-card dt{margin-top:6px}}
-.contact-card{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:8px}
-.contact-card .role{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.contact-card .name{font-family:Georgia,serif;font-size:18px}
-footer{margin:46px 0 0;padding:22px 0 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;font-size:13.5px;color:var(--soft)}
-footer a{color:var(--soft);margin-right:14px}
-</style>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-vicino-labs-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-vicino-labs-64.png?v=2">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vicino Labs">
+<meta property="og:title" content="Caffè Vicino Terms of Use · Vicino Labs">
+<meta property="og:description" content="Caffè Vicino Terms of Use">
+<meta property="og:url" content="https://vicinolabs.com/caffevicino/terms/">
+<meta property="og:image" content="https://vicinolabs.com/assets/og/chooser.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Caffè Vicino Terms of Use · Vicino Labs">
+<meta name="twitter:description" content="Caffè Vicino Terms of Use">
+<meta name="twitter:image" content="https://vicinolabs.com/assets/og/chooser.jpg">
+<link rel="stylesheet" href="../../fonts/fonts-v2-latin.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=66a424ff">
+<link rel="stylesheet" href="../../assets/legal.css?v=77a460f4">
 </head>
-<body>
-<div class="top"><div class="in"><a class="co" href="/"><img src="/logo.png" alt="" width="47" height="26">Vicino Labs</a>
-<div class="langbar" role="tablist" aria-label="Language"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en" class=active>English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="it">Italiano</button></div></div></div>
-<main class="page"><div class="doc" data-lang="ko" hidden>
-<div class="mast"><a class="app" href="/caffevicino/"><img class="mark" src="/caffevicino/icon.png" alt="" width="30" height="30" style="background:none;border:none">Caffè Vicino</a><h1>이용약관</h1><div class="meta"><span class="tag">시행일 <b>2026.11.12</b></span><span class="tag">버전 <b>1.0</b></span><span class="tag">운영자 <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#ko-1">1. 목적</a><a href="#ko-2">2. 사업자 정보</a><a href="#ko-3">3. 약관의 효력과 변경</a><a href="#ko-4">4. 채널 소개</a><a href="#ko-5">5. 허용되는 이용</a><a href="#ko-6">6. 서면 허락이 필요한 이용</a><a href="#ko-7">7. 매장 등 공개 재생</a><a href="#ko-8">8. 권리와 출처 표시</a><a href="#ko-9">9. 댓글</a><a href="#ko-10">10. 업로드 도구와 YouTube API 서비스</a><a href="#ko-11">11. 제공의 변경·중단</a><a href="#ko-12">12. 책임</a><a href="#ko-13">13. 준거법과 관할</a><a href="#ko-14">14. 문의처</a></nav>
-<article><p class="lede">본 약관은 Vicino Labs가 운영하는 유튜브 채널 Caffè Vicino의 음악과 영상을 어떻게 이용하실 수 있는지 정합니다. 유튜브에서 듣는 것은 무료이며, 그 밖의 이용에는 아래 내용이 적용됩니다.</p><section id="ko-1"><h2>1. 목적</h2><p>본 약관은 Vicino Labs(이하 “회사”)가 유튜브 채널 Caffè Vicino(<a href="https://www.youtube.com/@caffevicino" target="_blank" rel="noopener">@caffevicino</a>와 앞으로 여는 언어별 채널, 이하 “채널”)에 공개하는 음악, 녹음, 영상, 이미지(이하 “콘텐츠”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p></section><section id="ko-2"><h2>2. 사업자 정보</h2><p class="op-ref">운영자의 주소와 연락처는 <a href="#ko-14">이 문서 맨 아래</a>와 <a href="/impressum/">Impressum</a>에 있습니다.</p></section><section id="ko-3"><h2>3. 약관의 효력과 변경</h2><ol>
+<body class="lang-en page-legal legal-caffevicino legal-terms">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head legal-head">
+<nav class="navin" aria-label="Vicino Labs">
+<a class="brand" href="../../"><span class="vlmark" aria-hidden="true"></span><span class="brand-word">Vicino <b>Labs</b></span></a>
+<div class="navlinks legal-nav"><a class="legal-landlink" id="lg-land" href="../../en/" data-tpl="../../{lang}/"><span>Catalogue</span></a></div>
+<nav class="langswitch legal-tabs" aria-label="Language" role="tablist"><button type="button" role="tab" data-lang="ko" aria-selected="false">KO</button><button type="button" role="tab" data-lang="en" aria-selected="true">EN</button><button type="button" role="tab" data-lang="de" aria-selected="false">DE</button><button type="button" role="tab" data-lang="it" aria-selected="false">IT</button></nav>
+</nav>
+</header>
+<main id="main" class="legal-main" tabindex="-1">
+<div class="doc legal-doc" data-lang="ko" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Vicino Labs</span> Caffè Vicino</p>
+<a class="legal-applink" href="../../ko/"><span class="legal-mark legal-mark-letter" style="background:#2A1810">C</span><span>Caffè Vicino</span></a>
+<div class="legal-h1" role="heading" aria-level="1">이용약관</div>
+<div class="meta legal-meta"><span class="tag">시행일 <b>2026.11.12</b></span><span class="tag">버전 <b>1.0</b></span><span class="tag">운영자 <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="목차"><div class="toc-label">목차</div><a href="#ko-1">1. 목적</a><a href="#ko-2">2. 사업자 정보</a><a href="#ko-3">3. 약관의 효력과 변경</a><a href="#ko-4">4. 채널 소개</a><a href="#ko-5">5. 허용되는 이용</a><a href="#ko-6">6. 서면 허락이 필요한 이용</a><a href="#ko-7">7. 매장 등 공개 재생</a><a href="#ko-8">8. 권리와 출처 표시</a><a href="#ko-9">9. 댓글</a><a href="#ko-10">10. 업로드 도구와 YouTube API 서비스</a><a href="#ko-11">11. 제공의 변경·중단</a><a href="#ko-12">12. 책임</a><a href="#ko-13">13. 준거법과 관할</a><a href="#ko-14">14. 문의처</a></nav>
+<article class="legal-article"><p class="lede">본 약관은 Vicino Labs가 운영하는 유튜브 채널 Caffè Vicino의 음악과 영상을 어떻게 이용하실 수 있는지 정합니다. 유튜브에서 듣는 것은 무료이며, 그 밖의 이용에는 아래 내용이 적용됩니다.</p><section id="ko-1"><h2>1. 목적</h2><p>본 약관은 Vicino Labs(이하 “회사”)가 유튜브 채널 Caffè Vicino(<a href="https://www.youtube.com/@caffevicino" target="_blank" rel="noopener">@caffevicino</a>와 앞으로 여는 언어별 채널, 이하 “채널”)에 공개하는 음악, 녹음, 영상, 이미지(이하 “콘텐츠”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p></section><section id="ko-2"><h2>2. 사업자 정보</h2><p class="op-ref">운영자의 주소와 연락처는 <a href="#ko-14">이 문서 맨 아래</a>와 <a href="../../impressum/">Impressum</a>에 있습니다.</p></section><section id="ko-3"><h2>3. 약관의 효력과 변경</h2><ol>
 <li>본 약관은 이 페이지에 게시하면 효력이 생깁니다.</li>
 <li>회사는 관련 법령을 위반하지 않는 범위에서 약관을 고칠 수 있으며, 변경 내용과 시행일을 이 페이지에 게시합니다.</li>
 </ol></section><section id="ko-4"><h2>4. 채널 소개</h2><ol>
@@ -89,12 +74,20 @@ footer a{color:var(--soft);margin-right:14px}
 <li>회사는 고의 또는 중대한 과실, 그리고 생명·신체·건강의 침해에 대해서는 법률에 따라 제한 없이 책임을 집니다.</li>
 <li>채널의 콘텐츠는 무료로 제공되므로, 그 밖의 경우 회사의 책임은 법이 허용하는 범위에서 제외됩니다.</li>
 <li>유튜브 서비스 자체(재생, 광고, 추천, 장애 등)는 Google이 제공하며 회사가 책임지지 않습니다.</li>
-</ol></section><section id="ko-13"><h2>13. 준거법과 관할</h2><p>본 약관에는 독일연방공화국 법이 적용됩니다. 소비자인 이용자가 상거소 국가(예: EU 회원국)의 강행 소비자보호 규정에 따라 갖는 권리는 영향을 받지 않습니다. 그 밖의 경우 관할 법원은 회사 소재지(독일 도르트문트)의 법원입니다.</p></section><section id="ko-14"><h2>14. 문의처</h2><p>약관과 이용 허락에 관한 문의는 아래로 연락해 주세요.</p><div class="id-card"><dt>상호</dt><dd>Vicino Labs (개인사업자, Einzelunternehmen)</dd><dt>대표자</dt><dd>Jeong-Hwan Lee</dd><dt>주소</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>이메일</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>본 약관은 2026년 11월 12일부터 시행됩니다 (버전 1.0).</span><span><a href="/caffevicino/privacy/#ko">개인정보처리방침 보기 →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="en">
-<div class="mast"><a class="app" href="/caffevicino/"><img class="mark" src="/caffevicino/icon.png" alt="" width="30" height="30" style="background:none;border:none">Caffè Vicino</a><h1>Terms of Use</h1><div class="meta"><span class="tag">Effective <b>2026-11-12</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Operator <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#en-1">1. Purpose</a><a href="#en-2">2. About the operator</a><a href="#en-3">3. Effect and changes</a><a href="#en-4">4. The Channel</a><a href="#en-5">5. What you may do</a><a href="#en-6">6. What requires written permission</a><a href="#en-7">7. Businesses and public playback</a><a href="#en-8">8. Rights and credits</a><a href="#en-9">9. Comments</a><a href="#en-10">10. Upload tool and YouTube API Services</a><a href="#en-11">11. Availability and changes</a><a href="#en-12">12. Liability</a><a href="#en-13">13. Governing law and venue</a><a href="#en-14">14. Contact</a></nav>
-<article><p class="lede">These Terms set out how you may use the music and videos of Caffè Vicino, a YouTube channel run by Vicino Labs. Listening on YouTube is free; any other use is subject to what follows.</p><section id="en-1"><h2>1. Purpose</h2><p>These Terms govern the rights and obligations between Vicino Labs (“we”, “us”) and you regarding the music, recordings, videos and images (the “Content”) that we publish on the YouTube channel Caffè Vicino (<a href="https://www.youtube.com/@caffevicino" target="_blank" rel="noopener">@caffevicino</a> and the language channels we open later; the “Channel”).</p></section><section id="en-2"><h2>2. About the operator</h2><p class="op-ref">The operator's address and contact details are at <a href="#en-14">the end of this document</a> and in the <a href="/impressum/">Impressum</a>.</p></section><section id="en-3"><h2>3. Effect and changes</h2><ol>
+</ol></section><section id="ko-13"><h2>13. 준거법과 관할</h2><p>본 약관에는 독일연방공화국 법이 적용됩니다. 소비자인 이용자가 상거소 국가(예: EU 회원국)의 강행 소비자보호 규정에 따라 갖는 권리는 영향을 받지 않습니다. 그 밖의 경우 관할 법원은 회사 소재지(독일 도르트문트)의 법원입니다.</p></section><section id="ko-14"><h2>14. 문의처</h2><p>약관과 이용 허락에 관한 문의는 아래로 연락해 주세요.</p><div class="id-card"><dt>상호</dt><dd>Vicino Labs (개인사업자, Einzelunternehmen)</dd><dt>대표자</dt><dd>Jeong-Hwan Lee</dd><dt>주소</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>이메일</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>본 약관은 2026년 11월 12일부터 시행됩니다 (버전 1.0).</span><span class="legal-doclinks"><a href="../privacy/#ko">개인정보처리방침 보기 →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="en">
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Vicino Labs</span> Caffè Vicino</p>
+<a class="legal-applink" href="../../en/"><span class="legal-mark legal-mark-letter" style="background:#2A1810">C</span><span>Caffè Vicino</span></a>
+<h1>Terms of Use</h1>
+<div class="meta legal-meta"><span class="tag">Effective <b>2026-11-12</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Operator <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Contents"><div class="toc-label">Contents</div><a href="#en-1">1. Purpose</a><a href="#en-2">2. About the operator</a><a href="#en-3">3. Effect and changes</a><a href="#en-4">4. The Channel</a><a href="#en-5">5. What you may do</a><a href="#en-6">6. What requires written permission</a><a href="#en-7">7. Businesses and public playback</a><a href="#en-8">8. Rights and credits</a><a href="#en-9">9. Comments</a><a href="#en-10">10. Upload tool and YouTube API Services</a><a href="#en-11">11. Availability and changes</a><a href="#en-12">12. Liability</a><a href="#en-13">13. Governing law and venue</a><a href="#en-14">14. Contact</a></nav>
+<article class="legal-article"><p class="lede">These Terms set out how you may use the music and videos of Caffè Vicino, a YouTube channel run by Vicino Labs. Listening on YouTube is free; any other use is subject to what follows.</p><section id="en-1"><h2>1. Purpose</h2><p>These Terms govern the rights and obligations between Vicino Labs (“we”, “us”) and you regarding the music, recordings, videos and images (the “Content”) that we publish on the YouTube channel Caffè Vicino (<a href="https://www.youtube.com/@caffevicino" target="_blank" rel="noopener">@caffevicino</a> and the language channels we open later; the “Channel”).</p></section><section id="en-2"><h2>2. About the operator</h2><p class="op-ref">The operator's address and contact details are at <a href="#en-14">the end of this document</a> and in the <a href="../../impressum/">Impressum</a>.</p></section><section id="en-3"><h2>3. Effect and changes</h2><ol>
 <li>These Terms take effect once posted on this page.</li>
 <li>We may amend these Terms within the limits of applicable law; changes and their effective date are posted on this page.</li>
 </ol></section><section id="en-4"><h2>4. The Channel</h2><ol>
@@ -123,12 +116,20 @@ footer a{color:var(--soft);margin-right:14px}
 <li>We are liable without limitation, in accordance with the law, for intent and gross negligence and for injury to life, body or health.</li>
 <li>As the Content is provided free of charge, our liability is otherwise excluded to the extent permitted by law.</li>
 <li>The YouTube service itself (playback, advertising, recommendations, outages and so on) is provided by Google; we are not responsible for it.</li>
-</ol></section><section id="en-13"><h2>13. Governing law and venue</h2><p>These Terms are governed by the laws of the Federal Republic of Germany. This does not affect mandatory consumer-protection rights under the law of your country of habitual residence (for example, an EU member state). Otherwise, the courts at our place of business (Dortmund, Germany) have jurisdiction.</p></section><section id="en-14"><h2>14. Contact</h2><p>For any question about these Terms or about permission to use our music, please contact:</p><div class="id-card"><dt>Trading name</dt><dd>Vicino Labs (sole proprietorship, Einzelunternehmen)</dd><dt>Owner</dt><dd>Jeong-Hwan Lee</dd><dt>Address</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>Email</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>These Terms are effective from 12 November 2026 (version 1.0).</span><span><a href="/caffevicino/privacy/#en">Privacy Policy →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="de" hidden>
-<div class="mast"><a class="app" href="/caffevicino/"><img class="mark" src="/caffevicino/icon.png" alt="" width="30" height="30" style="background:none;border:none">Caffè Vicino</a><h1>Nutzungsbedingungen</h1><div class="meta"><span class="tag">Gültig ab <b>12.11.2026</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Anbieter <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#de-1">§ 1 Gegenstand</a><a href="#de-2">§ 2 Anbieter</a><a href="#de-3">§ 3 Geltung und Änderungen</a><a href="#de-4">§ 4 Der Kanal</a><a href="#de-5">§ 5 Erlaubte Nutzung</a><a href="#de-6">§ 6 Nutzung nur mit schriftlicher Erlaubnis</a><a href="#de-7">§ 7 Gewerbliche und öffentliche Wiedergabe</a><a href="#de-8">§ 8 Rechte und Quellenangaben</a><a href="#de-9">§ 9 Kommentare</a><a href="#de-10">§ 10 Upload-Werkzeug und YouTube-API-Dienste</a><a href="#de-11">§ 11 Verfügbarkeit und Änderungen</a><a href="#de-12">§ 12 Haftung</a><a href="#de-13">§ 13 Anwendbares Recht und Gerichtsstand</a><a href="#de-14">§ 14 Kontakt</a></nav>
-<article><p class="lede">Diese Bedingungen regeln, wie Sie die Musik und die Videos von Caffè Vicino, einem YouTube-Kanal von Vicino Labs, nutzen dürfen. Das Anhören auf YouTube ist kostenlos; für jede weitere Nutzung gilt das Folgende.</p><section id="de-1"><h2>§ 1 Gegenstand</h2><p>Diese Bedingungen regeln die Rechte und Pflichten zwischen Vicino Labs („wir“) und Ihnen in Bezug auf die Musik, Aufnahmen, Videos und Bilder („Inhalte“), die wir auf dem YouTube-Kanal Caffè Vicino (<a href="https://www.youtube.com/@caffevicino" target="_blank" rel="noopener">@caffevicino</a> sowie künftigen Sprachkanälen; „Kanal“) veröffentlichen.</p></section><section id="de-2"><h2>§ 2 Anbieter</h2><p class="op-ref">Anschrift und Kontaktdaten des Anbieters finden Sie <a href="#de-14">am Ende dieses Dokuments</a> und im <a href="/impressum/">Impressum</a>.</p></section><section id="de-3"><h2>§ 3 Geltung und Änderungen</h2><ol>
+</ol></section><section id="en-13"><h2>13. Governing law and venue</h2><p>These Terms are governed by the laws of the Federal Republic of Germany. This does not affect mandatory consumer-protection rights under the law of your country of habitual residence (for example, an EU member state). Otherwise, the courts at our place of business (Dortmund, Germany) have jurisdiction.</p></section><section id="en-14"><h2>14. Contact</h2><p>For any question about these Terms or about permission to use our music, please contact:</p><div class="id-card"><dt>Trading name</dt><dd>Vicino Labs (sole proprietorship, Einzelunternehmen)</dd><dt>Owner</dt><dd>Jeong-Hwan Lee</dd><dt>Address</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>Email</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>These Terms are effective from 12 November 2026 (version 1.0).</span><span class="legal-doclinks"><a href="../privacy/#en">Privacy Policy →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="de" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Vicino Labs</span> Caffè Vicino</p>
+<a class="legal-applink" href="../../de/"><span class="legal-mark legal-mark-letter" style="background:#2A1810">C</span><span>Caffè Vicino</span></a>
+<div class="legal-h1" role="heading" aria-level="1">Nutzungsbedingungen</div>
+<div class="meta legal-meta"><span class="tag">Gültig ab <b>12.11.2026</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Anbieter <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Inhalt"><div class="toc-label">Inhalt</div><a href="#de-1">§ 1 Gegenstand</a><a href="#de-2">§ 2 Anbieter</a><a href="#de-3">§ 3 Geltung und Änderungen</a><a href="#de-4">§ 4 Der Kanal</a><a href="#de-5">§ 5 Erlaubte Nutzung</a><a href="#de-6">§ 6 Nutzung nur mit schriftlicher Erlaubnis</a><a href="#de-7">§ 7 Gewerbliche und öffentliche Wiedergabe</a><a href="#de-8">§ 8 Rechte und Quellenangaben</a><a href="#de-9">§ 9 Kommentare</a><a href="#de-10">§ 10 Upload-Werkzeug und YouTube-API-Dienste</a><a href="#de-11">§ 11 Verfügbarkeit und Änderungen</a><a href="#de-12">§ 12 Haftung</a><a href="#de-13">§ 13 Anwendbares Recht und Gerichtsstand</a><a href="#de-14">§ 14 Kontakt</a></nav>
+<article class="legal-article"><p class="lede">Diese Bedingungen regeln, wie Sie die Musik und die Videos von Caffè Vicino, einem YouTube-Kanal von Vicino Labs, nutzen dürfen. Das Anhören auf YouTube ist kostenlos; für jede weitere Nutzung gilt das Folgende.</p><section id="de-1"><h2>§ 1 Gegenstand</h2><p>Diese Bedingungen regeln die Rechte und Pflichten zwischen Vicino Labs („wir“) und Ihnen in Bezug auf die Musik, Aufnahmen, Videos und Bilder („Inhalte“), die wir auf dem YouTube-Kanal Caffè Vicino (<a href="https://www.youtube.com/@caffevicino" target="_blank" rel="noopener">@caffevicino</a> sowie künftigen Sprachkanälen; „Kanal“) veröffentlichen.</p></section><section id="de-2"><h2>§ 2 Anbieter</h2><p class="op-ref">Anschrift und Kontaktdaten des Anbieters finden Sie <a href="#de-14">am Ende dieses Dokuments</a> und im <a href="../../impressum/">Impressum</a>.</p></section><section id="de-3"><h2>§ 3 Geltung und Änderungen</h2><ol>
 <li>Diese Bedingungen gelten, sobald sie auf dieser Seite veröffentlicht sind.</li>
 <li>Wir können sie im Rahmen des geltenden Rechts ändern; Änderungen und Gültigkeitsdatum veröffentlichen wir auf dieser Seite.</li>
 </ol></section><section id="de-4"><h2>§ 4 Der Kanal</h2><ol>
@@ -157,12 +158,20 @@ footer a{color:var(--soft);margin-right:14px}
 <li>Wir haften unbeschränkt nach den gesetzlichen Vorschriften für Vorsatz und grobe Fahrlässigkeit sowie für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit.</li>
 <li>Da die Inhalte unentgeltlich bereitgestellt werden, ist unsere Haftung im Übrigen ausgeschlossen, soweit gesetzlich zulässig.</li>
 <li>Den Dienst YouTube selbst (Wiedergabe, Werbung, Empfehlungen, Störungen usw.) erbringt Google; dafür sind wir nicht verantwortlich.</li>
-</ol></section><section id="de-13"><h2>§ 13 Anwendbares Recht und Gerichtsstand</h2><p>Es gilt das Recht der Bundesrepublik Deutschland. Zwingende Verbraucherschutzvorschriften Ihres gewöhnlichen Aufenthaltsstaats (z. B. eines EU-Mitgliedstaats) bleiben unberührt. Im Übrigen sind die Gerichte an unserem Sitz (Dortmund) zuständig.</p></section><section id="de-14"><h2>§ 14 Kontakt</h2><p>Bei Fragen zu diesen Bedingungen oder zu einer Nutzungserlaubnis:</p><div class="id-card"><dt>Firma</dt><dd>Vicino Labs (Einzelunternehmen)</dd><dt>Inhaber</dt><dd>Jeong-Hwan Lee</dd><dt>Anschrift</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-Mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>Diese Bedingungen gelten ab dem 12. November 2026 (Version 1.0).</span><span><a href="/caffevicino/privacy/#de">Datenschutzerklärung →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="it" hidden>
-<div class="mast"><a class="app" href="/caffevicino/"><img class="mark" src="/caffevicino/icon.png" alt="" width="30" height="30" style="background:none;border:none">Caffè Vicino</a><h1>Termini di utilizzo</h1><div class="meta"><span class="tag">In vigore dal <b>12/11/2026</b></span><span class="tag">Versione <b>1.0</b></span><span class="tag">Titolare <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#it-1">1. Oggetto</a><a href="#it-2">2. Chi siamo</a><a href="#it-3">3. Efficacia e modifiche</a><a href="#it-4">4. Il Canale</a><a href="#it-5">5. Che cosa puoi fare</a><a href="#it-6">6. Utilizzi che richiedono un&#x27;autorizzazione scritta</a><a href="#it-7">7. Locali e riproduzione in pubblico</a><a href="#it-8">8. Diritti e crediti</a><a href="#it-9">9. Commenti</a><a href="#it-10">10. Strumento di caricamento e Servizi API di YouTube</a><a href="#it-11">11. Disponibilità e modifiche</a><a href="#it-12">12. Responsabilità</a><a href="#it-13">13. Legge applicabile e foro competente</a><a href="#it-14">14. Contatti</a></nav>
-<article><p class="lede">Questi Termini stabiliscono come puoi utilizzare la musica e i video di Caffè Vicino, un canale YouTube di Vicino Labs. L'ascolto su YouTube è gratuito; per ogni altro utilizzo vale quanto segue.</p><section id="it-1"><h2>1. Oggetto</h2><p>I presenti Termini disciplinano i diritti e gli obblighi tra Vicino Labs (“noi”) e te riguardo alla musica, alle registrazioni, ai video e alle immagini (i “Contenuti”) che pubblichiamo sul canale YouTube Caffè Vicino (<a href="https://www.youtube.com/@caffevicino" target="_blank" rel="noopener">@caffevicino</a> e i canali in altre lingue che apriremo; il “Canale”).</p></section><section id="it-2"><h2>2. Chi siamo</h2><p class="op-ref">Indirizzo e contatti del gestore si trovano <a href="#it-14">alla fine di questo documento</a> e nell'<a href="/impressum/">Impressum</a>.</p></section><section id="it-3"><h2>3. Efficacia e modifiche</h2><ol>
+</ol></section><section id="de-13"><h2>§ 13 Anwendbares Recht und Gerichtsstand</h2><p>Es gilt das Recht der Bundesrepublik Deutschland. Zwingende Verbraucherschutzvorschriften Ihres gewöhnlichen Aufenthaltsstaats (z. B. eines EU-Mitgliedstaats) bleiben unberührt. Im Übrigen sind die Gerichte an unserem Sitz (Dortmund) zuständig.</p></section><section id="de-14"><h2>§ 14 Kontakt</h2><p>Bei Fragen zu diesen Bedingungen oder zu einer Nutzungserlaubnis:</p><div class="id-card"><dt>Firma</dt><dd>Vicino Labs (Einzelunternehmen)</dd><dt>Inhaber</dt><dd>Jeong-Hwan Lee</dd><dt>Anschrift</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-Mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>Diese Bedingungen gelten ab dem 12. November 2026 (Version 1.0).</span><span class="legal-doclinks"><a href="../privacy/#de">Datenschutzerklärung →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="it" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Vicino Labs</span> Caffè Vicino</p>
+<a class="legal-applink" href="../../it/"><span class="legal-mark legal-mark-letter" style="background:#2A1810">C</span><span>Caffè Vicino</span></a>
+<div class="legal-h1" role="heading" aria-level="1">Termini di utilizzo</div>
+<div class="meta legal-meta"><span class="tag">In vigore dal <b>12/11/2026</b></span><span class="tag">Versione <b>1.0</b></span><span class="tag">Titolare <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Indice"><div class="toc-label">Indice</div><a href="#it-1">1. Oggetto</a><a href="#it-2">2. Chi siamo</a><a href="#it-3">3. Efficacia e modifiche</a><a href="#it-4">4. Il Canale</a><a href="#it-5">5. Che cosa puoi fare</a><a href="#it-6">6. Utilizzi che richiedono un'autorizzazione scritta</a><a href="#it-7">7. Locali e riproduzione in pubblico</a><a href="#it-8">8. Diritti e crediti</a><a href="#it-9">9. Commenti</a><a href="#it-10">10. Strumento di caricamento e Servizi API di YouTube</a><a href="#it-11">11. Disponibilità e modifiche</a><a href="#it-12">12. Responsabilità</a><a href="#it-13">13. Legge applicabile e foro competente</a><a href="#it-14">14. Contatti</a></nav>
+<article class="legal-article"><p class="lede">Questi Termini stabiliscono come puoi utilizzare la musica e i video di Caffè Vicino, un canale YouTube di Vicino Labs. L'ascolto su YouTube è gratuito; per ogni altro utilizzo vale quanto segue.</p><section id="it-1"><h2>1. Oggetto</h2><p>I presenti Termini disciplinano i diritti e gli obblighi tra Vicino Labs (“noi”) e te riguardo alla musica, alle registrazioni, ai video e alle immagini (i “Contenuti”) che pubblichiamo sul canale YouTube Caffè Vicino (<a href="https://www.youtube.com/@caffevicino" target="_blank" rel="noopener">@caffevicino</a> e i canali in altre lingue che apriremo; il “Canale”).</p></section><section id="it-2"><h2>2. Chi siamo</h2><p class="op-ref">Indirizzo e contatti del gestore si trovano <a href="#it-14">alla fine di questo documento</a> e nell'<a href="../../impressum/">Impressum</a>.</p></section><section id="it-3"><h2>3. Efficacia e modifiche</h2><ol>
 <li>I Termini sono efficaci dalla pubblicazione in questa pagina.</li>
 <li>Possiamo modificarli nei limiti della legge; modifiche e data di efficacia sono pubblicate in questa pagina.</li>
 </ol></section><section id="it-4"><h2>4. Il Canale</h2><ol>
@@ -173,7 +182,7 @@ footer a{color:var(--soft);margin-right:14px}
 </ol></section><section id="it-5"><h2>5. Che cosa puoi fare</h2><ol>
 <li>Puoi guardare e ascoltare i Contenuti su YouTube <strong>gratuitamente</strong>, per <strong>uso personale e non commerciale</strong>.</li>
 <li>Puoi condividere liberamente i link YouTube dei nostri video.</li>
-</ol></section><section id="it-6"><h2>6. Utilizzi che richiedono un&#x27;autorizzazione scritta</h2><p>Senza la nostra previa autorizzazione scritta non è consentito:</p>
+</ol></section><section id="it-6"><h2>6. Utilizzi che richiedono un'autorizzazione scritta</h2><p>Senza la nostra previa autorizzazione scritta non è consentito:</p>
 <ol>
 <li>scaricare i Contenuti o estrarne l'audio o il video;</li>
 <li>ricaricarli o ritrasmetterli, su YouTube o altrove;</li>
@@ -191,20 +200,38 @@ footer a{color:var(--soft);margin-right:14px}
 <li>Rispondiamo senza limiti, secondo la legge, per dolo e colpa grave e per danni alla vita, al corpo o alla salute.</li>
 <li>Poiché i Contenuti sono offerti gratuitamente, per il resto la nostra responsabilità è esclusa nei limiti consentiti dalla legge.</li>
 <li>Il servizio YouTube in sé (riproduzione, pubblicità, suggerimenti, interruzioni ecc.) è fornito da Google; non ne siamo responsabili.</li>
-</ol></section><section id="it-13"><h2>13. Legge applicabile e foro competente</h2><p>Si applica la legge della Repubblica Federale di Germania. Restano salvi i diritti inderogabili dei consumatori previsti dalla legge del paese di residenza abituale (ad es. uno Stato membro dell'UE). Negli altri casi è competente il foro della nostra sede (Dortmund, Germania).</p></section><section id="it-14"><h2>14. Contatti</h2><p>Per domande sui presenti Termini o su un'autorizzazione all'uso della nostra musica:</p><div class="id-card"><dt>Denominazione</dt><dd>Vicino Labs (ditta individuale, Einzelunternehmen)</dd><dt>Titolare</dt><dd>Jeong-Hwan Lee</dd><dt>Indirizzo</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>I presenti Termini sono in vigore dal 12 novembre 2026 (versione 1.0).</span><span><a href="/caffevicino/privacy/#it">Informativa sulla privacy →</a><a href="/impressum/">Impressum</a></span></footer>
-</div></main>
-<script>
-(function(){
-  var bar=document.querySelector('.langbar'),docs=document.querySelectorAll('.doc'),ok=['ko','en','de','it'];
-  function set(l){docs.forEach(function(d){d.hidden=d.getAttribute('data-lang')!==l});
-    bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l)});
-    document.documentElement.lang=l;try{localStorage.setItem('caffevicino-legal-lang',l)}catch(e){}}
-  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b)set(b.getAttribute('data-lang'))});
-  var init='en';
-  try{var h=(location.hash||'').replace('#',''),s=localStorage.getItem('caffevicino-legal-lang'),n=(navigator.language||'en').slice(0,2);
-    if(ok.indexOf(h)!==-1)init=h;else if(s&&ok.indexOf(s)!==-1)init=s;else if(ok.indexOf(n)!==-1)init=n;}catch(e){}
-  set(init);
-})();
-</script>
-</body></html>
+</ol></section><section id="it-13"><h2>13. Legge applicabile e foro competente</h2><p>Si applica la legge della Repubblica Federale di Germania. Restano salvi i diritti inderogabili dei consumatori previsti dalla legge del paese di residenza abituale (ad es. uno Stato membro dell'UE). Negli altri casi è competente il foro della nostra sede (Dortmund, Germania).</p></section><section id="it-14"><h2>14. Contatti</h2><p>Per domande sui presenti Termini o su un'autorizzazione all'uso della nostra musica:</p><div class="id-card"><dt>Denominazione</dt><dd>Vicino Labs (ditta individuale, Einzelunternehmen)</dd><dt>Titolare</dt><dd>Jeong-Hwan Lee</dd><dt>Indirizzo</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>I presenti Termini sono in vigore dal 12 novembre 2026 (versione 1.0).</span><span class="legal-doclinks"><a href="../privacy/#it">Informativa sulla privacy →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+</main>
+<footer class="legal-sitefoot"><div class="wrap legal-sitefoot-in">
+<span>© 2026 Vicino Labs · <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></span>
+<span><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span>
+</div></footer>
+<script>(function(){
+var docs=[].slice.call(document.querySelectorAll('.legal-doc'));
+var tabs=[].slice.call(document.querySelectorAll('.legal-tabs [data-lang]'));
+var OK=docs.map(function(d){return d.getAttribute('data-lang')});
+var KEY='caffevicino-legal-lang';
+var appT=document.getElementById('lg-app'), landT=document.getElementById('lg-land');
+var APP_TPL=null, LAND_TPL="../../{lang}/", HOME_L={ko:"카탈로그",en:"Catalogue",de:"Katalog",it:"Catalogo"}, SKIP_L={ko:"본문으로 건너뛰기",en:"Skip to content",de:"Zum Inhalt springen",it:"Vai al contenuto"};
+function set(l){
+  docs.forEach(function(d){d.hidden=d.getAttribute('data-lang')!==l});
+  tabs.forEach(function(b){var on=b.getAttribute('data-lang')===l;b.setAttribute('aria-selected',on?'true':'false');b.classList.toggle('on',on)});
+  document.documentElement.lang=l;
+  var sk=document.querySelector('a.skip'); if(sk&&SKIP_L[l]) sk.textContent=SKIP_L[l];
+  if(appT&&APP_TPL) appT.setAttribute('href',APP_TPL.replace('{lang}',l));
+  if(landT){ landT.setAttribute('href',LAND_TPL.replace('{lang}',l)); var sp=landT.querySelector('span'); if(sp&&HOME_L[l]) sp.textContent=HOME_L[l]; }
+  try{localStorage.setItem(KEY,l)}catch(e){}
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-lang');set(l);try{history.replaceState(null,'','#'+l)}catch(e){location.hash=l}})});
+var init='en';
+try{var h=(location.hash||'').replace('#',''),s=localStorage.getItem(KEY),n=(navigator.language||'en').slice(0,2);
+  if(OK.indexOf(h)!==-1)init=h;else if(s&&OK.indexOf(s)!==-1)init=s;else if(OK.indexOf(n)!==-1)init=n;}catch(e){}
+if(OK.indexOf(init)===-1)init=OK[0];
+set(init);
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(OK.indexOf(h)!==-1)set(h)});
+})();</script>
+</body>
+</html>

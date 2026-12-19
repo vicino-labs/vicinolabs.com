@@ -1,66 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pausa Privacy Policy — Vicino Labs</title>
 <meta name="description" content="Pausa Privacy Policy">
+<meta name="theme-color" content="#F7F3EA">
 <link rel="canonical" href="https://vicinolabs.com/pausa/privacy/">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<style>
-:root{--bg:#f7f2ea;--paper:#fffcf7;--ink:#1c1714;--soft:#6b5f56;--line:#e7dcca;--accent:#2a2724;--gold:#8a6a33;--tag:#efe7da}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141110;--paper:#1d1916;--ink:#f1e8da;--soft:#bfb2a2;--line:#2e2823;--accent:#e9d3a6;--gold:#d4b07a;--tag:#26201c}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:var(--gold)}
-/* 줄바꿈(2026-11-17): 한국어는 낱말 중간에서 끊기지 않게, 줄 길이는 고르게. */
-html[lang=ko] body{word-break:keep-all}
-/* 중국어·일본어는 빈칸이 없어 keep-all 을 주면 안 끊긴다. */
-html[lang=zh] body,html[lang=ja] body{word-break:normal;line-break:strict}
-h1,h2,h3{text-wrap:balance}
-.doc p,.doc li,.doc td,.doc th,.lede,.meta .tag{text-wrap:pretty}
-.top{border-bottom:1px solid var(--line)}
-.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.co{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:19px}
-.co img{height:26px;width:auto}
-.langbar{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
-.langbar button{border:0;background:transparent;color:var(--soft);font:600 13px/1 inherit;font-family:inherit;padding:8px 14px;cursor:pointer}
-.langbar button.active{background:var(--ink);color:var(--bg)}
-.page{max-width:1080px;margin:0 auto;padding:0 20px}
-.mast{padding:40px 0 22px;border-bottom:1px solid var(--line)}
-.app{display:inline-flex;align-items:center;gap:10px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px}
-.mark{width:30px;height:30px;border-radius:8px;background:#2a2724;color:#d4b07a;display:grid;place-items:center;font:italic 600 19px Georgia,serif;border:1px solid rgba(212,176,122,.35)}
-h1{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:500;font-size:clamp(30px,5vw,42px);line-height:1.2;margin:16px 0 14px;letter-spacing:-.01em}
-.meta{display:flex;gap:8px;flex-wrap:wrap}
-.tag{background:var(--tag);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--soft)}.tag b{color:var(--ink);font-weight:600}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:44px;padding:30px 0 10px}
-@media(max-width:860px){.layout{grid-template-columns:1fr;gap:10px}.toc{position:static!important;max-height:none!important;border:1px solid var(--line);border-radius:10px;padding:14px 16px!important;background:var(--paper)}}
-.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-top:4px}
-.toc-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-.toc a{display:block;color:var(--soft);text-decoration:none;font-size:13.5px;padding:4px 0;line-height:1.4}.toc a:hover{color:var(--ink)}
-article{min-width:0;max-width:720px}
-.lede{font-size:17px;color:var(--soft);margin:0 0 8px}
-section{padding-top:14px}
-h2{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:500;font-size:23px;margin:28px 0 10px;scroll-margin-top:16px}
-p,li{font-size:15.5px}ul,ol{padding-left:22px}li{margin:4px 0}
-.summary-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 20px}
-.id-card{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:6px 0 12px;font-size:15px}
-.id-card dt{color:var(--soft)}.id-card dd{margin:0}
-@media(max-width:520px){.id-card{grid-template-columns:1fr}.id-card dt{margin-top:6px}}
-.contact-card{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:8px}
-.contact-card .role{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.contact-card .name{font-family:Georgia,serif;font-size:18px}
-footer{margin:46px 0 0;padding:22px 0 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;font-size:13.5px;color:var(--soft)}
-footer a{color:var(--soft);margin-right:14px}
-</style>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-vicino-labs-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-vicino-labs-64.png?v=2">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vicino Labs">
+<meta property="og:title" content="Pausa Privacy Policy · Vicino Labs">
+<meta property="og:description" content="Pausa Privacy Policy">
+<meta property="og:url" content="https://vicinolabs.com/pausa/privacy/">
+<meta property="og:image" content="https://vicinolabs.com/assets/og/chooser.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pausa Privacy Policy · Vicino Labs">
+<meta name="twitter:description" content="Pausa Privacy Policy">
+<meta name="twitter:image" content="https://vicinolabs.com/assets/og/chooser.jpg">
+<link rel="stylesheet" href="../../fonts/fonts-v2-latin.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=66a424ff">
+<link rel="stylesheet" href="../../assets/legal.css?v=77a460f4">
 </head>
-<body>
-<div class="top"><div class="in"><a class="co" href="/"><img src="/logo.png" alt="" width="47" height="26">Vicino Labs</a>
-<div class="langbar" role="tablist" aria-label="Language"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en" class=active>English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="it">Italiano</button></div></div></div>
-<main class="page"><div class="doc" data-lang="ko" hidden>
-<div class="mast"><a class="app" href="/pausa/"><img class="mark" src="/pausa/icon.png" alt="" width="30" height="30" style="background:none;border:none">Pausa</a><h1>개인정보처리방침</h1><div class="meta"><span class="tag">시행일 <b>2026.11.13</b></span><span class="tag">버전 <b>1.0</b></span><span class="tag">운영자 <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#ko-1">1. 처리자(운영자) 정보</a><a href="#ko-2">2. 핵심 요약</a><a href="#ko-3">3. 기기에 저장되는 정보</a><a href="#ko-4">4. 재생과 권한</a><a href="#ko-5">5. 구독·구매</a><a href="#ko-6">6. 무료 체험 종료 알림</a><a href="#ko-7">7. 안드로이드 자동 백업</a><a href="#ko-8">8. 위레가토 통합 아이디 (선택)</a><a href="#ko-9">9. 서비스 제공자(수탁자)와 국외 이전</a><a href="#ko-10">10. 수집하지 않는 정보</a><a href="#ko-11">11. 아동</a><a href="#ko-12">12. 정보주체의 권리</a><a href="#ko-13">13. 방침의 변경</a><a href="#ko-14">14. 문의처</a></nav>
-<article><p class="lede">Vicino Labs가 만든 파우사(Pausa)는 카페, 독서, 작업, 잠들기 전 같은 시간에 어울리는 소리를 만드는 앱입니다. 음악에 빗소리, 장작불, 카페 소음, 바람을 섞을 수 있습니다. 무대에 오르기 전 준비를 돕는 무대 탭도 있습니다. 로그인 없이 모두 쓸 수 있고, 모든 소리는 앱 안에 들어 있으며, 로그인하지 않으면 저희 서버로 보내는 정보가 없습니다. 앱이 다루는 정보를 정확하게 적어 둡니다.</p><section id="ko-1"><h2>1. 처리자(운영자) 정보</h2><p class="op-ref">운영자의 주소와 연락처는 <a href="#ko-14">이 문서 맨 아래</a>와 <a href="/impressum/">Impressum</a>에 있습니다.</p><p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p></section><section id="ko-2"><h2>2. 핵심 요약</h2><div class="summary-box"><ul>
+<body class="lang-en page-legal legal-pausa legal-privacy">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head legal-head">
+<nav class="navin" aria-label="Vicino Labs">
+<a class="brand" href="../../"><span class="vlmark" aria-hidden="true"></span><span class="brand-word">Vicino <b>Labs</b></span></a>
+<div class="navlinks legal-nav"><a class="legal-landlink" id="lg-land" href="../../en/" data-tpl="../../{lang}/"><span>Catalogue</span></a></div>
+<nav class="langswitch legal-tabs" aria-label="Language" role="tablist"><button type="button" role="tab" data-lang="ko" aria-selected="false">KO</button><button type="button" role="tab" data-lang="en" aria-selected="true">EN</button><button type="button" role="tab" data-lang="de" aria-selected="false">DE</button><button type="button" role="tab" data-lang="it" aria-selected="false">IT</button></nav>
+</nav>
+</header>
+<main id="main" class="legal-main" tabindex="-1">
+<div class="doc legal-doc" data-lang="ko" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Vicino Labs</span> Pausa</p>
+<a class="legal-applink" href="../../ko/"><span class="legal-mark legal-mark-letter" style="background:#3B2A20">P</span><span>Pausa</span></a>
+<div class="legal-h1" role="heading" aria-level="1">개인정보처리방침</div>
+<div class="meta legal-meta"><span class="tag">시행일 <b>2026.11.13</b></span><span class="tag">버전 <b>1.0</b></span><span class="tag">운영자 <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="목차"><div class="toc-label">목차</div><a href="#ko-1">1. 처리자(운영자) 정보</a><a href="#ko-2">2. 핵심 요약</a><a href="#ko-3">3. 기기에 저장되는 정보</a><a href="#ko-4">4. 재생과 권한</a><a href="#ko-5">5. 구독·구매</a><a href="#ko-6">6. 무료 체험 종료 알림</a><a href="#ko-7">7. 안드로이드 자동 백업</a><a href="#ko-8">8. 위레가토 통합 아이디 (선택)</a><a href="#ko-9">9. 서비스 제공자(수탁자)와 국외 이전</a><a href="#ko-10">10. 수집하지 않는 정보</a><a href="#ko-11">11. 아동</a><a href="#ko-12">12. 정보주체의 권리</a><a href="#ko-13">13. 방침의 변경</a><a href="#ko-14">14. 문의처</a></nav>
+<article class="legal-article"><p class="lede">Vicino Labs가 만든 파우사(Pausa)는 카페, 독서, 작업, 잠들기 전 같은 시간에 어울리는 소리를 만드는 앱입니다. 음악에 빗소리, 장작불, 카페 소음, 바람을 섞을 수 있습니다. 무대에 오르기 전 준비를 돕는 무대 탭도 있습니다. 로그인 없이 모두 쓸 수 있고, 모든 소리는 앱 안에 들어 있으며, 로그인하지 않으면 저희 서버로 보내는 정보가 없습니다. 앱이 다루는 정보를 정확하게 적어 둡니다.</p><section id="ko-1"><h2>1. 처리자(운영자) 정보</h2><p class="op-ref">운영자의 주소와 연락처는 <a href="#ko-14">이 문서 맨 아래</a>와 <a href="../../impressum/">Impressum</a>에 있습니다.</p><p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p></section><section id="ko-2"><h2>2. 핵심 요약</h2><div class="summary-box"><ul>
 <li>로그인 없이 모두 쓸 수 있습니다. 위레가토 통합 아이디 로그인은 선택이며, 로그인하지 않으면 이름, 이메일, 전화번호를 받지 않습니다.</li>
 <li>믹스와 설정은 <strong>기기 안에만</strong> 저장되며, 저희 서버로 올라가는 정보가 없습니다.</li>
 <li>모든 소리는 앱 안에 들어 있어 인터넷 없이도 재생됩니다. 스트리밍하지 않습니다.</li>
@@ -96,12 +81,20 @@ footer a{color:var(--soft);margin-right:14px}
 <li>열람·정정·삭제·처리제한·데이터 이동·이의제기권(GDPR 제15~21조)</li>
 <li>감독기관에 민원을 제기할 권리. 예: 노르트라인베스트팔렌주 정보보호·정보자유 감독관(LDI NRW) 또는 거주지 관할 감독기관</li>
 </ul>
-<p>저희는 이용자에 관한 정보를 서버에 갖고 있지 않습니다. 기기 안의 정보는 앱을 삭제하면 사라집니다. 궁금한 점은 <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>로 문의해 주세요.</p></section><section id="ko-13"><h2>13. 방침의 변경</h2><p>법령이나 앱 기능이 바뀌면 본 방침을 고칠 수 있으며, 변경 내용과 시행일을 이 페이지에 게시합니다.</p></section><section id="ko-14"><h2>14. 문의처</h2><p>개인정보 처리에 관한 문의는 아래로 연락해 주세요.</p><div class="id-card"><dt>상호</dt><dd>Vicino Labs (개인사업자, Einzelunternehmen)</dd><dt>대표자</dt><dd>Jeong-Hwan Lee</dd><dt>주소</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>이메일</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>본 방침은 2026년 11월 13일부터 시행됩니다 (버전 1.0).</span><span><a href="/pausa/terms/#ko">이용약관 보기 →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="en">
-<div class="mast"><a class="app" href="/pausa/"><img class="mark" src="/pausa/icon.png" alt="" width="30" height="30" style="background:none;border:none">Pausa</a><h1>Privacy Policy</h1><div class="meta"><span class="tag">Effective <b>2026-11-13</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Operator <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#en-1">1. Data controller</a><a href="#en-2">2. Summary</a><a href="#en-3">3. Data stored on your device</a><a href="#en-4">4. Playback and permissions</a><a href="#en-5">5. Subscriptions and purchases</a><a href="#en-6">6. Free trial reminder</a><a href="#en-7">7. Android backup</a><a href="#en-8">8. welegato ID (optional)</a><a href="#en-9">9. Service providers (processors) and transfers</a><a href="#en-10">10. Data we don&#x27;t collect</a><a href="#en-11">11. Children</a><a href="#en-12">12. Your rights</a><a href="#en-13">13. Changes to this policy</a><a href="#en-14">14. Contact</a></nav>
-<article><p class="lede">Pausa, made by Vicino Labs, creates sound for the café, reading, desk work and bedtime. You can mix music with rain, fireplace, café murmur and wind. A Stage tab helps you get ready before you go on. Everything works without signing in, every sound is built into the app, and if you don't sign in nothing is sent to our servers. Here is exactly what the app handles.</p><section id="en-1"><h2>1. Data controller</h2><p class="op-ref">The operator's address and contact details are at <a href="#en-14">the end of this document</a> and in the <a href="/impressum/">Impressum</a>.</p><p>Vicino Labs is the “controller” under the EU General Data Protection Regulation (GDPR) for any personal data processed in connection with this app.</p></section><section id="en-2"><h2>2. Summary</h2><div class="summary-box"><ul>
+<p>저희는 이용자에 관한 정보를 서버에 갖고 있지 않습니다. 기기 안의 정보는 앱을 삭제하면 사라집니다. 궁금한 점은 <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>로 문의해 주세요.</p></section><section id="ko-13"><h2>13. 방침의 변경</h2><p>법령이나 앱 기능이 바뀌면 본 방침을 고칠 수 있으며, 변경 내용과 시행일을 이 페이지에 게시합니다.</p></section><section id="ko-14"><h2>14. 문의처</h2><p>개인정보 처리에 관한 문의는 아래로 연락해 주세요.</p><div class="id-card"><dt>상호</dt><dd>Vicino Labs (개인사업자, Einzelunternehmen)</dd><dt>대표자</dt><dd>Jeong-Hwan Lee</dd><dt>주소</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>이메일</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>본 방침은 2026년 11월 13일부터 시행됩니다 (버전 1.0).</span><span class="legal-doclinks"><a href="../terms/#ko">이용약관 보기 →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="en">
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Vicino Labs</span> Pausa</p>
+<a class="legal-applink" href="../../en/"><span class="legal-mark legal-mark-letter" style="background:#3B2A20">P</span><span>Pausa</span></a>
+<h1>Privacy Policy</h1>
+<div class="meta legal-meta"><span class="tag">Effective <b>2026-11-13</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Operator <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Contents"><div class="toc-label">Contents</div><a href="#en-1">1. Data controller</a><a href="#en-2">2. Summary</a><a href="#en-3">3. Data stored on your device</a><a href="#en-4">4. Playback and permissions</a><a href="#en-5">5. Subscriptions and purchases</a><a href="#en-6">6. Free trial reminder</a><a href="#en-7">7. Android backup</a><a href="#en-8">8. welegato ID (optional)</a><a href="#en-9">9. Service providers (processors) and transfers</a><a href="#en-10">10. Data we don't collect</a><a href="#en-11">11. Children</a><a href="#en-12">12. Your rights</a><a href="#en-13">13. Changes to this policy</a><a href="#en-14">14. Contact</a></nav>
+<article class="legal-article"><p class="lede">Pausa, made by Vicino Labs, creates sound for the café, reading, desk work and bedtime. You can mix music with rain, fireplace, café murmur and wind. A Stage tab helps you get ready before you go on. Everything works without signing in, every sound is built into the app, and if you don't sign in nothing is sent to our servers. Here is exactly what the app handles.</p><section id="en-1"><h2>1. Data controller</h2><p class="op-ref">The operator's address and contact details are at <a href="#en-14">the end of this document</a> and in the <a href="../../impressum/">Impressum</a>.</p><p>Vicino Labs is the “controller” under the EU General Data Protection Regulation (GDPR) for any personal data processed in connection with this app.</p></section><section id="en-2"><h2>2. Summary</h2><div class="summary-box"><ul>
 <li>Everything works without signing in. Signing in with a welegato ID is optional; if you don't, we receive no name, email or phone number.</li>
 <li>Your mixes and settings stay <strong>on your device</strong>; nothing is uploaded to our servers.</li>
 <li>Every sound is built into the app and plays offline. Nothing is streamed.</li>
@@ -133,16 +126,24 @@ footer a{color:var(--soft);margin-right:14px}
 <li><strong>Kakao</strong>: Kakao sign-in</li>
 <li><strong>Cloudflare</strong>: protection against automated email sign-ups (Turnstile) (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">policy</a>)</li>
 </ul>
-<p>If you don't sign in, nothing goes to Supabase, Kakao or Cloudflare. Where these providers process data outside the EU (e.g. in the USA), this is based on the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework.</p></section><section id="en-10"><h2>10. Data we don&#x27;t collect</h2><p>Unless you sign in, we receive no name, email or phone number. We collect no location, contacts or advertising ID, and the app does not use the camera. The microphone is used only by the tuner, on your device, and nothing is recorded or sent. There are no ad networks or analytics or tracking SDKs, and apart from the optional welegato ID sign-in nothing is sent to any server we run. So we cannot tell who you are or how you use the app.</p></section><section id="en-11"><h2>11. Children</h2><p>The app is not directed at children under 16. Under welegato's terms only people aged 16 or over can sign in.</p></section><section id="en-12"><h2>12. Your rights</h2><ul>
+<p>If you don't sign in, nothing goes to Supabase, Kakao or Cloudflare. Where these providers process data outside the EU (e.g. in the USA), this is based on the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework.</p></section><section id="en-10"><h2>10. Data we don't collect</h2><p>Unless you sign in, we receive no name, email or phone number. We collect no location, contacts or advertising ID, and the app does not use the camera. The microphone is used only by the tuner, on your device, and nothing is recorded or sent. There are no ad networks or analytics or tracking SDKs, and apart from the optional welegato ID sign-in nothing is sent to any server we run. So we cannot tell who you are or how you use the app.</p></section><section id="en-11"><h2>11. Children</h2><p>The app is not directed at children under 16. Under welegato's terms only people aged 16 or over can sign in.</p></section><section id="en-12"><h2>12. Your rights</h2><ul>
 <li>Access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR)</li>
 <li>Lodge a complaint with a supervisory authority, e.g. the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW) or the authority where you live</li>
 </ul>
-<p>We hold no data about you on any server. Data on your device is deleted when you uninstall the app. For any questions, write to <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>.</p></section><section id="en-13"><h2>13. Changes to this policy</h2><p>We may update this policy when the law or the app changes; changes and the effective date are posted on this page.</p></section><section id="en-14"><h2>14. Contact</h2><p>For questions about data protection, please contact us.</p><div class="id-card"><dt>Trading name</dt><dd>Vicino Labs (sole proprietorship, Einzelunternehmen)</dd><dt>Owner</dt><dd>Jeong-Hwan Lee</dd><dt>Address</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>Email</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>This policy is effective from 13 November 2026 (version 1.0).</span><span><a href="/pausa/terms/#en">Terms of Service →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="de" hidden>
-<div class="mast"><a class="app" href="/pausa/"><img class="mark" src="/pausa/icon.png" alt="" width="30" height="30" style="background:none;border:none">Pausa</a><h1>Datenschutzerklärung</h1><div class="meta"><span class="tag">Gültig ab <b>13.11.2026</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Betreiber <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#de-1">§ 1 Verantwortlicher</a><a href="#de-2">§ 2 Kurzfassung</a><a href="#de-3">§ 3 Auf dem Gerät gespeicherte Daten</a><a href="#de-4">§ 4 Wiedergabe und Berechtigungen</a><a href="#de-5">§ 5 Abos und Käufe</a><a href="#de-6">§ 6 Erinnerung vor Ende des Probezeitraums</a><a href="#de-7">§ 7 Android-Sicherung</a><a href="#de-8">§ 8 welegato-ID (freiwillig)</a><a href="#de-9">§ 9 Dienstleister (Auftragsverarbeiter) und Übermittlungen</a><a href="#de-10">§ 10 Nicht erhobene Daten</a><a href="#de-11">§ 11 Kinder</a><a href="#de-12">§ 12 Ihre Rechte</a><a href="#de-13">§ 13 Änderungen</a><a href="#de-14">§ 14 Kontakt</a></nav>
-<article><p class="lede">Pausa von Vicino Labs macht Klang fürs Café, zum Lesen, für die Arbeit am Schreibtisch und vor dem Schlafen. Sie können Musik mit Regen, Kaminfeuer, Cafégeräuschen und Wind mischen. Der Bühnen-Tab hilft Ihnen, sich vor dem Auftritt vorzubereiten. Alles funktioniert ohne Anmeldung, alle Klänge stecken in der App, und ohne Anmeldung werden keine Daten an unsere Server gesendet. Hier steht genau, welche Daten die App verarbeitet.</p><section id="de-1"><h2>§ 1 Verantwortlicher</h2><p class="op-ref">Anschrift und Kontaktdaten des Anbieters finden Sie <a href="#de-14">am Ende dieses Dokuments</a> und im <a href="/impressum/">Impressum</a>.</p><p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für Verarbeitungen im Zusammenhang mit dieser App.</p></section><section id="de-2"><h2>§ 2 Kurzfassung</h2><div class="summary-box"><ul>
+<p>We hold no data about you on any server. Data on your device is deleted when you uninstall the app. For any questions, write to <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>.</p></section><section id="en-13"><h2>13. Changes to this policy</h2><p>We may update this policy when the law or the app changes; changes and the effective date are posted on this page.</p></section><section id="en-14"><h2>14. Contact</h2><p>For questions about data protection, please contact us.</p><div class="id-card"><dt>Trading name</dt><dd>Vicino Labs (sole proprietorship, Einzelunternehmen)</dd><dt>Owner</dt><dd>Jeong-Hwan Lee</dd><dt>Address</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>Email</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>This policy is effective from 13 November 2026 (version 1.0).</span><span class="legal-doclinks"><a href="../terms/#en">Terms of Service →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="de" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Vicino Labs</span> Pausa</p>
+<a class="legal-applink" href="../../de/"><span class="legal-mark legal-mark-letter" style="background:#3B2A20">P</span><span>Pausa</span></a>
+<div class="legal-h1" role="heading" aria-level="1">Datenschutzerklärung</div>
+<div class="meta legal-meta"><span class="tag">Gültig ab <b>13.11.2026</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Betreiber <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Inhalt"><div class="toc-label">Inhalt</div><a href="#de-1">§ 1 Verantwortlicher</a><a href="#de-2">§ 2 Kurzfassung</a><a href="#de-3">§ 3 Auf dem Gerät gespeicherte Daten</a><a href="#de-4">§ 4 Wiedergabe und Berechtigungen</a><a href="#de-5">§ 5 Abos und Käufe</a><a href="#de-6">§ 6 Erinnerung vor Ende des Probezeitraums</a><a href="#de-7">§ 7 Android-Sicherung</a><a href="#de-8">§ 8 welegato-ID (freiwillig)</a><a href="#de-9">§ 9 Dienstleister (Auftragsverarbeiter) und Übermittlungen</a><a href="#de-10">§ 10 Nicht erhobene Daten</a><a href="#de-11">§ 11 Kinder</a><a href="#de-12">§ 12 Ihre Rechte</a><a href="#de-13">§ 13 Änderungen</a><a href="#de-14">§ 14 Kontakt</a></nav>
+<article class="legal-article"><p class="lede">Pausa von Vicino Labs macht Klang fürs Café, zum Lesen, für die Arbeit am Schreibtisch und vor dem Schlafen. Sie können Musik mit Regen, Kaminfeuer, Cafégeräuschen und Wind mischen. Der Bühnen-Tab hilft Ihnen, sich vor dem Auftritt vorzubereiten. Alles funktioniert ohne Anmeldung, alle Klänge stecken in der App, und ohne Anmeldung werden keine Daten an unsere Server gesendet. Hier steht genau, welche Daten die App verarbeitet.</p><section id="de-1"><h2>§ 1 Verantwortlicher</h2><p class="op-ref">Anschrift und Kontaktdaten des Anbieters finden Sie <a href="#de-14">am Ende dieses Dokuments</a> und im <a href="../../impressum/">Impressum</a>.</p><p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für Verarbeitungen im Zusammenhang mit dieser App.</p></section><section id="de-2"><h2>§ 2 Kurzfassung</h2><div class="summary-box"><ul>
 <li>Alles funktioniert ohne Anmeldung. Die Anmeldung mit einer welegato-ID ist freiwillig; ohne sie erhalten wir weder Namen noch E-Mail-Adresse oder Telefonnummer.</li>
 <li>Deine Mixe und Einstellungen bleiben <strong>auf Ihrem Gerät</strong>; nichts wird auf unsere Server hochgeladen.</li>
 <li>Alle Klänge stecken in der App und laufen auch offline. Es wird nichts gestreamt.</li>
@@ -178,12 +179,20 @@ footer a{color:var(--soft);margin-right:14px}
 <li>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO)</li>
 <li>Beschwerde bei einer Aufsichtsbehörde, z. B. bei der Landesbeauftragten für Datenschutz und Informationsfreiheit NRW (LDI NRW) oder der Behörde Ihres Wohnorts</li>
 </ul>
-<p>Wir speichern auf keinem Server Daten über Sie. Daten auf Ihrem Gerät werden gelöscht, wenn Sie die App deinstallieren. Bei Fragen schreib uns an <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>.</p></section><section id="de-13"><h2>§ 13 Änderungen</h2><p>Wir können diese Erklärung anpassen, wenn sich Recht oder App ändern; Änderungen und das Datum stehen auf dieser Seite.</p></section><section id="de-14"><h2>§ 14 Kontakt</h2><p>Fragen zum Datenschutz richte bitte an:</p><div class="id-card"><dt>Firma</dt><dd>Vicino Labs (Einzelunternehmen)</dd><dt>Inhaber</dt><dd>Jeong-Hwan Lee</dd><dt>Anschrift</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-Mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>Diese Erklärung gilt ab dem 13. November 2026 (Version 1.0).</span><span><a href="/pausa/terms/#de">Nutzungsbedingungen →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="it" hidden>
-<div class="mast"><a class="app" href="/pausa/"><img class="mark" src="/pausa/icon.png" alt="" width="30" height="30" style="background:none;border:none">Pausa</a><h1>Informativa sulla privacy</h1><div class="meta"><span class="tag">In vigore dal <b>13.11.2026</b></span><span class="tag">Versione <b>1.0</b></span><span class="tag">Gestore <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#it-1">1. Titolare del trattamento</a><a href="#it-2">2. In breve</a><a href="#it-3">3. Dati salvati sul dispositivo</a><a href="#it-4">4. Riproduzione e permessi</a><a href="#it-5">5. Abbonamenti e acquisti</a><a href="#it-6">6. Promemoria di fine prova</a><a href="#it-7">7. Backup Android</a><a href="#it-8">8. welegato ID (facoltativo)</a><a href="#it-9">9. Fornitori di servizi (responsabili) e trasferimenti</a><a href="#it-10">10. Dati che non raccogliamo</a><a href="#it-11">11. Minori</a><a href="#it-12">12. I tuoi diritti</a><a href="#it-13">13. Modifiche</a><a href="#it-14">14. Contatti</a></nav>
-<article><p class="lede">Pausa, di Vicino Labs, crea il sottofondo giusto per il bar, la lettura, il lavoro alla scrivania e la sera prima di dormire. Puoi mescolare la musica con pioggia, camino, brusio del caffè e vento. La scheda Palco ti aiuta a prepararti prima di salire sul palco. Tutto funziona senza accesso, tutti i suoni sono già nell'app e, se non accedi, nulla viene inviato ai nostri server. Ecco esattamente quali dati tratta l'app.</p><section id="it-1"><h2>1. Titolare del trattamento</h2><p class="op-ref">Indirizzo e contatti del gestore si trovano <a href="#it-14">alla fine di questo documento</a> e nell'<a href="/impressum/">Impressum</a>.</p><p>Vicino Labs è il titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) per i dati trattati in relazione a questa app.</p></section><section id="it-2"><h2>2. In breve</h2><div class="summary-box"><ul>
+<p>Wir speichern auf keinem Server Daten über Sie. Daten auf Ihrem Gerät werden gelöscht, wenn Sie die App deinstallieren. Bei Fragen schreib uns an <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>.</p></section><section id="de-13"><h2>§ 13 Änderungen</h2><p>Wir können diese Erklärung anpassen, wenn sich Recht oder App ändern; Änderungen und das Datum stehen auf dieser Seite.</p></section><section id="de-14"><h2>§ 14 Kontakt</h2><p>Fragen zum Datenschutz richte bitte an:</p><div class="id-card"><dt>Firma</dt><dd>Vicino Labs (Einzelunternehmen)</dd><dt>Inhaber</dt><dd>Jeong-Hwan Lee</dd><dt>Anschrift</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-Mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>Diese Erklärung gilt ab dem 13. November 2026 (Version 1.0).</span><span class="legal-doclinks"><a href="../terms/#de">Nutzungsbedingungen →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="it" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Vicino Labs</span> Pausa</p>
+<a class="legal-applink" href="../../it/"><span class="legal-mark legal-mark-letter" style="background:#3B2A20">P</span><span>Pausa</span></a>
+<div class="legal-h1" role="heading" aria-level="1">Informativa sulla privacy</div>
+<div class="meta legal-meta"><span class="tag">In vigore dal <b>13.11.2026</b></span><span class="tag">Versione <b>1.0</b></span><span class="tag">Gestore <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Indice"><div class="toc-label">Indice</div><a href="#it-1">1. Titolare del trattamento</a><a href="#it-2">2. In breve</a><a href="#it-3">3. Dati salvati sul dispositivo</a><a href="#it-4">4. Riproduzione e permessi</a><a href="#it-5">5. Abbonamenti e acquisti</a><a href="#it-6">6. Promemoria di fine prova</a><a href="#it-7">7. Backup Android</a><a href="#it-8">8. welegato ID (facoltativo)</a><a href="#it-9">9. Fornitori di servizi (responsabili) e trasferimenti</a><a href="#it-10">10. Dati che non raccogliamo</a><a href="#it-11">11. Minori</a><a href="#it-12">12. I tuoi diritti</a><a href="#it-13">13. Modifiche</a><a href="#it-14">14. Contatti</a></nav>
+<article class="legal-article"><p class="lede">Pausa, di Vicino Labs, crea il sottofondo giusto per il bar, la lettura, il lavoro alla scrivania e la sera prima di dormire. Puoi mescolare la musica con pioggia, camino, brusio del caffè e vento. La scheda Palco ti aiuta a prepararti prima di salire sul palco. Tutto funziona senza accesso, tutti i suoni sono già nell'app e, se non accedi, nulla viene inviato ai nostri server. Ecco esattamente quali dati tratta l'app.</p><section id="it-1"><h2>1. Titolare del trattamento</h2><p class="op-ref">Indirizzo e contatti del gestore si trovano <a href="#it-14">alla fine di questo documento</a> e nell'<a href="../../impressum/">Impressum</a>.</p><p>Vicino Labs è il titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) per i dati trattati in relazione a questa app.</p></section><section id="it-2"><h2>2. In breve</h2><div class="summary-box"><ul>
 <li>Tutto funziona senza accesso. L'accesso con un welegato ID è facoltativo; senza, non riceviamo nome, email né numero di telefono.</li>
 <li>I tuoi mix e le impostazioni restano <strong>sul tuo dispositivo</strong>; nulla viene caricato sui nostri server.</li>
 <li>Tutti i suoni sono già nell'app e funzionano anche offline. Niente streaming.</li>
@@ -219,20 +228,38 @@ footer a{color:var(--soft);margin-right:14px}
 <li>Accesso, rettifica, cancellazione, limitazione, portabilità e opposizione (artt. 15–21 GDPR)</li>
 <li>Reclamo a un'autorità di controllo, ad es. l'autorità per la protezione dei dati della Renania Settentrionale-Vestfalia (LDI NRW) o quella del tuo luogo di residenza</li>
 </ul>
-<p>Non conserviamo dati su di te in alcun server. I dati sul dispositivo si cancellano disinstallando l'app. Per qualsiasi domanda scrivi a <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>.</p></section><section id="it-13"><h2>13. Modifiche</h2><p>Possiamo aggiornare questa informativa se cambiano la legge o l'app; modifiche e data di entrata in vigore sono pubblicate in questa pagina.</p></section><section id="it-14"><h2>14. Contatti</h2><p>Per domande sulla protezione dei dati scrivici:</p><div class="id-card"><dt>Denominazione</dt><dd>Vicino Labs (ditta individuale, Einzelunternehmen)</dd><dt>Titolare</dt><dd>Jeong-Hwan Lee</dd><dt>Indirizzo</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>Questa informativa è in vigore dal 13 novembre 2026 (versione 1.0).</span><span><a href="/pausa/terms/#it">Termini di utilizzo →</a><a href="/impressum/">Impressum</a></span></footer>
-</div></main>
-<script>
-(function(){
-  var bar=document.querySelector('.langbar'),docs=document.querySelectorAll('.doc'),ok=['ko','en','de','it'];
-  function set(l){docs.forEach(function(d){d.hidden=d.getAttribute('data-lang')!==l});
-    bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l)});
-    document.documentElement.lang=l;try{localStorage.setItem('pausa-legal-lang',l)}catch(e){}}
-  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b)set(b.getAttribute('data-lang'))});
-  var init='en';
-  try{var h=(location.hash||'').replace('#',''),s=localStorage.getItem('pausa-legal-lang'),n=(navigator.language||'en').slice(0,2);
-    if(ok.indexOf(h)!==-1)init=h;else if(s&&ok.indexOf(s)!==-1)init=s;else if(ok.indexOf(n)!==-1)init=n;}catch(e){}
-  set(init);
-})();
-</script>
-</body></html>
+<p>Non conserviamo dati su di te in alcun server. I dati sul dispositivo si cancellano disinstallando l'app. Per qualsiasi domanda scrivi a <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>.</p></section><section id="it-13"><h2>13. Modifiche</h2><p>Possiamo aggiornare questa informativa se cambiano la legge o l'app; modifiche e data di entrata in vigore sono pubblicate in questa pagina.</p></section><section id="it-14"><h2>14. Contatti</h2><p>Per domande sulla protezione dei dati scrivici:</p><div class="id-card"><dt>Denominazione</dt><dd>Vicino Labs (ditta individuale, Einzelunternehmen)</dd><dt>Titolare</dt><dd>Jeong-Hwan Lee</dd><dt>Indirizzo</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>Questa informativa è in vigore dal 13 novembre 2026 (versione 1.0).</span><span class="legal-doclinks"><a href="../terms/#it">Termini di utilizzo →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+</main>
+<footer class="legal-sitefoot"><div class="wrap legal-sitefoot-in">
+<span>© 2026 Vicino Labs · <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></span>
+<span><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span>
+</div></footer>
+<script>(function(){
+var docs=[].slice.call(document.querySelectorAll('.legal-doc'));
+var tabs=[].slice.call(document.querySelectorAll('.legal-tabs [data-lang]'));
+var OK=docs.map(function(d){return d.getAttribute('data-lang')});
+var KEY='pausa-legal-lang';
+var appT=document.getElementById('lg-app'), landT=document.getElementById('lg-land');
+var APP_TPL=null, LAND_TPL="../../{lang}/", HOME_L={ko:"카탈로그",en:"Catalogue",de:"Katalog",it:"Catalogo"}, SKIP_L={ko:"본문으로 건너뛰기",en:"Skip to content",de:"Zum Inhalt springen",it:"Vai al contenuto"};
+function set(l){
+  docs.forEach(function(d){d.hidden=d.getAttribute('data-lang')!==l});
+  tabs.forEach(function(b){var on=b.getAttribute('data-lang')===l;b.setAttribute('aria-selected',on?'true':'false');b.classList.toggle('on',on)});
+  document.documentElement.lang=l;
+  var sk=document.querySelector('a.skip'); if(sk&&SKIP_L[l]) sk.textContent=SKIP_L[l];
+  if(appT&&APP_TPL) appT.setAttribute('href',APP_TPL.replace('{lang}',l));
+  if(landT){ landT.setAttribute('href',LAND_TPL.replace('{lang}',l)); var sp=landT.querySelector('span'); if(sp&&HOME_L[l]) sp.textContent=HOME_L[l]; }
+  try{localStorage.setItem(KEY,l)}catch(e){}
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-lang');set(l);try{history.replaceState(null,'','#'+l)}catch(e){location.hash=l}})});
+var init='en';
+try{var h=(location.hash||'').replace('#',''),s=localStorage.getItem(KEY),n=(navigator.language||'en').slice(0,2);
+  if(OK.indexOf(h)!==-1)init=h;else if(s&&OK.indexOf(s)!==-1)init=s;else if(OK.indexOf(n)!==-1)init=n;}catch(e){}
+if(OK.indexOf(init)===-1)init=OK[0];
+set(init);
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(OK.indexOf(h)!==-1)set(h)});
+})();</script>
+</body>
+</html>

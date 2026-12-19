@@ -1,66 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nomio Privacy Policy — Vicino Labs</title>
 <meta name="description" content="Nomio Privacy Policy">
+<meta name="theme-color" content="#F7F3EA">
 <link rel="canonical" href="https://vicinolabs.com/nomio/privacy/">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<style>
-:root{--bg:#f7f2ea;--paper:#fffcf7;--ink:#1c1714;--soft:#6b5f56;--line:#e7dcca;--accent:#2a2724;--gold:#8a6a33;--tag:#efe7da}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141110;--paper:#1d1916;--ink:#f1e8da;--soft:#bfb2a2;--line:#2e2823;--accent:#e9d3a6;--gold:#d4b07a;--tag:#26201c}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:var(--gold)}
-/* 줄바꿈(2026-11-17): 한국어는 낱말 중간에서 끊기지 않게, 줄 길이는 고르게. */
-html[lang=ko] body{word-break:keep-all}
-/* 중국어·일본어는 빈칸이 없어 keep-all 을 주면 안 끊긴다. */
-html[lang=zh] body,html[lang=ja] body{word-break:normal;line-break:strict}
-h1,h2,h3{text-wrap:balance}
-.doc p,.doc li,.doc td,.doc th,.lede,.meta .tag{text-wrap:pretty}
-.top{border-bottom:1px solid var(--line)}
-.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.co{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:19px}
-.co img{height:26px;width:auto}
-.langbar{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
-.langbar button{border:0;background:transparent;color:var(--soft);font:600 13px/1 inherit;font-family:inherit;padding:8px 14px;cursor:pointer}
-.langbar button.active{background:var(--ink);color:var(--bg)}
-.page{max-width:1080px;margin:0 auto;padding:0 20px}
-.mast{padding:40px 0 22px;border-bottom:1px solid var(--line)}
-.app{display:inline-flex;align-items:center;gap:10px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px}
-.mark{width:30px;height:30px;border-radius:8px;background:#2a2724;color:#d4b07a;display:grid;place-items:center;font:italic 600 19px Georgia,serif;border:1px solid rgba(212,176,122,.35)}
-h1{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:500;font-size:clamp(30px,5vw,42px);line-height:1.2;margin:16px 0 14px;letter-spacing:-.01em}
-.meta{display:flex;gap:8px;flex-wrap:wrap}
-.tag{background:var(--tag);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--soft)}.tag b{color:var(--ink);font-weight:600}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:44px;padding:30px 0 10px}
-@media(max-width:860px){.layout{grid-template-columns:1fr;gap:10px}.toc{position:static!important;max-height:none!important;border:1px solid var(--line);border-radius:10px;padding:14px 16px!important;background:var(--paper)}}
-.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-top:4px}
-.toc-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-.toc a{display:block;color:var(--soft);text-decoration:none;font-size:13.5px;padding:4px 0;line-height:1.4}.toc a:hover{color:var(--ink)}
-article{min-width:0;max-width:720px}
-.lede{font-size:17px;color:var(--soft);margin:0 0 8px}
-section{padding-top:14px}
-h2{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:500;font-size:23px;margin:28px 0 10px;scroll-margin-top:16px}
-p,li{font-size:15.5px}ul,ol{padding-left:22px}li{margin:4px 0}
-.summary-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 20px}
-.id-card{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:6px 0 12px;font-size:15px}
-.id-card dt{color:var(--soft)}.id-card dd{margin:0}
-@media(max-width:520px){.id-card{grid-template-columns:1fr}.id-card dt{margin-top:6px}}
-.contact-card{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:8px}
-.contact-card .role{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.contact-card .name{font-family:Georgia,serif;font-size:18px}
-footer{margin:46px 0 0;padding:22px 0 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;font-size:13.5px;color:var(--soft)}
-footer a{color:var(--soft);margin-right:14px}
-</style>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-vicino-labs-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-vicino-labs-64.png?v=2">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vicino Labs">
+<meta property="og:title" content="Nomio Privacy Policy · Vicino Labs">
+<meta property="og:description" content="Nomio Privacy Policy">
+<meta property="og:url" content="https://vicinolabs.com/nomio/privacy/">
+<meta property="og:image" content="https://vicinolabs.com/assets/og/en-nomio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nomio Privacy Policy · Vicino Labs">
+<meta name="twitter:description" content="Nomio Privacy Policy">
+<meta name="twitter:image" content="https://vicinolabs.com/assets/og/en-nomio.jpg">
+<link rel="stylesheet" href="../../fonts/fonts-v2-latin.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=66a424ff">
+<link rel="stylesheet" href="../../assets/legal.css?v=77a460f4">
 </head>
-<body>
-<div class="top"><div class="in"><a class="co" href="/"><img src="/logo.png" alt="" width="47" height="26">Vicino Labs</a>
-<div class="langbar" role="tablist" aria-label="Language"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en" class=active>English</button><button type="button" data-lang="de">Deutsch</button></div></div></div>
-<main class="page"><div class="doc" data-lang="ko" hidden>
-<div class="mast"><a class="app" href="/nomio/"><span class="mark">n.</span>Nomio</a><h1>개인정보처리방침</h1><div class="meta"><span class="tag">시행일 <b>2026.11.11</b></span><span class="tag">버전 <b>4.1</b></span><span class="tag">운영자 <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#ko-1">1. 처리자(운영자) 정보</a><a href="#ko-2">2. 핵심 요약</a><a href="#ko-3">3. 기기에 저장되는 정보</a><a href="#ko-4">4. 환율 조회</a><a href="#ko-5">5. 광고(Google AdMob)와 동의</a><a href="#ko-6">6. 인앱 결제(프리미엄)</a><a href="#ko-7">7. 구글드라이브 백업(선택)</a><a href="#ko-8">8. iCloud 백업(선택, iPhone·iPad)</a><a href="#ko-9">9. 영수증 사진과 금액 인식</a><a href="#ko-10">10. PDF 보고서</a><a href="#ko-11">11. 앱 잠금·알림·리뷰</a><a href="#ko-12">12. 받는 곳과 국외 이전</a><a href="#ko-13">13. 보유 기간과 삭제</a><a href="#ko-14">14. 아동</a><a href="#ko-15">15. 정보주체의 권리</a><a href="#ko-16">16. 방침의 변경</a><a href="#ko-17">17. 문의</a></nav>
-<article><p class="lede">Vicino Labs가 만든 다통화 가계부 앱 Nomio는 여러분의 정보를 어떻게 다루는지 되도록 정확하게 알려드리려 합니다. 지출·수입 같은 금융 기록은 기기 밖으로 나가지 않으며, 저희는 서버를 운영하지 않습니다.</p><section id="ko-1"><h2>1. 처리자(운영자) 정보</h2><p class="op-ref">운영자의 주소와 연락처는 <a href="#ko-17">이 문서 맨 아래</a>와 <a href="/impressum/">Impressum</a>에 있습니다.</p>
+<body class="lang-en page-legal legal-nomio legal-privacy">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head legal-head">
+<nav class="navin" aria-label="Vicino Labs">
+<a class="brand" href="../../"><span class="vlmark" aria-hidden="true"></span><span class="brand-word">Vicino <b>Labs</b></span></a>
+<div class="navlinks legal-nav"><a class="legal-applink legal-applink-head" id="lg-app" href="../../en/nomio/" data-tpl="../../"{lang}/nomio/">Nomio</a><a class="legal-landlink" id="lg-land" href="../../en/" data-tpl="../../{lang}/"><span>Catalogue</span></a></div>
+<nav class="langswitch legal-tabs" aria-label="Language" role="tablist"><button type="button" role="tab" data-lang="ko" aria-selected="false">KO</button><button type="button" role="tab" data-lang="en" aria-selected="true">EN</button><button type="button" role="tab" data-lang="de" aria-selected="false">DE</button></nav>
+</nav>
+</header>
+<main id="main" class="legal-main" tabindex="-1">
+<div class="doc legal-doc" data-lang="ko" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Op. 08</span> Nomio</p>
+<a class="legal-applink" href="../../ko/nomio/"><img class="legal-mark" src="../../assets/app-icons/nomio-56.png?v=41a4a5fe" srcset="../../assets/app-icons/nomio-56.png?v=41a4a5fe 1x, ../../assets/app-icons/nomio-112.png?v=4c6d928e 2x" alt="" width="44" height="44" loading="eager" decoding="async"><span>Nomio</span></a>
+<div class="legal-h1" role="heading" aria-level="1">개인정보처리방침</div>
+<div class="meta legal-meta"><span class="tag">시행일 <b>2026.11.11</b></span><span class="tag">버전 <b>4.1</b></span><span class="tag">운영자 <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="목차"><div class="toc-label">목차</div><a href="#ko-1">1. 처리자(운영자) 정보</a><a href="#ko-2">2. 핵심 요약</a><a href="#ko-3">3. 기기에 저장되는 정보</a><a href="#ko-4">4. 환율 조회</a><a href="#ko-5">5. 광고(Google AdMob)와 동의</a><a href="#ko-6">6. 인앱 결제(프리미엄)</a><a href="#ko-7">7. 구글드라이브 백업(선택)</a><a href="#ko-8">8. iCloud 백업(선택, iPhone·iPad)</a><a href="#ko-9">9. 영수증 사진과 금액 인식</a><a href="#ko-10">10. PDF 보고서</a><a href="#ko-11">11. 앱 잠금·알림·리뷰</a><a href="#ko-12">12. 받는 곳과 국외 이전</a><a href="#ko-13">13. 보유 기간과 삭제</a><a href="#ko-14">14. 아동</a><a href="#ko-15">15. 정보주체의 권리</a><a href="#ko-16">16. 방침의 변경</a><a href="#ko-17">17. 문의</a></nav>
+<article class="legal-article"><p class="lede">Vicino Labs가 만든 다통화 가계부 앱 Nomio는 여러분의 정보를 어떻게 다루는지 되도록 정확하게 알려드리려 합니다. 지출·수입 같은 금융 기록은 기기 밖으로 나가지 않으며, 저희는 서버를 운영하지 않습니다.</p><section id="ko-1"><h2>1. 처리자(운영자) 정보</h2><p class="op-ref">운영자의 주소와 연락처는 <a href="#ko-17">이 문서 맨 아래</a>와 <a href="../../impressum/">Impressum</a>에 있습니다.</p>
 <p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p></section><section id="ko-2"><h2>2. 핵심 요약</h2><div class="summary-box"><ul>
 <li>회원가입·로그인 없이 쓸 수 있습니다. 지출·수입·계좌·예산·영수증 사진 등 금융 기록은 <strong>기기 안에만</strong> 저장되고, 저희는 이를 볼 수 없습니다.</li>
 <li>무료 버전에는 <strong>Google AdMob</strong> 광고가 나옵니다. EU·EEA·영국·스위스에서는 광고를 불러오기 전에 Google의 동의 창으로 <strong>먼저 동의를 묻고</strong>, 설정 › 광고 개인정보 설정에서 언제든 바꿀 수 있습니다.</li>
@@ -97,12 +82,20 @@ footer a{color:var(--soft);margin-right:14px}
 <li>감독기관에 민원을 낼 권리 — 노르트라인베스트팔렌주 정보보호·정보자유 감독관(LDI NRW) 또는 거주지 감독기관.</li>
 </ul>
 <p>대부분의 정보는 기기에만 있으므로 앱에서 바로 보고 고치고 지울 수 있습니다(설정 › 백업은 CSV/JSON 내보내기). 그 밖의 요청은 <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>로 보내 주세요.</p></section><section id="ko-16"><h2>16. 방침의 변경</h2><p>법령이나 앱 기능이 바뀌면 이 방침을 고칠 수 있습니다. 바뀐 내용과 시행일은 이 페이지에 게시하고, 중요한 변경은 앱에서도 알려드립니다.</p></section><section id="ko-17"><h2>17. 문의</h2><p>개인정보 처리에 관한 문의나 요청은 아래로 연락해 주세요.</p>
-<div class="id-card"><dt>상호</dt><dd>Vicino Labs (개인사업자, Einzelunternehmen)</dd><dt>대표자</dt><dd>Jeong-Hwan Lee</dd><dt>주소</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>이메일</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>본 방침은 2026년 11월 11일부터 시행됩니다 (버전 4.1).</span><span><a href="/nomio/terms/#ko">이용약관 보기 →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="en">
-<div class="mast"><a class="app" href="/nomio/"><span class="mark">n.</span>Nomio</a><h1>Privacy Policy</h1><div class="meta"><span class="tag">Effective <b>2026-11-11</b></span><span class="tag">Version <b>4.1</b></span><span class="tag">Operator <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#en-1">1. Data controller</a><a href="#en-2">2. Summary</a><a href="#en-3">3. Data stored on your device</a><a href="#en-4">4. Exchange rates</a><a href="#en-5">5. Advertising (Google AdMob) and consent</a><a href="#en-6">6. In-app purchase (Premium)</a><a href="#en-7">7. Google Drive backup (optional)</a><a href="#en-8">8. iCloud backup (optional, iPhone and iPad)</a><a href="#en-9">9. Receipt photos and amount recognition</a><a href="#en-10">10. PDF reports</a><a href="#en-11">11. App lock, reminders and ratings</a><a href="#en-12">12. Recipients and international transfers</a><a href="#en-13">13. Retention and deletion</a><a href="#en-14">14. Children</a><a href="#en-15">15. Your rights</a><a href="#en-16">16. Changes to this policy</a><a href="#en-17">17. Contact</a></nav>
-<article><p class="lede">Nomio is a multi-currency budgeting app made by Vicino Labs. We'd rather be precise than vague about how your information is handled: your financial records never leave your device, and we don't run any server.</p><section id="en-1"><h2>1. Data controller</h2><p class="op-ref">The operator's address and contact details are at <a href="#en-17">the end of this document</a> and in the <a href="/impressum/">Impressum</a>.</p>
+<div class="id-card"><dt>상호</dt><dd>Vicino Labs (개인사업자, Einzelunternehmen)</dd><dt>대표자</dt><dd>Jeong-Hwan Lee</dd><dt>주소</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>이메일</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>본 방침은 2026년 11월 11일부터 시행됩니다 (버전 4.1).</span><span class="legal-doclinks"><a href="../terms/#ko">이용약관 보기 →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="en">
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Op. 08</span> Nomio</p>
+<a class="legal-applink" href="../../en/nomio/"><img class="legal-mark" src="../../assets/app-icons/nomio-56.png?v=41a4a5fe" srcset="../../assets/app-icons/nomio-56.png?v=41a4a5fe 1x, ../../assets/app-icons/nomio-112.png?v=4c6d928e 2x" alt="" width="44" height="44" loading="eager" decoding="async"><span>Nomio</span></a>
+<h1>Privacy Policy</h1>
+<div class="meta legal-meta"><span class="tag">Effective <b>2026-11-11</b></span><span class="tag">Version <b>4.1</b></span><span class="tag">Operator <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Contents"><div class="toc-label">Contents</div><a href="#en-1">1. Data controller</a><a href="#en-2">2. Summary</a><a href="#en-3">3. Data stored on your device</a><a href="#en-4">4. Exchange rates</a><a href="#en-5">5. Advertising (Google AdMob) and consent</a><a href="#en-6">6. In-app purchase (Premium)</a><a href="#en-7">7. Google Drive backup (optional)</a><a href="#en-8">8. iCloud backup (optional, iPhone and iPad)</a><a href="#en-9">9. Receipt photos and amount recognition</a><a href="#en-10">10. PDF reports</a><a href="#en-11">11. App lock, reminders and ratings</a><a href="#en-12">12. Recipients and international transfers</a><a href="#en-13">13. Retention and deletion</a><a href="#en-14">14. Children</a><a href="#en-15">15. Your rights</a><a href="#en-16">16. Changes to this policy</a><a href="#en-17">17. Contact</a></nav>
+<article class="legal-article"><p class="lede">Nomio is a multi-currency budgeting app made by Vicino Labs. We'd rather be precise than vague about how your information is handled: your financial records never leave your device, and we don't run any server.</p><section id="en-1"><h2>1. Data controller</h2><p class="op-ref">The operator's address and contact details are at <a href="#en-17">the end of this document</a> and in the <a href="../../impressum/">Impressum</a>.</p>
 <p>Vicino Labs is the “controller” under the EU General Data Protection Regulation (GDPR) for personal data processed in connection with this app.</p></section><section id="en-2"><h2>2. Summary</h2><div class="summary-box"><ul>
 <li>No account or sign-in. Expenses, income, accounts, budgets and receipt photos are stored <strong>only on your device</strong> — we cannot see them.</li>
 <li>The free version shows <strong>Google AdMob</strong> ads. In the EU/EEA, UK and Switzerland we <strong>ask for your consent first</strong> using Google's consent form, and you can change your choice anytime in Settings › Ad privacy settings.</li>
@@ -139,12 +132,20 @@ footer a{color:var(--soft);margin-right:14px}
 <li>Lodge a complaint with a supervisory authority — e.g. the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW) or the authority where you live.</li>
 </ul>
 <p>Because most data lives only on your device, you can view, correct and delete it directly in the app (Settings › Backup exports CSV/JSON). For anything else, write to <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>.</p></section><section id="en-16"><h2>16. Changes to this policy</h2><p>We may update this policy when the law or the app's features change. Changes and the effective date are posted on this page; significant changes are also announced in the app.</p></section><section id="en-17"><h2>17. Contact</h2><p>For questions or requests about data processing, please contact:</p>
-<div class="id-card"><dt>Trading name</dt><dd>Vicino Labs (sole proprietorship, Einzelunternehmen)</dd><dt>Owner</dt><dd>Jeong-Hwan Lee</dd><dt>Address</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>Email</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Legal notice</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>This policy is effective as of November 11, 2026 (version 4.1).</span><span><a href="/nomio/terms/#en">View Terms of Service →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="de" hidden>
-<div class="mast"><a class="app" href="/nomio/"><span class="mark">n.</span>Nomio</a><h1>Datenschutzerklärung</h1><div class="meta"><span class="tag">Stand <b>11.11.2026</b></span><span class="tag">Version <b>4.1</b></span><span class="tag">Betreiber <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#de-1">§ 1 Verantwortlicher</a><a href="#de-2">§ 2 Zusammenfassung</a><a href="#de-3">§ 3 Auf Ihrem Gerät gespeicherte Daten</a><a href="#de-4">§ 4 Wechselkurse</a><a href="#de-5">§ 5 Werbung (Google AdMob) und Einwilligung</a><a href="#de-6">§ 6 In-App-Kauf (Premium)</a><a href="#de-7">§ 7 Google-Drive-Backup (optional)</a><a href="#de-8">§ 8 iCloud-Backup (optional, iPhone und iPad)</a><a href="#de-9">§ 9 Belegfotos und Betragserkennung</a><a href="#de-10">§ 10 PDF-Berichte</a><a href="#de-11">§ 11 App-Sperre, Hinweise und Bewertungen</a><a href="#de-12">§ 12 Empfänger und Drittlandübermittlung</a><a href="#de-13">§ 13 Speicherdauer und Löschung</a><a href="#de-14">§ 14 Kinder</a><a href="#de-15">§ 15 Ihre Rechte</a><a href="#de-16">§ 16 Änderungen dieser Erklärung</a><a href="#de-17">§ 17 Kontakt</a></nav>
-<article><p class="lede">Nomio ist eine Haushaltsbuch-App für mehrere Währungen von Vicino Labs. Wir möchten möglichst genau erklären, wie mit Ihren Daten umgegangen wird: Ihre Finanzdaten verlassen Ihr Gerät nicht, und wir betreiben keinen Server.</p><section id="de-1"><h2>§ 1 Verantwortlicher</h2><p class="op-ref">Anschrift und Kontaktdaten des Anbieters finden Sie <a href="#de-17">am Ende dieses Dokuments</a> und im <a href="/impressum/">Impressum</a>.</p>
+<div class="id-card"><dt>Trading name</dt><dd>Vicino Labs (sole proprietorship, Einzelunternehmen)</dd><dt>Owner</dt><dd>Jeong-Hwan Lee</dd><dt>Address</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>Email</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Legal notice</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>This policy is effective as of November 11, 2026 (version 4.1).</span><span class="legal-doclinks"><a href="../terms/#en">View Terms of Service →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="de" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Op. 08</span> Nomio</p>
+<a class="legal-applink" href="../../de/nomio/"><img class="legal-mark" src="../../assets/app-icons/nomio-56.png?v=41a4a5fe" srcset="../../assets/app-icons/nomio-56.png?v=41a4a5fe 1x, ../../assets/app-icons/nomio-112.png?v=4c6d928e 2x" alt="" width="44" height="44" loading="eager" decoding="async"><span>Nomio</span></a>
+<div class="legal-h1" role="heading" aria-level="1">Datenschutzerklärung</div>
+<div class="meta legal-meta"><span class="tag">Stand <b>11.11.2026</b></span><span class="tag">Version <b>4.1</b></span><span class="tag">Betreiber <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Inhalt"><div class="toc-label">Inhalt</div><a href="#de-1">§ 1 Verantwortlicher</a><a href="#de-2">§ 2 Zusammenfassung</a><a href="#de-3">§ 3 Auf Ihrem Gerät gespeicherte Daten</a><a href="#de-4">§ 4 Wechselkurse</a><a href="#de-5">§ 5 Werbung (Google AdMob) und Einwilligung</a><a href="#de-6">§ 6 In-App-Kauf (Premium)</a><a href="#de-7">§ 7 Google-Drive-Backup (optional)</a><a href="#de-8">§ 8 iCloud-Backup (optional, iPhone und iPad)</a><a href="#de-9">§ 9 Belegfotos und Betragserkennung</a><a href="#de-10">§ 10 PDF-Berichte</a><a href="#de-11">§ 11 App-Sperre, Hinweise und Bewertungen</a><a href="#de-12">§ 12 Empfänger und Drittlandübermittlung</a><a href="#de-13">§ 13 Speicherdauer und Löschung</a><a href="#de-14">§ 14 Kinder</a><a href="#de-15">§ 15 Ihre Rechte</a><a href="#de-16">§ 16 Änderungen dieser Erklärung</a><a href="#de-17">§ 17 Kontakt</a></nav>
+<article class="legal-article"><p class="lede">Nomio ist eine Haushaltsbuch-App für mehrere Währungen von Vicino Labs. Wir möchten möglichst genau erklären, wie mit Ihren Daten umgegangen wird: Ihre Finanzdaten verlassen Ihr Gerät nicht, und wir betreiben keinen Server.</p><section id="de-1"><h2>§ 1 Verantwortlicher</h2><p class="op-ref">Anschrift und Kontaktdaten des Anbieters finden Sie <a href="#de-17">am Ende dieses Dokuments</a> und im <a href="../../impressum/">Impressum</a>.</p>
 <p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für die Verarbeitung personenbezogener Daten im Zusammenhang mit dieser App.</p></section><section id="de-2"><h2>§ 2 Zusammenfassung</h2><div class="summary-box"><ul>
 <li>Kein Konto, keine Anmeldung. Ausgaben, Einnahmen, Konten, Budgets und Belegfotos werden <strong>nur auf Ihrem Gerät</strong> gespeichert – wir können sie nicht einsehen.</li>
 <li>Die kostenlose Version zeigt Werbung über <strong>Google AdMob</strong>. In der EU/im EWR, im Vereinigten Königreich und in der Schweiz <strong>fragen wir vorher nach Ihrer Einwilligung</strong> (Einwilligungsformular von Google); Sie können Ihre Wahl jederzeit unter Einstellungen › Datenschutz-Einstellungen für Werbung ändern.</li>
@@ -181,20 +182,38 @@ footer a{color:var(--soft);margin-right:14px}
 <li>Beschwerde bei einer Aufsichtsbehörde – z. B. bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW) oder der Behörde an Ihrem Wohnort.</li>
 </ul>
 <p>Da die meisten Daten nur auf Ihrem Gerät liegen, können Sie sie direkt in der App einsehen, berichtigen und löschen (Einstellungen › Backup exportiert CSV/JSON). Für alles Weitere schreiben Sie an <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a>.</p></section><section id="de-16"><h2>§ 16 Änderungen dieser Erklärung</h2><p>Wir können diese Erklärung anpassen, wenn sich Rechtslage oder Funktionen der App ändern. Änderungen und Geltungsdatum veröffentlichen wir auf dieser Seite; wesentliche Änderungen kündigen wir zusätzlich in der App an.</p></section><section id="de-17"><h2>§ 17 Kontakt</h2><p>Bei Fragen oder Anliegen zur Datenverarbeitung wenden Sie sich bitte an:</p>
-<div class="id-card"><dt>Firma</dt><dd>Vicino Labs (Einzelunternehmen)</dd><dt>Inhaber</dt><dd>Jeong-Hwan Lee</dd><dt>Anschrift</dt><dd>Ruhrallee 41, 44139 Dortmund, Deutschland</dd><dt>E-Mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>Diese Erklärung gilt ab dem 11. November 2026 (Version 4.1).</span><span><a href="/nomio/terms/#de">Zu den Nutzungsbedingungen →</a><a href="/impressum/">Impressum</a></span></footer>
-</div></main>
-<script>
-(function(){
-  var bar=document.querySelector('.langbar'),docs=document.querySelectorAll('.doc'),ok=['ko','en','de'];
-  function set(l){docs.forEach(function(d){d.hidden=d.getAttribute('data-lang')!==l});
-    bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l)});
-    document.documentElement.lang=l;try{localStorage.setItem('nomio-legal-lang',l)}catch(e){}}
-  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b)set(b.getAttribute('data-lang'))});
-  var init='en';
-  try{var h=(location.hash||'').replace('#',''),s=localStorage.getItem('nomio-legal-lang'),n=(navigator.language||'en').slice(0,2);
-    if(ok.indexOf(h)!==-1)init=h;else if(s&&ok.indexOf(s)!==-1)init=s;else if(ok.indexOf(n)!==-1)init=n;}catch(e){}
-  set(init);
-})();
-</script>
-</body></html>
+<div class="id-card"><dt>Firma</dt><dd>Vicino Labs (Einzelunternehmen)</dd><dt>Inhaber</dt><dd>Jeong-Hwan Lee</dd><dt>Anschrift</dt><dd>Ruhrallee 41, 44139 Dortmund, Deutschland</dd><dt>E-Mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>Diese Erklärung gilt ab dem 11. November 2026 (Version 4.1).</span><span class="legal-doclinks"><a href="../terms/#de">Zu den Nutzungsbedingungen →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+</main>
+<footer class="legal-sitefoot"><div class="wrap legal-sitefoot-in">
+<span>© 2026 Vicino Labs · <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></span>
+<span><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span>
+</div></footer>
+<script>(function(){
+var docs=[].slice.call(document.querySelectorAll('.legal-doc'));
+var tabs=[].slice.call(document.querySelectorAll('.legal-tabs [data-lang]'));
+var OK=docs.map(function(d){return d.getAttribute('data-lang')});
+var KEY='nomio-legal-lang';
+var appT=document.getElementById('lg-app'), landT=document.getElementById('lg-land');
+var APP_TPL="../../" + "{lang}/nomio/", LAND_TPL="../../{lang}/", HOME_L={ko:"카탈로그",en:"Catalogue",de:"Katalog"}, SKIP_L={ko:"본문으로 건너뛰기",en:"Skip to content",de:"Zum Inhalt springen"};
+function set(l){
+  docs.forEach(function(d){d.hidden=d.getAttribute('data-lang')!==l});
+  tabs.forEach(function(b){var on=b.getAttribute('data-lang')===l;b.setAttribute('aria-selected',on?'true':'false');b.classList.toggle('on',on)});
+  document.documentElement.lang=l;
+  var sk=document.querySelector('a.skip'); if(sk&&SKIP_L[l]) sk.textContent=SKIP_L[l];
+  if(appT&&APP_TPL) appT.setAttribute('href',APP_TPL.replace('{lang}',l));
+  if(landT){ landT.setAttribute('href',LAND_TPL.replace('{lang}',l)); var sp=landT.querySelector('span'); if(sp&&HOME_L[l]) sp.textContent=HOME_L[l]; }
+  try{localStorage.setItem(KEY,l)}catch(e){}
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-lang');set(l);try{history.replaceState(null,'','#'+l)}catch(e){location.hash=l}})});
+var init='en';
+try{var h=(location.hash||'').replace('#',''),s=localStorage.getItem(KEY),n=(navigator.language||'en').slice(0,2);
+  if(OK.indexOf(h)!==-1)init=h;else if(s&&OK.indexOf(s)!==-1)init=s;else if(OK.indexOf(n)!==-1)init=n;}catch(e){}
+if(OK.indexOf(init)===-1)init=OK[0];
+set(init);
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(OK.indexOf(h)!==-1)set(h)});
+})();</script>
+</body>
+</html>

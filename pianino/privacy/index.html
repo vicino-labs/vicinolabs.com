@@ -1,66 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pianino Privacy Policy — Vicino Labs</title>
 <meta name="description" content="Pianino Privacy Policy">
+<meta name="theme-color" content="#F7F3EA">
 <link rel="canonical" href="https://vicinolabs.com/pianino/privacy/">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<style>
-:root{--bg:#f7f2ea;--paper:#fffcf7;--ink:#1c1714;--soft:#6b5f56;--line:#e7dcca;--accent:#2a2724;--gold:#8a6a33;--tag:#efe7da}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141110;--paper:#1d1916;--ink:#f1e8da;--soft:#bfb2a2;--line:#2e2823;--accent:#e9d3a6;--gold:#d4b07a;--tag:#26201c}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:var(--gold)}
-/* 줄바꿈(2026-11-17): 한국어는 낱말 중간에서 끊기지 않게, 줄 길이는 고르게. */
-html[lang=ko] body{word-break:keep-all}
-/* 중국어·일본어는 빈칸이 없어 keep-all 을 주면 안 끊긴다. */
-html[lang=zh] body,html[lang=ja] body{word-break:normal;line-break:strict}
-h1,h2,h3{text-wrap:balance}
-.doc p,.doc li,.doc td,.doc th,.lede,.meta .tag{text-wrap:pretty}
-.top{border-bottom:1px solid var(--line)}
-.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.co{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:19px}
-.co img{height:26px;width:auto}
-.langbar{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
-.langbar button{border:0;background:transparent;color:var(--soft);font:600 13px/1 inherit;font-family:inherit;padding:8px 14px;cursor:pointer}
-.langbar button.active{background:var(--ink);color:var(--bg)}
-.page{max-width:1080px;margin:0 auto;padding:0 20px}
-.mast{padding:40px 0 22px;border-bottom:1px solid var(--line)}
-.app{display:inline-flex;align-items:center;gap:10px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px}
-.mark{width:30px;height:30px;border-radius:8px;background:#2a2724;color:#d4b07a;display:grid;place-items:center;font:italic 600 19px Georgia,serif;border:1px solid rgba(212,176,122,.35)}
-h1{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:500;font-size:clamp(30px,5vw,42px);line-height:1.2;margin:16px 0 14px;letter-spacing:-.01em}
-.meta{display:flex;gap:8px;flex-wrap:wrap}
-.tag{background:var(--tag);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--soft)}.tag b{color:var(--ink);font-weight:600}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:44px;padding:30px 0 10px}
-@media(max-width:860px){.layout{grid-template-columns:1fr;gap:10px}.toc{position:static!important;max-height:none!important;border:1px solid var(--line);border-radius:10px;padding:14px 16px!important;background:var(--paper)}}
-.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-top:4px}
-.toc-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-.toc a{display:block;color:var(--soft);text-decoration:none;font-size:13.5px;padding:4px 0;line-height:1.4}.toc a:hover{color:var(--ink)}
-article{min-width:0;max-width:720px}
-.lede{font-size:17px;color:var(--soft);margin:0 0 8px}
-section{padding-top:14px}
-h2{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:500;font-size:23px;margin:28px 0 10px;scroll-margin-top:16px}
-p,li{font-size:15.5px}ul,ol{padding-left:22px}li{margin:4px 0}
-.summary-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 20px}
-.id-card{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:6px 0 12px;font-size:15px}
-.id-card dt{color:var(--soft)}.id-card dd{margin:0}
-@media(max-width:520px){.id-card{grid-template-columns:1fr}.id-card dt{margin-top:6px}}
-.contact-card{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:8px}
-.contact-card .role{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.contact-card .name{font-family:Georgia,serif;font-size:18px}
-footer{margin:46px 0 0;padding:22px 0 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;font-size:13.5px;color:var(--soft)}
-footer a{color:var(--soft);margin-right:14px}
-</style>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-vicino-labs-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-vicino-labs-64.png?v=2">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vicino Labs">
+<meta property="og:title" content="Pianino Privacy Policy · Vicino Labs">
+<meta property="og:description" content="Pianino Privacy Policy">
+<meta property="og:url" content="https://vicinolabs.com/pianino/privacy/">
+<meta property="og:image" content="https://vicinolabs.com/assets/og/en-pianino.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pianino Privacy Policy · Vicino Labs">
+<meta name="twitter:description" content="Pianino Privacy Policy">
+<meta name="twitter:image" content="https://vicinolabs.com/assets/og/en-pianino.jpg">
+<link rel="stylesheet" href="../../fonts/fonts-v2-latin.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=66a424ff">
+<link rel="stylesheet" href="../../assets/legal.css?v=77a460f4">
 </head>
-<body>
-<div class="top"><div class="in"><a class="co" href="/"><img src="/logo.png" alt="" width="47" height="26">Vicino Labs</a>
-<div class="langbar" role="tablist" aria-label="Language"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en" class=active>English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="it">Italiano</button></div></div></div>
-<main class="page"><div class="doc" data-lang="ko" hidden>
-<div class="mast"><a class="app" href="/pianino/"><img class="mark" src="/pianino/icon.png" alt="" width="30" height="30" style="background:none;border:none">Pianino</a><h1>개인정보처리방침</h1><div class="meta"><span class="tag">시행일 <b>2026.11.07</b></span><span class="tag">버전 <b>1.0</b></span><span class="tag">운영자 <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#ko-1">1. 처리자(운영자) 정보</a><a href="#ko-2">2. 핵심 요약</a><a href="#ko-3">3. 기기에 저장되는 정보</a><a href="#ko-4">4. 마이크(튜너)</a><a href="#ko-5">5. 소리·백그라운드 재생·화면 켜짐</a><a href="#ko-6">6. welegato 배너와 외부 링크</a><a href="#ko-7">7. 앱 스토어</a><a href="#ko-8">8. 수집하지 않는 정보</a><a href="#ko-9">9. 아동</a><a href="#ko-10">10. 정보주체의 권리</a><a href="#ko-11">11. 방침의 변경</a><a href="#ko-12">12. 문의처</a></nav>
-<article><p class="lede">Vicino Labs가 만든 피아노·메트로놈·튜너 앱 Pianino는 개인정보를 수집하지 않습니다. 회원가입도, 광고 네트워크도, 결제도, 서버도 없습니다. 튜너가 쓰는 마이크 소리는 기기 안에서 음높이를 재는 데만 쓰이고 녹음되거나 전송되지 않습니다. 아래에 그 내용을 정확하게 적어 둡니다.</p><section id="ko-1"><h2>1. 처리자(운영자) 정보</h2><p class="op-ref">운영자의 주소와 연락처는 <a href="#ko-12">이 문서 맨 아래</a>와 <a href="/impressum/">Impressum</a>에 있습니다.</p><p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p></section><section id="ko-2"><h2>2. 핵심 요약</h2><div class="summary-box"><ul>
+<body class="lang-en page-legal legal-pianino legal-privacy">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head legal-head">
+<nav class="navin" aria-label="Vicino Labs">
+<a class="brand" href="../../"><span class="vlmark" aria-hidden="true"></span><span class="brand-word">Vicino <b>Labs</b></span></a>
+<div class="navlinks legal-nav"><a class="legal-applink legal-applink-head" id="lg-app" href="../../en/pianino/" data-tpl="../../"{lang}/pianino/">Pianino</a><a class="legal-landlink" id="lg-land" href="../../en/" data-tpl="../../{lang}/"><span>Catalogue</span></a></div>
+<nav class="langswitch legal-tabs" aria-label="Language" role="tablist"><button type="button" role="tab" data-lang="ko" aria-selected="false">KO</button><button type="button" role="tab" data-lang="en" aria-selected="true">EN</button><button type="button" role="tab" data-lang="de" aria-selected="false">DE</button><button type="button" role="tab" data-lang="it" aria-selected="false">IT</button></nav>
+</nav>
+</header>
+<main id="main" class="legal-main" tabindex="-1">
+<div class="doc legal-doc" data-lang="ko" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Op. 07</span> Pianino</p>
+<a class="legal-applink" href="../../ko/pianino/"><img class="legal-mark" src="../../assets/app-icons/pianino-56.png?v=c56913bf" srcset="../../assets/app-icons/pianino-56.png?v=c56913bf 1x, ../../assets/app-icons/pianino-112.png?v=6cb8daef 2x" alt="" width="44" height="44" loading="eager" decoding="async"><span>Pianino</span></a>
+<div class="legal-h1" role="heading" aria-level="1">개인정보처리방침</div>
+<div class="meta legal-meta"><span class="tag">시행일 <b>2026.11.07</b></span><span class="tag">버전 <b>1.0</b></span><span class="tag">운영자 <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="목차"><div class="toc-label">목차</div><a href="#ko-1">1. 처리자(운영자) 정보</a><a href="#ko-2">2. 핵심 요약</a><a href="#ko-3">3. 기기에 저장되는 정보</a><a href="#ko-4">4. 마이크(튜너)</a><a href="#ko-5">5. 소리·백그라운드 재생·화면 켜짐</a><a href="#ko-6">6. welegato 배너와 외부 링크</a><a href="#ko-7">7. 앱 스토어</a><a href="#ko-8">8. 수집하지 않는 정보</a><a href="#ko-9">9. 아동</a><a href="#ko-10">10. 정보주체의 권리</a><a href="#ko-11">11. 방침의 변경</a><a href="#ko-12">12. 문의처</a></nav>
+<article class="legal-article"><p class="lede">Vicino Labs가 만든 피아노·메트로놈·튜너 앱 Pianino는 개인정보를 수집하지 않습니다. 회원가입도, 광고 네트워크도, 결제도, 서버도 없습니다. 튜너가 쓰는 마이크 소리는 기기 안에서 음높이를 재는 데만 쓰이고 녹음되거나 전송되지 않습니다. 아래에 그 내용을 정확하게 적어 둡니다.</p><section id="ko-1"><h2>1. 처리자(운영자) 정보</h2><p class="op-ref">운영자의 주소와 연락처는 <a href="#ko-12">이 문서 맨 아래</a>와 <a href="../../impressum/">Impressum</a>에 있습니다.</p><p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p></section><section id="ko-2"><h2>2. 핵심 요약</h2><div class="summary-box"><ul>
 <li>회원가입·로그인이 없습니다. 설정은 <strong>기기 안에만</strong> 저장되고, 저희는 이를 볼 수 없습니다.</li>
 <li><strong>마이크</strong>는 튜너 화면에서 듣기를 켰을 때만 쓰입니다. 소리는 기기 안에서 실시간으로 음높이만 계산하고 바로 버려지며, <strong>녹음·저장·전송되지 않습니다</strong>.</li>
 <li><strong>광고 네트워크와 인앱결제가 없습니다.</strong> 앱에 표시되는 광고는 같은 회사 서비스 welegato를 알리는 자체 배너 하나뿐입니다. 광고 식별자, 분석·추적 도구도 없습니다.</li>
@@ -80,18 +65,26 @@ footer a{color:var(--soft);margin-right:14px}
 </ul></section><section id="ko-5"><h2>5. 소리·백그라운드 재생·화면 켜짐</h2><p>피아노 소리와 메트로놈 클릭은 앱에 들어 있는 음원으로 기기 안에서 만들어집니다. 메트로놈은 다른 앱으로 넘어가거나 화면을 꺼도 계속 울릴 수 있고(iOS 백그라운드 오디오), 튜너가 듣는 동안에는 화면이 꺼지지 않습니다. 이 기능들은 모두 기기 안에서만 동작하며 어떤 정보도 보내지 않습니다.</p></section><section id="ko-6"><h2>6. welegato 배너와 외부 링크</h2><p>화면 아래에는 같은 회사(Vicino Labs)가 운영하는 음악 레슨 플랫폼 <strong>welegato</strong>를 안내하는 배너가 있고, 설정에는 같은 회사의 다른 앱을 소개하는 “함께 쓰면 좋은 앱”이 있습니다. 이를 <strong>누를 때만</strong> 기기의 브라우저나 앱 스토어가 열리며, 앱은 그 전에도 그 후에도 어떤 개인정보도 전달하지 않습니다.</p>
 <ul>
 <li>링크 주소에는 “Pianino에서 왔다”는 것만 알려주는 캠페인 표시(<code>utm_source=pianino</code>)가 붙습니다. 이용자를 식별하는 값은 들어 있지 않습니다.</li>
-<li>웹사이트나 스토어가 열린 뒤에는 그쪽의 개인정보처리방침이 적용됩니다 — <a href="https://welegato.com/legal/" target="_blank" rel="noopener">welegato 개인정보처리방침</a>, 이 사이트(vicinolabs.com)는 <a href="/datenschutz/">Datenschutz</a>.</li>
+<li>웹사이트나 스토어가 열린 뒤에는 그쪽의 개인정보처리방침이 적용됩니다 — <a href="https://welegato.com/legal/" target="_blank" rel="noopener">welegato 개인정보처리방침</a>, 이 사이트(vicinolabs.com)는 <a href="../../datenschutz/">Datenschutz</a>.</li>
 <li>웹사이트를 여는 순간, 인터넷 연결의 특성상 기기의 IP 주소가 해당 사이트의 서버(호스팅 업체)에 전달됩니다.</li>
 </ul></section><section id="ko-7"><h2>7. 앱 스토어</h2><p>앱은 Google Play와 Apple App Store를 통해 배포됩니다. 설치·업데이트·충돌 보고 등은 각 스토어가 자체 개인정보처리방침에 따라 처리하며, 저희는 스토어가 제공하는 익명 통계(설치 수, 충돌 건수 등)만 볼 수 있습니다.</p></section><section id="ko-8"><h2>8. 수집하지 않는 정보</h2><p>이름, 이메일, 전화번호, 위치, 연락처, 사진, 카메라, 녹음된 소리, 광고 식별자, 기기 식별자를 수집하지 않습니다. 앱에는 Android 인터넷 권한도 없습니다.</p></section><section id="ko-9"><h2>9. 아동</h2><p>앱은 개인정보를 수집하지 않으므로 연령에 따른 별도의 제한이 없습니다.</p></section><section id="ko-10"><h2>10. 정보주체의 권리</h2><ul>
 <li>열람·정정·삭제·처리제한·데이터 이동·이의제기권(GDPR 제15~21조)</li>
 <li>감독기관에 민원을 제기할 권리 — 예: 노르트라인베스트팔렌주 정보보호·정보자유 감독관(LDI NRW) 또는 거주지 관할 감독기관</li>
 </ul>
-<p>저희는 이용자의 정보를 갖고 있지 않으므로, 기기 안의 설정은 앱 삭제로 직접 지울 수 있습니다. 궁금한 점은 아래로 연락해 주세요.</p></section><section id="ko-11"><h2>11. 방침의 변경</h2><p>법령이나 앱 기능이 바뀌면 본 방침을 고칠 수 있습니다. 변경 내용과 시행일은 이 페이지에 게시합니다.</p></section><section id="ko-12"><h2>12. 문의처</h2><p>개인정보 처리에 관한 문의는 아래로 연락해 주세요.</p><div class="id-card"><dt>상호</dt><dd>Vicino Labs (개인사업자, Einzelunternehmen)</dd><dt>대표자</dt><dd>Jeong-Hwan Lee</dd><dt>주소</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>이메일</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>본 방침은 2026년 11월 7일부터 시행됩니다 (버전 1.0).</span><span><a href="/pianino/terms/#ko">이용약관 보기 →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="en">
-<div class="mast"><a class="app" href="/pianino/"><img class="mark" src="/pianino/icon.png" alt="" width="30" height="30" style="background:none;border:none">Pianino</a><h1>Privacy Policy</h1><div class="meta"><span class="tag">Effective <b>2026-11-07</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Operator <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#en-1">1. Data controller</a><a href="#en-2">2. Summary</a><a href="#en-3">3. Data stored on your device</a><a href="#en-4">4. Microphone (tuner)</a><a href="#en-5">5. Sound, background playback and screen</a><a href="#en-6">6. The welegato banner and external links</a><a href="#en-7">7. App stores</a><a href="#en-8">8. Data we don&#x27;t collect</a><a href="#en-9">9. Children</a><a href="#en-10">10. Your rights</a><a href="#en-11">11. Changes to this policy</a><a href="#en-12">12. Contact</a></nav>
-<article><p class="lede">Pianino, a piano, metronome and tuner app made by Vicino Labs, does not collect personal data. There is no account, no ad network, no purchase and no server. The microphone sound the tuner uses only serves to measure pitch on your device; it is never recorded or sent anywhere. Here are the details, as precisely as we can put them.</p><section id="en-1"><h2>1. Data controller</h2><p class="op-ref">The operator's address and contact details are at <a href="#en-12">the end of this document</a> and in the <a href="/impressum/">Impressum</a>.</p><p>Vicino Labs is the “controller” under the EU General Data Protection Regulation (GDPR) for any personal data processed in connection with this app.</p></section><section id="en-2"><h2>2. Summary</h2><div class="summary-box"><ul>
+<p>저희는 이용자의 정보를 갖고 있지 않으므로, 기기 안의 설정은 앱 삭제로 직접 지울 수 있습니다. 궁금한 점은 아래로 연락해 주세요.</p></section><section id="ko-11"><h2>11. 방침의 변경</h2><p>법령이나 앱 기능이 바뀌면 본 방침을 고칠 수 있습니다. 변경 내용과 시행일은 이 페이지에 게시합니다.</p></section><section id="ko-12"><h2>12. 문의처</h2><p>개인정보 처리에 관한 문의는 아래로 연락해 주세요.</p><div class="id-card"><dt>상호</dt><dd>Vicino Labs (개인사업자, Einzelunternehmen)</dd><dt>대표자</dt><dd>Jeong-Hwan Lee</dd><dt>주소</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>이메일</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>본 방침은 2026년 11월 7일부터 시행됩니다 (버전 1.0).</span><span class="legal-doclinks"><a href="../terms/#ko">이용약관 보기 →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="en">
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Op. 07</span> Pianino</p>
+<a class="legal-applink" href="../../en/pianino/"><img class="legal-mark" src="../../assets/app-icons/pianino-56.png?v=c56913bf" srcset="../../assets/app-icons/pianino-56.png?v=c56913bf 1x, ../../assets/app-icons/pianino-112.png?v=6cb8daef 2x" alt="" width="44" height="44" loading="eager" decoding="async"><span>Pianino</span></a>
+<h1>Privacy Policy</h1>
+<div class="meta legal-meta"><span class="tag">Effective <b>2026-11-07</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Operator <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Contents"><div class="toc-label">Contents</div><a href="#en-1">1. Data controller</a><a href="#en-2">2. Summary</a><a href="#en-3">3. Data stored on your device</a><a href="#en-4">4. Microphone (tuner)</a><a href="#en-5">5. Sound, background playback and screen</a><a href="#en-6">6. The welegato banner and external links</a><a href="#en-7">7. App stores</a><a href="#en-8">8. Data we don't collect</a><a href="#en-9">9. Children</a><a href="#en-10">10. Your rights</a><a href="#en-11">11. Changes to this policy</a><a href="#en-12">12. Contact</a></nav>
+<article class="legal-article"><p class="lede">Pianino, a piano, metronome and tuner app made by Vicino Labs, does not collect personal data. There is no account, no ad network, no purchase and no server. The microphone sound the tuner uses only serves to measure pitch on your device; it is never recorded or sent anywhere. Here are the details, as precisely as we can put them.</p><section id="en-1"><h2>1. Data controller</h2><p class="op-ref">The operator's address and contact details are at <a href="#en-12">the end of this document</a> and in the <a href="../../impressum/">Impressum</a>.</p><p>Vicino Labs is the “controller” under the EU General Data Protection Regulation (GDPR) for any personal data processed in connection with this app.</p></section><section id="en-2"><h2>2. Summary</h2><div class="summary-box"><ul>
 <li>No account or sign-in. Your settings are stored <strong>only on your device</strong> — we cannot see them.</li>
 <li>The <strong>microphone</strong> is used only while listening is on in the tuner. The sound is analysed on the device in real time for its pitch and then discarded — it is <strong>never recorded, stored or sent</strong>.</li>
 <li><strong>No ad networks and no in-app purchases.</strong> The only ad in the app is our own banner for welegato, a service of the same company. No advertising ID, and no analytics or tracking tools.</li>
@@ -111,18 +104,26 @@ footer a{color:var(--soft);margin-right:14px}
 </ul></section><section id="en-5"><h2>5. Sound, background playback and screen</h2><p>Piano sounds and metronome clicks are generated on the device from sound samples included in the app. The metronome can keep playing when you switch apps or turn off the screen (iOS background audio), and the screen stays on while the tuner is listening. All of this works entirely on the device and sends no data.</p></section><section id="en-6"><h2>6. The welegato banner and external links</h2><p>At the bottom of the screen there is a banner for <strong>welegato</strong>, a music-lesson platform run by the same company (Vicino Labs), and the settings show “More apps for musicians” from the same company. Your browser or app store opens <strong>only when you tap</strong> one of them; the app does not pass on any personal data, before or after.</p>
 <ul>
 <li>The link carries a campaign tag (<code>utm_source=pianino</code>) that only says the visit came from Pianino. It contains no value that identifies you.</li>
-<li>Once a website or store page is open, its own privacy policy applies — <a href="https://welegato.com/legal/" target="_blank" rel="noopener">welegato privacy policy</a>; for this site (vicinolabs.com) see <a href="/datenschutz/">Datenschutz</a>.</li>
+<li>Once a website or store page is open, its own privacy policy applies — <a href="https://welegato.com/legal/" target="_blank" rel="noopener">welegato privacy policy</a>; for this site (vicinolabs.com) see <a href="../../datenschutz/">Datenschutz</a>.</li>
 <li>As with any website visit, your device's IP address reaches that site's server (hosting provider) when the page loads.</li>
-</ul></section><section id="en-7"><h2>7. App stores</h2><p>The app is distributed through Google Play and the Apple App Store. Installs, updates and crash reports are handled by the store under its own privacy policy; we only see anonymous statistics the store provides (such as install and crash counts).</p></section><section id="en-8"><h2>8. Data we don&#x27;t collect</h2><p>We do not collect names, email addresses, phone numbers, location, contacts, photos, camera data, recorded sound, advertising IDs or device identifiers. The Android app does not even have the internet permission.</p></section><section id="en-9"><h2>9. Children</h2><p>Because the app collects no personal data, there is no age restriction for privacy reasons.</p></section><section id="en-10"><h2>10. Your rights</h2><ul>
+</ul></section><section id="en-7"><h2>7. App stores</h2><p>The app is distributed through Google Play and the Apple App Store. Installs, updates and crash reports are handled by the store under its own privacy policy; we only see anonymous statistics the store provides (such as install and crash counts).</p></section><section id="en-8"><h2>8. Data we don't collect</h2><p>We do not collect names, email addresses, phone numbers, location, contacts, photos, camera data, recorded sound, advertising IDs or device identifiers. The Android app does not even have the internet permission.</p></section><section id="en-9"><h2>9. Children</h2><p>Because the app collects no personal data, there is no age restriction for privacy reasons.</p></section><section id="en-10"><h2>10. Your rights</h2><ul>
 <li>Access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR)</li>
 <li>Lodge a complaint with a supervisory authority — e.g. the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW) or the authority where you live</li>
 </ul>
-<p>We hold no data about you; the settings on your device are deleted when you uninstall the app. For any question, please contact us below.</p></section><section id="en-11"><h2>11. Changes to this policy</h2><p>We may update this policy when the law or the app changes; changes and the effective date are posted on this page.</p></section><section id="en-12"><h2>12. Contact</h2><p>For questions about data processing, please contact:</p><div class="id-card"><dt>Trading name</dt><dd>Vicino Labs (sole proprietorship, Einzelunternehmen)</dd><dt>Owner</dt><dd>Jeong-Hwan Lee</dd><dt>Address</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>Email</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>This policy is effective from 7 November 2026 (version 1.0).</span><span><a href="/pianino/terms/#en">Terms of Service →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="de" hidden>
-<div class="mast"><a class="app" href="/pianino/"><img class="mark" src="/pianino/icon.png" alt="" width="30" height="30" style="background:none;border:none">Pianino</a><h1>Datenschutzerklärung</h1><div class="meta"><span class="tag">Gültig ab <b>07.11.2026</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Anbieter <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#de-1">§ 1 Verantwortlicher</a><a href="#de-2">§ 2 Das Wichtigste in Kürze</a><a href="#de-3">§ 3 Auf Ihrem Gerät gespeicherte Daten</a><a href="#de-4">§ 4 Mikrofon (Stimmgerät)</a><a href="#de-5">§ 5 Ton, Wiedergabe im Hintergrund und Bildschirm</a><a href="#de-6">§ 6 welegato-Banner und externe Links</a><a href="#de-7">§ 7 App-Stores</a><a href="#de-8">§ 8 Was wir nicht erheben</a><a href="#de-9">§ 9 Kinder</a><a href="#de-10">§ 10 Ihre Rechte</a><a href="#de-11">§ 11 Änderungen</a><a href="#de-12">§ 12 Kontakt</a></nav>
-<article><p class="lede">Pianino, eine App mit Klavier, Metronom und Stimmgerät von Vicino Labs, erhebt keine personenbezogenen Daten. Es gibt kein Konto, kein Werbenetzwerk, keine Käufe und keinen Server. Der Mikrofonton des Stimmgeräts dient nur dazu, auf Ihrem Gerät die Tonhöhe zu messen; er wird nie aufgenommen oder übertragen. Hier die Einzelheiten.</p><section id="de-1"><h2>§ 1 Verantwortlicher</h2><p class="op-ref">Anschrift und Kontaktdaten des Anbieters finden Sie <a href="#de-12">am Ende dieses Dokuments</a> und im <a href="/impressum/">Impressum</a>.</p><p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für eine etwaige Verarbeitung personenbezogener Daten im Zusammenhang mit dieser App.</p></section><section id="de-2"><h2>§ 2 Das Wichtigste in Kürze</h2><div class="summary-box"><ul>
+<p>We hold no data about you; the settings on your device are deleted when you uninstall the app. For any question, please contact us below.</p></section><section id="en-11"><h2>11. Changes to this policy</h2><p>We may update this policy when the law or the app changes; changes and the effective date are posted on this page.</p></section><section id="en-12"><h2>12. Contact</h2><p>For questions about data processing, please contact:</p><div class="id-card"><dt>Trading name</dt><dd>Vicino Labs (sole proprietorship, Einzelunternehmen)</dd><dt>Owner</dt><dd>Jeong-Hwan Lee</dd><dt>Address</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>Email</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>This policy is effective from 7 November 2026 (version 1.0).</span><span class="legal-doclinks"><a href="../terms/#en">Terms of Service →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="de" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Op. 07</span> Pianino</p>
+<a class="legal-applink" href="../../de/pianino/"><img class="legal-mark" src="../../assets/app-icons/pianino-56.png?v=c56913bf" srcset="../../assets/app-icons/pianino-56.png?v=c56913bf 1x, ../../assets/app-icons/pianino-112.png?v=6cb8daef 2x" alt="" width="44" height="44" loading="eager" decoding="async"><span>Pianino</span></a>
+<div class="legal-h1" role="heading" aria-level="1">Datenschutzerklärung</div>
+<div class="meta legal-meta"><span class="tag">Gültig ab <b>07.11.2026</b></span><span class="tag">Version <b>1.0</b></span><span class="tag">Anbieter <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Inhalt"><div class="toc-label">Inhalt</div><a href="#de-1">§ 1 Verantwortlicher</a><a href="#de-2">§ 2 Das Wichtigste in Kürze</a><a href="#de-3">§ 3 Auf Ihrem Gerät gespeicherte Daten</a><a href="#de-4">§ 4 Mikrofon (Stimmgerät)</a><a href="#de-5">§ 5 Ton, Wiedergabe im Hintergrund und Bildschirm</a><a href="#de-6">§ 6 welegato-Banner und externe Links</a><a href="#de-7">§ 7 App-Stores</a><a href="#de-8">§ 8 Was wir nicht erheben</a><a href="#de-9">§ 9 Kinder</a><a href="#de-10">§ 10 Ihre Rechte</a><a href="#de-11">§ 11 Änderungen</a><a href="#de-12">§ 12 Kontakt</a></nav>
+<article class="legal-article"><p class="lede">Pianino, eine App mit Klavier, Metronom und Stimmgerät von Vicino Labs, erhebt keine personenbezogenen Daten. Es gibt kein Konto, kein Werbenetzwerk, keine Käufe und keinen Server. Der Mikrofonton des Stimmgeräts dient nur dazu, auf Ihrem Gerät die Tonhöhe zu messen; er wird nie aufgenommen oder übertragen. Hier die Einzelheiten.</p><section id="de-1"><h2>§ 1 Verantwortlicher</h2><p class="op-ref">Anschrift und Kontaktdaten des Anbieters finden Sie <a href="#de-12">am Ende dieses Dokuments</a> und im <a href="../../impressum/">Impressum</a>.</p><p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für eine etwaige Verarbeitung personenbezogener Daten im Zusammenhang mit dieser App.</p></section><section id="de-2"><h2>§ 2 Das Wichtigste in Kürze</h2><div class="summary-box"><ul>
 <li>Kein Konto, keine Anmeldung. Ihre Einstellungen werden <strong>nur auf Ihrem Gerät</strong> gespeichert – wir können sie nicht einsehen.</li>
 <li>Das <strong>Mikrofon</strong> wird nur verwendet, solange im Stimmgerät das Zuhören eingeschaltet ist. Der Ton wird auf dem Gerät in Echtzeit auf seine Tonhöhe ausgewertet und sofort verworfen – er wird <strong>nie aufgenommen, gespeichert oder übertragen</strong>.</li>
 <li><strong>Keine Werbenetzwerke und keine In-App-Käufe.</strong> Die einzige Werbung in der App ist unser eigenes Banner für welegato, einen Dienst desselben Anbieters. Keine Werbe-ID, keine Analyse- oder Tracking-Dienste.</li>
@@ -142,18 +143,26 @@ footer a{color:var(--soft);margin-right:14px}
 </ul></section><section id="de-5"><h2>§ 5 Ton, Wiedergabe im Hintergrund und Bildschirm</h2><p>Klavierklänge und Metronom-Klicks werden auf dem Gerät aus Klangproben erzeugt, die in der App enthalten sind. Das Metronom kann weiterspielen, wenn Sie die App wechseln oder den Bildschirm ausschalten (iOS-Hintergrundaudio), und der Bildschirm bleibt an, solange das Stimmgerät zuhört. All das funktioniert ausschließlich auf dem Gerät und übermittelt keine Daten.</p></section><section id="de-6"><h2>§ 6 welegato-Banner und externe Links</h2><p>Unten auf dem Bildschirm weist ein Banner auf <strong>welegato</strong> hin, eine Plattform für Musikunterricht desselben Anbieters (Vicino Labs); in den Einstellungen stellt „Weitere Apps für Musiker“ weitere Apps desselben Anbieters vor. Browser oder App-Store öffnen sich <strong>nur, wenn Sie darauf tippen</strong>; die App gibt dabei weder vorher noch nachher personenbezogene Daten weiter.</p>
 <ul>
 <li>Der Link enthält eine Kampagnenkennung (<code>utm_source=pianino</code>), die nur angibt, dass der Besuch aus Pianino kommt. Sie enthält keinen Wert, der Sie identifiziert.</li>
-<li>Sobald eine Website oder Store-Seite geöffnet ist, gilt deren Datenschutzerklärung – <a href="https://welegato.com/legal/" target="_blank" rel="noopener">Datenschutzerklärung von welegato</a>; für diese Website (vicinolabs.com) siehe <a href="/datenschutz/">Datenschutz</a>.</li>
+<li>Sobald eine Website oder Store-Seite geöffnet ist, gilt deren Datenschutzerklärung – <a href="https://welegato.com/legal/" target="_blank" rel="noopener">Datenschutzerklärung von welegato</a>; für diese Website (vicinolabs.com) siehe <a href="../../datenschutz/">Datenschutz</a>.</li>
 <li>Wie bei jedem Website-Besuch wird beim Laden der Seite die IP-Adresse Ihres Geräts an den Server (Hoster) dieser Website übermittelt.</li>
 </ul></section><section id="de-7"><h2>§ 7 App-Stores</h2><p>Die App wird über Google Play und den Apple App Store vertrieben. Installationen, Updates und Absturzberichte verarbeitet der jeweilige Store nach seiner eigenen Datenschutzerklärung; wir sehen nur anonyme Statistiken des Stores (z. B. Installations- und Absturzzahlen).</p></section><section id="de-8"><h2>§ 8 Was wir nicht erheben</h2><p>Wir erheben keine Namen, E-Mail-Adressen, Telefonnummern, Standortdaten, Kontakte, Fotos, Kameradaten, aufgenommenen Töne, Werbe-IDs oder Gerätekennungen. Die Android-App hat nicht einmal die Internet-Berechtigung.</p></section><section id="de-9"><h2>§ 9 Kinder</h2><p>Da die App keine personenbezogenen Daten erhebt, gibt es aus Datenschutzgründen keine Altersgrenze.</p></section><section id="de-10"><h2>§ 10 Ihre Rechte</h2><ul>
 <li>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO)</li>
 <li>Beschwerde bei einer Aufsichtsbehörde – z. B. der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW) oder der Behörde an Ihrem Wohnort</li>
 </ul>
-<p>Wir speichern keine Daten über Sie; die Einstellungen auf Ihrem Gerät werden beim Deinstallieren gelöscht. Bei Fragen erreichen Sie uns unten.</p></section><section id="de-11"><h2>§ 11 Änderungen</h2><p>Wir können diese Erklärung anpassen, wenn sich Recht oder App ändern; Änderungen und Gültigkeitsdatum veröffentlichen wir auf dieser Seite.</p></section><section id="de-12"><h2>§ 12 Kontakt</h2><p>Für Fragen zur Datenverarbeitung:</p><div class="id-card"><dt>Firma</dt><dd>Vicino Labs (Einzelunternehmen)</dd><dt>Inhaber</dt><dd>Jeong-Hwan Lee</dd><dt>Anschrift</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-Mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>Diese Erklärung gilt ab dem 7. November 2026 (Version 1.0).</span><span><a href="/pianino/terms/#de">Nutzungsbedingungen →</a><a href="/impressum/">Impressum</a></span></footer>
-</div><div class="doc" data-lang="it" hidden>
-<div class="mast"><a class="app" href="/pianino/"><img class="mark" src="/pianino/icon.png" alt="" width="30" height="30" style="background:none;border:none">Pianino</a><h1>Informativa sulla privacy</h1><div class="meta"><span class="tag">In vigore dal <b>07/11/2026</b></span><span class="tag">Versione <b>1.0</b></span><span class="tag">Titolare <b>Vicino Labs</b></span></div></div>
-<div class="layout"><nav class="toc"><div class="toc-label">Contents</div><a href="#it-1">1. Titolare del trattamento</a><a href="#it-2">2. In sintesi</a><a href="#it-3">3. Dati salvati sul dispositivo</a><a href="#it-4">4. Microfono (accordatore)</a><a href="#it-5">5. Suono, riproduzione in background e schermo</a><a href="#it-6">6. Il banner di welegato e i link esterni</a><a href="#it-7">7. App store</a><a href="#it-8">8. Dati che non raccogliamo</a><a href="#it-9">9. Minori</a><a href="#it-10">10. I tuoi diritti</a><a href="#it-11">11. Modifiche</a><a href="#it-12">12. Contatti</a></nav>
-<article><p class="lede">Pianino, l'app con pianoforte, metronomo e accordatore realizzata da Vicino Labs, non raccoglie dati personali. Non ci sono account, reti pubblicitarie, acquisti né server. Il suono del microfono usato dall'accordatore serve solo a misurare l'intonazione sul tuo dispositivo: non viene mai registrato né inviato. Ecco i dettagli.</p><section id="it-1"><h2>1. Titolare del trattamento</h2><p class="op-ref">Indirizzo e contatti del gestore si trovano <a href="#it-12">alla fine di questo documento</a> e nell'<a href="/impressum/">Impressum</a>.</p><p>Vicino Labs è il titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) per gli eventuali dati personali trattati in relazione a questa app.</p></section><section id="it-2"><h2>2. In sintesi</h2><div class="summary-box"><ul>
+<p>Wir speichern keine Daten über Sie; die Einstellungen auf Ihrem Gerät werden beim Deinstallieren gelöscht. Bei Fragen erreichen Sie uns unten.</p></section><section id="de-11"><h2>§ 11 Änderungen</h2><p>Wir können diese Erklärung anpassen, wenn sich Recht oder App ändern; Änderungen und Gültigkeitsdatum veröffentlichen wir auf dieser Seite.</p></section><section id="de-12"><h2>§ 12 Kontakt</h2><p>Für Fragen zur Datenverarbeitung:</p><div class="id-card"><dt>Firma</dt><dd>Vicino Labs (Einzelunternehmen)</dd><dt>Inhaber</dt><dd>Jeong-Hwan Lee</dd><dt>Anschrift</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-Mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>Diese Erklärung gilt ab dem 7. November 2026 (Version 1.0).</span><span class="legal-doclinks"><a href="../terms/#de">Nutzungsbedingungen →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+<div class="doc legal-doc" data-lang="it" hidden>
+<div class="wrap legal-mast">
+<p class="eyebrow"><span class="sec-no">Op. 07</span> Pianino</p>
+<a class="legal-applink" href="../../it/pianino/"><img class="legal-mark" src="../../assets/app-icons/pianino-56.png?v=c56913bf" srcset="../../assets/app-icons/pianino-56.png?v=c56913bf 1x, ../../assets/app-icons/pianino-112.png?v=6cb8daef 2x" alt="" width="44" height="44" loading="eager" decoding="async"><span>Pianino</span></a>
+<div class="legal-h1" role="heading" aria-level="1">Informativa sulla privacy</div>
+<div class="meta legal-meta"><span class="tag">In vigore dal <b>07/11/2026</b></span><span class="tag">Versione <b>1.0</b></span><span class="tag">Titolare <b>Vicino Labs</b></span></div>
+</div>
+<div class="wrap legal-layout">
+<nav class="toc legal-toc" aria-label="Indice"><div class="toc-label">Indice</div><a href="#it-1">1. Titolare del trattamento</a><a href="#it-2">2. In sintesi</a><a href="#it-3">3. Dati salvati sul dispositivo</a><a href="#it-4">4. Microfono (accordatore)</a><a href="#it-5">5. Suono, riproduzione in background e schermo</a><a href="#it-6">6. Il banner di welegato e i link esterni</a><a href="#it-7">7. App store</a><a href="#it-8">8. Dati che non raccogliamo</a><a href="#it-9">9. Minori</a><a href="#it-10">10. I tuoi diritti</a><a href="#it-11">11. Modifiche</a><a href="#it-12">12. Contatti</a></nav>
+<article class="legal-article"><p class="lede">Pianino, l'app con pianoforte, metronomo e accordatore realizzata da Vicino Labs, non raccoglie dati personali. Non ci sono account, reti pubblicitarie, acquisti né server. Il suono del microfono usato dall'accordatore serve solo a misurare l'intonazione sul tuo dispositivo: non viene mai registrato né inviato. Ecco i dettagli.</p><section id="it-1"><h2>1. Titolare del trattamento</h2><p class="op-ref">Indirizzo e contatti del gestore si trovano <a href="#it-12">alla fine di questo documento</a> e nell'<a href="../../impressum/">Impressum</a>.</p><p>Vicino Labs è il titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) per gli eventuali dati personali trattati in relazione a questa app.</p></section><section id="it-2"><h2>2. In sintesi</h2><div class="summary-box"><ul>
 <li>Nessun account né login. Le impostazioni sono salvate <strong>solo sul tuo dispositivo</strong>: noi non possiamo vederle.</li>
 <li>Il <strong>microfono</strong> è usato solo mentre l'ascolto dell'accordatore è attivo. Il suono viene analizzato sul dispositivo in tempo reale per ricavarne l'altezza e poi scartato: <strong>non viene mai registrato, salvato né inviato</strong>.</li>
 <li><strong>Nessuna rete pubblicitaria e nessun acquisto in-app.</strong> L'unica pubblicità nell'app è il nostro banner per welegato, un servizio della stessa società. Nessun ID pubblicitario, nessuno strumento di analisi o tracciamento.</li>
@@ -173,26 +182,44 @@ footer a{color:var(--soft);margin-right:14px}
 </ul></section><section id="it-5"><h2>5. Suono, riproduzione in background e schermo</h2><p>I suoni del pianoforte e i clic del metronomo sono generati sul dispositivo a partire da campioni sonori inclusi nell'app. Il metronomo può continuare a suonare quando cambi app o spegni lo schermo (audio in background su iOS), e lo schermo resta acceso mentre l'accordatore è in ascolto. Tutto questo funziona solo sul dispositivo e non invia dati.</p></section><section id="it-6"><h2>6. Il banner di welegato e i link esterni</h2><p>In fondo allo schermo c'è un banner di <strong>welegato</strong>, una piattaforma di lezioni di musica gestita dalla stessa società (Vicino Labs); nelle impostazioni “Altre app per musicisti” presenta altre app della stessa società. Il browser o lo store si aprono <strong>solo se li tocchi</strong>; l'app non trasmette alcun dato personale, né prima né dopo.</p>
 <ul>
 <li>Il link contiene un parametro di campagna (<code>utm_source=pianino</code>) che indica soltanto che la visita proviene da Pianino. Non contiene alcun valore che ti identifichi.</li>
-<li>Una volta aperto il sito o lo store, si applica la sua informativa — <a href="https://welegato.com/legal/" target="_blank" rel="noopener">informativa privacy di welegato</a>; per questo sito (vicinolabs.com) vedi <a href="/datenschutz/">Datenschutz</a>.</li>
+<li>Una volta aperto il sito o lo store, si applica la sua informativa — <a href="https://welegato.com/legal/" target="_blank" rel="noopener">informativa privacy di welegato</a>; per questo sito (vicinolabs.com) vedi <a href="../../datenschutz/">Datenschutz</a>.</li>
 <li>Come per ogni visita a un sito web, al caricamento della pagina l'indirizzo IP del dispositivo raggiunge il server (hosting) di quel sito.</li>
 </ul></section><section id="it-7"><h2>7. App store</h2><p>L'app è distribuita tramite Google Play e l'Apple App Store. Installazioni, aggiornamenti e segnalazioni di arresti anomali sono gestiti dallo store secondo la propria informativa; noi vediamo solo statistiche anonime fornite dallo store (ad es. numero di installazioni e di arresti).</p></section><section id="it-8"><h2>8. Dati che non raccogliamo</h2><p>Non raccogliamo nomi, indirizzi e-mail, numeri di telefono, posizione, contatti, foto, dati della fotocamera, suoni registrati, ID pubblicitari o identificativi del dispositivo. L'app Android non ha nemmeno l'autorizzazione di accesso a Internet.</p></section><section id="it-9"><h2>9. Minori</h2><p>Poiché l'app non raccoglie dati personali, non ci sono limiti di età per motivi di privacy.</p></section><section id="it-10"><h2>10. I tuoi diritti</h2><ul>
 <li>Accesso, rettifica, cancellazione, limitazione del trattamento, portabilità e opposizione (artt. 15–21 GDPR)</li>
 <li>Reclamo a un'autorità di controllo — ad es. l'autorità per la protezione dei dati della Renania Settentrionale-Vestfalia (LDI NRW) o il Garante del tuo paese di residenza</li>
 </ul>
-<p>Non conserviamo dati su di te; le impostazioni sul dispositivo si cancellano disinstallando l'app. Per qualsiasi domanda, contattaci qui sotto.</p></section><section id="it-11"><h2>11. Modifiche</h2><p>Potremo aggiornare questa informativa in caso di modifiche normative o dell'app; modifiche e data di entrata in vigore saranno pubblicate in questa pagina.</p></section><section id="it-12"><h2>12. Contatti</h2><p>Per domande sul trattamento dei dati:</p><div class="id-card"><dt>Denominazione</dt><dd>Vicino Labs (ditta individuale, Einzelunternehmen)</dd><dt>Titolare</dt><dd>Jeong-Hwan Lee</dd><dt>Indirizzo</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div></section></article></div>
-<footer><span>La presente informativa è in vigore dal 7 novembre 2026 (versione 1.0).</span><span><a href="/pianino/terms/#it">Termini di servizio →</a><a href="/impressum/">Impressum</a></span></footer>
-</div></main>
-<script>
-(function(){
-  var bar=document.querySelector('.langbar'),docs=document.querySelectorAll('.doc'),ok=['ko','en','de','it'];
-  function set(l){docs.forEach(function(d){d.hidden=d.getAttribute('data-lang')!==l});
-    bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l)});
-    document.documentElement.lang=l;try{localStorage.setItem('pianino-legal-lang',l)}catch(e){}}
-  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b)set(b.getAttribute('data-lang'))});
-  var init='en';
-  try{var h=(location.hash||'').replace('#',''),s=localStorage.getItem('pianino-legal-lang'),n=(navigator.language||'en').slice(0,2);
-    if(ok.indexOf(h)!==-1)init=h;else if(s&&ok.indexOf(s)!==-1)init=s;else if(ok.indexOf(n)!==-1)init=n;}catch(e){}
-  set(init);
-})();
-</script>
-</body></html>
+<p>Non conserviamo dati su di te; le impostazioni sul dispositivo si cancellano disinstallando l'app. Per qualsiasi domanda, contattaci qui sotto.</p></section><section id="it-11"><h2>11. Modifiche</h2><p>Potremo aggiornare questa informativa in caso di modifiche normative o dell'app; modifiche e data di entrata in vigore saranno pubblicate in questa pagina.</p></section><section id="it-12"><h2>12. Contatti</h2><p>Per domande sul trattamento dei dati:</p><div class="id-card"><dt>Denominazione</dt><dd>Vicino Labs (ditta individuale, Einzelunternehmen)</dd><dt>Titolare</dt><dd>Jeong-Hwan Lee</dd><dt>Indirizzo</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd><dt>E-mail</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div></section></article>
+</div>
+<div class="wrap"><footer class="legal-docfoot"><span>La presente informativa è in vigore dal 7 novembre 2026 (versione 1.0).</span><span class="legal-doclinks"><a href="../terms/#it">Termini di servizio →</a><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span></footer></div>
+</div>
+</main>
+<footer class="legal-sitefoot"><div class="wrap legal-sitefoot-in">
+<span>© 2026 Vicino Labs · <a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></span>
+<span><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></span>
+</div></footer>
+<script>(function(){
+var docs=[].slice.call(document.querySelectorAll('.legal-doc'));
+var tabs=[].slice.call(document.querySelectorAll('.legal-tabs [data-lang]'));
+var OK=docs.map(function(d){return d.getAttribute('data-lang')});
+var KEY='pianino-legal-lang';
+var appT=document.getElementById('lg-app'), landT=document.getElementById('lg-land');
+var APP_TPL="../../" + "{lang}/pianino/", LAND_TPL="../../{lang}/", HOME_L={ko:"카탈로그",en:"Catalogue",de:"Katalog",it:"Catalogo"}, SKIP_L={ko:"본문으로 건너뛰기",en:"Skip to content",de:"Zum Inhalt springen",it:"Vai al contenuto"};
+function set(l){
+  docs.forEach(function(d){d.hidden=d.getAttribute('data-lang')!==l});
+  tabs.forEach(function(b){var on=b.getAttribute('data-lang')===l;b.setAttribute('aria-selected',on?'true':'false');b.classList.toggle('on',on)});
+  document.documentElement.lang=l;
+  var sk=document.querySelector('a.skip'); if(sk&&SKIP_L[l]) sk.textContent=SKIP_L[l];
+  if(appT&&APP_TPL) appT.setAttribute('href',APP_TPL.replace('{lang}',l));
+  if(landT){ landT.setAttribute('href',LAND_TPL.replace('{lang}',l)); var sp=landT.querySelector('span'); if(sp&&HOME_L[l]) sp.textContent=HOME_L[l]; }
+  try{localStorage.setItem(KEY,l)}catch(e){}
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-lang');set(l);try{history.replaceState(null,'','#'+l)}catch(e){location.hash=l}})});
+var init='en';
+try{var h=(location.hash||'').replace('#',''),s=localStorage.getItem(KEY),n=(navigator.language||'en').slice(0,2);
+  if(OK.indexOf(h)!==-1)init=h;else if(s&&OK.indexOf(s)!==-1)init=s;else if(OK.indexOf(n)!==-1)init=n;}catch(e){}
+if(OK.indexOf(init)===-1)init=OK[0];
+set(init);
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(OK.indexOf(h)!==-1)set(h)});
+})();</script>
+</body>
+</html>
