@@ -397,6 +397,8 @@ html[lang="ko"] .app-hero h1{line-height:1.12}
 .extnote{margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--muted)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .badges img{display:block;height:44px;width:auto}
+/* Google Play PNG 배지는 모서리가 직각이라, 옆의 App Store SVG 배지(높이의 약 17% = 7.5px)와 같은 라운드로 자른다 */
+.badges .storebadge img[src*="google-play"]{border-radius:7.5px;overflow:hidden}
 .app-hero-art{position:relative;display:flex;justify-content:center;padding:18px 0}
 .hero-staff{position:absolute;left:-12px;right:-12px;top:50%;transform:translateY(-50%);height:30px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;z-index:0}
 .hero-staff i{display:block;height:1px;background:var(--staff-ink)}
@@ -619,6 +621,7 @@ footer .footbrand .footbig.footlogo .brand-word{font-size:inherit;letter-spacing
 footer .footbrand p{margin:0 0 10px;max-width:24em;color:var(--muted);font-size:13.5px;line-height:1.62}
 footer .footstores{display:flex;gap:8px;margin:4px 0 10px}
 footer .storebadge img{display:block;height:38px;width:auto}
+footer .storebadge img[src*="google-play"]{border-radius:6.5px;overflow:hidden}
 footer .footlang{display:flex;flex-direction:column;gap:5px;margin-top:6px}
 footer .footlanglabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 footer .footlangs{display:flex;flex-wrap:wrap;gap:3px 12px}
