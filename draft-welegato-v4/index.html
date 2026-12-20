@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>welegato</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #222222;
+      --soft: #6A6A6A;
+      --line: #EBEBEB;
+      --border: #DDDDDD;
+      --wine: #6B182C;
+      --wine-dark: #541222;
+      --surface: #F7F7F7;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.4;
+    }
+    a { color: inherit; }
+
+    /* Airbnb-style Sticky Header */
+    .header {
+      position: sticky; top: 0; z-index: 40;
+      background: #FFF; border-bottom: 1px solid var(--line);
+    }
+    .header-in {
+      max-width: 1520px; margin: 0 auto; padding: 14px 32px;
+      display: grid; grid-template-columns: 180px 1fr auto; align-items: center; gap: 20px;
+    }
+    .logo {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.9rem; font-weight: 600; color: var(--wine);
+      text-decoration: none; letter-spacing: -0.03em; line-height: 1;
+    }
+
+    /* Iconic Center Pill Search */
+    .search-pill {
+      justify-self: center; width: min(600px, 100%);
+      display: flex; align-items: center; gap: 0;
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 6px 6px 18px; background: #FFF;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      transition: box-shadow 180ms;
+    }
+    .search-pill:hover, .search-pill:focus-within {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.11);
+    }
+    .search-pill input {
+      flex: 1; min-width: 100px; border: 0; outline: none; background: transparent;
+      font-family: inherit; font-size: 0.9rem; font-weight: 500; color: var(--ink);
+      padding: 6px 10px 6px 0;
+    }
+    .search-pill .sep { width: 1px; height: 22px; background: var(--line); margin: 0 10px; }
+    .search-pill select {
+      border: 0; outline: none; background: transparent;
+      font-family: inherit; font-size: 0.86rem; font-weight: 600; color: var(--ink);
+      padding: 6px 4px; cursor: pointer; max-width: 120px;
+    }
+    .search-go {
+      width: 38px; height: 38px; border-radius: 50%; border: 0;
+      background: var(--wine); color: #FFF; cursor: pointer; flex: 0 0 auto;
+      display: grid; place-items: center; margin-left: 8px;
+      transition: background 150ms, transform 120ms;
+    }
+    .search-go:hover { background: var(--wine-dark); }
+    .search-go:active { transform: scale(0.94); }
+
+    /* Right Utilities */
+    .hdr-right { display: flex; align-items: center; gap: 12px; }
+    .langs { display: flex; gap: 2px; font-size: 0.74rem; font-weight: 700; }
+    .langs button {
+      border: 0; background: none; padding: 5px 6px; border-radius: 999px;
+      color: var(--soft); cursor: pointer;
+    }
+    .langs button[aria-pressed="true"] { color: var(--ink); background: var(--surface); }
+    .hdr-link {
+      font-size: 0.84rem; font-weight: 600; text-decoration: none;
+      padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .hdr-link:hover { background: var(--surface); }
+    .btn-login {
+      border: 1px solid var(--border); background: #FFF; color: var(--ink);
+      border-radius: 999px; padding: 8px 16px; font-size: 0.84rem; font-weight: 600;
+      text-decoration: none; white-space: nowrap;
+      transition: box-shadow 150ms, border-color 150ms;
+    }
+    .btn-login:hover { border-color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    /* Horizontal Category Icon Rail */
+    .cat-bar {
+      max-width: 1520px; margin: 0 auto; padding: 0 32px;
+      display: flex; align-items: center; gap: 26px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto; border: 0; background: none; padding: 12px 2px 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      color: var(--soft); font-family: inherit; font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; border-bottom: 2px solid transparent; transition: color 140ms, border-color 140ms;
+    }
+    .cat-btn .ic { font-size: 1.25rem; line-height: 1; }
+    .cat-btn:hover { color: var(--ink); }
+    .cat-btn[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+    .cat-divider { flex: 0 0 auto; width: 1px; height: 26px; background: var(--line); }
+
+    /* Main Content */
+    .main { max-width: 1520px; margin: 0 auto; padding: 24px 32px 64px; }
+    .status-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 18px; font-size: 0.86rem; color: var(--soft);
+    }
+    .status-strip strong { color: var(--ink); font-weight: 650; }
+    .pill-note {
+      background: var(--surface); color: var(--ink); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.76rem; font-weight: 600;
+    }
+
+    /* 4-Column Airbnb Card Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px 24px;
+    }
+    .card {
+      text-align: left; border: 0; background: transparent; padding: 0;
+      cursor: pointer; display: flex; flex-direction: column;
+    }
+    .frame {
+      position: relative; aspect-ratio: 1 / 1.05; border-radius: 14px;
+      overflow: hidden; background: var(--surface); margin-bottom: 10px;
+    }
+    .frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+      display: block; transition: transform 420ms var(--ease);
+    }
+    .frame.is-logo img { object-fit: contain; padding: 26px; background: #FFF; border: 1px solid var(--line); border-radius: 14px; }
+    .card:hover .frame img { transform: scale(1.03); }
+    .initial {
+      width: 100%; height: 100%; display: grid; place-items: center;
+      font-family: "Cormorant Garamond", serif; font-size: 4rem; color: #C2C2C2;
+    }
+    .badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(255,255,255,0.94); color: var(--ink);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .badge.partner { background: var(--wine); color: #FFF; }
+    .fav {
+      position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+      border-radius: 50%; border: 0; background: rgba(0,0,0,0.28); color: #FFF;
+      font-size: 1rem; display: grid; place-items: center; cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .fav.on { color: #FF4D6D; background: rgba(255,255,255,0.94); }
+    .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .c-name { margin: 0; font-size: 0.96rem; font-weight: 650; color: var(--ink); }
+    .c-country { font-size: 0.78rem; font-weight: 600; color: var(--ink); flex: 0 0 auto; }
+    .c-sub { margin: 2px 0 0; font-size: 0.86rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c-meta { margin: 3px 0 0; font-size: 0.82rem; color: var(--soft); }
+
+    /* List Grid for Auditions / Events / News */
+    .feed-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feed-card {
+      border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+      text-decoration: none; display: flex; flex-direction: column; gap: 8px;
+      transition: box-shadow 160ms, border-color 160ms;
+    }
+    .feed-card:hover { border-color: #CFCFCF; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .feed-top { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--wine); }
+    .feed-title { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.35; }
+    .feed-sub { margin: 0; font-size: 0.84rem; color: var(--soft); }
+
+    /* Gate Banner */
+    .gate {
+      margin-top: 38px; border: 1px solid var(--line); border-radius: 16px;
+      padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 16px; background: var(--surface);
+    }
+    .gate strong { font-size: 1.02rem; display: block; }
+    .gate span { font-size: 0.86rem; color: var(--soft); display: block; margin-top: 3px; }
+    .btn-wine {
+      background: var(--wine); color: #FFF; border: 0; border-radius: 10px;
+      padding: 12px 22px; font-size: 0.88rem; font-weight: 650; text-decoration: none; cursor: pointer;
+    }
+    .btn-wine:hover { background: var(--wine-dark); }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 32px 44px;
+      background: var(--surface);
+    }
+    .footer-in {
+      max-width: 1520px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px;
+      font-size: 0.82rem; color: var(--soft);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; color: var(--ink); }
+
+    /* Detail Modal */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.48);
+      display: grid; place-items: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 180ms;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      width: min(520px, 100%); max-height: 90vh; overflow-y: auto;
+      background: #FFF; border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+      background: #FFF; font-size: 1.2rem; cursor: pointer; line-height: 1;
+    }
+    .modal img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 20%; border-radius: 12px; background: var(--surface); }
+    .modal p { margin: 0; white-space: pre-line; font-size: 0.92rem; color: var(--soft); line-height: 1.6; }
+
+    @media (max-width: 1120px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .header-in { grid-template-columns: 1fr auto; padding: 12px 18px; gap: 10px; }
+      .search-pill { grid-column: 1 / -1; order: 3; width: 100%; }
+      .hdr-link { display: none; }
+      .cat-bar, .main { padding-left: 18px; padding-right: 18px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+      .feed-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-in">
+      <a class="logo" href="#top" id="logoBtn">welegato</a>
+
+      <form class="search-pill" id="searchForm">
+        <input type="search" id="qInput" placeholder="악기, 선생님, 도시" />
+        <span class="sep"></span>
+        <select id="cSel"></select>
+        <button type="submit" class="search-go" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="hdr-right">
+        <div class="langs">
+          <button type="button" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="hdr-link" href="../draft-welegato/" data-t="teachLink">선생님으로 등록</a>
+        <a class="btn-login" href="../draft-welegato/" data-t="login">로그인</a>
+      </div>
+    </div>
+
+    <div class="cat-bar" id="catBar"></div>
+  </header>
+
+  <main id="top" class="main">
+    <div class="status-strip">
+      <div id="statusText">불러오는 중...</div>
+      <div class="pill-note" data-t="freeNote">학생 무료 · 8개 언어 자동 번역</div>
+    </div>
+
+    <div id="viewBox"></div>
+
+    <div class="gate" id="gateBox">
+      <div>
+        <strong id="gateTitle">나머지 선생님과 전체 공고는 무료 로그인 후 볼 수 있습니다.</strong>
+        <span data-t="gateSub">로그인하면 상담 요청, 번역 채팅, 전체 검색을 바로 이용할 수 있습니다.</span>
+      </div>
+      <a class="btn-wine" href="../draft-welegato/" data-t="gateBtn">로그인하고 전체 보기</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-in">
+      <div data-t="footCopy">© 2026 Vicino Labs · welegato · 유럽과 한국</div>
+      <div class="footer-links">
+        <a href="https://welegato.com/impressum" target="_blank" rel="noopener">Impressum</a>
+        <a href="https://welegato.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
+        <a href="https://welegato.com/agb" target="_blank" rel="noopener">AGB</a>
+        <a href="mailto:support@vicinolabs.com">support@vicinolabs.com</a>
+        <a href="https://app.welegato.com/" target="_blank" rel="noopener">app.welegato.com</a>
+        <a href="https://www.instagram.com/we.legato/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.threads.net/@we.legato" target="_blank" rel="noopener">Threads</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-top">
+        <strong id="mName" style="font-size:1.1rem;"></strong>
+        <button type="button" class="modal-close" id="mClose" aria-label="Close">×</button>
+      </div>
+      <div id="mBody" style="display:grid;gap:12px;"></div>
+      <a class="btn-wine" style="text-align:center;" href="../draft-welegato/" data-t="mCta">로그인하고 상담 요청</a>
+    </div>
+  </div>
+
+  <script>
+    const SB = "https://zowwxefjkvklmzzzznvr.supabase.co";
+    const KEY = "sb_publishable_GWm8fIiIeGt33SiRdQbXAg_aUiwMUQz";
+    const H = { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const pick = (o, l, f = "") => (o && typeof o === "object") ? (o[l] || o.en || o.de || o.ko || Object.values(o).find(Boolean) || f) : f;
+    const FAV_KEY = "wl_v4_favs";
+    let favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+
+    const CATS = [
+      { id: "all", ic: "✦", kw: "", ko: "전체", de: "Alle", en: "All" },
+      { id: "piano", ic: "🎹", kw: "piano|klavier|피아노", ko: "피아노", de: "Klavier", en: "Piano" },
+      { id: "voice", ic: "🎤", kw: "vocal|voice|gesang|sopran|tenor|bariton|성악", ko: "성악", de: "Gesang", en: "Voice" },
+      { id: "violin", ic: "🎻", kw: "violin|violine|geige|바이올린", ko: "바이올린", de: "Violine", en: "Violin" },
+      { id: "cello", ic: "🎼", kw: "cello|첼로", ko: "첼로", de: "Cello", en: "Cello" },
+      { id: "wind", ic: "🎺", kw: "flute|flöte|clarinet|oboe|horn|trumpet|관악|플루트|클라리넷", ko: "관악", de: "Bläser", en: "Winds" },
+      { id: "theory", ic: "📖", kw: "theory|composition|theorie|komposition|작곡|이론", ko: "작곡·이론", de: "Theorie", en: "Theory" },
+      { id: "partner", ic: "✓", kw: "", ko: "제휴", de: "Partner", en: "Partner" },
+      { divider: true },
+      { id: "jobs", ic: "📋", mode: "feed", ko: "오디션·채용", de: "Vorsingen", en: "Auditions" },
+      { id: "events", ic: "📅", mode: "feed", ko: "음악 일정", de: "Termine", en: "Events" },
+      { id: "news", ic: "📰", mode: "feed", ko: "뉴스", de: "Nachrichten", en: "News" }
+    ];
+
+    const T = {
+      ko: {
+        ph: "악기, 선생님, 도시", all: "전체 국가", teachLink: "선생님으로 등록", login: "로그인",
+        freeNote: "학생 무료 · 8개 언어 자동 번역",
+        gateSub: "로그인하면 상담 요청, 번역 채팅, 전체 검색을 바로 이용할 수 있습니다.",
+        gateBtn: "로그인하고 전체 보기", mCta: "로그인하고 상담 요청",
+        partner: "제휴", verified: "인증", footCopy: "© 2026 Vicino Labs · welegato · 유럽과 한국"
+      },
+      de: {
+        ph: "Fach, Name, Stadt", all: "Alle Länder", teachLink: "Als Lehrkraft starten", login: "Anmelden",
+        freeNote: "Für Schüler kostenlos · 8 Sprachen",
+        gateSub: "Mit kostenloser Anmeldung öffnen sich alle Profile, Anfragen und übersetzten Chats.",
+        gateBtn: "Anmelden und alles sehen", mCta: "Anmelden und anfragen",
+        partner: "Partner", verified: "Geprüft", footCopy: "© 2026 Vicino Labs · welegato · Europa und Südkorea"
+      },
+      en: {
+        ph: "Instrument, teacher, city", all: "All countries", teachLink: "Become a teacher", login: "Sign in",
+        freeNote: "Free for students · 8 languages",
+        gateSub: "Sign in free to unlock all profiles, consultation requests, and translated chat.",
+        gateBtn: "Sign in to see all", mCta: "Sign in to request",
+        partner: "Partner", verified: "Verified", footCopy: "© 2026 Vicino Labs · welegato · Europe and South Korea"
+      }
+    };
+
+    let lang = (navigator.language || "ko").startsWith("de") ? "de" : (navigator.language || "ko").startsWith("en") ? "en" : "ko";
+    let activeCat = "all";
+    let DATA = { pros: [], hidden: 0, jobs: [], events: [], news: [] };
+
+    function shuffle(a) {
+      const b = a.slice();
+      for (let i = b.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [b[i], b[j]] = [b[j], b[i]];
+      }
+      return b;
+    }
+
+    function renderCats() {
+      document.getElementById("catBar").innerHTML = CATS.map((c) => {
+        if (c.divider) return `<div class="cat-divider"></div>`;
+        return `<button type="button" class="cat-btn" data-cat="${c.id}" aria-selected="${c.id === activeCat ? "true" : "false"}">
+          <span class="ic">${c.ic}</span><span>${esc(c[lang])}</span>
+        </button>`;
+      }).join("");
+      document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
+        activeCat = b.dataset.cat;
+        renderCats();
+        render();
+      }));
+    }
+
+    function render() {
+      const t = T[lang];
+      const box = document.getElementById("viewBox");
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const country = document.getElementById("cSel").value || "ALL";
+
+      if (activeCat === "jobs" || activeCat === "events" || activeCat === "news") {
+        let items = (DATA[activeCat] || []).slice();
+        if (country !== "ALL") items = items.filter((r) => r.country === country);
+        if (q) items = items.filter((r) => JSON.stringify(r).toLowerCase().includes(q));
+        const shown = items.slice(0, 6);
+        document.getElementById("statusText").innerHTML =
+          lang === "ko" ? `전체 <strong>${items.length}건</strong> 중 미리보기 ${shown.length}건`
+          : lang === "en" ? `Showing <strong>${shown.length}</strong> of ${items.length}`
+          : `Vorschau: <strong>${shown.length}</strong> von ${items.length}`;
+        document.getElementById("gateTitle").textContent =
+          lang === "ko" ? `나머지 ${Math.max(0, items.length - shown.length)}건은 무료 로그인 후 확인할 수 있습니다.`
+          : lang === "en" ? `${Math.max(0, items.length - shown.length)} more items unlock with free sign-in.`
+          : `Weitere ${Math.max(0, items.length - shown.length)} Einträge öffnen sich nach Anmeldung.`;
+        box.innerHTML = `<div class="feed-grid">${shown.map((r) => {
+          const date = activeCat === "jobs" ? (r.deadline || "").slice(0, 10)
+            : activeCat === "events" ? (r.start_date || r.deadline || "").slice(0, 10)
+            : (r.published_at || r.created_at || "").slice(0, 10);
+          const title = activeCat === "jobs" ? (pick(r.title_i18n, lang, r.title) || r.organization || "")
+            : activeCat === "events" ? (pick(r.title_i18n, lang, r.title) || r.name || "")
+            : (pick(r.title_i18n, lang, r.title) || "");
+          const sub = activeCat === "jobs" ? [r.organization, r.city || r.country].filter(Boolean).join(" · ")
+            : activeCat === "events" ? [r.city || r.country, r.organizer || r.event_type].filter(Boolean).join(" · ")
+            : (r.source_name || pick(r.summary_i18n, lang, "").slice(0, 90));
+          return `<a class="feed-card" href="${esc(r.source_url || r.url || r.link || "#")}" target="_blank" rel="noopener">
+            <div class="feed-top"><span>${esc(r.country || "")}</span><span>${esc(date)}</span></div>
+            <h3 class="feed-title">${esc(title)}</h3>
+            <p class="feed-sub">${esc(sub)}</p>
+          </a>`;
+        }).join("")}</div>`;
+        return;
+      }
+
+      const catObj = CATS.find((x) => x.id === activeCat);
+      let list = DATA.pros.slice();
+      if (country !== "ALL") list = list.filter((p) => p.country === country);
+      if (activeCat === "partner") list = list.filter((p) => p.is_partner);
+      else if (catObj && catObj.kw) {
+        const rx = new RegExp(catObj.kw, "i");
+        list = list.filter((p) => rx.test([p.headline, p.bio, ...(p.category_labels || [])].join(" ")));
+      }
+      if (q) list = list.filter((p) => [p.display_name, p.headline, p.bio, p.country, ...(p.category_labels || [])].join(" ").toLowerCase().includes(q));
+
+      const total = DATA.pros.length + DATA.hidden;
+      const shown = (activeCat === "all" && !q && country === "ALL") ? list.slice(0, 8) : list.slice(0, 8);
+      document.getElementById("statusText").innerHTML =
+        lang === "ko" ? `전체 선생님 <strong>${total}명</strong> · 유럽과 한국`
+        : lang === "en" ? `<strong>${total}</strong> teachers in Europe &amp; South Korea`
+        : `<strong>${total}</strong> Lehrkräfte in Europa &amp; Südkorea`;
+      document.getElementById("gateTitle").textContent =
+        lang === "ko" ? `나머지 ${Math.max(0, total - shown.length)}명의 프로필은 무료 로그인 후 열람할 수 있습니다.`
+        : lang === "en" ? `${Math.max(0, total - shown.length)} more profiles unlock after free sign-in.`
+        : `Weitere ${Math.max(0, total - shown.length)} Profile öffnen sich nach kostenloser Anmeldung.`;
+
+      box.innerHTML = `<div class="grid">${shown.map((p) => {
+        const name = p.display_name || p.display_name_latin || "Musician";
+        const isLogo = /logo|studio|musikstudio/i.test(p.photo_path || "") || /studio/i.test(name);
+        const media = p.photo_path
+          ? `<img src="${esc(p.photo_path)}" alt="${esc(name)}" loading="lazy" onerror="this.remove()" />`
+          : `<div class="initial">${esc(name.charAt(0).toUpperCase())}</div>`;
+        const badge = p.is_partner ? `<span class="badge partner">${esc(t.partner)}</span>` : (p.is_verified ? `<span class="badge">${esc(t.verified)}</span>` : "");
+        const isFav = favs.has(p.id);
+        const label = (p.category_labels || [])[0] || "";
+        return `<div class="card" data-pid="${esc(p.id)}">
+          <div class="frame${isLogo ? " is-logo" : ""}">
+            ${media}${badge}
+            <button type="button" class="fav${isFav ? " on" : ""}" data-fav="${esc(p.id)}" aria-label="Save">${isFav ? "♥" : "♡"}</button>
+          </div>
+          <div class="row1">
+            <h3 class="c-name">${esc(name)}</h3>
+            <span class="c-country">${esc(p.country || "")}</span>
+          </div>
+          <p class="c-sub">${esc(label || p.headline || "")}</p>
+          <p class="c-meta">${esc(p.headline && label ? p.headline : "")}</p>
+        </div>`;
+      }).join("")}</div>`;
+
+      box.querySelectorAll("[data-fav]").forEach((btn) => btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.fav;
+        if (favs.has(id)) favs.delete(id); else favs.add(id);
+        localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+        btn.classList.toggle("on", favs.has(id));
+        btn.textContent = favs.has(id) ? "♥" : "♡";
+      }));
+      box.querySelectorAll("[data-pid]").forEach((el) => el.addEventListener("click", () => {
+        const p = DATA.pros.find((x) => x.id === el.dataset.pid);
+        if (!p) return;
+        document.getElementById("mName").textContent = p.display_name || "";
+        document.getElementById("mBody").innerHTML = `
+          ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="" />` : ""}
+          <div style="font-size:0.8rem;color:var(--wine);font-weight:700;">${esc([p.country, ...(p.category_labels || [])].filter(Boolean).join(" · "))}</div>
+          ${p.headline ? `<strong style="font-size:1.05rem;">${esc(p.headline)}</strong>` : ""}
+          <p>${esc(p.bio || "")}</p>`;
+        document.getElementById("modal").classList.add("open");
+      }));
+    }
+
+    function applyLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"));
+      const t = T[l];
+      document.querySelectorAll("[data-t]").forEach((el) => { if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
+      document.getElementById("qInput").placeholder = t.ph;
+      const allOpt = document.querySelector("#cSel option[value='ALL']");
+      if (allOpt) allOpt.textContent = t.all;
+      renderCats();
+      render();
+    }
+
+    async function boot() {
+      const [pros, hidden, jobs, events, news] = await Promise.all([
+        fetch(`${SB}/rest/v1/rpc/public_pros`, { method: "POST", headers: H, body: "{}" }).then((r) => r.json()).catch(() => []),
+        fetch(`${SB}/rest/v1/rpc/members_only_pro_count`, { method: "POST", headers: H, body: "{}" }).then((r) => r.json()).catch(() => 0),
+        fetch(`${SB}/rest/v1/job_posts?order=created_at.desc&limit=100`, { headers: H }).then((r) => r.json()).catch(() => []),
+        fetch(`${SB}/rest/v1/music_events?order=created_at.desc&limit=100`, { headers: H }).then((r) => r.json()).catch(() => []),
+        fetch(`${SB}/rest/v1/news_items?order=published_at.desc.nullslast&limit=100`, { headers: H }).then((r) => r.json()).catch(() => [])
+      ]);
+      DATA = {
+        pros: shuffle(Array.isArray(pros) ? pros : []),
+        hidden: typeof hidden === "number" ? hidden : 0,
+        jobs: Array.isArray(jobs) ? jobs : [],
+        events: Array.isArray(events) ? events : [],
+        news: Array.isArray(news) ? news : []
+      };
+      const countries = [...new Set(DATA.pros.map((p) => p.country).filter(Boolean))].sort();
+      document.getElementById("cSel").innerHTML =
+        `<option value="ALL">${esc(T[lang].all)}</option>` +
+        countries.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      render();
+    }
+
+    document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); render(); });
+    document.getElementById("qInput").addEventListener("input", render);
+    document.getElementById("cSel").addEventListener("change", render);
+    document.getElementById("logoBtn").addEventListener("click", (e) => { e.preventDefault(); activeCat = "all"; document.getElementById("qInput").value = ""; document.getElementById("cSel").value = "ALL"; renderCats(); render(); });
+    document.getElementById("mClose").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+    document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") e.currentTarget.classList.remove("open"); });
+
+    applyLang(lang);
+    boot();
+  </script>
+</body>
+</html>
