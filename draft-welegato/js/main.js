@@ -575,19 +575,30 @@ function render() {
     let activeId = window.__wlActiveConvId || STORE.chats[0].id;
     if (!STORE.chats.some((c) => c.id === activeId)) activeId = STORE.chats[0].id;
     window.__wlActiveConvId = activeId;
+    const uid = session?.user?.id;
+    const convName = (c) => {
+      if (!c) return "Chat";
+      const otherId = c.pro_user === uid ? (c.student_user || c.member_user) : c.pro_user;
+      const pro = (STORE.pros || []).find((p) => p.id === otherId || p.user_id === otherId);
+      if (pro) return (lang === "ko" ? (pro.display_name || pro.display_name_latin) : (pro.display_name_latin || pro.display_name)) || "Chat";
+      const cons = (STORE.consults || []).find((x) => x.conversation_id === c.id);
+      if (cons?.requester_name) return cons.requester_name;
+      return c.last_message_preview || "Chat";
+    };
+    const activeConv = STORE.chats.find((c) => c.id === activeId);
     box.innerHTML = `<div class="split-chat">
       <div class="split-chat-list">
         ${STORE.chats.map((c) => `<button type="button" class="conv-row press${c.id === activeId ? " is-active" : ""}" data-split-conv="${esc(c.id)}">
           <div style="min-width:0;">
-            <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.last_message_preview || "Chat")}</strong>
+            <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(convName(c))}</strong>
             <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc((c.last_message_at || "").slice(0, 16).replace("T", " "))}</div>
           </div>
         </button>`).join("")}
       </div>
       <div class="split-chat-pane">
         <div class="split-chat-head">
-          <span id="scTitle">💬 ${esc(lang === "ko" ? "대화" : "Conversation")}</span>
-          <span style="font-size:0.74rem;color:var(--muted);font-weight:500;">${esc(lang === "ko" ? "실시간 번역 지원" : "Translation ready")}</span>
+          <span id="scTitle">💬 ${esc(convName(activeConv))}</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:500;">${esc(lang === "ko" ? "실시간 번역" : "Live translation")}</span>
         </div>
         <div class="split-chat-body" id="scBody"><div class="empty">${esc(d.loading)}</div></div>
         <form class="split-chat-form" id="scForm">
@@ -625,6 +636,9 @@ function render() {
     box.querySelectorAll("[data-split-conv]").forEach((btn) => btn.addEventListener("click", () => {
       window.__wlActiveConvId = btn.dataset.splitConv;
       box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.toggle("is-active", x.dataset.splitConv === window.__wlActiveConvId));
+      const picked = STORE.chats.find((c) => c.id === window.__wlActiveConvId);
+      const st = document.getElementById("scTitle");
+      if (st) st.textContent = `💬 ${convName(picked)}`;
       loadSplitMsgs(window.__wlActiveConvId);
     }));
     document.getElementById("scForm").addEventListener("submit", async (e) => {
