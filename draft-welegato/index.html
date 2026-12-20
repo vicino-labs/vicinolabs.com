@@ -471,6 +471,7 @@
           <button class="lang-btn press" type="button" data-lang="ko" aria-pressed="false">KO</button>
           <button class="lang-btn press" type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
+        <span class="loc-chip" id="pointChip" style="display:none;background:var(--gold-soft);color:#6B4F1F;border-color:rgba(176,141,87,0.4);">🪙 0 P</span>
         <button class="btn btn-outline press" type="button" id="authBtn" data-i18n="login">Anmelden</button>
       </div>
     </div>
@@ -526,6 +527,9 @@
         </button>
         <button class="m-tab press" type="button" role="tab" aria-selected="false" data-tab="news">
           <span data-i18n="tabNews">News</span> <span class="cnt" id="cntNews">—</span>
+        </button>
+        <button class="m-tab press" type="button" role="tab" aria-selected="false" data-tab="consults" id="consultTabBtn" style="display:none;">
+          <span>📩</span> <span data-i18n="tabConsults">Anfragen</span> <span class="cnt" id="cntConsults">0</span>
         </button>
         <button class="m-tab press" type="button" role="tab" aria-selected="false" data-tab="chat" id="chatTabBtn" style="display:none;">
           <span>💬</span> <span data-i18n="tabChat">Chats</span> <span class="cnt" id="cntChats">0</span>
@@ -657,7 +661,7 @@
         teachSub: "Kostenlos Profil anlegen, Abschlüsse prüfen lassen und im Web oder per App direkt mit Lernenden chatten.",
         teachBtn: "Anmelden & als Lehrkraft starten →",
         wsTitle: "Direkt stöbern — im Web wie in der App.",
-        tabPros: "Lehrkräfte", tabJobs: "Vorsingen & Jobs", tabEvents: "Termine", tabNews: "News", tabChat: "Chats",
+        tabPros: "Lehrkräfte", tabJobs: "Vorsingen & Jobs", tabEvents: "Termine", tabNews: "News", tabConsults: "Anfragen", tabChat: "Chats",
         lblSearch: "Suche", lblCountry: "Land", lblFilter: "Filter", searchPh: "Name, Fach, Stadt...",
         allCountries: "Alle Länder", optAll: "Alle", optVerified: "Nur Geprüfte", reset: "Zurücksetzen",
         verified: "✓ Geprüft", loading: "Lade Live-Daten…",
@@ -697,7 +701,7 @@
         teachSub: "무료로 프로필을 등록하고 인증을 받은 뒤, 웹과 앱에서 바로 학생과 연결하세요.",
         teachBtn: "로그인 · 선생님으로 시작 →",
         wsTitle: "웹에서도 앱처럼 바로 찾고 연결하세요.",
-        tabPros: "선생님", tabJobs: "오디션·채용", tabEvents: "음악 일정", tabNews: "뉴스", tabChat: "채팅",
+        tabPros: "선생님", tabJobs: "오디션·채용", tabEvents: "음악 일정", tabNews: "뉴스", tabConsults: "상담 요청", tabChat: "채팅",
         lblSearch: "검색", lblCountry: "국가", lblFilter: "필터", searchPh: "이름, 전공, 도시...",
         allCountries: "전체 국가", optAll: "전체", optVerified: "인증된 선생님만", reset: "초기화",
         verified: "✓ 인증", loading: "실시간 데이터 불러오는 중…",
@@ -737,7 +741,7 @@
         teachSub: "Create a free profile, get credentials verified, and connect directly on web and mobile.",
         teachBtn: "Sign in & start teaching →",
         wsTitle: "Browse fast on the web — just like the app.",
-        tabPros: "Teachers", tabJobs: "Auditions & Jobs", tabEvents: "Events", tabNews: "News", tabChat: "Chats",
+        tabPros: "Teachers", tabJobs: "Auditions & Jobs", tabEvents: "Events", tabNews: "News", tabConsults: "Requests", tabChat: "Chats",
         lblSearch: "Search", lblCountry: "Country", lblFilter: "Filter", searchPh: "Name, discipline, city...",
         allCountries: "All countries", optAll: "All", optVerified: "Verified only", reset: "Reset",
         verified: "✓ Verified", loading: "Loading live data…",
@@ -786,7 +790,8 @@
     let tab = "pros";
     let hiddenProCount = 0;
     let session = null; // { access_token, user }
-    const STORE = { pros: [], jobs: [], events: [], news: [], chats: [] };
+    let pointBalance = 0;
+    const STORE = { pros: [], jobs: [], events: [], news: [], consults: [], chats: [] };
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const pickI18n = (obj, fallback = "") => {
@@ -865,9 +870,62 @@
       const country = document.getElementById("countrySelect").value;
       const extra = document.getElementById("extraSelect").value;
       const box = document.getElementById("results");
-      document.getElementById("searchForm").style.display = tab === "chat" ? "none" : "grid";
+      document.getElementById("searchForm").style.display = (tab === "chat" || tab === "consults") ? "none" : "grid";
       document.getElementById("authStateHint").textContent = session ? d.unlocked : d.guestHint;
       document.getElementById("locChip").textContent = d.locLabel(PREFERRED_COUNTRY || "Global");
+
+      if (tab === "consults") {
+        box.className = "chat-list";
+        document.getElementById("statusText").textContent = d.results(STORE.consults.length);
+        if (!STORE.consults.length) { box.innerHTML = `<div class="empty">${esc(lang === "ko" ? "아직 상담 요청이 없어요." : (lang === "en" ? "No consultation requests yet." : "Noch keine Anfragen."))}</div>`; return; }
+        const uid = session?.user?.id;
+        box.innerHTML = STORE.consults.map((c) => {
+          const incoming = c.recipient_id === uid;
+          const st = c.status || "pending";
+          const stLabel = st === "accepted" ? (lang === "ko" ? "수락됨" : "Accepted") : st === "declined" ? (lang === "ko" ? "거절됨" : "Declined") : st === "canceled" ? (lang === "ko" ? "취소됨" : "Canceled") : (incoming ? (lang === "ko" ? "받은 요청" : "Incoming") : (lang === "ko" ? "보낸 요청" : "Sent"));
+          let actions = "";
+          if (st === "pending" && incoming) {
+            actions = `<div style="display:flex;gap:8px;margin-top:10px;">
+              <button class="btn btn-wine press" type="button" data-resp-id="${esc(c.id)}" data-accept="true" style="padding:7px 14px;font-size:0.8rem;">${esc(lang === "ko" ? "수락 (포인트 차감)" : (lang === "en" ? "Accept (uses points)" : "Annehmen (Punkte)"))}</button>
+              <button class="btn btn-outline press" type="button" data-resp-id="${esc(c.id)}" data-accept="false" style="padding:7px 14px;font-size:0.8rem;">${esc(lang === "ko" ? "거절" : (lang === "en" ? "Decline" : "Ablehnen"))}</button>
+            </div>`;
+          } else if (st === "pending" && !incoming) {
+            actions = `<div style="margin-top:10px;"><button class="btn btn-outline press" type="button" data-cancel-id="${esc(c.id)}" style="padding:7px 14px;font-size:0.8rem;">${esc(lang === "ko" ? "요청 취소" : (lang === "en" ? "Cancel" : "Stornieren"))}</button></div>`;
+          } else if (st === "accepted" && c.conversation_id) {
+            actions = `<div style="margin-top:10px;"><button class="btn btn-wine press" type="button" data-open-conv="${esc(c.conversation_id)}" style="padding:7px 14px;font-size:0.8rem;">${esc(lang === "ko" ? "💬 채팅방 열기" : "💬 Open chat")}</button></div>`;
+          }
+          return `<div class="row-card" style="cursor:default;">
+            <div class="row-meta"><span>${esc(stLabel)}</span><span class="muted">${esc((c.created_at || "").slice(0, 16).replace("T", " "))}</span></div>
+            <p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);">${esc(c.message || "")}</p>
+            ${actions}
+          </div>`;
+        }).join("");
+        box.querySelectorAll("[data-resp-id]").forEach((btn) => btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          try {
+            const convId = await sbRpc("respond_consultation", { consultation_id: btn.dataset.respId, accept: btn.dataset.accept === "true" });
+            await loadMemberData();
+            render();
+            if (convId) openChatThread(convId);
+          } catch (e) {
+            alert((lang === "ko" ? "처리 실패: " : "Error: ") + e.message);
+            btn.disabled = false;
+          }
+        }));
+        box.querySelectorAll("[data-cancel-id]").forEach((btn) => btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          try {
+            await sbRpc("cancel_consultation", { consultation_id: btn.dataset.cancelId });
+            await loadMemberData();
+            render();
+          } catch (e) {
+            alert(e.message);
+            btn.disabled = false;
+          }
+        }));
+        box.querySelectorAll("[data-open-conv]").forEach((btn) => btn.addEventListener("click", () => openChatThread(btn.dataset.openConv)));
+        return;
+      }
 
       if (tab === "chat") {
         box.className = "chat-list";
@@ -986,30 +1044,33 @@
       `;
       const foot = document.getElementById("detailFoot");
       if (session) {
-        foot.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="flex:1;">${esc(d.inquiryChat)}</button>`;
+        foot.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="flex:1;">${esc(lang === "ko" ? "상담 요청 / 채팅 확인 →" : (lang === "en" ? "Request / Open chat →" : "Anfrage / Chat →"))}</button>`;
         document.getElementById("startChatBtn").addEventListener("click", async () => {
           const btn = document.getElementById("startChatBtn");
           btn.disabled = true;
           try {
-            // 1) 기존 대화방이 있으면 바로 열기 (일반 계정 포함 모두 가능)
-            let convId = await sbRpc("find_conversation_with", { other_user: p.id }).catch(() => null);
-            // 2) 운영 계정(direct_chat)은 상담 요청 없이 바로 대화방 생성 가능
-            if (!convId) {
-              try {
-                convId = await sbRpc("start_direct_chat", { other_user: p.id });
-              } catch {
-                convId = null;
-              }
-            }
+            const convId = await sbRpc("find_conversation_with", { other_user: p.id }).catch(() => null);
             if (convId) {
-              await loadChats();
+              await loadMemberData();
               openChatThread(convId, name);
-            } else {
-              foot.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;width:100%;font-size:0.84rem;color:var(--ink-soft);">
-                <span>${esc(lang === "ko" ? "아직 열린 대화방이 없어요. 일반 계정은 상담 요청을 상대가 수락하면 대화방이 열려요." : (lang === "en" ? "No open conversation yet. A chat room opens once your consultation request is accepted." : "Noch kein Chat vorhanden. Der Chat öffnet sich nach Annahme der Anfrage."))}</span>
-                <a class="btn btn-wine press" href="https://app.welegato.com/?lang=${lang}" target="_blank" rel="noopener" style="width:100%;">${esc(lang === "ko" ? "app.welegato.com에서 상담 요청 보내기 ↗" : (lang === "en" ? "Send consultation request on app.welegato.com ↗" : "Anfrage auf app.welegato.com senden ↗"))}</a>
-              </div>`;
+              return;
             }
+            foot.innerHTML = `<form id="consultReqForm" style="display:flex;flex-direction:column;gap:8px;width:100%;">
+              <textarea id="consultMsg" rows="3" required placeholder="${esc(lang === "ko" ? "첫 인사·원하는 수업/일정 등을 간단히 적어 주세요" : (lang === "en" ? "Introduce yourself and what you are looking for..." : "Kurze Nachricht zu Unterricht/Terminen..."))}" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:0.9rem;resize:vertical;outline:none;"></textarea>
+              <button class="btn btn-wine press" type="submit" style="width:100%;">${esc(lang === "ko" ? "상담 요청 보내기" : (lang === "en" ? "Send consultation request" : "Anfrage senden"))}</button>
+            </form>`;
+            document.getElementById("consultReqForm").addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const msg = document.getElementById("consultMsg").value.trim();
+              if (!msg) return;
+              try {
+                await sbRpc("request_consultation", { recipient: p.id, message: msg, as_pro: false });
+                await loadMemberData();
+                foot.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">${esc(lang === "ko" ? "✓ 상담 요청을 보냈어요! (상담 요청 탭에서 확인)" : (lang === "en" ? "✓ Request sent! Check the Requests tab." : "✓ Anfrage gesendet!"))}</div>`;
+              } catch (err) {
+                alert((lang === "ko" ? "상담 요청 실패: " : "Error: ") + err.message);
+              }
+            });
           } catch (e) {
             btn.disabled = false;
             btn.textContent = e.message;
@@ -1094,27 +1155,39 @@
       const d = COPY[lang];
       const authBtn = document.getElementById("authBtn");
       const chatTab = document.getElementById("chatTabBtn");
+      const consultTab = document.getElementById("consultTabBtn");
+      const ptChip = document.getElementById("pointChip");
       if (session) {
         authBtn.textContent = d.logout;
         chatTab.style.display = "inline-flex";
+        consultTab.style.display = "inline-flex";
+        ptChip.style.display = "inline-flex";
+        ptChip.textContent = `🪙 ${pointBalance} P`;
       } else {
         authBtn.textContent = d.login;
         chatTab.style.display = "none";
-        if (tab === "chat") tab = "pros";
+        consultTab.style.display = "none";
+        ptChip.style.display = "none";
+        if (tab === "chat" || tab === "consults") tab = "pros";
       }
     }
 
-    async function loadChats() {
+    async function loadMemberData() {
       if (!session?.user?.id) return;
       const uid = session.user.id;
-      try {
-        const rows = await sbGet(`conversations?or=(user_a.eq.${uid},user_b.eq.${uid})&order=last_message_at.desc&limit=50`);
-        STORE.chats = Array.isArray(rows) ? rows : [];
-        document.getElementById("cntChats").textContent = STORE.chats.length;
-      } catch {
-        STORE.chats = [];
-      }
+      const [bal, cons, rows] = await Promise.all([
+        sbRpc("get_my_point_balance").catch(() => 0),
+        sbGet(`consultations?or=(requester_id.eq.${uid},recipient_id.eq.${uid})&order=created_at.desc&limit=100`).catch(() => []),
+        sbGet(`conversations?or=(user_a.eq.${uid},user_b.eq.${uid})&order=last_message_at.desc&limit=50`).catch(() => [])
+      ]);
+      pointBalance = typeof bal === "number" ? bal : (parseInt(bal, 10) || 0);
+      STORE.consults = Array.isArray(cons) ? cons : [];
+      STORE.chats = Array.isArray(rows) ? rows : [];
+      document.getElementById("cntConsults").textContent = STORE.consults.length;
+      document.getElementById("cntChats").textContent = STORE.chats.length;
+      document.getElementById("pointChip").textContent = `🪙 ${pointBalance} P`;
     }
+    const loadChats = loadMemberData;
 
     async function loadData() {
       document.getElementById("statusText").textContent = COPY[lang].loading;
@@ -1140,7 +1213,7 @@
         document.getElementById("cntEvents").textContent = STORE.events.length;
         document.getElementById("cntNews").textContent = STORE.news.length;
         document.getElementById("heroCountPill").textContent = `${COPY[lang].tabPros} ${totalPros} · ${COPY[lang].tabJobs} ${STORE.jobs.length} · ${COPY[lang].tabEvents} ${STORE.events.length}`;
-        if (session) await loadChats();
+        if (session) await loadMemberData();
         updateCountryOptions();
         render();
       } catch (err) {
