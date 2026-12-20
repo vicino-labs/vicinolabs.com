@@ -23,11 +23,16 @@ function toggleFav(id) {
 const STORE = { pros: [], students: [], jobs: [], events: [], news: [], consults: [], chats: [] };
 
 function showView(nextView) {
-  view = nextView;
-  document.getElementById("heroView").style.display = view === "hero" ? "block" : "none";
-  document.getElementById("appView").style.display = view === "app" ? "block" : "none";
-  document.getElementById("backHeroBtn").style.display = view === "app" ? "inline-flex" : "none";
-  window.scrollTo({ top: 0, behavior: "instant" });
+  const authed = Boolean(getSession());
+  view = authed ? "app" : nextView;
+  document.getElementById("heroView").style.display = authed ? "none" : "block";
+  document.getElementById("appView").style.display = "block";
+  document.getElementById("backHeroBtn").style.display = "none";
+  if (nextView === "app" && !authed) {
+    document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 }
 
 function openDetail() {
@@ -42,6 +47,8 @@ function closeDetail() {
 function syncAuthUI() {
   const session = getSession();
   const d = COPY[lang];
+  document.getElementById("heroView").style.display = session ? "none" : "block";
+  document.getElementById("appView").style.display = "block";
   document.getElementById("authBtn").textContent = session ? d.myPage : d.login;
   document.getElementById("pointChip").style.display = session ? "inline-flex" : "none";
   document.getElementById("pointChip").textContent = `🪙 ${pointBalance} P`;

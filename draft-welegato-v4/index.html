@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <style>
     :root {
       --bg: #FFFFFF;
@@ -21,6 +22,7 @@
       --wine-soft: #F9F2F4;
       --surface: #F7F7F7;
       --ok: #137A4B;
+      --err: #B3261E;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -34,21 +36,16 @@
     button { font-family: inherit; }
 
     /* Sticky Airbnb Header */
-    .header {
-      position: sticky; top: 0; z-index: 40;
-      background: #FFF; border-bottom: 1px solid var(--line);
-    }
+    .header { position: sticky; top: 0; z-index: 40; background: #FFF; border-bottom: 1px solid var(--line); }
     .header-in {
       max-width: 1520px; margin: 0 auto; padding: 12px 32px;
-      display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: 18px;
+      display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 18px;
     }
     .logo {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.9rem; font-weight: 600; color: var(--wine);
       text-decoration: none; letter-spacing: -0.03em; line-height: 1;
     }
-
-    /* Center Pill Search */
     .search-pill {
       justify-self: center; width: min(580px, 100%);
       display: flex; align-items: center;
@@ -78,13 +75,9 @@
     .search-go:hover { background: var(--wine-dark); }
     .search-go:active { transform: scale(0.94); }
 
-    /* Right Utilities */
     .hdr-right { display: flex; align-items: center; gap: 10px; }
     .langs { display: flex; gap: 2px; font-size: 0.72rem; font-weight: 700; }
-    .langs button {
-      border: 0; background: none; padding: 5px 6px; border-radius: 999px;
-      color: var(--soft); cursor: pointer;
-    }
+    .langs button { border: 0; background: none; padding: 5px 6px; border-radius: 999px; color: var(--soft); cursor: pointer; }
     .langs button[aria-pressed="true"] { color: var(--ink); background: var(--surface); }
     .hdr-btn {
       border: 0; background: transparent; color: var(--ink);
@@ -95,56 +88,48 @@
     .hdr-btn.active { background: var(--surface); color: var(--wine); }
     .pt-chip {
       background: var(--wine-soft); color: var(--wine); border: 0;
-      padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; white-space: nowrap;
+      padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .btn-login {
       border: 1px solid var(--border); background: #FFF; color: var(--ink);
-      border-radius: 999px; padding: 8px 16px; font-size: 0.84rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
+      border-radius: 999px; padding: 8px 16px; font-size: 0.84rem; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .btn-login:hover { border-color: var(--ink); }
     .btn-preview {
       border: 0; background: var(--wine); color: #FFF;
-      border-radius: 999px; padding: 8px 14px; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; white-space: nowrap;
+      border-radius: 999px; padding: 8px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .btn-preview:hover { background: var(--wine-dark); }
     .avatar-btn {
       width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--ink); color: #FFF; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; display: grid; place-items: center;
+      background: var(--ink); color: #FFF; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: grid; place-items: center;
     }
     .dot-badge {
       display: inline-grid; place-items: center; min-width: 18px; height: 18px;
-      padding: 0 5px; border-radius: 999px; background: var(--wine); color: #FFF;
-      font-size: 0.68rem; font-weight: 700;
+      padding: 0 5px; border-radius: 999px; background: var(--wine); color: #FFF; font-size: 0.68rem; font-weight: 700;
     }
 
-    /* Demo Banner (only when previewing logged-in mode) */
+    /* Demo Banner */
     .demo-banner {
       background: #1A1A1A; color: #FFF; padding: 7px 32px;
-      display: flex; align-items: center; justify-content: center; gap: 14px;
-      font-size: 0.78rem; font-weight: 500; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 0.78rem; flex-wrap: wrap;
     }
     .demo-banner button {
       border: 1px solid rgba(255,255,255,0.45); background: transparent; color: #FFF;
       border-radius: 999px; padding: 3px 10px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
     }
-    .demo-banner button:hover { background: #FFF; color: #1A1A1A; }
 
-    /* Horizontal Category Rail */
+    /* Category Rail */
     .cat-bar {
       max-width: 1520px; margin: 0 auto; padding: 0 32px;
-      display: flex; align-items: center; gap: 24px;
-      overflow-x: auto; scrollbar-width: none;
+      display: flex; align-items: center; gap: 24px; overflow-x: auto; scrollbar-width: none;
     }
     .cat-bar::-webkit-scrollbar { display: none; }
     .cat-btn {
       flex: 0 0 auto; border: 0; background: none; padding: 11px 2px 10px;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       color: var(--soft); font-size: 0.74rem; font-weight: 600;
-      cursor: pointer; border-bottom: 2px solid transparent; transition: color 140ms, border-color 140ms;
+      cursor: pointer; border-bottom: 2px solid transparent;
     }
     .cat-btn .ic { font-size: 1.2rem; line-height: 1; }
     .cat-btn:hover { color: var(--ink); }
@@ -152,53 +137,52 @@
     .cat-divider { flex: 0 0 auto; width: 1px; height: 24px; background: var(--line); }
 
     /* Main */
-    .main { max-width: 1520px; margin: 0 auto; padding: 22px 32px 68px; }
+    .main { max-width: 1520px; margin: 0 auto; padding: 20px 32px 68px; }
+
+    /* Top Compact Split Strip (v1 exact photos, exact compact size, above grid when logged out) */
+    .split-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;
+    }
+    .split-card {
+      position: relative; border-radius: 16px; overflow: hidden; height: 236px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 26px;
+      color: #FFF;
+    }
+    .split-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .split-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,0.14), rgba(17,17,17,0.82)); }
+    .split-card.wine .split-scrim { background: linear-gradient(180deg, rgba(84,18,34,0.18), rgba(42,9,18,0.86)); }
+    .split-in { position: relative; z-index: 2; }
+    .split-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; background: rgba(255,255,255,0.22); margin-bottom: 8px; backdrop-filter: blur(4px);
+    }
+    .split-card h2 { margin: 0 0 5px; font-size: 1.38rem; font-weight: 700; line-height: 1.2; }
+    .split-card p { margin: 0 0 12px; font-size: 0.86rem; color: rgba(255,255,255,0.9); }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 6px; border: 0;
+      background: #FFF; color: var(--ink); border-radius: 999px;
+      padding: 8px 15px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-white:hover { background: var(--wine); color: #FFF; }
+
     .status-strip {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 18px; font-size: 0.86rem; color: var(--soft);
+      gap: 10px; margin-bottom: 16px; font-size: 0.86rem; color: var(--soft);
     }
     .status-strip strong { color: var(--ink); font-weight: 650; }
-    .pill-note {
-      background: var(--surface); color: var(--ink); border-radius: 999px;
-      padding: 5px 12px; font-size: 0.75rem; font-weight: 600;
-    }
+    .pill-note { background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 0.75rem; font-weight: 600; }
 
     /* 4-Column Teacher Grid */
-    .grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 28px 22px;
-    }
-    .card {
-      text-align: left; border: 0; background: transparent; padding: 0;
-      cursor: pointer; display: flex; flex-direction: column;
-    }
-    .frame {
-      position: relative; aspect-ratio: 1 / 1.05; border-radius: 14px;
-      overflow: hidden; background: var(--surface); margin-bottom: 10px;
-    }
-    .frame img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
-      display: block; transition: transform 420ms var(--ease);
-    }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 22px; }
+    .card { text-align: left; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; flex-direction: column; }
+    .frame { position: relative; aspect-ratio: 1 / 1.05; border-radius: 14px; overflow: hidden; background: var(--surface); margin-bottom: 10px; }
+    .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; transition: transform 420ms var(--ease); }
     .frame.is-logo img { object-fit: contain; padding: 26px; background: #FFF; border: 1px solid var(--line); border-radius: 14px; }
     .card:hover .frame img { transform: scale(1.03); }
-    .initial {
-      width: 100%; height: 100%; display: grid; place-items: center;
-      font-family: "Cormorant Garamond", serif; font-size: 4rem; color: #C2C2C2;
-    }
-    .badge {
-      position: absolute; top: 10px; left: 10px;
-      background: rgba(255,255,255,0.95); color: var(--ink);
-      border-radius: 999px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
+    .initial { width: 100%; height: 100%; display: grid; place-items: center; font-family: "Cormorant Garamond", serif; font-size: 4rem; color: #C2C2C2; }
+    .badge { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.95); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     .badge.partner { background: var(--wine); color: #FFF; }
-    .fav {
-      position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
-      border-radius: 50%; border: 0; background: rgba(0,0,0,0.28); color: #FFF;
-      font-size: 1rem; display: grid; place-items: center; cursor: pointer;
-      backdrop-filter: blur(4px);
-    }
+    .fav { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(0,0,0,0.28); color: #FFF; font-size: 1rem; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(4px); }
     .fav.on { color: #FF4D6D; background: rgba(255,255,255,0.95); }
     .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .c-name { margin: 0; font-size: 0.96rem; font-weight: 650; color: var(--ink); }
@@ -206,35 +190,9 @@
     .c-sub { margin: 2px 0 0; font-size: 0.85rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .c-meta { margin: 3px 0 0; font-size: 0.81rem; color: var(--soft); }
 
-    /* Compact v1 Split Intro Strip (below teachers, logged out) */
-    .split-strip {
-      margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-    }
-    .split-card {
-      position: relative; border-radius: 18px; overflow: hidden; min-height: 240px;
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
-      color: #FFF; text-decoration: none;
-    }
-    .split-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-    .split-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,0.16), rgba(17,17,17,0.82)); }
-    .split-card.wine .split-scrim { background: linear-gradient(180deg, rgba(84,18,34,0.22), rgba(45,9,18,0.86)); }
-    .split-in { position: relative; z-index: 2; }
-    .split-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.2); margin-bottom: 10px; backdrop-filter: blur(4px); }
-    .split-card h3 { margin: 0 0 6px; font-size: 1.38rem; font-weight: 700; }
-    .split-card p { margin: 0 0 14px; font-size: 0.88rem; color: rgba(255,255,255,0.88); }
-    .btn-white {
-      display: inline-flex; align-items: center; gap: 6px; border: 0;
-      background: #FFF; color: var(--ink); border-radius: 999px;
-      padding: 9px 16px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-decoration: none;
-    }
-
     /* Feed Grid */
     .feed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .feed-card {
-      border: 1px solid var(--line); border-radius: 14px; padding: 18px;
-      text-decoration: none; display: flex; flex-direction: column; gap: 8px; background: #FFF;
-      transition: box-shadow 160ms, border-color 160ms;
-    }
+    .feed-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; background: #FFF; }
     .feed-card:hover { border-color: #CFCFCF; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
     .feed-top { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: var(--wine); }
     .feed-title { margin: 0; font-size: 0.98rem; font-weight: 650; line-height: 1.35; }
@@ -245,32 +203,20 @@
 
     /* Gate */
     .gate {
-      margin-top: 32px; border: 1px solid var(--line); border-radius: 16px;
-      padding: 24px 26px; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 16px; background: var(--surface);
+      margin-top: 32px; border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface);
     }
     .gate strong { font-size: 1rem; display: block; }
     .gate span { font-size: 0.85rem; color: var(--soft); display: block; margin-top: 2px; }
-    .btn-wine {
-      background: var(--wine); color: #FFF; border: 0; border-radius: 10px;
-      padding: 11px 20px; font-size: 0.86rem; font-weight: 650; text-decoration: none; cursor: pointer;
-    }
+    .btn-wine { background: var(--wine); color: #FFF; border: 0; border-radius: 10px; padding: 11px 20px; font-size: 0.86rem; font-weight: 650; text-decoration: none; cursor: pointer; }
     .btn-wine:hover { background: var(--wine-dark); }
-    .btn-soft {
-      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 16px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
-    }
+    .btn-soft { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-kakao { background: #FEE500; color: #191919; border: 0; border-radius: 10px; padding: 10px 16px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
 
-    /* Logged-in Inbox (2-column Airbnb style) */
-    .inbox {
-      display: grid; grid-template-columns: 320px 1fr; border: 1px solid var(--line);
-      border-radius: 18px; overflow: hidden; min-height: 540px; background: #FFF;
-    }
+    /* Logged-in Inbox */
+    .inbox { display: grid; grid-template-columns: 320px 1fr; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; min-height: 520px; background: #FFF; }
     .inbox-list { border-right: 1px solid var(--line); overflow-y: auto; }
-    .inbox-item {
-      width: 100%; border: 0; border-bottom: 1px solid var(--line); background: #FFF;
-      padding: 14px 16px; text-align: left; cursor: pointer; display: grid; gap: 4px;
-    }
+    .inbox-item { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: #FFF; padding: 14px 16px; text-align: left; cursor: pointer; display: grid; gap: 4px; }
     .inbox-item:hover, .inbox-item.on { background: var(--surface); }
     .inbox-item strong { font-size: 0.92rem; }
     .inbox-item span { font-size: 0.8rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -285,63 +231,47 @@
     .thread-form { padding: 12px 16px; border-top: 1px solid var(--line); display: flex; gap: 10px; background: #FFF; }
     .thread-form input { flex: 1; border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 0.9rem; outline: none; }
 
-    /* Logged-in Requests / Account Grid */
+    /* Requests / Account */
     .req-list { display: grid; gap: 12px; }
-    .req-card {
-      border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    }
+    .req-card { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
     .req-card h4 { margin: 0 0 4px; font-size: 1rem; }
     .req-card p { margin: 0; font-size: 0.86rem; color: var(--soft); }
     .acct-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-    .acct-card {
-      border: 1px solid var(--line); border-radius: 16px; padding: 20px;
-      display: flex; flex-direction: column; gap: 6px; background: #FFF; text-decoration: none;
-    }
-    .acct-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .acct-card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; background: #FFF; text-decoration: none; }
     .acct-card strong { font-size: 1rem; }
     .acct-card span { font-size: 0.84rem; color: var(--soft); }
 
-    /* Floating Support FAB */
+    /* Forms in Modal */
+    .field { display: grid; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--soft); }
+    .field input, .field textarea { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.9rem; outline: none; }
+    .field input:focus, .field textarea:focus { border-color: var(--ink); }
+    .divider { display: flex; align-items: center; gap: 10px; color: var(--soft); font-size: 0.78rem; margin: 10px 0; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .err-msg { color: var(--err); font-size: 0.82rem; min-height: 18px; }
+    .ok-msg { color: var(--ok); font-size: 0.82rem; min-height: 18px; }
+
+    /* FAB & Footer */
     .fab {
       position: fixed; right: 24px; bottom: 24px; z-index: 50;
       background: var(--wine); color: #FFF; border: 0; border-radius: 999px;
       padding: 12px 18px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
       box-shadow: 0 8px 24px rgba(107,24,44,0.32); display: inline-flex; align-items: center; gap: 8px;
     }
-    .fab:hover { background: var(--wine-dark); }
-
-    /* Footer */
     .footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 26px 32px 44px; background: var(--surface); }
-    .footer-in {
-      max-width: 1520px; margin: 0 auto; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 16px;
-      font-size: 0.82rem; color: var(--soft);
-    }
+    .footer-in { max-width: 1520px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.82rem; color: var(--soft); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .footer-links a { text-decoration: none; }
     .footer-links a:hover { text-decoration: underline; color: var(--ink); }
 
     /* Modal */
-    .backdrop {
-      position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.48);
-      display: grid; place-items: center; padding: 20px;
-      opacity: 0; pointer-events: none; transition: opacity 180ms;
-    }
+    .backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.48); display: grid; place-items: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 180ms; }
     .backdrop.open { opacity: 1; pointer-events: auto; }
-    .modal {
-      width: min(500px, 100%); max-height: 90vh; overflow-y: auto;
-      background: #FFF; border-radius: 18px; padding: 22px;
-      display: flex; flex-direction: column; gap: 14px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
-    }
+    .modal { width: min(480px, 100%); max-height: 92vh; overflow-y: auto; background: #FFF; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.22); }
     .modal-top { display: flex; justify-content: space-between; align-items: center; }
-    .modal-close {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
-      background: #FFF; font-size: 1.2rem; cursor: pointer; line-height: 1;
-    }
+    .modal-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #FFF; font-size: 1.2rem; cursor: pointer; line-height: 1; }
     .modal img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 20%; border-radius: 12px; background: var(--surface); }
-    .modal p { margin: 0; white-space: pre-line; font-size: 0.92rem; color: var(--soft); line-height: 1.6; }
+    .modal p { margin: 0; white-space: pre-line; font-size: 0.9rem; color: var(--soft); line-height: 1.6; }
 
     @media (max-width: 1120px) {
       .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -351,6 +281,7 @@
       .header-in { grid-template-columns: 1fr auto; padding: 12px 18px; gap: 10px; }
       .search-pill { grid-column: 1 / -1; order: 3; width: 100%; }
       .split-strip, .inbox { grid-template-columns: 1fr; }
+      .split-card { height: 210px; }
       .inbox-list { border-right: 0; border-bottom: 1px solid var(--line); max-height: 190px; }
       .cat-bar, .main { padding-left: 18px; padding-right: 18px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
@@ -363,9 +294,9 @@
 </head>
 <body>
 
-  <div class="demo-banner" id="demoBanner" style="display:none;">
-    <span id="demoText">로그인 후 화면 미리보기 중입니다 (실제 결제나 저장은 일어나지 않습니다).</span>
-    <button type="button" id="exitDemoBtn">미리보기 나가기</button>
+  <div class="demo-banner" id="modeBanner" style="display:none;">
+    <span id="modeBannerText"></span>
+    <button type="button" id="exitModeBtn">로그아웃 / 나가기</button>
   </div>
 
   <header class="header">
@@ -391,11 +322,11 @@
   </header>
 
   <main id="top" class="main">
+    <div id="topStripBox"></div>
     <div class="status-strip">
       <div id="statusText">불러오는 중...</div>
       <div class="pill-note" id="noteBadge">학생 무료 · 8개 언어 자동 번역</div>
     </div>
-
     <div id="viewBox"></div>
     <div id="extraBox"></div>
   </main>
@@ -423,7 +354,7 @@
         <strong id="mName" style="font-size:1.1rem;"></strong>
         <button type="button" class="modal-close" id="mClose" aria-label="Close">×</button>
       </div>
-      <div id="mBody" style="display:grid;gap:12px;"></div>
+      <div id="mBody" style="display:grid;gap:10px;"></div>
       <div id="mFoot" style="display:grid;gap:8px;"></div>
     </div>
   </div>
@@ -431,11 +362,64 @@
   <script>
     const SB = "https://zowwxefjkvklmzzzznvr.supabase.co";
     const KEY = "sb_publishable_GWm8fIiIeGt33SiRdQbXAg_aUiwMUQz";
-    const H = { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
+    const TURNSTILE_KEY = "0x4AAAAAAE-DPE-XNwkkeKAg";
+    const SESSION_KEY = "wl_draft_session_v1";
+    const FAV_KEY = "wl_v4_favs";
+
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const pick = (o, l, f = "") => (o && typeof o === "object") ? (o[l] || o.en || o.de || o.ko || Object.values(o).find(Boolean) || f) : f;
-    const FAV_KEY = "wl_v4_favs";
     let favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+
+    let session = null;
+    try { const raw = localStorage.getItem(SESSION_KEY); if (raw) session = JSON.parse(raw); } catch {}
+    let demoMode = !session && new URLSearchParams(location.search).get("demo") === "1";
+
+    const isAuthed = () => Boolean(session && session.access_token);
+    const isSignedView = () => isAuthed() || demoMode;
+
+    function authHeaders(extra = {}) {
+      const tok = session?.access_token || KEY;
+      return { apikey: KEY, Authorization: `Bearer ${tok}`, ...extra };
+    }
+    async function sbGet(path) {
+      const r = await fetch(`${SB}/rest/v1/${path}`, { headers: authHeaders() });
+      if (!r.ok) throw new Error(`${r.status}`);
+      return r.json();
+    }
+    async function sbRpc(name, params = {}) {
+      const r = await fetch(`${SB}/rest/v1/rpc/${name}`, {
+        method: "POST", headers: authHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify(params)
+      });
+      if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.message || `${r.status}`); }
+      return r.json();
+    }
+    async function sbFn(name, body = {}) {
+      const r = await fetch(`${SB}/functions/v1/${name}`, {
+        method: "POST", headers: authHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify(body)
+      });
+      return { ok: r.ok, data: await r.json().catch(() => ({})) };
+    }
+
+    async function consumeOAuthCallback() {
+      if (!location.hash || !location.hash.includes("access_token=")) return false;
+      const params = new URLSearchParams(location.hash.slice(1));
+      const access_token = params.get("access_token");
+      if (!access_token) return false;
+      try {
+        const r = await fetch(`${SB}/auth/v1/user`, { headers: { apikey: KEY, Authorization: `Bearer ${access_token}` } });
+        if (r.ok) {
+          const user = await r.json();
+          session = { access_token, refresh_token: params.get("refresh_token"), user };
+          localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+          demoMode = false;
+          history.replaceState(null, "", location.pathname + location.search);
+          return true;
+        }
+      } catch {}
+      return false;
+    }
 
     const CATS = [
       { id: "all", ic: "✦", kw: "", ko: "전체", de: "Alle", en: "All" },
@@ -446,48 +430,36 @@
       { id: "wind", ic: "🎺", kw: "flute|flöte|clarinet|oboe|horn|trumpet|관악|플루트|클라리넷", ko: "관악", de: "Bläser", en: "Winds" },
       { id: "partner", ic: "✓", kw: "", ko: "제휴", de: "Partner", en: "Partner" },
       { divider: true },
-      { id: "wanted", ic: "🙋", mode: "wanted", ko: "찾아요", de: "Gesuche", en: "Wanted" },
-      { id: "jobs", ic: "📋", mode: "feed", ko: "오디션·채용", de: "Vorsingen", en: "Auditions" },
-      { id: "events", ic: "📅", mode: "feed", ko: "음악 일정", de: "Termine", en: "Events" },
-      { id: "news", ic: "📰", mode: "feed", ko: "뉴스", de: "Nachrichten", en: "News" }
-    ];
-
-    const DEMO_WANTED = [
-      { city: "Berlin", country: "DE", instrument: "성악 (소프라노)", title: "독일 음대 입시 발성 및 아리아 레슨 구합니다", body: "주 1회 대면 희망, 독일어 또는 한국어 가능하신 선생님 찾고 있어요.", open: true },
-      { city: "Wien", country: "AT", instrument: "피아노 반주", title: "가곡 리사이틀 반주 선생님 구인", body: "6월 리사이틀 준비를 위해 리허설 함께해 주실 분 찾습니다.", open: true },
-      { city: "Seoul", country: "KR", instrument: "바이올린", title: "취미 성인 바이올린 주 1회", body: "강남·서초 인근, 기초부터 차근차근 배우고 싶습니다.", open: true }
+      { id: "wanted", ic: "🙋", ko: "찾아요", de: "Gesuche", en: "Wanted" },
+      { id: "jobs", ic: "📋", ko: "오디션·채용", de: "Vorsingen", en: "Auditions" },
+      { id: "events", ic: "📅", ko: "음악 일정", de: "Termine", en: "Events" },
+      { id: "news", ic: "📰", ko: "뉴스", de: "Nachrichten", en: "News" }
     ];
 
     const DEMO_REQS = [
       { id: "r1", name: "Minji K.", meta: "DE · 성악 · 10분 전", msg: "베를린 음대 입시 준비 상담 요청드립니다. 화요일 오후 가능하실까요?", status: "pending" },
       { id: "r2", name: "Lukas Weber", meta: "AT · 피아노 · 어제", msg: "쇼팽 발라드 1번 원포인트 레슨 문의드립니다.", status: "accepted" }
     ];
-
     const DEMO_CHATS = [
       {
         id: "c1", name: "Minji K.", sub: "화요일 오후가 좋아요!",
         msgs: [
           { out: false, orig: "안녕하세요! 화요일 오후에 체험 레슨 가능할까요?", trans: "Hallo! Wäre am Dienstagnachmittag eine Probestunde möglich?" },
-          { out: true, orig: "Am Dienstagnachmittag würde es mir gut passen. Sehen wir uns im Studio?", trans: "화요일 오후가 좋습니다. 연습실에서 뵐까요?" },
-          { out: false, orig: "네, 감사합니다! 악보 챙겨 갈게요.", trans: "Ja, vielen Dank! Ich bringe die Noten mit." }
-        ]
-      },
-      {
-        id: "c2", name: "Lukas Weber", sub: "Vielen Dank für die schnelle Antwort!",
-        msgs: [
-          { out: false, orig: "Vielen Dank für die schnelle Antwort!", trans: "빠른 답변 감사합니다!" },
-          { out: true, orig: "천만에요. 이번 주 목요일 17시에 뵙겠습니다.", trans: "Sehr gerne. Bis Donnerstag um 17 Uhr." }
+          { out: true, orig: "Am Dienstagnachmittag würde es mir gut passen. Sehen wir uns im Studio?", trans: "화요일 오후가 좋습니다. 연습실에서 뵐까요?" }
         ]
       }
     ];
 
     let lang = (navigator.language || "ko").startsWith("de") ? "de" : (navigator.language || "ko").startsWith("en") ? "en" : "ko";
     let activeCat = "all";
-    let page = "explore"; // explore | requests | chats | account
-    let loggedIn = new URLSearchParams(location.search).get("demo") === "1";
-    let points = 120;
+    let page = "explore";
+    let points = 0;
     let activeChat = "c1";
-    let DATA = { pros: [], hidden: 0, jobs: [], events: [], news: [] };
+    let authMode = "login";
+    let captchaToken = null;
+    let turnstileId = null;
+
+    let DATA = { pros: [], hidden: 0, jobs: [], events: [], news: [], wanted: [], convs: [], msgs: [] };
 
     const T = {
       ko: {
@@ -515,10 +487,7 @@
 
     function shuffle(a) {
       const b = a.slice();
-      for (let i = b.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [b[i], b[j]] = [b[j], b[i]];
-      }
+      for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
       return b;
     }
 
@@ -526,28 +495,36 @@
       const t = T[lang];
       const langBtns = `<div class="langs">${["de","ko","en"].map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("")}</div>`;
       const right = document.getElementById("hdrRight");
-      if (loggedIn) {
-        const pend = DEMO_REQS.filter((r) => r.status === "pending").length;
+      const banner = document.getElementById("modeBanner");
+
+      if (isSignedView()) {
+        const initials = isAuthed() ? (session.user?.email || "U").slice(0, 2).toUpperCase() : "JH";
         right.innerHTML = `
           ${langBtns}
           <button type="button" class="pt-chip" id="ptBtn">${points} P</button>
-          <button type="button" class="hdr-btn${page==="requests"?" active":""}" data-page="requests">${esc(t.requests)} ${pend?`<span class="dot-badge">${pend}</span>`:""}</button>
+          <button type="button" class="hdr-btn${page==="requests"?" active":""}" data-page="requests">${esc(t.requests)}</button>
           <button type="button" class="hdr-btn${page==="chats"?" active":""}" data-page="chats">${esc(t.chats)}</button>
-          <button type="button" class="avatar-btn" data-page="account" title="${esc(t.account)}">JH</button>`;
+          <button type="button" class="avatar-btn" data-page="account" title="${esc(t.account)}">${esc(initials)}</button>`;
+        banner.style.display = "flex";
+        document.getElementById("modeBannerText").textContent = isAuthed()
+          ? `실제 계정 로그인됨: ${session.user?.email || ""}`
+          : "로그인 후 화면 미리보기 중입니다 (실제 결제나 저장은 일어나지 않습니다).";
+        document.getElementById("exitModeBtn").textContent = isAuthed() ? "로그아웃" : "미리보기 나가기";
       } else {
         right.innerHTML = `
           ${langBtns}
           <button type="button" class="btn-preview" id="enterDemoBtn">${esc(t.preview)}</button>
           <button type="button" class="btn-login" id="openLoginBtn">${esc(t.login)}</button>`;
+        banner.style.display = "none";
       }
-      document.getElementById("demoBanner").style.display = loggedIn ? "flex" : "none";
+
       document.getElementById("catBar").style.display = page === "explore" ? "flex" : "none";
       right.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; document.documentElement.lang = lang; renderAll(); }));
-      right.querySelectorAll("[data-page]").forEach((b) => b.addEventListener("click", () => { page = b.dataset.page; renderAll(); }));
+      right.querySelectorAll("[data-page]").forEach((b) => b.addEventListener("click", () => { page = b.dataset.page; if (page === "chats" && isAuthed()) loadRealChats(); renderAll(); }));
       const ed = document.getElementById("enterDemoBtn");
-      if (ed) ed.addEventListener("click", () => { loggedIn = true; page = "explore"; renderAll(); });
+      if (ed) ed.addEventListener("click", () => { demoMode = true; points = 120; page = "explore"; renderAll(); });
       const ol = document.getElementById("openLoginBtn");
-      if (ol) ol.addEventListener("click", openLoginModal);
+      if (ol) ol.addEventListener("click", () => openLoginModal());
       const pb = document.getElementById("ptBtn");
       if (pb) pb.addEventListener("click", () => { page = "account"; renderAll(); });
     }
@@ -560,8 +537,40 @@
         </button>`;
       }).join("");
       document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
-        activeCat = b.dataset.cat; page = "explore"; renderAll();
+        activeCat = b.dataset.cat; page = "explore";
+        if (activeCat === "wanted") loadRealWanted();
+        renderAll();
       }));
+    }
+
+    function renderTopSplit() {
+      const box = document.getElementById("topStripBox");
+      if (isSignedView() || page !== "explore") { box.innerHTML = ""; return; }
+      box.innerHTML = `
+        <div class="split-strip">
+          <div class="split-card">
+            <img src="cards/violin.webp" alt="" />
+            <div class="split-scrim"></div>
+            <div class="split-in">
+              <span class="split-tag">학생 무료</span>
+              <h2>가까운 곳에서 선생님 찾기</h2>
+              <p>유럽과 한국의 선생님을 비교하고 8개 언어 번역으로 편하게 문의하세요.</p>
+              <button type="button" class="btn-white" id="topDemoBtn">로그인 후 화면 미리보기 →</button>
+            </div>
+          </div>
+          <div class="split-card wine">
+            <img src="cards/voice.webp" alt="" />
+            <div class="split-scrim"></div>
+            <div class="split-in">
+              <span class="split-tag">선생님·연주자</span>
+              <h2>학생과 직접 연결하세요</h2>
+              <p>프로필을 등록하고 레슨 요청을 받아보세요. 수락 전에는 비용이 들지 않습니다.</p>
+              <button type="button" class="btn-white" id="topLoginBtn">로그인하고 시작하기 →</button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("topDemoBtn").addEventListener("click", () => { demoMode = true; points = 120; page = "explore"; renderAll(); });
+      document.getElementById("topLoginBtn").addEventListener("click", () => openLoginModal());
     }
 
     function renderExplore() {
@@ -572,22 +581,19 @@
       const country = document.getElementById("cSel").value || "ALL";
 
       if (activeCat === "wanted") {
-        document.getElementById("statusText").innerHTML = `<strong>학생이 직접 올린 '찾아요' 글</strong> · 프로 선생님은 20P로 연락할 수 있어요.`;
-        box.innerHTML = `<div class="feed-grid">${DEMO_WANTED.map((w) => `
-          <div class="feed-card">
-            <div class="feed-top"><span>${esc(w.city)} · ${esc(w.country)}</span><span class="status-pill open">모집중</span></div>
-            <h3 class="feed-title">${esc(w.title)}</h3>
-            <p class="feed-sub">${esc(w.instrument)} · ${esc(w.body)}</p>
-            <div style="margin-top:8px;">
-              <button type="button" class="btn-wine" style="padding:8px 14px;font-size:0.8rem;" data-wanted-btn>${loggedIn ? "연락하기 (20P)" : "로그인하고 연락하기"}</button>
-            </div>
-          </div>`).join("")}</div>`;
-        extra.innerHTML = loggedIn ? "" : gateHtml();
-        box.querySelectorAll("[data-wanted-btn]").forEach((b) => b.addEventListener("click", () => {
-          if (!loggedIn) return openLoginModal();
-          points = Math.max(0, points - 20);
-          page = "chats"; renderAll();
-        }));
+        const list = DATA.wanted || [];
+        document.getElementById("statusText").innerHTML = `<strong>찾아요</strong> · ${list.length}건`;
+        box.innerHTML = list.length
+          ? `<div class="feed-grid">${list.map((w) => `
+              <div class="feed-card">
+                <div class="feed-top"><span>${esc([w.city, w.country].filter(Boolean).join(" · "))}</span><span class="status-pill open">${w.status==="closed"?"마감":"모집중"}</span></div>
+                <h3 class="feed-title">${esc(w.title || w.instrument || "")}</h3>
+                <p class="feed-sub">${esc((w.description || w.body || "").slice(0, 120))}</p>
+              </div>`).join("")}</div>`
+          : `<div class="gate" style="margin-top:0;"><div><strong>등록된 '찾아요' 글을 보려면 로그인하세요.</strong><span>학생의 레슨 요청 글은 회원에게 공개됩니다.</span></div><button type="button" class="btn-wine" id="wLoginBtn">로그인</button></div>`;
+        extra.innerHTML = "";
+        const wl = document.getElementById("wLoginBtn");
+        if (wl) wl.addEventListener("click", () => openLoginModal());
         return;
       }
 
@@ -595,7 +601,7 @@
         let items = (DATA[activeCat] || []).slice();
         if (country !== "ALL") items = items.filter((r) => r.country === country);
         if (q) items = items.filter((r) => JSON.stringify(r).toLowerCase().includes(q));
-        const shown = loggedIn ? items.slice(0, 12) : items.slice(0, 6);
+        const shown = isSignedView() ? items.slice(0, 18) : items.slice(0, 6);
         document.getElementById("statusText").innerHTML = `전체 <strong>${items.length}건</strong> 중 ${shown.length}건 표시`;
         box.innerHTML = `<div class="feed-grid">${shown.map((r) => {
           const date = activeCat === "jobs" ? (r.deadline || "").slice(0, 10)
@@ -613,7 +619,7 @@
             <p class="feed-sub">${esc(sub)}</p>
           </a>`;
         }).join("")}</div>`;
-        extra.innerHTML = loggedIn ? "" : gateHtml(Math.max(0, items.length - shown.length) + "건");
+        extra.innerHTML = isSignedView() ? "" : gateHtml(Math.max(0, items.length - shown.length) + "건");
         bindGate();
         return;
       }
@@ -628,10 +634,10 @@
       }
       if (q) list = list.filter((p) => [p.display_name, p.headline, p.bio, p.country, ...(p.category_labels || [])].join(" ").toLowerCase().includes(q));
 
-      const total = DATA.pros.length + DATA.hidden;
-      const shown = loggedIn ? list : list.slice(0, 8);
-      document.getElementById("statusText").innerHTML = loggedIn
-        ? `로그인됨 · 공개 프로필 <strong>${list.length}명</strong> 전체 열람 중 (총 ${total}명)`
+      const total = DATA.pros.length + (isAuthed() ? 0 : DATA.hidden);
+      const shown = isSignedView() ? list : list.slice(0, 8);
+      document.getElementById("statusText").innerHTML = isSignedView()
+        ? `전체 <strong>${list.length}명</strong> 열람 중${isAuthed() ? " (실제 계정)" : " (미리보기)"}`
         : `전체 선생님 <strong>${total}명</strong> · 유럽과 한국`;
 
       box.innerHTML = `<div class="grid">${shown.map((p) => {
@@ -648,43 +654,14 @@
             ${media}${badge}
             <button type="button" class="fav${isFav ? " on" : ""}" data-fav="${esc(p.id)}" aria-label="Save">${isFav ? "♥" : "♡"}</button>
           </div>
-          <div class="row1">
-            <h3 class="c-name">${esc(name)}</h3>
-            <span class="c-country">${esc(p.country || "")}</span>
-          </div>
+          <div class="row1"><h3 class="c-name">${esc(name)}</h3><span class="c-country">${esc(p.country || "")}</span></div>
           <p class="c-sub">${esc(label || p.headline || "")}</p>
           <p class="c-meta">${esc(p.headline && label ? p.headline : "")}</p>
         </div>`;
       }).join("")}</div>`;
 
-      extra.innerHTML = loggedIn ? "" : `
-        ${gateHtml(Math.max(0, total - shown.length) + "명")}
-        <div class="split-strip">
-          <div class="split-card">
-            <img src="cards/piano.webp" alt="" />
-            <div class="split-scrim"></div>
-            <div class="split-in">
-              <span class="split-tag">학생 무료</span>
-              <h3>가까운 곳에서 선생님 찾기</h3>
-              <p>유럽과 한국의 선생님을 비교하고 8개 언어 번역으로 편하게 상담하세요.</p>
-              <button type="button" class="btn-white" id="stripDemoBtn">로그인 후 화면 미리보기 →</button>
-            </div>
-          </div>
-          <div class="split-card wine">
-            <img src="hero.webp" alt="" />
-            <div class="split-scrim"></div>
-            <div class="split-in">
-              <span class="split-tag">선생님·연주자</span>
-              <h3>학생과 직접 연결하세요</h3>
-              <p>프로필을 등록하고 레슨 요청을 받아보세요. 수락 전에는 포인트가 들지 않습니다.</p>
-              <a class="btn-white" href="../draft-welegato/">실제 계정으로 로그인 →</a>
-            </div>
-          </div>
-        </div>`;
-
+      extra.innerHTML = isSignedView() ? "" : gateHtml(Math.max(0, total - shown.length) + "명");
       bindGate();
-      const sdb = document.getElementById("stripDemoBtn");
-      if (sdb) sdb.addEventListener("click", () => { loggedIn = true; page = "explore"; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
       box.querySelectorAll("[data-fav]").forEach((btn) => btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -694,31 +671,51 @@
         btn.classList.toggle("on", favs.has(id));
         btn.textContent = favs.has(id) ? "♥" : "♡";
       }));
-      box.querySelectorAll("[data-pid]").forEach((el) => el.addEventListener("click", () => {
-        const p = DATA.pros.find((x) => x.id === el.dataset.pid);
-        if (!p) return;
-        document.getElementById("mName").textContent = p.display_name || "";
-        document.getElementById("mBody").innerHTML = `
-          ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="" />` : ""}
-          <div style="font-size:0.8rem;color:var(--wine);font-weight:700;">${esc([p.country, ...(p.category_labels || [])].filter(Boolean).join(" · "))}</div>
-          ${p.headline ? `<strong style="font-size:1.05rem;">${esc(p.headline)}</strong>` : ""}
-          <p>${esc(p.bio || "")}</p>`;
-        document.getElementById("mFoot").innerHTML = loggedIn
-          ? `<button type="button" class="btn-wine" id="sendReqBtn">상담 요청 보내기</button>`
-          : `<button type="button" class="btn-wine" id="mLoginBtn">로그인하고 상담 요청</button>`;
-        const ml = document.getElementById("mLoginBtn");
-        if (ml) ml.addEventListener("click", () => { closeModal(); openLoginModal(); });
-        const sr = document.getElementById("sendReqBtn");
-        if (sr) sr.addEventListener("click", () => { closeModal(); page = "requests"; renderAll(); });
-        document.getElementById("modal").classList.add("open");
-      }));
+      box.querySelectorAll("[data-pid]").forEach((el) => el.addEventListener("click", () => openProfileModal(DATA.pros.find((x) => x.id === el.dataset.pid))));
     }
 
-    function gateHtml(countLabel = "") {
+    function openProfileModal(p) {
+      if (!p) return;
+      document.getElementById("mName").textContent = p.display_name || "";
+      document.getElementById("mBody").innerHTML = `
+        ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="" />` : ""}
+        <div style="font-size:0.8rem;color:var(--wine);font-weight:700;">${esc([p.country, ...(p.category_labels || [])].filter(Boolean).join(" · "))}</div>
+        ${p.headline ? `<strong style="font-size:1.05rem;">${esc(p.headline)}</strong>` : ""}
+        <p id="profBio">${esc(p.bio || "")}</p>
+        ${isAuthed() && p.bio ? `<button type="button" class="btn-soft" id="trBioBtn" style="justify-self:start;">내 언어로 번역 (AI)</button>` : ""}`;
+      document.getElementById("mFoot").innerHTML = isAuthed()
+        ? `<textarea id="reqMsg" rows="2" placeholder="선생님께 보낼 짧은 상담 메시지" style="border:1px solid var(--border);border-radius:10px;padding:10px;font-family:inherit;font-size:0.88rem;"></textarea>
+           <button type="button" class="btn-wine" id="sendRealReq">상담 요청 보내기</button><div class="ok-msg" id="reqOk"></div><div class="err-msg" id="reqErr"></div>`
+        : `<button type="button" class="btn-wine" id="mLoginBtn">로그인하고 상담 요청</button>`;
+      const ml = document.getElementById("mLoginBtn");
+      if (ml) ml.addEventListener("click", () => { closeModal(); openLoginModal(); });
+      const tb = document.getElementById("trBioBtn");
+      if (tb) tb.addEventListener("click", async () => {
+        tb.textContent = "번역 중...";
+        const res = await sbFn("translate-bio", { text: p.bio, target_lang: lang });
+        if (res.ok && (res.data.translated || res.data.translation)) {
+          document.getElementById("profBio").textContent = res.data.translated || res.data.translation;
+          tb.textContent = "번역 완료";
+        } else tb.textContent = "번역 실패";
+      });
+      const sr = document.getElementById("sendRealReq");
+      if (sr) sr.addEventListener("click", async () => {
+        const msg = document.getElementById("reqMsg").value.trim();
+        try {
+          await sbRpc("request_consultation", { p_expert_id: p.id, p_message: msg || "상담 요청드립니다." });
+          document.getElementById("reqOk").textContent = "상담 요청을 보냈습니다!";
+        } catch (e) {
+          document.getElementById("reqErr").textContent = e.message;
+        }
+      });
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function gateHtml(label = "") {
       const t = T[lang];
       return `<div class="gate">
         <div>
-          <strong>${countLabel ? `나머지 ${countLabel}의 정보는 무료 로그인 후 볼 수 있습니다.` : "전체 정보는 무료 로그인 후 볼 수 있습니다."}</strong>
+          <strong>${label ? `나머지 ${label}의 정보는 무료 로그인 후 볼 수 있습니다.` : "전체 정보는 무료 로그인 후 볼 수 있습니다."}</strong>
           <span>${esc(t.gateSub)}</span>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -727,12 +724,11 @@
         </div>
       </div>`;
     }
-
     function bindGate() {
       const gd = document.getElementById("gateDemoBtn");
-      if (gd) gd.addEventListener("click", () => { loggedIn = true; page = "explore"; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      if (gd) gd.addEventListener("click", () => { demoMode = true; points = 120; page = "explore"; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
       const gl = document.getElementById("gateLoginBtn");
-      if (gl) gl.addEventListener("click", openLoginModal);
+      if (gl) gl.addEventListener("click", () => openLoginModal());
     }
 
     function renderRequests() {
@@ -742,12 +738,11 @@
         <div class="req-card">
           <div>
             <h4>${esc(r.name)} <span class="status-pill ${r.status==="pending"?"pending":"open"}">${r.status==="pending"?"대기중":"수락됨"}</span></h4>
-            <p>${esc(r.meta)}</p>
-            <p style="color:var(--ink);margin-top:6px;">${esc(r.msg)}</p>
+            <p>${esc(r.meta)}</p><p style="color:var(--ink);margin-top:6px;">${esc(r.msg)}</p>
           </div>
           <div style="display:flex;gap:8px;">
             ${r.status === "pending"
-              ? `<button type="button" class="btn-soft" data-dec="${r.id}">거절</button><button type="button" class="btn-wine" data-acc="${r.id}">수락 (20P)</button>`
+              ? `<button type="button" class="btn-wine" data-acc="${r.id}">수락 (20P)</button>`
               : `<button type="button" class="btn-wine" data-gochat>채팅 열기</button>`}
           </div>
         </div>`).join("")}</div>`;
@@ -761,51 +756,42 @@
     function renderChats() {
       document.getElementById("statusText").innerHTML = `<strong>실시간 번역 채팅</strong> · 원문과 번역이 함께 표시됩니다.`;
       document.getElementById("extraBox").innerHTML = "";
-      const cur = DEMO_CHATS.find((c) => c.id === activeChat) || DEMO_CHATS[0];
+      const list = isAuthed() && DATA.convs.length ? DATA.convs.map((c) => ({ id: c.id, name: "대화 " + String(c.id).slice(0, 6), sub: c.last_message || "" })) : DEMO_CHATS;
+      const cur = list.find((c) => c.id === activeChat) || list[0];
+      const msgs = isAuthed() && DATA.convs.length
+        ? DATA.msgs.map((m) => ({ out: m.sender_id === session.user?.id, orig: m.content || "", trans: m.translated_content || "" }))
+        : (DEMO_CHATS[0].msgs);
       document.getElementById("viewBox").innerHTML = `
         <div class="inbox">
-          <div class="inbox-list">${DEMO_CHATS.map((c) => `
-            <button type="button" class="inbox-item${c.id===cur.id?" on":""}" data-cid="${c.id}">
-              <strong>${esc(c.name)}</strong><span>${esc(c.sub)}</span>
-            </button>`).join("")}</div>
+          <div class="inbox-list">${list.map((c) => `<button type="button" class="inbox-item${c.id===cur.id?" on":""}" data-cid="${esc(c.id)}"><strong>${esc(c.name)}</strong><span>${esc(c.sub)}</span></button>`).join("")}</div>
           <div class="inbox-thread">
-            <div class="thread-head">
-              <strong>${esc(cur.name)}</strong>
-              <span class="pill-note">자동 번역 켜짐 (DE ↔ KO)</span>
-            </div>
-            <div class="thread-body" id="threadBody">
-              ${cur.msgs.map((m) => `<div class="msg ${m.out?"out":"in"}"><div>${esc(m.orig)}</div><div class="msg-trans">${esc(m.trans)}</div></div>`).join("")}
-            </div>
+            <div class="thread-head"><strong>${esc(cur.name)}</strong><span class="pill-note">자동 번역 켜짐</span></div>
+            <div class="thread-body">${msgs.map((m) => `<div class="msg ${m.out?"out":"in"}"><div>${esc(m.orig)}</div>${m.trans?`<div class="msg-trans">${esc(m.trans)}</div>`:""}</div>`).join("")}</div>
             <form class="thread-form" id="chatForm">
-              <input type="text" id="chatInput" placeholder="메시지를 입력하세요 (보내면 상대 언어로 번역됩니다)" />
+              <input type="text" id="chatInput" placeholder="메시지를 입력하세요" />
               <button type="submit" class="btn-wine" style="border-radius:999px;">보내기</button>
             </form>
           </div>
         </div>`;
-      document.querySelectorAll("[data-cid]").forEach((b) => b.addEventListener("click", () => { activeChat = b.dataset.cid; renderChats(); }));
-      document.getElementById("chatForm").addEventListener("submit", (e) => {
+      document.getElementById("chatForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const v = document.getElementById("chatInput").value.trim();
         if (!v) return;
-        cur.msgs.push({ out: true, orig: v, trans: "(자동 번역 미리보기) " + v });
-        cur.sub = v;
-        renderChats();
+        if (!isAuthed()) { DEMO_CHATS[0].msgs.push({ out: true, orig: v, trans: "(번역 미리보기) " + v }); renderChats(); }
       });
     }
 
     function renderAccount() {
-      document.getElementById("statusText").innerHTML = `<strong>마이페이지</strong> · 정환 (JH) · 선생님 · Pro+`;
+      const label = isAuthed() ? (session.user?.email || "회원") : "정환 (JH) · 미리보기";
+      document.getElementById("statusText").innerHTML = `<strong>마이페이지</strong> · ${esc(label)}`;
       document.getElementById("extraBox").innerHTML = "";
       document.getElementById("viewBox").innerHTML = `
         <div class="gate" style="margin-top:0;">
-          <div>
-            <strong>보유 포인트 ${points} P · Pro+ 이용중</strong>
-            <span>상담 수락, '찾아요' 연락, Stripe 포인트 충전 및 영수증 관리</span>
-          </div>
-          <a class="btn-wine" href="../draft-welegato/">실제 계정으로 관리 →</a>
+          <div><strong>보유 포인트 ${points} P</strong><span>상담 수락, '찾아요' 연락, Stripe 포인트 충전 및 영수증 관리</span></div>
+          <a class="btn-wine" href="../draft-welegato/">Stripe / 전체 메뉴 (v1) →</a>
         </div>
         <div class="acct-grid">
-          <div class="acct-card"><strong>프로필 및 전공</strong><span>공개 상태 ON · 독일 · 성악/피아노</span></div>
+          <div class="acct-card"><strong>프로필 및 전공</strong><span>공개 상태 관리, 사진 및 경력 수정</span></div>
           <div class="acct-card"><strong>저장한 선생님 (${favs.size})</strong><span>♡ 찜 목록 모아보기</span></div>
           <div class="acct-card"><strong>포인트 · Pro+ 구독</strong><span>충전 내역, Stripe 청구서, 해지</span></div>
           <div class="acct-card"><strong>초대 코드 및 친구 혜택</strong><span>초대 코드 공유 시 양쪽 포인트 적립</span></div>
@@ -814,18 +800,117 @@
         </div>`;
     }
 
+    function ensureTurnstile() {
+      const el = document.getElementById("tsBox");
+      if (!el) return;
+      if (window.turnstile && turnstileId === null) {
+        turnstileId = window.turnstile.render("#tsBox", {
+          sitekey: TURNSTILE_KEY, theme: "light",
+          callback: (tok) => { captchaToken = tok; const er = document.getElementById("aErr"); if (er) er.textContent = ""; },
+          "expired-callback": () => { captchaToken = null; },
+          "error-callback": () => { captchaToken = null; }
+        });
+      } else if (window.turnstile && turnstileId !== null) {
+        captchaToken = null; window.turnstile.reset(turnstileId);
+      } else setTimeout(ensureTurnstile, 250);
+    }
+
     function openLoginModal() {
-      document.getElementById("mName").textContent = "welegato 로그인";
+      document.getElementById("mName").textContent = authMode === "login" ? "welegato 로그인" : authMode === "signup" ? "회원가입" : "비밀번호 재설정";
       document.getElementById("mBody").innerHTML = `
-        <p>Google · Kakao · 이메일로 로그인하면 전체 선생님 프로필, 상담 요청, 실시간 번역 채팅을 이용할 수 있습니다.</p>
-        <button type="button" class="btn-wine" id="mDemoGo" style="width:100%;">로그인 후 화면 바로 미리보기 →</button>
-        <a class="btn-soft" href="../draft-welegato/" style="text-align:center;text-decoration:none;">실제 Supabase / Turnstile 로그인 (v1)</a>`;
-      document.getElementById("mFoot").innerHTML = "";
-      document.getElementById("mDemoGo").addEventListener("click", () => { closeModal(); loggedIn = true; page = "explore"; renderAll(); });
+        ${authMode !== "reset" ? `
+          <div style="display:grid;gap:8px;">
+            <button type="button" class="btn-soft" id="goGoogle" style="width:100%;">G &nbsp;Google로 계속하기</button>
+            <button type="button" class="btn-kakao" id="goKakao" style="width:100%;">💬 카카오로 계속하기</button>
+          </div>
+          <div class="divider">또는 이메일</div>` : ""}
+        <form id="realAuthForm">
+          ${authMode === "signup" ? `<div class="field"><label>이름</label><input id="aName" type="text" required /></div>` : ""}
+          <div class="field"><label>이메일</label><input id="aEmail" type="email" required placeholder="name@example.com" /></div>
+          ${authMode !== "reset" ? `<div class="field"><label>비밀번호</label><input id="aPw" type="password" required minlength="6" /></div>` : ""}
+          <div id="tsBox" style="display:flex;justify-content:center;min-height:66px;margin:6px 0;"></div>
+          <div class="err-msg" id="aErr"></div><div class="ok-msg" id="aOk"></div>
+          <button type="submit" class="btn-wine" style="width:100%;">${authMode==="login"?"로그인":authMode==="signup"?"가입하기":"재설정 메일 보내기"}</button>
+        </form>
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--soft);margin-top:4px;">
+          ${authMode === "login"
+            ? `<button type="button" id="swUp" style="border:0;background:none;color:var(--wine);font-weight:700;cursor:pointer;">회원가입</button><button type="button" id="swRs" style="border:0;background:none;color:var(--soft);cursor:pointer;">비밀번호 찾기</button>`
+            : `<button type="button" id="swIn" style="border:0;background:none;color:var(--wine);font-weight:700;cursor:pointer;">← 로그인으로</button>`}
+        </div>`;
+      document.getElementById("mFoot").innerHTML = `<button type="button" class="btn-soft" id="mDemoGo" style="width:100%;">비밀번호 없이 로그인 후 화면 미리보기 →</button>`;
+
+      turnstileId = null; captchaToken = null;
+      ensureTurnstile();
+
+      const oauth = (p) => { location.href = `${SB}/auth/v1/authorize?provider=${p}&redirect_to=${encodeURIComponent(location.origin + location.pathname)}`; };
+      const gg = document.getElementById("goGoogle"); if (gg) gg.addEventListener("click", () => oauth("google"));
+      const gk = document.getElementById("goKakao"); if (gk) gk.addEventListener("click", () => oauth("kakao"));
+      const su = document.getElementById("swUp"); if (su) su.addEventListener("click", () => { authMode = "signup"; openLoginModal(); });
+      const sr = document.getElementById("swRs"); if (sr) sr.addEventListener("click", () => { authMode = "reset"; openLoginModal(); });
+      const si = document.getElementById("swIn"); if (si) si.addEventListener("click", () => { authMode = "login"; openLoginModal(); });
+      document.getElementById("mDemoGo").addEventListener("click", () => { closeModal(); demoMode = true; points = 120; page = "explore"; renderAll(); });
+
+      document.getElementById("realAuthForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("aErr"), ok = document.getElementById("aOk");
+        err.textContent = ""; ok.textContent = "";
+        if (!captchaToken) { err.textContent = "보안 확인(캡차)을 완료해 주세요."; return; }
+        const email = document.getElementById("aEmail").value.trim();
+        try {
+          if (authMode === "login") {
+            const r = await fetch(`${SB}/auth/v1/token?grant_type=password`, {
+              method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password: document.getElementById("aPw").value, gotrue_meta_security: { captcha_token: captchaToken } })
+            });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(d.error_description || d.msg || "로그인 실패");
+            session = { access_token: d.access_token, refresh_token: d.refresh_token, user: d.user };
+            localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            demoMode = false; closeModal(); await boot();
+          } else if (authMode === "signup") {
+            const r = await fetch(`${SB}/auth/v1/signup`, {
+              method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password: document.getElementById("aPw").value, data: { full_name: document.getElementById("aName").value.trim() }, gotrue_meta_security: { captcha_token: captchaToken } })
+            });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(d.error_description || d.msg || "가입 실패");
+            ok.textContent = "인증 메일을 확인해 주세요!";
+          } else {
+            const r = await fetch(`${SB}/auth/v1/recover`, {
+              method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+              body: JSON.stringify({ email, gotrue_meta_security: { captcha_token: captchaToken } })
+            });
+            if (!r.ok) throw new Error("발송 실패");
+            ok.textContent = "비밀번호 재설정 메일을 보냈습니다.";
+          }
+        } catch (ex) {
+          err.textContent = ex.message;
+          if (window.turnstile && turnstileId !== null) { captchaToken = null; window.turnstile.reset(turnstileId); }
+        }
+      });
       document.getElementById("modal").classList.add("open");
     }
 
     function closeModal() { document.getElementById("modal").classList.remove("open"); }
+
+    async function loadRealWanted() {
+      try {
+        const res = await sbRpc("get_lesson_requests_v3", { p_open_only: false });
+        if (Array.isArray(res)) { DATA.wanted = res; if (activeCat === "wanted") renderExplore(); }
+      } catch {}
+    }
+    async function loadRealChats() {
+      try {
+        const convs = await sbGet("conversations?order=updated_at.desc&limit=30");
+        DATA.convs = Array.isArray(convs) ? convs : [];
+        if (DATA.convs[0]) {
+          activeChat = DATA.convs[0].id;
+          const msgs = await sbGet(`messages?conversation_id=eq.${activeChat}&order=created_at.asc&limit=50`);
+          DATA.msgs = Array.isArray(msgs) ? msgs : [];
+        }
+        if (page === "chats") renderChats();
+      } catch {}
+    }
 
     function renderAll() {
       const t = T[lang];
@@ -836,6 +921,7 @@
       if (allOpt) allOpt.textContent = t.all;
       renderHeader();
       renderCats();
+      renderTopSplit();
       if (page === "requests") renderRequests();
       else if (page === "chats") renderChats();
       else if (page === "account") renderAccount();
@@ -843,19 +929,29 @@
     }
 
     async function boot() {
+      await consumeOAuthCallback();
+      const prosReq = isAuthed()
+        ? sbGet("expert_profiles?select=*&limit=200").catch(() => sbRpc("public_pros", {}))
+        : sbRpc("public_pros", {});
       const [pros, hidden, jobs, events, news] = await Promise.all([
-        fetch(`${SB}/rest/v1/rpc/public_pros`, { method: "POST", headers: H, body: "{}" }).then((r) => r.json()).catch(() => []),
-        fetch(`${SB}/rest/v1/rpc/members_only_pro_count`, { method: "POST", headers: H, body: "{}" }).then((r) => r.json()).catch(() => 0),
-        fetch(`${SB}/rest/v1/job_posts?order=created_at.desc&limit=100`, { headers: H }).then((r) => r.json()).catch(() => []),
-        fetch(`${SB}/rest/v1/music_events?order=created_at.desc&limit=100`, { headers: H }).then((r) => r.json()).catch(() => []),
-        fetch(`${SB}/rest/v1/news_items?order=published_at.desc.nullslast&limit=100`, { headers: H }).then((r) => r.json()).catch(() => [])
+        prosReq.catch(() => []),
+        sbRpc("members_only_pro_count", {}).catch(() => 0),
+        sbGet("job_posts?order=created_at.desc&limit=100").catch(() => []),
+        sbGet("music_events?order=created_at.desc&limit=100").catch(() => []),
+        sbGet("news_items?order=published_at.desc.nullslast&limit=100").catch(() => [])
       ]);
+      if (isAuthed()) {
+        try { const bal = await sbRpc("get_my_point_balance", {}); points = typeof bal === "number" ? bal : (bal?.balance ?? 0); } catch {}
+      }
       DATA = {
         pros: shuffle(Array.isArray(pros) ? pros : []),
         hidden: typeof hidden === "number" ? hidden : 0,
         jobs: Array.isArray(jobs) ? jobs : [],
         events: Array.isArray(events) ? events : [],
-        news: Array.isArray(news) ? news : []
+        news: Array.isArray(news) ? news : [],
+        wanted: DATA.wanted || [],
+        convs: DATA.convs || [],
+        msgs: DATA.msgs || []
       };
       const countries = [...new Set(DATA.pros.map((p) => p.country).filter(Boolean))].sort();
       document.getElementById("cSel").innerHTML =
@@ -864,15 +960,26 @@
       renderAll();
     }
 
-    document.getElementById("exitDemoBtn").addEventListener("click", () => { loggedIn = false; page = "explore"; renderAll(); });
+    document.getElementById("exitModeBtn").addEventListener("click", () => {
+      if (isAuthed()) { session = null; localStorage.removeItem(SESSION_KEY); points = 0; }
+      demoMode = false; page = "explore"; boot();
+    });
     document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); page = "explore"; renderAll(); });
     document.getElementById("qInput").addEventListener("input", () => { if (page === "explore") renderExplore(); });
     document.getElementById("cSel").addEventListener("change", () => { if (page === "explore") renderExplore(); });
     document.getElementById("logoBtn").addEventListener("click", (e) => { e.preventDefault(); page = "explore"; activeCat = "all"; document.getElementById("qInput").value = ""; document.getElementById("cSel").value = "ALL"; renderAll(); });
     document.getElementById("supportFab").addEventListener("click", () => {
       document.getElementById("mName").textContent = "위레가토 상담매니저";
-      document.getElementById("mBody").innerHTML = `<p>안녕하세요! 레슨 찾기, 포인트, 상담 요청, 오디션 등록 등 궁금한 점을 물어보세요. 실제 AI 상담 연동은 v1(` + "`draft-welegato/`" + `)에서 동작합니다.</p>`;
-      document.getElementById("mFoot").innerHTML = `<a class="btn-wine" style="text-align:center;" href="../draft-welegato/">실제 AI 상담매니저 열기</a>`;
+      document.getElementById("mBody").innerHTML = `<div class="field"><textarea id="supQ" rows="3" placeholder="무엇이 궁금하신가요?"></textarea></div><p id="supAns" style="color:var(--ink);"></p>`;
+      document.getElementById("mFoot").innerHTML = `<button type="button" class="btn-wine" id="supGo">AI에게 질문하기</button>`;
+      document.getElementById("supGo").addEventListener("click", async () => {
+        const q = document.getElementById("supQ").value.trim();
+        if (!q) return;
+        document.getElementById("supAns").textContent = "답변을 찾는 중...";
+        if (!isAuthed()) { document.getElementById("supAns").textContent = "실제 AI 상담매니저 답변은 로그인 후 바로 이용할 수 있어요."; return; }
+        const res = await sbFn("support-chat", { message: q, lang });
+        document.getElementById("supAns").textContent = res.ok ? (res.data.reply || res.data.answer || "응답을 받았습니다.") : "잠시 후 다시 시도해 주세요.";
+      });
       document.getElementById("modal").classList.add("open");
     });
     document.getElementById("mClose").addEventListener("click", closeModal);
