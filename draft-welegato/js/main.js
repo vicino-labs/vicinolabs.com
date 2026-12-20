@@ -159,20 +159,30 @@ function openProDetail(p) {
       </div>
       <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">${esc(lang === "ko" ? "외부 이탈 방지를 위해 welegato 안에서만 재생돼요." : "Plays directly inside welegato.")}</div>`
     : "";
+  const verifiedLabel = p.verified_method === "documents"
+    ? (lang === "ko" ? "서류 심사 인증" : lang === "en" ? "Verified by documents" : "Durch Dokumente geprüft")
+    : (lang === "ko" ? "관리자 직접 확인" : lang === "en" ? "Verified by admin" : "Vom Team geprüft");
+  const verifiedDetail = p.verified_method === "documents"
+    ? (lang === "ko" ? "학위증·경력 증명 서류를 제출해 심사를 통과한 프로필이에요." : lang === "en" ? "Credentials and certificates were submitted and approved." : "Nachweise wurden eingereicht und erfolgreich geprüft.")
+    : (lang === "ko" ? "welegato 관리자가 직접 경력과 활동을 확인해 인증한 프로필이에요." : lang === "en" ? "Personally reviewed and confirmed by the welegato team." : "Persönlich vom welegato-Team geprüft und bestätigt.");
   document.getElementById("detailBody").innerHTML = `
     <div class="pro-2col">
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <h2 class="serif" style="margin:0;font-size:1.85rem;line-height:1.12;">${esc(name)}</h2>
           ${p.is_partner ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;">✓ ${esc(lang === "ko" ? "제휴" : "Partner")}</span>` : ""}
-          ${p.is_verified ? `<span class="tag" style="background:var(--gold-soft);color:#6B4F1F;">${esc(d.verified)}</span>` : ""}
+          ${p.is_verified ? `<button type="button" id="verInfoBtn" class="tag press" style="border:0;cursor:pointer;background:var(--gold-soft);color:#6B4F1F;">✓ ${esc(d.verified)} ⓘ</button>` : ""}
         </div>
+        ${p.is_verified ? `<div id="verInfoBox" style="display:none;margin:8px 0 12px;padding:12px 14px;border:1px solid rgba(176,141,87,0.45);border-radius:10px;background:var(--gold-soft);font-size:0.84rem;color:#533D16;">
+          <strong style="display:block;margin-bottom:3px;">${esc(verifiedLabel)}</strong>
+          <span>${esc(verifiedDetail)}</span>
+        </div>` : ""}
         ${p.headline ? `<div id="proHeadline" style="font-size:1.02rem;font-weight:650;color:var(--ink);margin-bottom:6px;">${esc(p.headline)}</div>` : ""}
         <div class="pro-facts">
           <div>📍 ${esc(loc || (lang === "ko" ? "유럽 · 한국" : "Europe & South Korea"))}</div>
           <div>🎵 ${esc(cats.slice(0, 2).join(", ") || (lang === "ko" ? "클래식 음악" : "Classical music"))}</div>
           <div>🌐 ${esc(lang === "ko" ? "8개 언어 자동 번역" : "8-language translation")}</div>
-          <div>✓ ${esc(p.is_verified ? (lang === "ko" ? "서류 인증 완료" : "Verified profile") : (lang === "ko" ? "공개 프로필" : "Public profile"))}</div>
+          <div>✓ ${esc(p.is_verified ? verifiedLabel : (lang === "ko" ? "공개 프로필" : "Public profile"))}</div>
         </div>
         <div id="proBio" class="d-bio">${esc(p.bio || "")}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
@@ -189,6 +199,9 @@ function openProDetail(p) {
       </aside>
     </div>
   `;
+  const verBtn = document.getElementById("verInfoBtn");
+  const verBox = document.getElementById("verInfoBox");
+  if (verBtn && verBox) verBtn.addEventListener("click", () => { verBox.style.display = verBox.style.display === "none" ? "block" : "none"; });
   const trBtn = document.getElementById("trBioBtn");
   if (trBtn) trBtn.addEventListener("click", async () => {
     trBtn.disabled = true; trBtn.textContent = "…";
