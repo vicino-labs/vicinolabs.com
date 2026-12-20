@@ -139,6 +139,12 @@ async function loadData() {
   }
 }
 
+function ytEmbedId(url) {
+  if (!url) return "";
+  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+
 function openProDetail(p) {
   const session = getSession();
   const d = COPY[lang];
@@ -146,6 +152,13 @@ function openProDetail(p) {
   document.getElementById("dHeadTitle").textContent = name;
   const cats = Array.isArray(p.category_labels) ? p.category_labels : [];
   const loc = [p.country, p.postal_code].filter(Boolean).join(" · ");
+  const ytId = ytEmbedId(p.youtube_url);
+  const ytEmbedHtml = ytId
+    ? `<div style="position:relative;margin-top:16px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;">
+        <iframe src="https://www.youtube-nocookie.com/embed/${esc(ytId)}?rel=0&modestbranding=1&iv_load_policy=3" title="Performance video" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0;"></iframe>
+      </div>
+      <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">${esc(lang === "ko" ? "외부 이탈 방지를 위해 welegato 안에서만 재생돼요." : "Plays directly inside welegato.")}</div>`
+    : "";
   document.getElementById("detailBody").innerHTML = `
     <div class="pro-2col">
       <div>
@@ -164,8 +177,8 @@ function openProDetail(p) {
         <div id="proBio" class="d-bio">${esc(p.bio || "")}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           ${p.bio ? `<button type="button" id="trBioBtn" class="btn btn-outline press" style="padding:6px 12px;font-size:0.78rem;">🌐 ${esc(lang === "ko" ? "내 언어로 번역 (AI)" : lang === "en" ? "Translate bio (AI)" : "Profil übersetzen (KI)")}</button>` : ""}
-          ${p.youtube_url ? `<a class="btn btn-outline press" href="${esc(p.youtube_url)}" target="_blank" rel="noopener" style="padding:6px 12px;font-size:0.78rem;">YouTube ↗</a>` : ""}
         </div>
+        ${ytEmbedHtml}
       </div>
       <aside class="pro-sticky">
         ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(name)}" />` : ""}
@@ -375,11 +388,14 @@ function render() {
   if (tab === "pros") {
     box.className = "grid";
     if (extra === "VERIFIED") items = items.filter((r) => r.is_verified);
+    if (extra === "ONLINE") items = items.filter((r) => r.online_ok || /online|zoom|온라인/i.test([r.headline, r.bio, ...(r.category_labels || [])].join(" ")));
     if (q) items = items.filter((p) => [p.display_name, p.display_name_latin, p.headline, p.bio, p.country, ...(p.category_labels || [])].join(" ").toLowerCase().includes(q));
     const totalAll = (!session && country === "ALL" && extra === "ALL" && !q) ? items.length + hiddenProCount : items.length;
-    const shown = session ? items : items.slice(0, PUBLIC_PRO_LIMIT);
-    document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length, totalAll) : d.results(totalAll);
-    if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
+    const allPartners = STORE.pros.filter((p) => p.is_partner);
+    const nonPartnerItems = items.filter((p) => !p.is_partner);
+    const shown = session ? nonPartnerItems : nonPartnerItems.slice(0, PUBLIC_PRO_LIMIT);
+    document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length + allPartners.length, totalAll) : d.results(totalAll);
+    if (!items.length && !allPartners.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
     const bannerHtml = `<div style="grid-column:1 / -1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
       <div>
         <strong style="display:block;font-size:0.96rem;color:var(--ink);">${esc(lang === "ko" ? "원하는 선생님이 없나요?" : lang === "en" ? "Can't find the right teacher?" : "Keine passende Lehrkraft gefunden?")}</strong>
@@ -400,11 +416,11 @@ function render() {
       const underText = p.headline || (p.category_labels || []).slice(0, 2).join(" · ");
       return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><strong>${esc(name)}</strong><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
     };
-    const partners = shown.filter((p) => p.is_partner);
-    const regular = shown.filter((p) => !p.is_partner);
+    const partners = allPartners;
+    const regular = shown;
     const partnerStrip = partners.length
-      ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:12px 0 26px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;">
-          <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);">${esc(lang === "ko" ? "welegato 제휴" : "Partners")}</span>
+      ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:12px 0 26px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+          <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);">${esc(lang === "ko" ? "welegato 제휴 (고정)" : "Official Partners")}</span>
           ${partners.map((p) => `<button type="button" class="press" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);background:#FFFFFF;padding:8px 16px 8px 10px;display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-size:0.86rem;font-weight:600;color:var(--ink);">
             ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:28px;height:28px;object-fit:contain;background:#FFFFFF;" />` : ""}
             <span>${esc(p.display_name || "")}</span>
@@ -530,6 +546,13 @@ const jumpTab = (nextTab) => {
 };
 document.getElementById("navConsultsBtn").addEventListener("click", () => jumpTab("consults"));
 document.getElementById("navChatBtn").addEventListener("click", () => jumpTab("chat"));
+document.querySelectorAll(".seo-link").forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  document.getElementById("qInput").value = a.dataset.seoQ || "";
+  document.getElementById("countrySelect").value = a.dataset.seoC || "ALL";
+  document.getElementById("extraSelect").value = a.dataset.seoOnline ? "ONLINE" : "ALL";
+  jumpTab("pros");
+}));
 document.getElementById("pointChip").addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail }));
 document.getElementById("locChip").style.cursor = "pointer";
 document.getElementById("locChip").addEventListener("click", () => {

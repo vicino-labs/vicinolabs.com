@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="app.css?v=swiss4" />
+  <link rel="stylesheet" href="app.css?v=swiss5" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -113,6 +113,7 @@
           <select id="extraSelect">
             <option value="ALL" data-i18n="optAll">Alle</option>
             <option value="VERIFIED" data-i18n="optVerified">Nur Geprüfte</option>
+            <option value="ONLINE">Online</option>
           </select>
         </div>
         <button class="btn btn-wine press" type="submit" id="searchSubmitBtn" style="padding:0 24px;" data-i18n="lblSearch">Suche</button>
@@ -153,17 +154,50 @@
           </div>
         </div>
       </section>
+      <section class="story-band" style="padding:26px 0;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 28px;font-size:0.86rem;font-weight:600;color:var(--ink-soft);">
+          <span>🔒 Stripe 안전 결제</span>
+          <span>🇪🇺 유럽 서버 호스팅</span>
+          <span>🛡 DSGVO 개인정보 보호</span>
+          <span>✓ 학생 이용 무료</span>
+        </div>
+      </section>
+
+      <section class="story-band" id="seoMatrix">
+        <span class="kicker">Cities &amp; Instruments</span>
+        <h2 class="serif story-h2" style="margin-bottom:18px;">도시 · 악기별 바로 찾기</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 20px;font-size:0.86rem;">
+          <a href="#appView" class="seo-link" data-seo-q="Klavier" data-seo-c="DE">Berlin · Klavier</a>
+          <a href="#appView" class="seo-link" data-seo-q="Violine" data-seo-c="DE">Hamburg · Violine</a>
+          <a href="#appView" class="seo-link" data-seo-q="Gesang" data-seo-c="DE">München · Gesang</a>
+          <a href="#appView" class="seo-link" data-seo-q="Cello" data-seo-c="DE">Frankfurt · Cello</a>
+          <a href="#appView" class="seo-link" data-seo-q="Klavier" data-seo-c="AT">Wien · Klavier</a>
+          <a href="#appView" class="seo-link" data-seo-q="Gesang" data-seo-c="AT">Wien · Gesang</a>
+          <a href="#appView" class="seo-link" data-seo-q="Klavier" data-seo-c="DE">Düsseldorf · Klavier</a>
+          <a href="#appView" class="seo-link" data-seo-q="Violine" data-seo-c="DE">Leipzig · Violine</a>
+          <a href="#appView" class="seo-link" data-seo-q="Klavier" data-seo-c="KR">Seoul · Klavier</a>
+          <a href="#appView" class="seo-link" data-seo-q="Gesang" data-seo-c="KR">Seoul · Gesang</a>
+          <a href="#appView" class="seo-link" data-seo-q="Klavier" data-seo-online="1">Online · Klavier</a>
+          <a href="#appView" class="seo-link" data-seo-q="Gesang" data-seo-online="1">Online · Gesang</a>
+        </div>
+      </section>
     </div>
 
-    <footer class="footer" style="border-top:1px solid var(--line);margin-top:40px;padding:40px 32px 56px;display:grid;gap:20px;max-width:1400px;">
+    <footer class="footer" style="border-top:1px solid var(--line);margin-top:40px;padding:40px 32px 56px;display:grid;gap:22px;max-width:1400px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
         <div class="brand" style="font-size:1.55rem;">welegato</div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:0.84rem;">
-          <a href="https://welegato.com/impressum" target="_blank" rel="noopener">Impressum</a>
-          <a href="https://welegato.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
-          <a href="https://welegato.com/agb" target="_blank" rel="noopener">AGB</a>
-          <a href="mailto:support@vicinolabs.com">support@vicinolabs.com</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <a class="btn btn-outline press" href="https://apps.apple.com/" target="_blank" rel="noopener" style="padding:7px 14px;font-size:0.78rem;">App Store</a>
+          <a class="btn btn-outline press" href="https://play.google.com/store" target="_blank" rel="noopener" style="padding:7px 14px;font-size:0.78rem;">Google Play</a>
         </div>
+      </div>
+      <div style="display:flex;gap:16px 20px;flex-wrap:wrap;font-size:0.84rem;">
+        <a href="https://welegato.com/impressum" target="_blank" rel="noopener">Impressum</a>
+        <a href="https://welegato.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
+        <a href="https://welegato.com/agb" target="_blank" rel="noopener">AGB</a>
+        <a href="https://welegato.com/agb" target="_blank" rel="noopener">Vertrag kündigen</a>
+        <a href="https://welegato.com/agb" target="_blank" rel="noopener">Vertrag widerrufen</a>
+        <a href="mailto:support@vicinolabs.com">support@vicinolabs.com</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:0.78rem;color:var(--muted);">
         <div>© 2026 Vicino Labs · welegato — Europa &amp; Südkorea</div>
@@ -171,6 +205,7 @@
           <a href="https://app.welegato.com/" target="_blank" rel="noopener">app.welegato.com</a>
           <a href="https://www.instagram.com/we.legato/" target="_blank" rel="noopener">Instagram · @we.legato</a>
           <a href="https://www.threads.net/@we.legato" target="_blank" rel="noopener">Threads</a>
+          <a href="mailto:vicinolabs@gmail.com">WhatsApp / KakaoTalk 문의</a>
         </div>
       </div>
     </footer>
@@ -193,7 +228,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss4"></script>
+  <script type="module" src="js/main.js?v=swiss5"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>
