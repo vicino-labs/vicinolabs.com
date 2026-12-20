@@ -1,5 +1,9 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss40";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss44";
+const trCat = (lbl) => {
+  const m = (COPY[lang] && COPY[lang].cats) || {};
+  return m[lbl] || lbl;
+};
 import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js";
 import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
@@ -655,11 +659,11 @@ function render() {
       const photo = `<img src="${esc(p.photo_path || fb)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(fb)}'" />`;
       const badge = p.is_partner
         ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;">${esc(lang === "ko" ? "제휴" : "Partner")}</span>`
-        : (p.is_verified ? `<span class="c-badge">${esc(lang === "ko" ? "인증" : "Verified")}</span>` : "");
+        : (p.is_verified ? `<span class="c-badge">${esc((d.verified || "Verified").replace(/^✓\s*/, ""))}</span>` : "");
       const isFav = favIds.has(p.id);
       const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(255,255,255,0.88);display:inline-flex;align-items:center;justify-content:center;font-size:0.95rem;color:${isFav ? "var(--wine)" : "var(--ink)"};">${isFav ? "♥" : "♡"}</span>`;
-      const subLine = [p.country, (p.category_labels || [])[0]].filter(Boolean).join(" · ");
-      const underText = p.headline || (p.category_labels || []).slice(0, 2).join(" · ");
+      const subLine = [p.country, (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · ");
+      const underText = p.headline || (p.category_labels || []).slice(0, 2).map(trCat).join(" · ");
       return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><strong>${esc(name)}</strong><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
     };
     const partners = allPartners;
@@ -672,8 +676,8 @@ function render() {
               ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
               <div style="min-width:0;">
                 <span style="display:inline-block;font-size:0.72rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;">✓ ${esc(lang === "ko" ? "공식 제휴" : "Partner")}</span>
-                <strong style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.display_name || "")}</strong>
-                <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([p.country, (p.category_labels || [])[0]].filter(Boolean).join(" · "))}</span>
+                <strong style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc((lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "")}</strong>
+                <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([p.country, (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · "))}</span>
               </div>
             </button>`).join("")}
           </div>
@@ -752,6 +756,11 @@ function applyLang(next) {
     const k = el.getAttribute("data-i18n");
     if (typeof d[k] === "string") el.textContent = d[k];
   });
+  if (Array.isArray(d.qcats)) {
+    document.querySelectorAll("#quickCats .qcat").forEach((btn, idx) => {
+      if (d.qcats[idx]) btn.textContent = d.qcats[idx];
+    });
+  }
   document.getElementById("qInput").placeholder = d.searchPh;
   document.querySelectorAll(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
   syncAuthUI();
