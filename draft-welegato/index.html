@@ -988,12 +988,31 @@
       if (session) {
         foot.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="flex:1;">${esc(d.inquiryChat)}</button>`;
         document.getElementById("startChatBtn").addEventListener("click", async () => {
+          const btn = document.getElementById("startChatBtn");
+          btn.disabled = true;
           try {
-            const convId = await sbRpc("start_direct_chat", { other_user: p.id });
-            await loadChats();
-            if (convId) openChatThread(convId);
+            // 1) 기존 대화방이 있으면 바로 열기 (일반 계정 포함 모두 가능)
+            let convId = await sbRpc("find_conversation_with", { other_user: p.id }).catch(() => null);
+            // 2) 운영 계정(direct_chat)은 상담 요청 없이 바로 대화방 생성 가능
+            if (!convId) {
+              try {
+                convId = await sbRpc("start_direct_chat", { other_user: p.id });
+              } catch {
+                convId = null;
+              }
+            }
+            if (convId) {
+              await loadChats();
+              openChatThread(convId, name);
+            } else {
+              foot.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;width:100%;font-size:0.84rem;color:var(--ink-soft);">
+                <span>${esc(lang === "ko" ? "아직 열린 대화방이 없어요. 일반 계정은 상담 요청을 상대가 수락하면 대화방이 열려요." : (lang === "en" ? "No open conversation yet. A chat room opens once your consultation request is accepted." : "Noch kein Chat vorhanden. Der Chat öffnet sich nach Annahme der Anfrage."))}</span>
+                <a class="btn btn-wine press" href="https://app.welegato.com/?lang=${lang}" target="_blank" rel="noopener" style="width:100%;">${esc(lang === "ko" ? "app.welegato.com에서 상담 요청 보내기 ↗" : (lang === "en" ? "Send consultation request on app.welegato.com ↗" : "Anfrage auf app.welegato.com senden ↗"))}</a>
+              </div>`;
+            }
           } catch (e) {
-            alert("Chat start: " + e.message);
+            btn.disabled = false;
+            btn.textContent = e.message;
           }
         });
       } else {
@@ -1003,9 +1022,9 @@
       openDetail();
     }
 
-    async function openChatThread(convId) {
+    async function openChatThread(convId, title = "💬 Chat") {
       const d = COPY[lang];
-      document.getElementById("dHeadTitle").textContent = "💬 Chat";
+      document.getElementById("dHeadTitle").textContent = title;
       document.getElementById("detailBody").innerHTML = `<div style="color:var(--muted);">${esc(d.loading)}</div>`;
       document.getElementById("detailFoot").innerHTML = `
         <form id="sendMsgForm" style="display:flex;gap:8px;width:100%;">
@@ -1017,15 +1036,17 @@
         const msgs = await sbGet(`messages?conversation_id=eq.${convId}&order=created_at.asc&limit=100`);
         const me = session?.user?.id;
         document.getElementById("detailBody").innerHTML = msgs.length
-          ? `<div class="msg-log">${msgs.map((m) => `<div class="${m.sender_id === me ? "msg-me" : "msg-other"}">${esc(m.body || m.content || "")}</div>`).join("")}</div>`
+          ? `<div class="msg-log">${msgs.map((m) => `<div class="${m.sender_id === me ? "msg-me" : "msg-other"}">${esc(m.content || m.body || "")}</div>`).join("")}</div>`
           : `<div class="empty">${esc(d.chatEmpty)}</div>`;
+        const b = document.getElementById("detailBody");
+        b.scrollTop = b.scrollHeight;
       }
       try { await refreshMsgs(); } catch (e) { document.getElementById("detailBody").textContent = e.message; }
       document.getElementById("sendMsgForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const txt = document.getElementById("msgInput").value.trim();
         if (!txt || !session) return;
-        await sbPost("messages", { conversation_id: convId, sender_id: session.user.id, body: txt });
+        await sbPost("messages", { conversation_id: convId, sender_id: session.user.id, content: txt });
         document.getElementById("msgInput").value = "";
         await refreshMsgs();
       });
