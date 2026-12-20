@@ -433,13 +433,18 @@ function render() {
     const partners = allPartners;
     const regular = shown;
     const partnerStrip = partners.length
-      ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:12px 0 26px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
-          <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);">${esc(lang === "ko" ? "welegato 제휴 (고정)" : "Official Partners")}</span>
-          ${partners.map((p) => `<button type="button" class="press" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);background:#FFFFFF;padding:8px 16px 8px 10px;display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-size:0.86rem;font-weight:600;color:var(--ink);">
-            ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:28px;height:28px;object-fit:contain;background:#FFFFFF;" />` : ""}
-            <span>${esc(p.display_name || "")}</span>
-            <span style="color:var(--muted);font-weight:400;font-size:0.76rem;">${esc(p.country || "")}</span>
-          </button>`).join("")}
+      ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:10px 0 28px;margin-bottom:10px;">
+          <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);margin-bottom:12px;">${esc(lang === "ko" ? "welegato 제휴 (고정)" : "Official Partners")}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+            ${partners.map((p) => `<button type="button" class="press" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:14px;background:#FFFFFF;padding:16px;display:flex;align-items:center;gap:16px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,0.04);">
+              ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:78px;height:78px;object-fit:contain;border-radius:10px;background:#FFFFFF;flex:0 0 78px;" />` : `<span style="width:78px;height:78px;border-radius:10px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.4rem;color:var(--wine);flex:0 0 78px;">${esc((p.display_name || "P").charAt(0))}</span>`}
+              <div style="min-width:0;">
+                <span style="display:inline-block;font-size:0.7rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:2px 8px;border-radius:999px;margin-bottom:4px;">✓ ${esc(lang === "ko" ? "공식 제휴" : "Partner")}</span>
+                <strong style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.display_name || "")}</strong>
+                <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([p.country, (p.category_labels || [])[0]].filter(Boolean).join(" · "))}</span>
+              </div>
+            </button>`).join("")}
+          </div>
         </div>`
       : "";
     box.innerHTML = bannerHtml + partnerStrip + regular.map(renderProCard).join("") + gateHtml(totalAll, PUBLIC_PRO_LIMIT);
