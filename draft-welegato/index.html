@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <style>
     :root {
       --ivory: #FAF7F2;
@@ -584,6 +585,7 @@
           <label for="pwInput" data-i18n="pwLabel">Passwort</label>
           <input id="pwInput" type="password" autocomplete="current-password" required />
         </div>
+        <div id="turnstileBox" style="margin:8px 0 6px;display:flex;justify-content:center;min-height:66px;"></div>
         <div class="err-msg" id="authErr"></div>
         <button class="btn btn-wine press" type="submit" id="loginSubmit" style="width:100%;padding:12px;" data-i18n="loginBtn">Anmelden &amp; alles öffnen</button>
       </form>
@@ -609,8 +611,11 @@
   <script>
     const SUPABASE_URL = "https://zowwxefjkvklmzzzznvr.supabase.co";
     const SUPABASE_KEY = "sb_publishable_GWm8fIiIeGt33SiRdQbXAg_aUiwMUQz";
+    const TURNSTILE_SITE_KEY = "0x4AAAAAAE-DPE-XNwkkeKAg";
     const PUBLIC_PRO_LIMIT = 6;
     const PUBLIC_PREVIEW_LIMIT = 4;
+    let captchaToken = null;
+    let turnstileWidgetId = null;
 
     const COPY = {
       de: {
@@ -1004,10 +1009,30 @@
       const s = document.getElementById("detailSheet");
       s.classList.remove("is-open"); s.setAttribute("aria-hidden", "true");
     }
+    function renderTurnstile() {
+      const el = document.getElementById("turnstileBox");
+      if (!el) return;
+      if (window.turnstile && turnstileWidgetId === null) {
+        turnstileWidgetId = window.turnstile.render("#turnstileBox", {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "light",
+          callback: (token) => { captchaToken = token; document.getElementById("authErr").textContent = ""; },
+          "expired-callback": () => { captchaToken = null; },
+          "error-callback": () => { captchaToken = null; }
+        });
+      } else if (window.turnstile && turnstileWidgetId !== null) {
+        captchaToken = null;
+        window.turnstile.reset(turnstileWidgetId);
+      } else {
+        setTimeout(renderTurnstile, 250);
+      }
+    }
     function openAuthModal() {
       document.getElementById("authErr").textContent = "";
+      captchaToken = null;
       const m = document.getElementById("authModal");
       m.classList.add("is-open"); m.setAttribute("aria-hidden", "false");
+      renderTurnstile();
     }
     function closeAuthModal() {
       const m = document.getElementById("authModal");
@@ -1111,14 +1136,23 @@
       const password = document.getElementById("pwInput").value;
       const errEl = document.getElementById("authErr");
       errEl.textContent = "";
+      if (!captchaToken) {
+        errEl.textContent = lang === "ko" ? "보안 확인(캡차)을 먼저 완료해 주세요." : (lang === "en" ? "Please complete the security check." : "Bitte schließe die Sicherheitsprüfung ab.");
+        return;
+      }
       try {
         const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
           method: "POST",
           headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password })
+          body: JSON.stringify({ email, password, gotrue_meta_security: { captcha_token: captchaToken } })
         });
         const data = await r.json();
-        if (!r.ok) { errEl.textContent = data.error_description || data.msg || "Login failed"; return; }
+        if (!r.ok) {
+          errEl.textContent = data.error_description || data.msg || "Login failed";
+          if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+          captchaToken = null;
+          return;
+        }
         session = { access_token: data.access_token, user: data.user };
         closeAuthModal();
         syncAuthUI();
