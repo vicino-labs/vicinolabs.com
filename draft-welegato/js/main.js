@@ -140,6 +140,33 @@ async function loadData() {
   }
 }
 
+function fallbackProPhoto(p) {
+  const txt = [p.display_name, p.headline, ...(p.category_labels || []), p.bio].join(" ").toLowerCase();
+  if (/piano|klavier|피아노|pianist|반주|korrepet|accompan/.test(txt)) return /반주|korrepet|accompan/.test(txt) ? "assets/fallback/accompanist.webp" : "assets/fallback/piano.webp";
+  if (/gesang|voice|vocal|sopran|tenor|bariton|성악|보컬|sing/.test(txt)) return "assets/fallback/voice.webp";
+  if (/violin|geige|violine|바이올린/.test(txt)) return "assets/fallback/violin.webp";
+  if (/viola|bratsche|비올라/.test(txt)) return "assets/fallback/viola.webp";
+  if (/cello|첼로/.test(txt)) return "assets/fallback/cello.webp";
+  if (/flute|flöte|플루트|플룻/.test(txt)) return "assets/fallback/flute.webp";
+  if (/clarinet|klarinette|클라리넷/.test(txt)) return "assets/fallback/clarinet.webp";
+  if (/oboe|오보에/.test(txt)) return "assets/fallback/oboe.webp";
+  if (/bassoon|fagott|바순/.test(txt)) return "assets/fallback/bassoon.webp";
+  if (/guitar|gitarre|기타/.test(txt)) return "assets/fallback/guitar.webp";
+  if (/trumpet|trompete|트럼펫/.test(txt)) return "assets/fallback/trumpet.webp";
+  if (/trombone|posaune|트롬본/.test(txt)) return "assets/fallback/trombone.webp";
+  if (/saxophon|색소폰/.test(txt)) return "assets/fallback/saxophone.webp";
+  if (/organ|orgel|오르간/.test(txt)) return "assets/fallback/organ.webp";
+  if (/harpsichord|cembalo|쳄발로/.test(txt)) return "assets/fallback/harpsichord.webp";
+  if (/accordion|akkordeon|아코디언/.test(txt)) return "assets/fallback/accordion.webp";
+  if (/percussion|schlagzeug|타악/.test(txt)) return "assets/fallback/percussion.webp";
+  if (/theory|theorie|작곡|이론/.test(txt)) return "assets/fallback/theory.webp";
+  if (/room|raum|연습실|studio/.test(txt)) return "assets/fallback/practice-room.webp";
+  if (/german|deutsch|독일어/.test(txt)) return "assets/fallback/german.webp";
+  if (/italian|italienisch|이탈리아어/.test(txt)) return "assets/fallback/italian.webp";
+  if (/ensemble|앙상블|실내악/.test(txt)) return "assets/fallback/ensemble.webp";
+  return "assets/fallback/monogram-wine.png";
+}
+
 function ytEmbedId(url) {
   if (!url) return "";
   const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
@@ -192,7 +219,7 @@ function openProDetail(p) {
         ${ytEmbedHtml}
       </div>
       <aside class="pro-sticky">
-        ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(name)}" />` : ""}
+        <img src="${esc(p.photo_path || fallbackProPhoto(p))}" alt="${esc(name)}" onerror="this.onerror=null;this.src='${esc(fallbackProPhoto(p))}'" />
         <strong style="display:block;font-size:1.12rem;margin-bottom:2px;">${esc(name)}</strong>
         <span style="display:block;font-size:0.8rem;color:var(--muted);margin-bottom:12px;">${esc(loc)}</span>
         <div id="stickyCtaBox"></div>
@@ -420,7 +447,8 @@ function render() {
     const renderProCard = (p) => {
       const name = p.display_name || p.display_name_latin || "Musician";
       const isLogo = /logo|studio|musikstudio|academy/i.test(p.photo_path || "") || /studio/i.test(name);
-      const photo = p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(name)}" loading="lazy" onerror="this.remove()" />` : `<span class="c-avatar-fallback">${esc(name.charAt(0).toUpperCase())}</span>`;
+      const fb = fallbackProPhoto(p);
+      const photo = `<img src="${esc(p.photo_path || fb)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(fb)}'" />`;
       const badge = p.is_partner
         ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;">${esc(lang === "ko" ? "제휴" : "Partner")}</span>`
         : (p.is_verified ? `<span class="c-badge">${esc(lang === "ko" ? "인증" : "Verified")}</span>` : "");
