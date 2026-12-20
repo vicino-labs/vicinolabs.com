@@ -751,6 +751,10 @@ const jumpTab = (nextTab) => {
   document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
 };
 document.getElementById("navFavBtn").addEventListener("click", () => jumpTab("favs"));
+const topNav = document.querySelector(".nav");
+const syncNavScroll = () => { if (topNav) topNav.classList.toggle("is-scrolled", window.scrollY > 56); };
+window.addEventListener("scroll", syncNavScroll, { passive: true });
+syncNavScroll();
 const pbb = document.getElementById("proBannerBtn");
 if (pbb) pbb.addEventListener("click", () => openAuthModal(lang, onSignedIn, "signup"));
 document.getElementById("navConsultsBtn").addEventListener("click", () => jumpTab("consults"));

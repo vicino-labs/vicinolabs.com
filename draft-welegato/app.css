@@ -48,9 +48,27 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 .nav {
   position: sticky; top: 0; z-index: 50;
   background: linear-gradient(180deg, rgba(14, 10, 9, 0.56) 0%, rgba(14, 10, 9, 0.14) 72%, rgba(14, 10, 9, 0) 100%);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom: 0;
+  border-bottom: 1px solid transparent;
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.nav.is-scrolled {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #EAE4DB !important;
+  box-shadow: 0 4px 18px rgba(14, 10, 9, 0.05);
+}
+.nav.is-scrolled .brand { color: var(--wine) !important; }
+.nav.is-scrolled .lang-btn { color: #777777 !important; }
+.nav.is-scrolled .lang-btn[aria-pressed="true"] { color: #111111 !important; border-color: #111111 !important; }
+.nav.is-scrolled .btn-outline, .nav.is-scrolled .nav-btn {
+  background: #FFFFFF !important;
+  border-color: #E0D8CC !important;
+  color: #111111 !important;
+}
+.nav.is-scrolled .btn-outline:hover, .nav.is-scrolled .nav-btn:hover {
+  border-color: var(--wine) !important;
+  color: var(--wine) !important;
 }
 .nav .brand { color: #F6EFE3 !important; }
 .nav .lang-btn { color: rgba(246, 239, 227, 0.65) !important; }
