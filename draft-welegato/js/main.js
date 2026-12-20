@@ -1,5 +1,5 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
-import { COPY } from "./i18n.js";
+import { COPY } from "./i18n.js?v=swiss3";
 import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js";
 import { openAuthModal, closeAuthModal } from "./features/auth.js";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
