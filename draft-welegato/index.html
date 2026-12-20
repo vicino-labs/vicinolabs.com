@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="app.css?v=swiss10" />
+  <link rel="stylesheet" href="app.css?v=swiss11" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -28,6 +28,7 @@
           <button class="lang-btn press" type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
         <button class="loc-chip press" type="button" id="pointChip" style="display:none;background:var(--gold-soft);color:#6B4F1F;border-color:rgba(176,141,87,0.4);">0 P</button>
+        <button class="btn btn-outline press" type="button" id="navFavBtn" style="padding:7px 12px;font-size:0.82rem;">♥ <span id="navFavCnt">0</span></button>
         <button class="btn btn-outline press" type="button" id="navConsultsBtn" style="display:none;padding:7px 14px;font-size:0.82rem;">상담 요청</button>
         <button class="btn btn-outline press" type="button" id="navChatBtn" style="display:none;padding:7px 14px;font-size:0.82rem;">채팅</button>
         <button class="btn btn-outline press" type="button" id="authBtn" data-i18n="login">Anmelden</button>
@@ -129,6 +130,7 @@
         <button type="button" class="loc-chip press qcat" data-qq="Theorie" style="cursor:pointer;">이론</button>
         <button type="button" class="loc-chip press qcat" data-qq="Übungsraum" style="cursor:pointer;">연습실</button>
       </div>
+      <div id="activeFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;"></div>
       <div class="status-bar">
         <span id="statusText">Lade Live-Daten…</span>
         <span style="display:flex;align-items:center;gap:14px;">
@@ -239,7 +241,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss10"></script>
+  <script type="module" src="js/main.js?v=swiss11"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>

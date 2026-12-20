@@ -49,6 +49,7 @@ function syncAuthUI() {
   const d = COPY[lang];
   document.getElementById("heroView").style.display = session ? "none" : "block";
   document.getElementById("appView").style.display = "block";
+  document.getElementById("navFavCnt").textContent = String(favIds.size);
   document.getElementById("authBtn").textContent = session ? d.myPage : d.login;
   const nc = document.getElementById("navConsultsBtn");
   const nch = document.getElementById("navChatBtn");
@@ -370,7 +371,25 @@ function render() {
   const country = document.getElementById("countrySelect").value;
   const extra = document.getElementById("extraSelect").value;
   const box = document.getElementById("results");
-  document.getElementById("searchForm").style.display = (tab === "chat" || tab === "consults") ? "none" : "grid";
+  document.getElementById("navFavCnt").textContent = String(favIds.size);
+  document.getElementById("searchForm").style.display = (tab === "chat" || tab === "consults" || tab === "favs") ? "none" : "grid";
+  document.getElementById("quickCats").style.display = (tab === "pros") ? "flex" : "none";
+  const afEl = document.getElementById("activeFilters");
+  if (afEl) {
+    const chips = [];
+    if (tab !== "chat" && tab !== "consults" && tab !== "favs") {
+      if (q) chips.push(`<button type="button" class="active-chip" data-clr="q">${esc(q)} ×</button>`);
+      if (country !== "ALL") chips.push(`<button type="button" class="active-chip" data-clr="c">${esc(country)} ×</button>`);
+      if (extra !== "ALL") chips.push(`<button type="button" class="active-chip" data-clr="e">${esc(extra === "ONLINE" ? "Online" : d.optVerified)} ×</button>`);
+    }
+    afEl.innerHTML = chips.join("");
+    afEl.querySelectorAll("[data-clr]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.clr === "q") document.getElementById("qInput").value = "";
+      if (b.dataset.clr === "c") document.getElementById("countrySelect").value = "ALL";
+      if (b.dataset.clr === "e") document.getElementById("extraSelect").value = "ALL";
+      render();
+    }));
+  }
   document.getElementById("authStateHint").textContent = session ? d.unlocked : d.guestHint;
   document.getElementById("locChip").textContent = d.locLabel(PREFERRED_COUNTRY || "Global");
 
@@ -420,12 +439,93 @@ function render() {
     return;
   }
 
+  if (tab === "favs") {
+    box.className = "grid-list";
+    const favList = STORE.pros.filter((p) => favIds.has(p.id));
+    document.getElementById("statusText").textContent = lang === "ko" ? `찜한 프로필 ${favList.length}건` : `Favorites (${favList.length})`;
+    if (!favList.length) {
+      box.innerHTML = `<div class="empty">${esc(lang === "ko" ? "아직 찜한 선생님이 없어요. 카드 오른쪽 위 ♡를 눌러 저장해 보세요." : "No favorites yet.")}</div>`;
+      return;
+    }
+    box.innerHTML = favList.map((p) => {
+      const name = p.display_name || p.display_name_latin || "Musician";
+      const fb = fallbackProPhoto(p);
+      return `<div class="row-card" style="display:flex;gap:16px;align-items:center;cursor:default;">
+        <img src="${esc(p.photo_path || fb)}" alt="${esc(name)}" onerror="this.onerror=null;this.src='${esc(fb)}'" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
+        <div style="flex:1;min-width:0;">
+          <strong style="display:block;font-size:1rem;">${esc(name)}</strong>
+          <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([p.country, ...(p.category_labels || []).slice(0, 2)].filter(Boolean).join(" · "))}</span>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline press" data-unfav-id="${esc(p.id)}" style="padding:6px 12px;font-size:0.78rem;">${esc(lang === "ko" ? "삭제" : "Remove")}</button>
+            <button type="button" class="btn btn-wine press" data-pro-id="${esc(p.id)}" style="padding:6px 14px;font-size:0.78rem;">${esc(lang === "ko" ? "프로필 · 문의" : "View & contact")}</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-unfav-id]").forEach((b) => b.addEventListener("click", () => { toggleFav(b.dataset.unfavId); render(); }));
+    box.querySelectorAll("[data-pro-id]").forEach((b) => b.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === b.dataset.proId); if (p) openProDetail(p); }));
+    return;
+  }
+
   if (tab === "chat") {
-    box.className = "chat-list";
+    box.className = "";
     document.getElementById("statusText").textContent = d.results(STORE.chats.length);
     if (!STORE.chats.length) { box.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
-    box.innerHTML = STORE.chats.map((c) => `<button type="button" class="conv-row press" data-conv-id="${esc(c.id)}"><div><strong>${esc(c.last_message_preview || "Chat")}</strong><div style="font-size:0.76rem;color:var(--muted);">${esc((c.last_message_at || "").slice(0, 16).replace("T", " "))}</div></div><span style="color:var(--wine);font-weight:700;">→</span></button>`).join("");
-    box.querySelectorAll("[data-conv-id]").forEach((btn) => btn.addEventListener("click", () => openChatThread({ convId: btn.dataset.convId, title: "💬 Chat", lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail })));
+    let activeId = window.__wlActiveConvId || STORE.chats[0].id;
+    if (!STORE.chats.some((c) => c.id === activeId)) activeId = STORE.chats[0].id;
+    window.__wlActiveConvId = activeId;
+    box.innerHTML = `<div class="split-chat">
+      <div class="split-chat-list">
+        ${STORE.chats.map((c) => `<button type="button" class="conv-row press${c.id === activeId ? " is-active" : ""}" data-split-conv="${esc(c.id)}">
+          <div style="min-width:0;">
+            <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.last_message_preview || "Chat")}</strong>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc((c.last_message_at || "").slice(0, 16).replace("T", " "))}</div>
+          </div>
+        </button>`).join("")}
+      </div>
+      <div class="split-chat-pane">
+        <div class="split-chat-head">
+          <span id="scTitle">💬 ${esc(lang === "ko" ? "대화" : "Conversation")}</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:500;">${esc(lang === "ko" ? "실시간 번역 지원" : "Translation ready")}</span>
+        </div>
+        <div class="split-chat-body" id="scBody"><div class="empty">${esc(d.loading)}</div></div>
+        <form class="split-chat-form" id="scForm">
+          <input id="scInput" type="text" placeholder="${esc(d.chatPh)}" required />
+          <button type="submit" class="btn btn-wine press" style="padding:0 18px;">${esc(d.chatSend)}</button>
+        </form>
+      </div>
+    </div>`;
+    const loadSplitMsgs = async (cid) => {
+      const body = document.getElementById("scBody");
+      if (!body) return;
+      try {
+        const uid = session?.user?.id;
+        const rows = await sbGet(`/rest/v1/messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=80`, true);
+        if (!Array.isArray(rows) || !rows.length) { body.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
+        body.innerHTML = rows.map((m) => `<div class="${m.sender_id === uid ? "msg-me" : "msg-other"}">
+          <div>${esc(m.content || "")}</div>
+          <div style="font-size:0.68rem;opacity:0.65;margin-top:3px;">${esc((m.created_at || "").slice(11, 16))}</div>
+        </div>`).join("");
+        body.scrollTop = body.scrollHeight;
+      } catch (e) { body.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+    };
+    loadSplitMsgs(activeId);
+    box.querySelectorAll("[data-split-conv]").forEach((btn) => btn.addEventListener("click", () => {
+      window.__wlActiveConvId = btn.dataset.splitConv;
+      box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.toggle("is-active", x.dataset.splitConv === window.__wlActiveConvId));
+      loadSplitMsgs(window.__wlActiveConvId);
+    }));
+    document.getElementById("scForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("scInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = "";
+      try {
+        await sbPost("messages", { conversation_id: window.__wlActiveConvId, sender_id: session.user.id, content: txt });
+        await loadSplitMsgs(window.__wlActiveConvId);
+      } catch (err) { alert(err.message); }
+    });
     return;
   }
 
@@ -597,6 +697,7 @@ const jumpTab = (nextTab) => {
   render();
   document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
 };
+document.getElementById("navFavBtn").addEventListener("click", () => jumpTab("favs"));
 document.getElementById("navConsultsBtn").addEventListener("click", () => jumpTab("consults"));
 document.getElementById("navChatBtn").addEventListener("click", () => jumpTab("chat"));
 document.querySelectorAll(".qcat").forEach((b) => b.addEventListener("click", () => {
