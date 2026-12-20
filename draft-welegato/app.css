@@ -160,7 +160,7 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
   position: relative;
   overflow: hidden;
   margin-top: -64px;
-  padding: 164px 32px 24px;
+  padding: 232px 32px 20px;
   background: #FFFFFF;
   color: #F6EFE3;
   margin-bottom: 0;
@@ -170,8 +170,8 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
   position: absolute;
   inset: 0;
   background:
-    url("cards/violin.webp") left 20% / 51% auto no-repeat,
-    url("cards/voice.webp") right 20% / 51% auto no-repeat;
+    url("cards/violin.webp") left 12% / 51% auto no-repeat,
+    url("cards/voice.webp") right 12% / 51% auto no-repeat;
   filter: none;
   z-index: 0;
   pointer-events: none;
