@@ -44,13 +44,13 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 }
 .press:active { transform: scale(0.975); transition-duration: 80ms; }
 
-/* Minimal Dark Glass Top Bar — seamless over opera-house hero */
+/* Minimal Transparent Top Bar — blends seamlessly into hero photo */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(14, 10, 9, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(216, 199, 166, 0.14);
+  background: linear-gradient(180deg, rgba(14, 10, 9, 0.56) 0%, rgba(14, 10, 9, 0.14) 72%, rgba(14, 10, 9, 0) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
 }
 .nav .brand { color: #F6EFE3 !important; }
 .nav .lang-btn { color: rgba(246, 239, 227, 0.65) !important; }
@@ -139,36 +139,41 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 /* Swiss Gallery Workspace */
 .ws-top-opera {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   margin-top: -64px;
-  padding: 108px 32px 112px;
-  background: #FFFFFF;
+  padding: 108px 32px 24px;
+  background: transparent;
   color: #F6EFE3;
-  margin-bottom: -48px;
+  margin-bottom: 0;
 }
 .ws-top-opera::before {
   content: "";
   position: absolute;
-  inset: -24px;
+  top: 0; left: 0; right: 0;
+  height: calc(100% + 190px);
   background:
-    linear-gradient(180deg, rgba(14,10,9,0.52) 0%, rgba(14,10,9,0.44) 48%, rgba(255,255,255,0.68) 80%, #FFFFFF 100%),
-    url("cards/violin.webp") left 26% / 52% auto no-repeat,
-    url("cards/voice.webp") right 26% / 52% auto no-repeat;
-  filter: blur(8px) saturate(0.92);
-  transform: scale(1.06);
+    url("cards/violin.webp") left 22% / 51% auto no-repeat,
+    url("cards/voice.webp") right 22% / 51% auto no-repeat;
+  filter: blur(2px) saturate(0.95);
+  mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%);
   z-index: 0;
+  pointer-events: none;
 }
 .ws-top-opera::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; left: 0; right: 0;
+  height: calc(100% + 190px);
   background:
-    linear-gradient(180deg, rgba(14,10,9,0.44) 0%, rgba(14,10,9,0.28) 52%, rgba(255,255,255,0.82) 86%, #FFFFFF 100%);
+    linear-gradient(180deg, rgba(14,10,9,0.52) 0%, rgba(14,10,9,0.28) 46%, rgba(255,255,255,0.62) 76%, rgba(255,255,255,0.92) 90%, #FFFFFF 100%);
   z-index: 1;
+  pointer-events: none;
 }
 .ws-top-opera-inner { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; }
 .workspace { position: relative; z-index: 3; max-width: 1400px; margin: 0 auto; padding: 12px 32px 48px; }
-.status-bar { border-bottom: 0 !important; padding-bottom: 10px !important; }
+.status-bar { border-bottom: 0 !important; padding-bottom: 10px !important; position: relative; z-index: 3; }
+.want-bar, #wantBanner { border-top: 0 !important; border-bottom: 0 !important; background: rgba(255,255,255,0.72) !important; backdrop-filter: blur(8px); border-radius: 12px; }
 .ws-top-opera .kicker { color: #D8C7A6; }
 .ws-top-opera #wsLoggedTitle { color: #F6EFE3 !important; letter-spacing: -0.02em; }
 .ws-top-opera .loc-chip { background: rgba(14,10,9,0.42); color: #F6EFE3; border-color: rgba(216,199,166,0.34); }
