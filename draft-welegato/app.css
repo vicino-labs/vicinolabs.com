@@ -348,6 +348,18 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
   .split-chat { grid-template-columns: 1fr; }
   .split-chat-list { border-right: 0; border-bottom: 1px solid var(--line); max-height: 220px; }
 }
+.seo-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px;
+}
+.seo-link {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: #FFFFFF; color: var(--ink); text-decoration: none;
+  font-size: 0.86rem; font-weight: 600; transition: border-color 160ms ease, background 160ms ease;
+}
+.seo-link:hover { border-color: var(--wine); background: var(--wine-soft); color: var(--wine); }
+.seo-link::after { content: "→"; color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+.seo-link:hover::after { color: var(--wine); }
 .chat-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
 .conv-row {
   background: #FFFFFF; border: 0; border-bottom: 1px solid var(--line);
