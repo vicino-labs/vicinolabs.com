@@ -404,13 +404,13 @@ function renderPortalStrip() {
     </div>`;
   g.innerHTML =
     col("Auditions & Jobs", lang === "ko" ? "오디션 · 채용" : lang === "en" ? "Auditions & Jobs" : "Vorsingen & Jobs", STORE.jobs || [], "jobs",
-      (j) => pickI18n(j.title_i18n, j.title, lang) || j.organization || "Job",
+      (j) => pickI18n(j.title_i18n, lang, j.title) || j.organization || "Job",
       (j) => [j.country, j.organization, j.deadline ? `~${String(j.deadline).slice(0, 10)}` : ""].filter(Boolean).join(" · ")) +
     col("Events & Competitions", lang === "ko" ? "콩쿨 · 음악 일정" : lang === "en" ? "Events & Competitions" : "Wettbewerbe & Termine", STORE.events || [], "events",
-      (ev) => pickI18n(ev.title_i18n, ev.title, lang) || ev.name || "Event",
+      (ev) => pickI18n(ev.title_i18n, lang, ev.title) || ev.name || "Event",
       (ev) => [ev.country, ev.city, ev.start_date ? String(ev.start_date).slice(0, 10) : ""].filter(Boolean).join(" · ")) +
     col("Classical News", lang === "ko" ? "유럽 · 한국 클래식 뉴스" : lang === "en" ? "Classical News" : "Klassik-News", STORE.news || [], "news",
-      (n) => pickI18n(n.title_i18n, n.title, lang) || "News",
+      (n) => pickI18n(n.title_i18n, lang, n.title) || "News",
       (n) => [n.source, n.published_at ? String(n.published_at).slice(0, 10) : ""].filter(Boolean).join(" · "));
   g.querySelectorAll("[data-pjump]").forEach((b) => b.addEventListener("click", () => jumpTab(b.dataset.pjump)));
 }
