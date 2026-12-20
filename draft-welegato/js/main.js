@@ -596,12 +596,12 @@ function render() {
     const shown = session ? nonPartnerItems : nonPartnerItems.slice(0, PUBLIC_PRO_LIMIT);
     document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length + allPartners.length, totalAll) : d.results(totalAll);
     if (!items.length && !allPartners.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-    const bannerHtml = `<div style="grid-column:1 / -1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:0;">
+    const bannerHtml = `<div style="grid-column:1 / -1;background:#FCF9F4;border:1px solid #E9E0D1;border-radius:14px;padding:15px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:0;">
       <div>
-        <strong style="display:block;font-size:0.96rem;color:var(--ink);">${esc(lang === "ko" ? "원하는 선생님이 없나요?" : lang === "en" ? "Can't find the right teacher?" : "Keine passende Lehrkraft gefunden?")}</strong>
-        <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "어떤 선생님을 찾는지 글로 올리면, 선생님·연주자가 먼저 연락해요." : lang === "en" ? "Post what you're looking for and teachers will reach out." : "Poste deine Suche — Lehrkräfte melden sich direkt bei dir.")}</span>
+        <strong class="serif" style="display:block;font-size:1.18rem;font-weight:600;color:var(--ink);letter-spacing:-0.02em;">${esc(lang === "ko" ? "원하는 선생님이 없나요?" : lang === "en" ? "Can't find the right teacher?" : "Keine passende Lehrkraft gefunden?")}</strong>
+        <span style="display:block;margin-top:2px;font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "어떤 선생님을 찾는지 글로 올리면, 선생님·연주자가 먼저 연락해요." : lang === "en" ? "Post what you're looking for and teachers will reach out." : "Poste deine Suche — Lehrkräfte melden sich direkt bei dir.")}</span>
       </div>
-      <button type="button" class="btn btn-outline press" id="bannerPostBtn">${esc(lang === "ko" ? "찾아요 글 올리기 →" : lang === "en" ? "Post a request →" : "Anfrage posten →")}</button>
+      <button type="button" class="btn btn-wine press" id="bannerPostBtn" style="padding:10px 18px;font-size:0.85rem;border-radius:10px;">${esc(lang === "ko" ? "찾아요 글 올리기 →" : lang === "en" ? "Post a request →" : "Anfrage posten →")}</button>
     </div>`;
     const renderProCard = (p) => {
       const name = p.display_name || p.display_name_latin || "Musician";
