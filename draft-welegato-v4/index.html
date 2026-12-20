@@ -501,7 +501,6 @@
         const initials = isAuthed() ? (session.user?.email || "U").slice(0, 2).toUpperCase() : "JH";
         right.innerHTML = `
           ${langBtns}
-          <button type="button" class="pt-chip" id="ptBtn">${points} P</button>
           <button type="button" class="hdr-btn${page==="requests"?" active":""}" data-page="requests">${esc(t.requests)}</button>
           <button type="button" class="hdr-btn${page==="chats"?" active":""}" data-page="chats">${esc(t.chats)}</button>
           <button type="button" class="avatar-btn" data-page="account" title="${esc(t.account)}">${esc(initials)}</button>`;
