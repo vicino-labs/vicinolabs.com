@@ -120,7 +120,7 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 }
 
 /* Swiss Gallery Workspace */
-.workspace { max-width: 1400px; margin: 0 auto; padding: 64px 32px 48px; }
+.workspace { max-width: 1400px; margin: 0 auto; padding: 28px 32px 48px; }
 .ws-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 34px; }
 .ws-head h2 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.2rem); color: var(--ink); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
 .loc-chip {
@@ -175,7 +175,7 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
   display: flex; flex-direction: column; text-align: left; padding: 0;
 }
 /* Asymmetric vertical rhythm on desktop (matches Concept 1!) */
-.grid > .card:nth-child(even) { margin-top: 38px; }
+.grid > .card:nth-child(even) { margin-top: 0; }
 .card:hover { opacity: 0.92; }
 .c-img {
   position: relative; aspect-ratio: 3 / 4; background: var(--surface);

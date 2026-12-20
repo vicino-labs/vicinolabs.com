@@ -52,8 +52,12 @@ function syncAuthUI() {
   document.getElementById("authBtn").textContent = session ? d.myPage : d.login;
   const nc = document.getElementById("navConsultsBtn");
   const nch = document.getElementById("navChatBtn");
-  if (nc) { nc.style.display = session ? "inline-flex" : "none"; nc.textContent = d.tabConsults; }
-  if (nch) { nch.style.display = session ? "inline-flex" : "none"; nch.textContent = d.tabChat; }
+  if (nc) { nc.style.display = session ? "inline-flex" : "none"; nc.textContent = STORE.consults.length ? `${d.tabConsults} ${STORE.consults.length}` : d.tabConsults; }
+  if (nch) { nch.style.display = session ? "inline-flex" : "none"; nch.textContent = STORE.chats.length ? `${d.tabChat} ${STORE.chats.length}` : d.tabChat; }
+  document.getElementById("consultTabBtn").style.display = "none";
+  document.getElementById("chatTabBtn").style.display = "none";
+  const wlt = document.getElementById("wsLoggedTitle");
+  if (wlt) wlt.textContent = lang === "ko" ? "선생님 · 연주자 찾기" : lang === "en" ? "Find teachers & musicians" : "Lehrkräfte & Musiker finden";
   document.getElementById("pointChip").style.display = "none";
   document.getElementById("pointChip").textContent = `${pointBalance} P`;
   document.querySelectorAll(".guest-only").forEach((el) => { el.style.display = session ? "none" : ""; });
@@ -141,8 +145,9 @@ async function loadData() {
 }
 
 function fallbackProPhoto(p) {
-  const txt = [p.display_name, p.headline, ...(p.category_labels || []), p.bio].join(" ").toLowerCase();
-  if (/piano|klavier|피아노|pianist|반주|korrepet|accompan/.test(txt)) return /반주|korrepet|accompan/.test(txt) ? "assets/fallback/accompanist.webp" : "assets/fallback/piano.webp";
+  const cats = (p.category_labels || []).join(" ").toLowerCase();
+  const txt = cats || [p.headline, p.display_name, p.bio].join(" ").toLowerCase();
+  if (/반주|korrepet|accompan/.test(txt)) return "assets/fallback/accompanist.webp";
   if (/gesang|voice|vocal|sopran|tenor|bariton|성악|보컬|sing/.test(txt)) return "assets/fallback/voice.webp";
   if (/violin|geige|violine|바이올린/.test(txt)) return "assets/fallback/violin.webp";
   if (/viola|bratsche|비올라/.test(txt)) return "assets/fallback/viola.webp";
@@ -164,6 +169,7 @@ function fallbackProPhoto(p) {
   if (/german|deutsch|독일어/.test(txt)) return "assets/fallback/german.webp";
   if (/italian|italienisch|이탈리아어/.test(txt)) return "assets/fallback/italian.webp";
   if (/ensemble|앙상블|실내악/.test(txt)) return "assets/fallback/ensemble.webp";
+  if (/piano|klavier|피아노|pianist/.test(txt)) return "assets/fallback/piano.webp";
   return "assets/fallback/monogram-wine.png";
 }
 
@@ -593,6 +599,10 @@ const jumpTab = (nextTab) => {
 };
 document.getElementById("navConsultsBtn").addEventListener("click", () => jumpTab("consults"));
 document.getElementById("navChatBtn").addEventListener("click", () => jumpTab("chat"));
+document.querySelectorAll(".qcat").forEach((b) => b.addEventListener("click", () => {
+  document.getElementById("qInput").value = b.dataset.qq || "";
+  jumpTab("pros");
+}));
 document.querySelectorAll(".seo-link").forEach((a) => a.addEventListener("click", (e) => {
   e.preventDefault();
   document.getElementById("qInput").value = a.dataset.seoQ || "";

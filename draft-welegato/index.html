@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="app.css?v=swiss5" />
+  <link rel="stylesheet" href="app.css?v=swiss10" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -67,10 +67,10 @@
   <!-- VIEW 2: DEDICATED MARKETPLACE & WEB APP (visible right below hero when logged out; standalone when logged in) -->
   <div id="appView" style="display:block;">
     <section class="workspace">
-      <div class="ws-head">
+      <div class="ws-head" style="margin-bottom:14px;">
         <div>
           <span class="kicker" id="kickerWs">Directory</span>
-          <h2 class="serif" data-i18n="wsTitle" style="display:none;"></h2>
+          <h2 class="serif" id="wsLoggedTitle" style="margin:4px 0 0;font-size:1.75rem;color:var(--ink);">선생님 · 연주자 찾기</h2>
         </div>
         <span class="loc-chip" id="locChip">📍 Region: Auto</span>
       </div>
@@ -119,6 +119,16 @@
         <button class="btn btn-wine press" type="submit" id="searchSubmitBtn" style="padding:0 24px;" data-i18n="lblSearch">Suche</button>
       </form>
 
+      <div id="quickCats" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;">
+        <button type="button" class="loc-chip press qcat" data-qq="" style="cursor:pointer;">전체</button>
+        <button type="button" class="loc-chip press qcat" data-qq="Klavier" style="cursor:pointer;">피아노</button>
+        <button type="button" class="loc-chip press qcat" data-qq="Gesang" style="cursor:pointer;">성악</button>
+        <button type="button" class="loc-chip press qcat" data-qq="Violine" style="cursor:pointer;">바이올린</button>
+        <button type="button" class="loc-chip press qcat" data-qq="Cello" style="cursor:pointer;">첼로</button>
+        <button type="button" class="loc-chip press qcat" data-qq="Korrepet" style="cursor:pointer;">반주</button>
+        <button type="button" class="loc-chip press qcat" data-qq="Theorie" style="cursor:pointer;">이론</button>
+        <button type="button" class="loc-chip press qcat" data-qq="Übungsraum" style="cursor:pointer;">연습실</button>
+      </div>
       <div class="status-bar">
         <span id="statusText">Lade Live-Daten…</span>
         <span style="display:flex;align-items:center;gap:14px;">
@@ -229,7 +239,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss9"></script>
+  <script type="module" src="js/main.js?v=swiss10"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>
