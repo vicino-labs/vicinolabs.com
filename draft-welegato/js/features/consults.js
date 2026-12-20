@@ -1,0 +1,35 @@
+import { esc } from "../config.js";
+import { getSession, sbGet, sbPost } from "../supabase.js";
+
+export async function openChatThread({ convId, title = "💬 Chat", lang, loadingText, chatPh, chatSend, chatEmpty, openDetail }) {
+  const session = getSession();
+  if (!session) return;
+  document.getElementById("dHeadTitle").textContent = title;
+  document.getElementById("detailBody").innerHTML = `<div style="color:var(--muted);">${esc(loadingText)}</div>`;
+  document.getElementById("detailFoot").innerHTML = `
+    <form id="sendMsgForm" style="display:flex;gap:8px;width:100%;">
+      <input id="msgInput" type="text" placeholder="${esc(chatPh)}" required style="flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-family:inherit;outline:none;" />
+      <button class="btn btn-wine press" type="submit">${esc(chatSend)}</button>
+    </form>`;
+  openDetail();
+
+  async function refresh() {
+    const msgs = await sbGet(`messages?conversation_id=eq.${convId}&order=created_at.asc&limit=100`);
+    const me = session.user.id;
+    document.getElementById("detailBody").innerHTML = msgs.length
+      ? `<div class="msg-log">${msgs.map((m) => `<div class="${m.sender_id === me ? "msg-me" : "msg-other"}">${esc(m.content || m.body || "")}</div>`).join("")}</div>`
+      : `<div class="empty">${esc(chatEmpty)}</div>`;
+    const b = document.getElementById("detailBody");
+    b.scrollTop = b.scrollHeight;
+  }
+
+  try { await refresh(); } catch (e) { document.getElementById("detailBody").textContent = e.message; }
+  document.getElementById("sendMsgForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const txt = document.getElementById("msgInput").value.trim();
+    if (!txt) return;
+    await sbPost("messages", { conversation_id: convId, sender_id: session.user.id, content: txt });
+    document.getElementById("msgInput").value = "";
+    await refresh();
+  });
+}
