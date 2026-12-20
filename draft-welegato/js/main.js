@@ -171,7 +171,8 @@ function fallbackProPhoto(p) {
   if (/italian|italienisch|이탈리아어/.test(txt)) return "assets/fallback/italian.webp";
   if (/ensemble|앙상블|실내악/.test(txt)) return "assets/fallback/ensemble.webp";
   if (/piano|klavier|피아노|pianist/.test(txt)) return "assets/fallback/piano.webp";
-  return "assets/fallback/monogram-wine.png";
+  if (/악기|instrument/.test(txt)) return "assets/fallback/instrument.webp";
+  return "assets/fallback/instrument.webp";
 }
 
 function ytEmbedId(url) {
