@@ -52,11 +52,11 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
   transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 .nav.is-scrolled {
-  background: rgba(255, 255, 255, 0.96) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid #EAE4DB !important;
-  box-shadow: 0 4px 18px rgba(14, 10, 9, 0.05);
+  background: rgba(255, 255, 255, 0.52) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(234, 228, 219, 0.55) !important;
+  box-shadow: 0 4px 18px rgba(14, 10, 9, 0.04);
 }
 .nav.is-scrolled .brand { color: var(--wine) !important; }
 .nav.is-scrolled .lang-btn { color: #777777 !important; }
@@ -172,7 +172,7 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
   background:
     url("cards/violin.webp") left 18% / 51% auto no-repeat,
     url("cards/voice.webp") right 18% / 51% auto no-repeat;
-  filter: blur(1.5px) saturate(0.95);
+  filter: none;
   mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%);
   z-index: 0;
@@ -184,12 +184,21 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
   top: 0; left: 0; right: 0;
   height: calc(100% + 140px);
   background:
-    linear-gradient(180deg, rgba(14,10,9,0.48) 0%, rgba(14,10,9,0.12) 42%, rgba(14,10,9,0.34) 62%, rgba(255,255,255,0.72) 84%, rgba(255,255,255,0.95) 93%, #FFFFFF 100%);
+    linear-gradient(90deg, rgba(14,10,9,0.52) 0%, rgba(14,10,9,0.28) 44%, rgba(14,10,9,0.18) 100%),
+    linear-gradient(180deg, rgba(14,10,9,0.44) 0%, rgba(14,10,9,0.18) 40%, rgba(14,10,9,0.48) 62%, rgba(255,255,255,0.72) 84%, rgba(255,255,255,0.95) 93%, #FFFFFF 100%);
   z-index: 1;
   pointer-events: none;
 }
 .ws-top-opera-inner { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; }
+.ws-top-opera .ws-head,
+.ws-top-opera .mode-tabs,
 .ws-top-opera .search-pill { max-width: 80%; margin-left: auto; margin-right: auto; }
+.ws-top-opera .kicker { color: #F2E2BE; text-shadow: 0 1px 10px rgba(0,0,0,0.65); }
+.ws-top-opera #wsLoggedTitle { color: #FFFFFF !important; letter-spacing: -0.02em; text-shadow: 0 2px 16px rgba(0,0,0,0.62); }
+.ws-top-opera .m-tab { color: rgba(255,252,247,0.9); text-shadow: 0 1px 10px rgba(0,0,0,0.65); font-weight: 600; }
+.ws-top-opera .m-tab[aria-selected="true"] { color: #FFFFFF; border-bottom-color: #E7C98F; }
+.ws-top-opera .m-tab .cnt,
+.ws-top-opera .m-tab[aria-selected="true"] .cnt { color: #F3D99F !important; opacity: 1 !important; text-shadow: 0 1px 10px rgba(0,0,0,0.65); }
 .ws-top-opera #quickCats { justify-content: center; }
 .workspace { position: relative; z-index: 3; max-width: 1400px; margin: 0 auto; padding: 12px 32px 48px; }
 .status-bar { border-bottom: 0 !important; padding-bottom: 10px !important; position: relative; z-index: 3; }

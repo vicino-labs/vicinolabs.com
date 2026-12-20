@@ -622,11 +622,11 @@ function render() {
     const partnerStrip = partners.length
       ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:10px 0 28px;margin-bottom:10px;">
           <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);margin-bottom:12px;">${esc(lang === "ko" ? "welegato 제휴 (고정)" : "Official Partners")}</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-            ${partners.map((p) => `<button type="button" class="press" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:14px;background:#FFFFFF;padding:16px;display:flex;align-items:center;gap:16px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,0.04);">
-              ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:78px;height:78px;object-fit:contain;border-radius:10px;background:#FFFFFF;flex:0 0 78px;" />` : `<span style="width:78px;height:78px;border-radius:10px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.4rem;color:var(--wine);flex:0 0 78px;">${esc((p.display_name || "P").charAt(0))}</span>`}
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+            ${partners.map((p) => `<button type="button" class="press" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:16px;background:#FFFFFF;padding:18px 20px;display:flex;align-items:center;gap:18px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,0.05);">
+              ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
               <div style="min-width:0;">
-                <span style="display:inline-block;font-size:0.7rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:2px 8px;border-radius:999px;margin-bottom:4px;">✓ ${esc(lang === "ko" ? "공식 제휴" : "Partner")}</span>
+                <span style="display:inline-block;font-size:0.72rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;">✓ ${esc(lang === "ko" ? "공식 제휴" : "Partner")}</span>
                 <strong style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.display_name || "")}</strong>
                 <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([p.country, (p.category_labels || [])[0]].filter(Boolean).join(" · "))}</span>
               </div>
