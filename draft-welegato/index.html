@@ -383,6 +383,20 @@
       border: 1px dashed var(--line);
       border-radius: 20px;
     }
+    .gate-card {
+      grid-column: 1 / -1;
+      background: linear-gradient(180deg, rgba(255,252,247,0.88) 0%, #F3E5E7 100%);
+      border: 1px solid rgba(110, 26, 47, 0.22);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .gate-card strong { font-size: 1.12rem; color: var(--wine); }
+    .gate-card span { font-size: 0.9rem; color: var(--ink-soft); max-width: 48ch; }
 
     /* Detail Slide-over Sheet */
     .sheet-backdrop {
@@ -800,6 +814,10 @@
         empty: "Keine passenden Einträge gefunden.",
         inquiryBtn: "Anfragen / Chat (Phase 2: Web-Chat) →",
         apply: "Zur Ausschreibung ↗", deadline: "Frist", starts: "Beginn", open: "Details ↗",
+        gateTitle: (n) => `Noch ${n} weitere Einträge nach kostenloser Anmeldung`,
+        gateSub: "Erstelle ein kostenloses Konto, um alle Vorsingen, Termine, News und den Chat freizuschalten.",
+        gateBtn: "Kostenlos anmelden & alle sehen →",
+        previewNote: (shown, total) => `${shown} von ${total} · Vorschau`,
         loadErr: "Live-Daten konnten gerade nicht geladen werden.",
         sHowTitle: "So funktioniert welegato",
         sHowLead: "Wie beim Legato, wo Töne ohne Unterbrechung ineinanderfließen, verbindet welegato Lernende, Eltern und Musikstudierende direkt mit geprüften Lehrkräften und Musikern in Europa und Südkorea.",
@@ -835,6 +853,10 @@
         empty: "조건에 맞는 결과가 없어요.",
         inquiryBtn: "문의 / 채팅 (2단계: 웹 내장 채팅) →",
         apply: "공고 보기 ↗", deadline: "마감", starts: "시작", open: "원문 보기 ↗",
+        gateTitle: (n) => `나머지 ${n}건은 무료 로그인 후 확인할 수 있어요`,
+        gateSub: "간단한 무료 가입만으로 전체 오디션·채용·콩쿨·뉴스와 선생님 상담 채팅을 모두 열 수 있습니다.",
+        gateBtn: "무료 로그인하고 전체 보기 →",
+        previewNote: (shown, total) => `미리보기 ${shown} / 전체 ${total}건`,
         loadErr: "데이터를 불러오지 못했어요.",
         sHowTitle: "welegato 이용 방법",
         sHowLead: "끊어지지 않고 이어지는 레가토처럼, 학생·학부모·음대생을 유럽과 대한민국의 인증된 선생님·연주자와 직접 연결합니다.",
@@ -870,6 +892,10 @@
         empty: "No matching entries found.",
         inquiryBtn: "Inquire / Chat (Phase 2: native web chat) →",
         apply: "View listing ↗", deadline: "Deadline", starts: "Starts", open: "Read more ↗",
+        gateTitle: (n) => `${n} more entries unlocked after free sign-in`,
+        gateSub: "Create a free account to browse all auditions, competitions, news, and start chatting directly.",
+        gateBtn: "Sign in free to view all →",
+        previewNote: (shown, total) => `Preview ${shown} of ${total}`,
         loadErr: "Could not load live data right now.",
         sHowTitle: "How welegato works",
         sHowLead: "Just like legato connects notes seamlessly, welegato connects learners, parents, and music students directly with verified teachers and musicians across Europe and South Korea.",
@@ -939,6 +965,20 @@
       sel.value = opts.includes(prev) ? prev : "ALL";
     }
 
+    const PUBLIC_PRO_LIMIT = 6;
+    const PUBLIC_PREVIEW_LIMIT = 4;
+
+    function gateHtml(total, limit = PUBLIC_PREVIEW_LIMIT) {
+      const rest = total - limit;
+      if (rest <= 0) return "";
+      const d = COPY[lang];
+      return `<div class="gate-card">
+        <strong>🔒 ${esc(d.gateTitle(rest))}</strong>
+        <span>${esc(d.gateSub)}</span>
+        <a class="btn btn-wine press" href="https://app.welegato.com/?lang=${lang}" target="_blank" rel="noopener" style="margin-top:6px;">${esc(d.gateBtn)}</a>
+      </div>`;
+    }
+
     function render() {
       const d = COPY[lang];
       const q = document.getElementById("qInput").value.trim().toLowerCase();
@@ -959,9 +999,10 @@
             return hay.includes(q);
           });
         }
-        document.getElementById("statusText").textContent = d.results(items.length);
+        const shownPros = items.slice(0, PUBLIC_PRO_LIMIT);
+        document.getElementById("statusText").textContent = items.length > PUBLIC_PRO_LIMIT ? d.previewNote(shownPros.length, items.length) : d.results(items.length);
         if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-        box.innerHTML = items.map((p) => {
+        box.innerHTML = shownPros.map((p) => {
           const name = p.display_name || p.display_name_latin || "Musician";
           const initial = name.trim().charAt(0).toUpperCase();
           const cats = Array.isArray(p.category_labels) ? p.category_labels : [];
@@ -979,7 +1020,7 @@
               <div class="c-tags">${tags}</div>
             </div>
           </button>`;
-        }).join("");
+        }).join("") + gateHtml(items.length, PUBLIC_PRO_LIMIT);
         box.querySelectorAll("[data-pro-id]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const p = STORE.pros.find((x) => x.id === btn.dataset.proId);
@@ -989,9 +1030,10 @@
       } else if (tab === "jobs") {
         box.className = "grid-list";
         if (q) items = items.filter((j) => [j.org_name, j.city, j.country, j.title, pickI18n(j.title_i18n), pickI18n(j.description_i18n)].join(" ").toLowerCase().includes(q));
-        document.getElementById("statusText").textContent = d.results(items.length);
+        const shownJobs = items.slice(0, PUBLIC_PREVIEW_LIMIT);
+        document.getElementById("statusText").textContent = items.length > PUBLIC_PREVIEW_LIMIT ? d.previewNote(shownJobs.length, items.length) : d.results(items.length);
         if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-        box.innerHTML = items.slice(0, 48).map((j) => {
+        box.innerHTML = shownJobs.map((j) => {
           const title = pickI18n(j.title_i18n, j.title);
           const desc = pickI18n(j.description_i18n, j.description);
           const date = j.deadline ? `${d.deadline}: ${j.deadline}` : (j.starts_on ? `${d.starts}: ${j.starts_on}` : "");
@@ -1001,13 +1043,14 @@
             <p class="row-desc">${esc(desc)}</p>
             <div class="row-foot"><span>${esc(date)}</span><span style="color:var(--wine);font-weight:700;">${esc(d.apply)}</span></div>
           </a>`;
-        }).join("");
+        }).join("") + gateHtml(items.length);
       } else if (tab === "events") {
         box.className = "grid-list";
         if (q) items = items.filter((e) => [e.name, e.organizer, e.city, e.country, pickI18n(e.name_i18n), pickI18n(e.details_i18n)].join(" ").toLowerCase().includes(q));
-        document.getElementById("statusText").textContent = d.results(items.length);
+        const shownEvents = items.slice(0, PUBLIC_PREVIEW_LIMIT);
+        document.getElementById("statusText").textContent = items.length > PUBLIC_PREVIEW_LIMIT ? d.previewNote(shownEvents.length, items.length) : d.results(items.length);
         if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-        box.innerHTML = items.slice(0, 48).map((e) => {
+        box.innerHTML = shownEvents.map((e) => {
           const title = pickI18n(e.name_i18n, e.name);
           const desc = pickI18n(e.details_i18n, "");
           const date = e.apply_until ? `${d.deadline}: ${e.apply_until}` : (e.starts_on ? `${d.starts}: ${e.starts_on}` : "");
@@ -1017,13 +1060,14 @@
             ${desc ? `<p class="row-desc">${esc(desc)}</p>` : ""}
             <div class="row-foot"><span>${esc(date)}</span><span style="color:var(--wine);font-weight:700;">${esc(d.open)}</span></div>
           </a>`;
-        }).join("");
+        }).join("") + gateHtml(items.length);
       } else {
         box.className = "grid-list";
         if (q) items = items.filter((n) => [n.city, n.country, n.source_name, pickI18n(n.title_i18n), pickI18n(n.summary_i18n)].join(" ").toLowerCase().includes(q));
-        document.getElementById("statusText").textContent = d.results(items.length);
+        const shownNews = items.slice(0, PUBLIC_PREVIEW_LIMIT);
+        document.getElementById("statusText").textContent = items.length > PUBLIC_PREVIEW_LIMIT ? d.previewNote(shownNews.length, items.length) : d.results(items.length);
         if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-        box.innerHTML = items.slice(0, 48).map((n) => {
+        box.innerHTML = shownNews.map((n) => {
           const title = pickI18n(n.title_i18n, "");
           const desc = pickI18n(n.summary_i18n, "");
           return `<a class="row-card press" href="${esc(n.source_url || '#')}" target="_blank" rel="noopener">
@@ -1032,7 +1076,7 @@
             ${desc ? `<p class="row-desc">${esc(desc)}</p>` : ""}
             <div class="row-foot"><span>${esc(n.source_date || "")}</span><span style="color:var(--wine);font-weight:700;">${esc(d.open)}</span></div>
           </a>`;
-        }).join("");
+        }).join("") + gateHtml(items.length);
       }
     }
 
