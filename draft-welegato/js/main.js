@@ -664,7 +664,11 @@ function render() {
       const isFav = favIds.has(p.id);
       const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(255,255,255,0.88);display:inline-flex;align-items:center;justify-content:center;font-size:0.95rem;color:${isFav ? "var(--wine)" : "var(--ink)"};">${isFav ? "♥" : "♡"}</span>`;
       const subLine = [p.country, (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · ");
-      const underText = p.headline || (p.category_labels || []).slice(0, 2).map(trCat).join(" · ");
+      const rawHeadline = p.headline || "";
+      const hasHangul = /[가-힣]/.test(rawHeadline);
+      const underText = (rawHeadline && (lang === "ko" || !hasHangul))
+        ? rawHeadline
+        : (p.category_labels || []).slice(0, 2).map(trCat).join(" · ");
       return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><strong>${esc(name)}</strong><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
     };
     const partners = allPartners;
