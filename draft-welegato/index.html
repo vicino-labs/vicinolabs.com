@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>welegato — Musiklehrer, Korrepetition &amp; Musiker finden</title>
-  <meta name="description" content="Finde geprüfte Musiklehrkräfte, Korrepetition und Ensembles in Europa und Südkorea — mit KI-Übersetzung in 8 Sprachen. Kostenlos für Lernende und Eltern." />
+  <title>welegato — Musiklehrer, Korrepetition &amp; Ensembles finden</title>
+  <meta name="description" content="Suche nach geprüften Musiklehrkräften, Korrepetition und Ensembles in Europa und Südkorea — direkt integriert mit app.welegato.com." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
-      --ivory: #F7F2EA;
-      --paper: #FFFCF7;
+      --ivory: #FAF7F2;
+      --paper: #FFFFFF;
+      --warm: #F3ECE2;
       --ink: #1C1714;
       --ink-soft: #5F544B;
       --muted: #8A7D72;
-      --line: #E4D8C6;
+      --line: #E6DBD0;
       --wine: #6E1A2F;
       --wine-deep: #4A0F20;
-      --wine-soft: #F2E3E5;
+      --wine-soft: #F3E5E7;
       --gold: #B08D57;
-      --gold-soft: #EFE4CF;
-      --noir: #171210;
-      --radius-lg: 24px;
-      --radius-md: 16px;
+      --gold-soft: #F4EAD6;
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 22px;
+      --radius-md: 14px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -37,10 +37,9 @@
       color: var(--ink);
       font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.55;
+      line-height: 1.5;
       overflow-x: hidden;
     }
-
     .serif {
       font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
       letter-spacing: -0.02em;
@@ -48,16 +47,6 @@
     html[lang="ko"] .serif {
       font-family: "Noto Serif KR", "Cormorant Garamond", serif;
       letter-spacing: -0.03em;
-    }
-    .kicker {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: var(--gold);
-      letter-spacing: 0.02em;
-      display: inline-block;
-      margin-bottom: 10px;
     }
 
     /* Apple-design §1: instant press feedback on pointer-down */
@@ -70,20 +59,20 @@
       transition-duration: 85ms;
     }
 
-    /* Header */
+    /* Top Nav */
     .nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(247, 242, 234, 0.82);
+      background: rgba(250, 247, 242, 0.86);
       backdrop-filter: saturate(140%) blur(18px);
       -webkit-backdrop-filter: saturate(140%) blur(18px);
-      border-bottom: 1px solid rgba(228, 216, 198, 0.72);
+      border-bottom: 1px solid rgba(230, 219, 208, 0.8);
     }
     .nav-inner {
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 13px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -91,12 +80,25 @@
     }
     .brand {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 600;
       color: var(--wine);
       text-decoration: none;
       letter-spacing: -0.03em;
       line-height: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .draft-tag {
+      font-family: "Pretendard Variable", Pretendard, sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #6B4F1F;
     }
     .nav-links {
       display: flex;
@@ -106,19 +108,15 @@
     .nav-links a {
       color: var(--ink-soft);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.88rem;
+      font-weight: 550;
       transition: color 180ms ease;
     }
     .nav-links a:hover { color: var(--wine); }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
     .lang-seg {
       display: inline-flex;
-      background: rgba(255, 252, 247, 0.7);
+      background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 3px;
@@ -128,9 +126,8 @@
       border: 0;
       background: transparent;
       color: var(--ink-soft);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       padding: 5px 9px;
       border-radius: 999px;
     }
@@ -142,203 +139,69 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 650;
       padding: 10px 18px;
-      text-decoration: none;
       border: 1px solid transparent;
+      text-decoration: none;
       white-space: nowrap;
     }
     .btn-wine {
       background: var(--wine);
       color: #FFF8EE;
-      box-shadow: 0 6px 18px -6px rgba(110, 26, 47, 0.45);
+      box-shadow: 0 8px 20px -8px rgba(110, 26, 47, 0.5);
     }
     .btn-wine:hover { background: var(--wine-deep); }
     .btn-outline {
-      background: transparent;
+      background: var(--paper);
       color: var(--ink);
       border-color: var(--line);
     }
     .btn-outline:hover { border-color: var(--wine); color: var(--wine); }
-    .btn-gold-outline {
-      background: transparent;
-      color: #F6EFE3;
-      border-color: rgba(212, 176, 122, 0.55);
-    }
-    .btn-gold-outline:hover {
-      background: rgba(212, 176, 122, 0.14);
-      border-color: #D4B07A;
-    }
 
-    /* Editorial Opera Hero */
+    /* Search-First Hero (Concept 1) */
     .hero {
-      position: relative;
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 36px 24px 28px;
-      display: grid;
-      grid-template-columns: 1.04fr 0.96fr;
-      gap: 36px;
-      align-items: stretch;
-    }
-    .hero-copy {
-      position: relative;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 52px 44px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-    .staff-bg {
-      position: absolute;
-      inset: auto -40px 26% -40px;
-      width: calc(100% + 80px);
-      height: 150px;
-      pointer-events: none;
-      opacity: 0.42;
-    }
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 18px;
-      position: relative;
-    }
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
+      padding: 54px 24px 28px;
     }
     .hero h1 {
-      position: relative;
-      margin: 0 0 18px;
-      font-size: clamp(2.85rem, 5.2vw, 4.45rem);
+      margin: 0 0 10px;
+      font-size: clamp(2.55rem, 5vw, 4.15rem);
       font-weight: 600;
-      line-height: 1.02;
+      line-height: 1.04;
       color: var(--wine);
     }
     .hero-sub {
-      position: relative;
-      margin: 0 0 30px;
+      margin: 0 0 28px;
       font-size: 1.04rem;
       color: var(--ink-soft);
-      max-width: 44ch;
-    }
-    .hero-actions {
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .hero-meta {
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .hero-meta i {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
-    }
-    .hero-visual {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      min-height: 510px;
-      border: 1px solid var(--line);
-      box-shadow: 0 28px 64px -32px rgba(28, 23, 20, 0.38);
-      background: var(--noir);
-    }
-    .hero-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 62% center;
-      display: block;
-    }
-    .hero-visual::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(23,18,16,0.02) 48%, rgba(23,18,16,0.68) 100%);
-      pointer-events: none;
-    }
-    .hero-caption {
-      position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: 22px;
-      z-index: 2;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      color: #F8F1E7;
-    }
-    .hero-caption-text small {
-      display: block;
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-size: 1rem;
-      color: #E2C593;
-      margin-bottom: 2px;
-    }
-    .hero-caption-text strong {
-      font-size: 0.96rem;
-      font-weight: 600;
+      max-width: 56ch;
     }
 
-    /* Quick Discovery Search Pill -> jumps straight to app.welegato.com */
-    .search-band {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 8px 24px 64px;
-    }
+    /* Airbnb-style Search Pill */
     .search-pill {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 10px 10px 10px 28px;
+      padding: 9px 9px 9px 28px;
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 16px;
+      grid-template-columns: 1.1fr 1fr 0.9fr auto;
+      gap: 14px;
       align-items: center;
-      box-shadow: 0 18px 42px -26px rgba(28, 23, 20, 0.25);
+      box-shadow: 0 18px 42px -24px rgba(28, 23, 20, 0.22);
     }
-    .search-field {
+    .s-field {
       display: flex;
       flex-direction: column;
-      min-width: 0;
-      padding-right: 16px;
+      padding-right: 14px;
       border-right: 1px solid var(--line);
+      min-width: 0;
     }
-    .search-field:nth-of-type(2) { border-right: 0; }
-    .search-field label {
+    .s-field:last-of-type { border-right: 0; }
+    .s-field label {
       font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -346,326 +209,374 @@
       color: var(--muted);
       margin-bottom: 2px;
     }
-    .search-field select {
+    .s-field select, .s-field input {
       border: 0;
       background: transparent;
       color: var(--ink);
-      font-size: 0.95rem;
-      font-weight: 600;
       font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
       padding: 2px 0;
       outline: none;
-      cursor: pointer;
+      width: 100%;
     }
 
-    /* Shared Section */
-    .section {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 72px 24px;
+    /* Filter Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 6px;
     }
-    .section-head {
-      max-width: 680px;
-      margin-bottom: 36px;
-    }
-    .section-head h2 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 3.6vw, 3rem);
-      line-height: 1.08;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .section-head p {
-      margin: 0;
-      font-size: 1.02rem;
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--paper);
       color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--wine);
+      border-color: var(--wine);
+      color: #FFF8EE;
     }
 
-    /* Integrated Web App Stage */
-    .app-stage {
+    /* Discovery Grid */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+    }
+    .section-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 4px;
+    }
+    .section-row h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 650;
+    }
+    .demo-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--warm);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .t-card {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 30px;
-      padding: 40px;
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 44px;
-      align-items: center;
-      box-shadow: 0 24px 64px -38px rgba(28, 23, 20, 0.25);
-    }
-    .app-tabs {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin: 24px 0 28px;
+      box-shadow: 0 12px 30px -22px rgba(28, 23, 20, 0.25);
     }
-    .app-tab {
-      text-align: left;
+    .t-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 42px -24px rgba(28, 23, 20, 0.32);
+    }
+    .t-card.is-hidden { display: none; }
+    .t-img {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--warm);
+    }
+    .t-img img {
       width: 100%;
-      background: transparent;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 15px 18px;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+    .t-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 252, 247, 0.92);
+      backdrop-filter: blur(8px);
+      color: #6B4F1F;
+      font-size: 0.72rem;
+      font-weight: 750;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(176, 141, 87, 0.35);
+    }
+    .t-body {
+      padding: 18px 20px 20px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 6px;
+      flex: 1;
     }
-    .app-tab strong {
-      font-size: 0.96rem;
+    .t-name {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
       color: var(--ink);
     }
-    .app-tab span {
-      font-size: 0.84rem;
+    .t-meta {
+      font-size: 0.86rem;
       color: var(--ink-soft);
     }
-    .app-tab[aria-selected="true"] {
-      background: var(--wine-soft);
-      border-color: rgba(110, 26, 47, 0.32);
+    .t-langs {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
-    .app-tab[aria-selected="true"] strong {
+    .t-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #F0E7DC;
+      font-size: 0.82rem;
+      font-weight: 650;
       color: var(--wine);
     }
-    .phone-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
+
+    /* Integrated Live App Dock */
+    .webapp-band {
+      max-width: 1200px;
+      margin: 8px auto 48px;
+      padding: 0 24px;
     }
-    .phone-stage {
-      position: relative;
-      width: min(320px, 100%);
+    .webapp-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 20px 52px -34px rgba(28, 23, 20, 0.25);
+    }
+    .webapp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+    .w-tab {
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink-soft);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 650;
+    }
+    .w-tab[aria-selected="true"] {
+      background: var(--wine-soft);
+      border-color: rgba(110, 26, 47, 0.35);
+      color: var(--wine);
+    }
+    .webapp-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .mini-phone {
+      width: min(270px, 100%);
       aspect-ratio: 682 / 1400;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .phone-stage img {
+    .mini-phone img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 28px 44px rgba(28, 23, 20, 0.22));
-      transition: opacity 280ms var(--ease-spring), transform 360ms var(--ease-spring);
+      filter: drop-shadow(0 24px 36px rgba(28, 23, 20, 0.2));
+      transition: opacity 260ms var(--ease-spring), transform 320ms var(--ease-spring);
     }
-    .phone-stage img.is-swapping {
+    .mini-phone img.is-swapping {
       opacity: 0;
-      transform: translateY(10px) scale(0.985);
-    }
-    .phone-note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
+      transform: translateY(8px) scale(0.985);
     }
 
-    /* 50:50 Split — Student vs Teacher */
-    .split-grid {
+    /* Quick Split Strip */
+    .trust-strip {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 24px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-radius: 30px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: 0 24px 64px -38px rgba(28, 23, 20, 0.3);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
     }
-    .split-panel {
-      padding: 56px 46px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 28px;
-    }
-    .split-learn {
+    .trust-item {
       background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+    .trust-item strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
       color: var(--ink);
     }
-    .split-teach {
-      background: #23131A;
-      color: #F6EFE3;
-    }
-    .split-panel h3 {
-      margin: 0 0 12px;
-      font-size: clamp(1.85rem, 3vw, 2.5rem);
-      line-height: 1.08;
-    }
-    .split-panel p {
-      margin: 0 0 18px;
-      font-size: 0.98rem;
-      opacity: 0.86;
-    }
-    .split-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 10px;
-      font-size: 0.92rem;
-    }
-    .split-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .split-list li::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex: 0 0 auto;
+    .trust-item span {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
     }
 
-    /* AI Translation Card */
-    .translate-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      padding: 44px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
+    /* Slide-over Sheet for Integrated Live App */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 15, 13, 0.44);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms var(--ease-spring);
     }
-    .chat-demo {
-      background: var(--ivory);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet {
+      width: min(520px, 100%);
+      height: 100%;
+      background: var(--paper);
+      box-shadow: -20px 0 60px rgba(20, 15, 13, 0.25);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      transform: translateX(100%);
+      transition: transform 360ms var(--ease-spring);
     }
-    .chat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
+    .sheet-backdrop.is-open .sheet {
+      transform: translateX(0);
+    }
+    .sheet-head {
+      padding: 14px 18px;
       border-bottom: 1px solid var(--line);
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .chat-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--wine);
-      background: var(--wine-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .bubble {
-      max-width: 86%;
-      padding: 12px 15px;
-      border-radius: 16px;
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
-    .bubble-in {
-      align-self: flex-start;
-      background: var(--paper);
-      border: 1px solid var(--line);
-    }
-    .bubble-out {
-      align-self: flex-end;
-      background: var(--wine);
-      color: #FFF8EE;
-    }
-    .bubble small {
-      display: block;
-      margin-top: 5px;
-      font-size: 0.76rem;
-      opacity: 0.72;
-    }
-
-    /* Final CTA & Footer */
-    .final-cta {
-      text-align: center;
-      padding: 76px 24px 84px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-    .final-cta h2 {
-      margin: 0 0 14px;
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      color: var(--wine);
-      line-height: 1.06;
-    }
-    .final-cta p {
-      margin: 0 0 28px;
-      color: var(--ink-soft);
-      font-size: 1.02rem;
-    }
-    .footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 24px 44px;
-      max-width: 1220px;
-      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      font-size: 0.84rem;
-      color: var(--muted);
+      gap: 12px;
+      background: var(--ivory);
     }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
+    .sheet-head strong {
+      font-size: 0.92rem;
+      color: var(--wine);
     }
-    .footer a {
-      color: var(--ink-soft);
-      text-decoration: none;
-    }
-    .footer a:hover { color: var(--wine); }
-
-    /* Draft notice bar (remove when moving to IONOS welegato.com) */
-    .draft-pill {
+    .sheet-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--gold-soft);
-      color: #6B4F1F;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+      justify-content: center;
+    }
+    .sheet-body {
+      position: relative;
+      flex: 1;
+      background: var(--ivory);
+    }
+    .sheet-body iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--ivory);
+    }
+    .sheet-fallback {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      background: rgba(255, 252, 247, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      box-shadow: 0 10px 26px -16px rgba(28, 23, 20, 0.35);
     }
 
-    /* Responsive */
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 24px 42px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer a { color: var(--ink-soft); text-decoration: none; }
+    .footer a:hover { color: var(--wine); }
+
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .hero, .app-stage, .translate-card { grid-template-columns: 1fr; }
-      .hero-copy { padding: 36px 26px 28px; }
-      .hero-visual { min-height: 390px; }
       .search-pill {
         border-radius: 22px;
         grid-template-columns: 1fr;
         padding: 16px;
         gap: 12px;
       }
-      .search-field {
+      .s-field {
         padding-right: 0;
         padding-bottom: 10px;
         border-right: 0;
         border-bottom: 1px solid var(--line);
       }
-      .search-field:nth-of-type(2) { border-bottom: 0; padding-bottom: 2px; }
-      .split-grid { grid-template-columns: 1fr; }
-      .split-panel { padding: 38px 26px; }
-      .app-stage, .translate-card { padding: 28px 20px; gap: 28px; }
-      .section { padding: 52px 20px; }
+      .s-field:last-of-type { border-bottom: 0; padding-bottom: 2px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .webapp-box { grid-template-columns: 1fr; padding: 26px 20px; }
+      .trust-strip { grid-template-columns: 1fr; }
     }
-
-    @media (max-width: 520px) {
-      .nav-inner { padding: 12px 16px; }
-      .brand { font-size: 1.55rem; }
+    @media (max-width: 620px) {
+      .cards { grid-template-columns: 1fr; }
+      .hero { padding: 34px 16px 20px; }
+      .section { padding: 20px 16px 36px; }
+      .webapp-band, .trust-strip { padding: 0 16px; }
       .nav-cta { display: none; }
-      .hero { padding: 20px 16px 18px; }
-      .search-band { padding: 6px 16px 40px; }
-      .hero-visual { min-height: 310px; }
     }
-
-    /* Apple-design §14: respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .press, .phone-stage img { transition: none !important; }
+      .press, .t-card, .sheet, .sheet-backdrop, .mini-phone img { transition: none !important; }
       .press:active { transform: none !important; }
     }
   </style>
@@ -674,11 +585,11 @@
 
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#top">welegato</a>
+      <a class="brand" href="#top">welegato <span class="draft-tag">CONCEPT 1</span></a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#webapp" data-i18n="navApp">Web-App</a>
-        <a href="#paths" data-i18n="navPaths">Für wen</a>
-        <a href="#translation" data-i18n="navTranslate">Übersetzung</a>
+        <a href="#discover" data-i18n="navDiscover">Entdecken</a>
+        <a href="#webapp" data-i18n="navApp">Live Web-App</a>
+        <a href="#trust" data-i18n="navTrust">So funktioniert's</a>
       </nav>
       <div class="nav-right">
         <div class="lang-seg" role="group" aria-label="Language">
@@ -686,437 +597,365 @@
           <button class="lang-btn press" type="button" data-lang="ko" aria-pressed="false">KO</button>
           <button class="lang-btn press" type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn-wine press nav-cta" id="navOpenApp" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" data-i18n="openApp">App öffnen</a>
+        <button class="btn btn-wine press nav-cta" type="button" data-open-app data-i18n="openApp">App öffnen</button>
       </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="hero-copy">
-        <svg class="staff-bg" viewBox="0 0 800 160" fill="none" aria-hidden="true">
-          <path d="M-20 40 C 180 10, 320 90, 520 50 S 740 15, 840 45" stroke="#B08D57" stroke-width="1"/>
-          <path d="M-20 54 C 180 24, 320 104, 520 64 S 740 29, 840 59" stroke="#B08D57" stroke-width="1"/>
-          <path d="M-20 68 C 180 38, 320 118, 520 78 S 740 43, 840 73" stroke="#B08D57" stroke-width="1"/>
-          <path d="M-20 82 C 180 52, 320 132, 520 92 S 740 57, 840 87" stroke="#B08D57" stroke-width="1"/>
-          <path d="M-20 96 C 180 66, 320 146, 520 106 S 740 71, 840 101" stroke="#B08D57" stroke-width="1"/>
-        </svg>
+      <h1 class="serif" data-i18n="heroTitle">Find your teacher nearby</h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        Suche sofort nach Fach und Stadt — und öffne die echte welegato Web-App direkt hier ohne Umweg. Kostenlos für Lernende und Eltern.
+      </p>
 
-        <div>
-          <div class="hero-eyebrow">
-            <span class="hero-dot"></span>
-            <span data-i18n="eyebrow">Europa &amp; Südkorea · Web, iOS &amp; Android</span>
-          </div>
-          <h1 class="serif" data-i18n="heroTitle">Spielen wir<br />legato?</h1>
-          <p class="hero-sub" data-i18n="heroSub">
-            Finde geprüfte Musiklehrkräfte, Korrepetition und Ensembles — direkt verbunden mit der echten welegato Web-App. Erst fragen, dann buchen.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-wine press" id="heroOpenApp" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" data-i18n="heroPrimary">app.welegato.com starten →</a>
-            <a class="btn btn-outline press" href="#webapp" data-i18n="heroSecondary">App ansehen</a>
-          </div>
-        </div>
-
-        <div class="hero-meta">
-          <span><i></i><span data-i18n="meta1">Geprüfte Abschlüsse</span></span>
-          <span><i></i><span data-i18n="meta2">8 Sprachen KI-Übersetzung</span></span>
-          <span><i></i><span data-i18n="meta3">Für Lernende &amp; Eltern kostenlos</span></span>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <img src="hero.webp" alt="welegato classic salon" loading="eager" decoding="async" />
-        <div class="hero-caption">
-          <div class="hero-caption-text">
-            <small>welegato.com → app.welegato.com</small>
-            <strong data-i18n="heroCaption">Ein Konto für Web, iOS und Android.</strong>
-          </div>
-          <span class="draft-pill">DRAFT</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="search-band">
-      <form class="search-pill" id="jumpSearchForm">
-        <div class="search-field">
-          <label for="disciplineSelect" data-i18n="lblDiscipline">Fach</label>
-          <select id="disciplineSelect">
-            <option value="gesang" data-i18n="optVoice">Gesang &amp; Oper</option>
-            <option value="klavier" data-i18n="optPiano">Klavier &amp; Instrument</option>
-            <option value="korrepetition" data-i18n="optAcc">Korrepetition &amp; Begleitung</option>
-            <option value="theorie" data-i18n="optTheory">Musiktheorie &amp; Gehörbildung</option>
-            <option value="sprache" data-i18n="optLang">Deutsch · Italienisch · Englisch</option>
-            <option value="ensemble" data-i18n="optEns">Musiker &amp; Ensembles</option>
+      <form class="search-pill" id="searchForm">
+        <div class="s-field">
+          <label for="subjectSelect" data-i18n="lblSubject">Fach</label>
+          <select id="subjectSelect">
+            <option value="all" data-i18n="optAll">Alle Fächer</option>
+            <option value="piano" data-i18n="optPiano">Klavier &amp; Korrepetition</option>
+            <option value="voice" data-i18n="optVoice">Gesang &amp; Oper</option>
+            <option value="violin" data-i18n="optViolin">Violine &amp; Streicher</option>
           </select>
         </div>
-        <div class="search-field">
-          <label for="citySelect" data-i18n="lblCity">Region</label>
+        <div class="s-field">
+          <label for="citySelect" data-i18n="lblCity">Stadt / Online</label>
           <select id="citySelect">
-            <option value="de" data-i18n="optDE">Deutschland &amp; Österreich</option>
-            <option value="kr" data-i18n="optKR">Südkorea</option>
-            <option value="eu" data-i18n="optEU">Schweiz · Italien · Frankreich</option>
-            <option value="online" data-i18n="optOnline">Online von überall</option>
+            <option value="all" data-i18n="cityAll">Alle Orte &amp; Online</option>
+            <option value="berlin">Berlin</option>
+            <option value="vienna" data-i18n="cityVienna">Wien</option>
+            <option value="seoul" data-i18n="citySeoul">Seoul</option>
+          </select>
+        </div>
+        <div class="s-field">
+          <label for="modeSelect" data-i18n="lblMode">Unterrichtsart</label>
+          <select id="modeSelect">
+            <option value="both" data-i18n="modeBoth">Vor Ort &amp; Online</option>
+            <option value="local" data-i18n="modeLocal">Nur vor Ort</option>
+            <option value="online">Online</option>
           </select>
         </div>
         <button class="btn btn-wine press" type="submit" data-i18n="searchBtn">In der App suchen →</button>
       </form>
-    </div>
 
-    <section class="section" id="webapp">
-      <div class="app-stage">
-        <div>
-          <span class="kicker">app.welegato.com</span>
-          <h2 class="serif" style="margin:0 0 12px;font-size:clamp(1.9rem,3.4vw,2.75rem);line-height:1.08;" data-i18n="appTitle">Dieselbe App — direkt im Browser und auf dem Smartphone.</h2>
-          <p style="margin:0;color:var(--ink-soft);" data-i18n="appSub">Keine zweite Oberfläche, kein Umweg: Diese Seite führt direkt in die echte welegato Flutter Web-App, die auch als iOS- und Android-App läuft.</p>
-
-          <div class="app-tabs" role="tablist" aria-label="App Screens">
-            <button class="app-tab press" type="button" role="tab" aria-selected="true" data-screen="hero">
-              <strong data-i18n="tab1Title">Entdecken &amp; Profil</strong>
-              <span data-i18n="tab1Sub">Lehrkräfte, Bereiche und geprüfte Nachweise auf einen Blick.</span>
-            </button>
-            <button class="app-tab press" type="button" role="tab" aria-selected="false" data-screen="search">
-              <strong data-i18n="tab2Title">Suche nach Stadt &amp; Fach</strong>
-              <span data-i18n="tab2Sub">Vor Ort in deiner Stadt oder online über Ländergrenzen hinweg.</span>
-            </button>
-            <button class="app-tab press" type="button" role="tab" aria-selected="false" data-screen="jobs">
-              <strong data-i18n="tab3Title">Vorsingen &amp; Ausschreibungen</strong>
-              <span data-i18n="tab3Sub">Aktuelle Termine, Ensembles und musikalische Gelegenheiten.</span>
-            </button>
-            <button class="app-tab press" type="button" role="tab" aria-selected="false" data-screen="chat">
-              <strong data-i18n="tab4Title">Chat mit KI-Übersetzung</strong>
-              <span data-i18n="tab4Sub">Schreib in deiner Sprache — inklusive Originalansicht.</span>
-            </button>
-          </div>
-
-          <a class="btn btn-wine press" id="stageOpenApp" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" data-i18n="stageCta">Live in app.welegato.com öffnen →</a>
-        </div>
-
-        <div class="phone-wrap">
-          <div class="phone-stage">
-            <img id="phonePreview" src="shots/hero-de.webp" alt="welegato app preview" />
-          </div>
-          <span class="phone-note" data-i18n="phoneNote">Echte Screenshots der welegato App (DE · KO · EN).</span>
-        </div>
+      <div class="chips" role="group" aria-label="Filter">
+        <button class="chip press" type="button" data-filter="all" aria-pressed="true" data-i18n="chipAll">Alle</button>
+        <button class="chip press" type="button" data-filter="piano" aria-pressed="false" data-i18n="chipPiano">Klavier</button>
+        <button class="chip press" type="button" data-filter="voice" aria-pressed="false" data-i18n="chipVoice">Gesang</button>
+        <button class="chip press" type="button" data-filter="violin" aria-pressed="false" data-i18n="chipViolin">Violine</button>
       </div>
     </section>
 
-    <section class="section" id="paths">
-      <div class="section-head">
-        <span class="kicker">Zwei Wege</span>
-        <h2 class="serif" data-i18n="splitTitle">Für Lernende und für Lehrkräfte getrennt klar.</h2>
-        <p data-i18n="splitSub">Kein Rätselraten bei Zielgruppe oder Kosten: Wähle einfach deine Seite.</p>
+    <section class="section" id="discover">
+      <div class="section-row">
+        <div>
+          <div class="section-eyebrow" data-i18n="gridEyebrow">Vorschau in der App</div>
+          <h2 class="serif" data-i18n="gridTitle">Geprüfte Profile entdecken</h2>
+        </div>
+        <span class="demo-note" data-i18n="demoNote">Layout-Vorschau · Echte Profile in app.welegato.com</span>
       </div>
 
-      <div class="split-grid">
-        <article class="split-panel split-learn">
-          <div>
-            <span class="kicker">Learn</span>
-            <h3 class="serif" data-i18n="learnTitle">Ich möchte lernen</h3>
-            <p data-i18n="learnSub">Für Schülerinnen und Schüler, Eltern und Musikstudierende — von der ersten Stunde bis zur Aufnahmeprüfung.</p>
-            <ul class="split-list">
-              <li data-i18n="learn1">Kostenlos suchen, Profile ansehen und anfragen</li>
-              <li data-i18n="learn2">Gesuche einstellen — passende Lehrkräfte melden sich</li>
-              <li data-i18n="learn3">Direkt absprechen statt Umwege über Vermittlungen</li>
-            </ul>
+      <div class="cards" id="cardGrid">
+        <article class="t-card press" data-subject="piano" data-city="berlin" data-open-app>
+          <div class="t-img">
+            <img src="cards/piano.webp" alt="Piano teacher studio portrait" />
+            <span class="t-badge" data-i18n="verified">✓ Geprüft</span>
           </div>
-          <div>
-            <a class="btn btn-wine press" id="learnCta" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" data-i18n="learnBtn">Lehrkraft finden →</a>
+          <div class="t-body">
+            <h3 class="t-name" data-i18n="c1Name">Klavier &amp; Korrepetition</h3>
+            <div class="t-meta" data-i18n="c1Meta">Berlin · Vor Ort &amp; Online</div>
+            <div class="t-langs" data-i18n="c1Lang">Unterricht auf DE · EN · Auto-Übersetzung (8 Sprachen)</div>
+            <div class="t-foot">
+              <span data-i18n="cCta">Profil in der App ansehen</span>
+              <span>→</span>
+            </div>
           </div>
         </article>
 
-        <article class="split-panel split-teach">
-          <div>
-            <span class="kicker">Teach</span>
-            <h3 class="serif" data-i18n="teachTitle">Ich möchte unterrichten</h3>
-            <p data-i18n="teachSub">Für aktive Musikerinnen und Musiker, Korrepetitoren und Lehrkräfte vor Ort und online.</p>
-            <ul class="split-list">
-              <li data-i18n="teach1">Kostenlos als Lehrkraft ein Profil anlegen</li>
-              <li data-i18n="teach2">Abschlüsse prüfen lassen und Vertrauen zeigen</li>
-              <li data-i18n="teach3">Inhalte, Zeiten und Preise direkt selbst vereinbaren</li>
-            </ul>
+        <article class="t-card press" data-subject="voice" data-city="vienna" data-open-app>
+          <div class="t-img">
+            <img src="cards/voice.webp" alt="Classical voice teacher portrait" />
+            <span class="t-badge" data-i18n="verified">✓ Geprüft</span>
           </div>
-          <div>
-            <a class="btn btn-gold-outline press" id="teachCta" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" data-i18n="teachBtn">Als Lehrkraft starten →</a>
+          <div class="t-body">
+            <h3 class="t-name" data-i18n="c2Name">Gesang &amp; Opernvorbereitung</h3>
+            <div class="t-meta" data-i18n="c2Meta">Wien · Vor Ort &amp; Online</div>
+            <div class="t-langs" data-i18n="c2Lang">Technik, Rollenstudium &amp; Diktion · 8 Sprachen KI-Chat</div>
+            <div class="t-foot">
+              <span data-i18n="cCta">Profil in der App ansehen</span>
+              <span>→</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="t-card press" data-subject="violin" data-city="seoul" data-open-app>
+          <div class="t-img">
+            <img src="cards/violin.webp" alt="Violin teacher portrait" />
+            <span class="t-badge" data-i18n="verified">✓ Geprüft</span>
+          </div>
+          <div class="t-body">
+            <h3 class="t-name" data-i18n="c3Name">Violine &amp; Kammermusik</h3>
+            <div class="t-meta" data-i18n="c3Meta">Seoul · Vor Ort &amp; Online</div>
+            <div class="t-langs" data-i18n="c3Lang">Unterricht auf KO · EN · DE · 8 Sprachen KI-Chat</div>
+            <div class="t-foot">
+              <span data-i18n="cCta">Profil in der App ansehen</span>
+              <span>→</span>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="translation">
-      <div class="translate-card">
+    <section class="webapp-band" id="webapp">
+      <div class="webapp-box">
         <div>
-          <span class="kicker">KI-Übersetzung · 8 Sprachen</span>
-          <h2 class="serif" style="margin:0 0 12px;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.08;" data-i18n="trTitle">Sprachbarriere? Kein Problem.</h2>
-          <p style="margin:0;color:var(--ink-soft);" data-i18n="trSub">Deutsch, Englisch, Koreanisch, Italienisch, Französisch, Chinesisch, Spanisch und Russisch — mit passendem Ton und jederzeit sichtbarem Original.</p>
+          <div class="section-eyebrow">app.welegato.com</div>
+          <h2 class="serif" style="margin:0 0 10px;font-size:clamp(1.85rem,3vw,2.5rem);line-height:1.08;" data-i18n="appTitle">Landeseite und Web-App — ein nahtloser Fluss.</h2>
+          <p style="margin:0;color:var(--ink-soft);" data-i18n="appSub">Klicke auf eine Karte oder auf den Button unten: Die echte welegato Flutter Web-App öffnet sich direkt als Slide-Over — genau dieselbe App wie auf iOS und Android.</p>
+
+          <div class="webapp-tabs" role="tablist" aria-label="App Screens">
+            <button class="w-tab press" type="button" role="tab" aria-selected="true" data-screen="hero" data-i18n="tHero">Start</button>
+            <button class="w-tab press" type="button" role="tab" aria-selected="false" data-screen="search" data-i18n="tSearch">Suche</button>
+            <button class="w-tab press" type="button" role="tab" aria-selected="false" data-screen="jobs" data-i18n="tJobs">Vorsingen</button>
+            <button class="w-tab press" type="button" role="tab" aria-selected="false" data-screen="chat" data-i18n="tChat">KI-Chat</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-wine press" type="button" data-open-app data-i18n="launchDrawer">Live-Web-App hier öffnen →</button>
+            <a class="btn btn-outline press" id="directAppLink" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" data-i18n="openNewTab">In neuem Tab öffnen</a>
+          </div>
         </div>
 
-        <div class="chat-demo" aria-live="polite">
-          <div class="chat-header">
-            <span>Minji K. · Gesang</span>
-            <span class="chat-badge">Auto-Translate</span>
-          </div>
-          <div class="bubble bubble-in">
-            <span data-i18n="chat1">Wann hätten Sie Zeit für eine erste Stunde?</span>
-            <small data-i18n="chat1Orig">Original: 첫 레슨은 언제가 괜찮으실까요?</small>
-          </div>
-          <div class="bubble bubble-out">
-            <span data-i18n="chat2">Am Dienstagnachmittag würde es mir gut passen!</span>
-            <small data-i18n="chat2Orig">→ 화요일 오후가 좋아요!</small>
+        <div class="webapp-preview">
+          <div class="mini-phone">
+            <img id="phoneImg" src="shots/hero-de.webp" alt="welegato live app screen" />
           </div>
         </div>
       </div>
     </section>
 
-    <section class="final-cta">
-      <span class="kicker">Bereit?</span>
-      <h2 class="serif" data-i18n="finalTitle">Musik verbindet ohne Unterbrechung.</h2>
-      <p data-i18n="finalSub">Starte jetzt kostenlos in der Web-App — genau derselbe Account wie auf iOS und Android.</p>
-      <a class="btn btn-wine press" id="finalOpenApp" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" style="padding:14px 28px;font-size:0.98rem;" data-i18n="finalBtn">app.welegato.com öffnen →</a>
+    <section class="trust-strip" id="trust">
+      <div class="trust-item">
+        <strong data-i18n="tr1Title">Für Lernende &amp; Eltern kostenlos</strong>
+        <span data-i18n="tr1Body">Suchen, Profile prüfen, Gesuche einstellen und direkt anfragen — ohne Vermittlungsgebühr.</span>
+      </div>
+      <div class="trust-item">
+        <strong data-i18n="tr2Title">Lehrkräfte starten kostenlos</strong>
+        <span data-i18n="tr2Body">Profil anlegen, Abschlüsse prüfen lassen und Inhalte, Zeiten &amp; Honorar selbst vereinbaren.</span>
+      </div>
+      <div class="trust-item">
+        <strong data-i18n="tr3Title">KI-Übersetzung in 8 Sprachen</strong>
+        <span data-i18n="tr3Body">Deutsch, Koreanisch, Englisch, Italienisch, Französisch, Spanisch, Chinesisch &amp; Russisch — inkl. Original.</span>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
     <div>© 2026 welegato · Vicino Labs</div>
-    <div class="footer-links">
+    <div style="display:flex;flex-wrap:wrap;gap:16px;">
       <a href="https://app.welegato.com/?lang=de" id="footerApp" target="_blank" rel="noopener">app.welegato.com</a>
       <a href="https://www.instagram.com/we.legato/" target="_blank" rel="noopener">Instagram · @we.legato</a>
       <a href="https://www.threads.net/@we.legato" target="_blank" rel="noopener">Threads · @we.legato</a>
-      <a href="https://welegato.com/kontakt/?lang=de" id="footerContact" target="_blank" rel="noopener" data-i18n="contact">Kontakt</a>
     </div>
   </footer>
+
+  <!-- Integrated Live Web App Slide-Over -->
+  <div class="sheet-backdrop" id="appSheet" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="welegato Web App">
+      <div class="sheet-head">
+        <strong>app.welegato.com</strong>
+        <div class="sheet-actions">
+          <a class="btn btn-outline press" id="sheetExternal" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" style="padding:6px 12px;font-size:0.78rem;" data-i18n="newTabShort">Neuer Tab ↗</a>
+          <button class="icon-btn press" type="button" id="closeSheet" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <iframe id="appFrame" title="welegato live web app" src="about:blank" allow="microphone; camera; clipboard-write"></iframe>
+        <div class="sheet-fallback">
+          <span data-i18n="iframeNote">Falls dein Browser das Einbetten blockiert:</span>
+          <a id="fallbackLink" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener" style="color:var(--wine);font-weight:700;white-space:nowrap;" data-i18n="openNow">Direkt öffnen →</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const COPY = {
       de: {
-        navApp: "Web-App", navPaths: "Für wen", navTranslate: "Übersetzung", openApp: "App öffnen",
-        eyebrow: "Europa & Südkorea · Web, iOS & Android",
-        heroTitle: "Spielen wir<br />legato?",
-        heroSub: "Finde geprüfte Musiklehrkräfte, Korrepetition und Ensembles — direkt verbunden mit der echten welegato Web-App. Erst fragen, dann buchen.",
-        heroPrimary: "app.welegato.com starten →",
-        heroSecondary: "App ansehen",
-        meta1: "Geprüfte Abschlüsse", meta2: "8 Sprachen KI-Übersetzung", meta3: "Für Lernende & Eltern kostenlos",
-        heroCaption: "Ein Konto für Web, iOS und Android.",
-        lblDiscipline: "Fach", lblCity: "Region",
-        optVoice: "Gesang & Oper", optPiano: "Klavier & Instrument", optAcc: "Korrepetition & Begleitung",
-        optTheory: "Musiktheorie & Gehörbildung", optLang: "Deutsch · Italienisch · Englisch", optEns: "Musiker & Ensembles",
-        optDE: "Deutschland & Österreich", optKR: "Südkorea", optEU: "Schweiz · Italien · Frankreich", optOnline: "Online von überall",
+        navDiscover: "Entdecken", navApp: "Live Web-App", navTrust: "So funktioniert's", openApp: "App öffnen",
+        heroTitle: "Musiklehrer in deiner Nähe finden",
+        heroSub: "Suche sofort nach Fach und Stadt — und öffne die echte welegato Web-App direkt hier ohne Umweg. Kostenlos für Lernende und Eltern.",
+        lblSubject: "Fach", lblCity: "Stadt / Online", lblMode: "Unterrichtsart",
+        optAll: "Alle Fächer", optPiano: "Klavier & Korrepetition", optVoice: "Gesang & Oper", optViolin: "Violine & Streicher",
+        cityAll: "Alle Orte & Online", cityVienna: "Wien", citySeoul: "Seoul",
+        modeBoth: "Vor Ort & Online", modeLocal: "Nur vor Ort",
         searchBtn: "In der App suchen →",
-        appTitle: "Dieselbe App — direkt im Browser und auf dem Smartphone.",
-        appSub: "Keine zweite Oberfläche, kein Umweg: Diese Seite führt direkt in die echte welegato Flutter Web-App, die auch als iOS- und Android-App läuft.",
-        tab1Title: "Entdecken & Profil", tab1Sub: "Lehrkräfte, Bereiche und geprüfte Nachweise auf einen Blick.",
-        tab2Title: "Suche nach Stadt & Fach", tab2Sub: "Vor Ort in deiner Stadt oder online über Ländergrenzen hinweg.",
-        tab3Title: "Vorsingen & Ausschreibungen", tab3Sub: "Aktuelle Termine, Ensembles und musikalische Gelegenheiten.",
-        tab4Title: "Chat mit KI-Übersetzung", tab4Sub: "Schreib in deiner Sprache — inklusive Originalansicht.",
-        stageCta: "Live in app.welegato.com öffnen →",
-        phoneNote: "Echte Screenshots der welegato App (DE · KO · EN).",
-        splitTitle: "Für Lernende und für Lehrkräfte getrennt klar.",
-        splitSub: "Kein Rätselraten bei Zielgruppe oder Kosten: Wähle einfach deine Seite.",
-        learnTitle: "Ich möchte lernen",
-        learnSub: "Für Schülerinnen und Schüler, Eltern und Musikstudierende — von der ersten Stunde bis zur Aufnahmeprüfung.",
-        learn1: "Kostenlos suchen, Profile ansehen und anfragen",
-        learn2: "Gesuche einstellen — passende Lehrkräfte melden sich",
-        learn3: "Direkt absprechen statt Umwege über Vermittlungen",
-        learnBtn: "Lehrkraft finden →",
-        teachTitle: "Ich möchte unterrichten",
-        teachSub: "Für aktive Musikerinnen und Musiker, Korrepetitoren und Lehrkräfte vor Ort und online.",
-        teach1: "Kostenlos als Lehrkraft ein Profil anlegen",
-        teach2: "Abschlüsse prüfen lassen und Vertrauen zeigen",
-        teach3: "Inhalte, Zeiten und Preise direkt selbst vereinbaren",
-        teachBtn: "Als Lehrkraft starten →",
-        trTitle: "Sprachbarriere? Kein Problem.",
-        trSub: "Deutsch, Englisch, Koreanisch, Italienisch, Französisch, Chinesisch, Spanisch und Russisch — mit passendem Ton und jederzeit sichtbarem Original.",
-        chat1: "Wann hätten Sie Zeit für eine erste Stunde?",
-        chat1Orig: "Original: 첫 레슨은 언제가 괜찮으실까요?",
-        chat2: "Am Dienstagnachmittag würde es mir gut passen!",
-        chat2Orig: "→ 화요일 오후가 좋아요!",
-        finalTitle: "Musik verbindet ohne Unterbrechung.",
-        finalSub: "Starte jetzt kostenlos in der Web-App — genau derselbe Account wie auf iOS und Android.",
-        finalBtn: "app.welegato.com öffnen →",
-        contact: "Kontakt"
+        chipAll: "Alle", chipPiano: "Klavier", chipVoice: "Gesang", chipViolin: "Violine",
+        gridEyebrow: "Vorschau in der App", gridTitle: "Geprüfte Profile entdecken",
+        demoNote: "Layout-Vorschau · Echte Profile in app.welegato.com",
+        verified: "✓ Geprüft",
+        c1Name: "Klavier & Korrepetition", c1Meta: "Berlin · Vor Ort & Online", c1Lang: "Unterricht auf DE · EN · Auto-Übersetzung (8 Sprachen)",
+        c2Name: "Gesang & Opernvorbereitung", c2Meta: "Wien · Vor Ort & Online", c2Lang: "Technik, Rollenstudium & Diktion · 8 Sprachen KI-Chat",
+        c3Name: "Violine & Kammermusik", c3Meta: "Seoul · Vor Ort & Online", c3Lang: "Unterricht auf KO · EN · DE · 8 Sprachen KI-Chat",
+        cCta: "Profil in der App ansehen",
+        appTitle: "Landeseite und Web-App — ein nahtloser Fluss.",
+        appSub: "Klicke auf eine Karte oder auf den Button unten: Die echte welegato Flutter Web-App öffnet sich direkt als Slide-Over — genau dieselbe App wie auf iOS und Android.",
+        tHero: "Start", tSearch: "Suche", tJobs: "Vorsingen", tChat: "KI-Chat",
+        launchDrawer: "Live-Web-App hier öffnen →", openNewTab: "In neuem Tab öffnen",
+        tr1Title: "Für Lernende & Eltern kostenlos", tr1Body: "Suchen, Profile prüfen, Gesuche einstellen und direkt anfragen — ohne Vermittlungsgebühr.",
+        tr2Title: "Lehrkräfte starten kostenlos", tr2Body: "Profil anlegen, Abschlüsse prüfen lassen und Inhalte, Zeiten & Honorar selbst vereinbaren.",
+        tr3Title: "KI-Übersetzung in 8 Sprachen", tr3Body: "Deutsch, Koreanisch, Englisch, Italienisch, Französisch, Spanisch, Chinesisch & Russisch — inkl. Original.",
+        newTabShort: "Neuer Tab ↗",
+        iframeNote: "Falls dein Browser das Einbetten blockiert:", openNow: "Direkt öffnen →"
       },
       ko: {
-        navApp: "웹앱", navPaths: "대상별 안내", navTranslate: "번역", openApp: "앱 열기",
-        eyebrow: "유럽 & 대한민국 · 웹, iOS & Android",
-        heroTitle: "우리, 레가토<br />할까요?",
-        heroSub: "학력과 경력을 확인한 음악 선생님, 반주자, 앙상블을 찾아보세요. 실제 welegato 웹앱과 바로 연결되어 먼저 문의하고 결정할 수 있습니다.",
-        heroPrimary: "app.welegato.com 시작하기 →",
-        heroSecondary: "앱 화면 보기",
-        meta1: "학력·경력 인증", meta2: "8개 언어 AI 자동 번역", meta3: "학생·학부모 무료",
-        heroCaption: "웹 · iOS · Android 하나의 계정으로 연결.",
-        lblDiscipline: "분야", lblCity: "지역",
-        optVoice: "성악 · 오페라", optPiano: "피아노 · 기악", optAcc: "반주 · 코레페티션",
-        optTheory: "음악이론 · 청음", optLang: "독일어 · 이탈리아어 · 영어", optEns: "연주자 · 앙상블",
-        optDE: "독일 · 오스트리아", optKR: "대한민국", optEU: "스위스 · 이탈리아 · 프랑스", optOnline: "온라인 (전 세계)",
-        searchBtn: "앱에서 찾기 →",
-        appTitle: "브라우저에서도, 스마트폰에서도 똑같은 welegato.",
-        appSub: "따로 만든 껍데기 화면이 아닙니다. 이 대문은 실제로 iOS·Android에 출시된 welegato Flutter 웹앱으로 바로 이어집니다.",
-        tab1Title: "탐색 & 프로필", tab1Sub: "분야, 도시, 인증된 학력과 경력을 한눈에 확인.",
-        tab2Title: "도시·전공 맞춤 검색", tab2Sub: "가까운 도시의 대면 레슨부터 국경을 넘는 온라인 레슨까지.",
-        tab3Title: "오디션 & 채용 공고", tab3Sub: "최신 연주·오디션·채용 일정을 한곳에서 모아 보기.",
-        tab4Title: "8개 언어 AI 번역 채팅", tab4Sub: "내 언어로 편하게 대화하고 원문도 언제든 확인.",
-        stageCta: "app.welegato.com에서 바로 열기 →",
-        phoneNote: "실제 welegato 앱 스크린샷 (DE · KO · EN).",
-        splitTitle: "배우는 사람과 가르치는 사람, 처음부터 깔끔하게.",
-        splitSub: "대상이나 비용을 헤매지 않도록 두 가지 길을 나눴습니다.",
-        learnTitle: "배우고 싶어요",
-        learnSub: "학생, 학부모, 음대 입시생·유학생을 위해 — 첫 레슨부터 입시·반주까지.",
-        learn1: "무료로 검색·프로필 열람·상담 문의",
-        learn2: "원하는 조건을 올리면 맞는 선생님이 먼저 연락",
-        learn3: "중개 없이 수업 내용·시간·비용 직접 협의",
-        learnBtn: "선생님 찾기 →",
-        teachTitle: "가르치고 싶어요",
-        teachSub: "현역 연주자, 성악가, 반주자, 레슨 선생님을 위해 — 오프라인과 온라인 모두.",
-        teach1: "무료로 선생님 프로필 등록",
-        teach2: "학력·경력 인증 마크로 신뢰도 전달",
-        teach3: "레슨 내용, 시간, 수업료 직접 설정·협의",
-        teachBtn: "선생님으로 시작 →",
-        trTitle: "언어 장벽? 걱정 마세요.",
-        trSub: "한국어, 독일어, 영어, 이탈리아어, 프랑스어, 중국어, 스페인어, 러시아어 — 자연스러운 어조로 번역하고 원문도 함께 보여 드립니다.",
-        chat1: "첫 레슨은 언제가 괜찮으실까요?",
-        chat1Orig: "→ Wann hätten Sie Zeit für eine erste Stunde?",
-        chat2: "화요일 오후가 좋아요!",
-        chat2Orig: "Original: Am Dienstagnachmittag würde es mir gut passen!",
-        finalTitle: "끊기지 않고 이어지는 음악의 연결.",
-        finalSub: "지금 웹앱에서 무료로 시작해 보세요. iOS·Android 앱과 같은 계정으로 이어집니다.",
-        finalBtn: "app.welegato.com 열기 →",
-        contact: "문의"
+        navDiscover: "탐색", navApp: "라이브 웹앱", navTrust: "이용 안내", openApp: "앱 열기",
+        heroTitle: "내 주변 음악 선생님을 찾아보세요",
+        heroSub: "전공과 도시를 골라 바로 탐색하고, 이 화면에서 실제 welegato 웹앱을 끊김 없이 여세요. 학생과 학부모는 무료입니다.",
+        lblSubject: "분야", lblCity: "도시 / 온라인", lblMode: "수업 방식",
+        optAll: "전체 분야", optPiano: "피아노 · 반주", optVoice: "성악 · 오페라", optViolin: "바이올린 · 현악",
+        cityAll: "전체 지역 · 온라인", cityVienna: "빈", citySeoul: "서울",
+        modeBoth: "대면 & 온라인", modeLocal: "대면만",
+        searchBtn: "앱에서 검색 →",
+        chipAll: "전체", chipPiano: "피아노", chipVoice: "성악", chipViolin: "바이올린",
+        gridEyebrow: "앱 탐색 미리보기", gridTitle: "학력·경력 인증 프로필",
+        demoNote: "시안 예시 · 실제 프로필은 app.welegato.com에서 확인",
+        verified: "✓ 인증",
+        c1Name: "피아노 · 반주", c1Meta: "베를린 · 대면 & 온라인", c1Lang: "DE · EN · 8개 언어 AI 자동 번역",
+        c2Name: "성악 · 오페라 준비", c2Meta: "빈 · 대면 & 온라인", c2Lang: "테크닉 · 역할 공부 · 딕션 · 8개 언어 번역 채팅",
+        c3Name: "바이올린 · 실내악", c3Meta: "서울 · 대면 & 온라인", c3Lang: "KO · EN · DE · 8개 언어 번역 채팅",
+        cCta: "앱에서 프로필 보기",
+        appTitle: "대문과 웹앱이 한 흐름으로 이어지는 구조.",
+        appSub: "카드나 아래 버튼을 누르면 실제 welegato Flutter 웹앱이 바로 슬라이드 패널로 열립니다. iOS·Android 앱과 똑같은 계정·화면이에요.",
+        tHero: "홈", tSearch: "검색", tJobs: "오디션·채용", tChat: "번역 채팅",
+        launchDrawer: "여기서 라이브 웹앱 열기 →", openNewTab: "새 탭으로 열기",
+        tr1Title: "학생·학부모 무료", tr1Body: "검색, 프로필 열람, 요청 등록, 상담 문의까지 중개 수수료 없이 무료입니다.",
+        tr2Title: "선생님 프로필 무료 등록", tr2Body: "무료로 등록하고 학력 인증을 받은 뒤, 수업 내용·시간·비용을 직접 협의합니다.",
+        tr3Title: "8개 언어 AI 자동 번역", tr3Body: "한국어·독일어·영어·이탈리아어·프랑스어·스페인어·중국어·러시아어 + 원문 보기.",
+        newTabShort: "새 탭 ↗",
+        iframeNote: "브라우저 보안으로 내부 표시가 막히면:", openNow: "바로 열기 →"
       },
       en: {
-        navApp: "Web App", navPaths: "For Whom", navTranslate: "Translation", openApp: "Open App",
-        eyebrow: "Europe & South Korea · Web, iOS & Android",
-        heroTitle: "Shall we play<br />legato?",
-        heroSub: "Find verified music teachers, collaborative pianists, and ensembles — connected straight to the live welegato web app. Ask first, book when ready.",
-        heroPrimary: "Launch app.welegato.com →",
-        heroSecondary: "Preview the app",
-        meta1: "Verified credentials", meta2: "8-language AI translation", meta3: "Free for students & parents",
-        heroCaption: "One account across web, iOS, and Android.",
-        lblDiscipline: "Discipline", lblCity: "Region",
-        optVoice: "Voice & Opera", optPiano: "Piano & Instruments", optAcc: "Accompaniment & Coaching",
-        optTheory: "Music Theory & Ear Training", optLang: "German · Italian · English", optEns: "Musicians & Ensembles",
-        optDE: "Germany & Austria", optKR: "South Korea", optEU: "Switzerland · Italy · France", optOnline: "Online worldwide",
+        navDiscover: "Discover", navApp: "Live Web App", navTrust: "How it works", openApp: "Open App",
+        heroTitle: "Find your teacher nearby",
+        heroSub: "Filter by discipline and city right away — and open the real welegato web app directly inside this page. Free for learners and parents.",
+        lblSubject: "Discipline", lblCity: "City / Online", lblMode: "Format",
+        optAll: "All disciplines", optPiano: "Piano & Coaching", optVoice: "Voice & Opera", optViolin: "Violin & Strings",
+        cityAll: "All locations & online", cityVienna: "Vienna", citySeoul: "Seoul",
+        modeBoth: "In-person & Online", modeLocal: "In-person only",
         searchBtn: "Search in app →",
-        appTitle: "The same live app — in your browser and in your pocket.",
-        appSub: "No separate showcase mock: this front door leads straight into the real welegato Flutter web app shipped on iOS and Android.",
-        tab1Title: "Discover & Profiles", tab1Sub: "Browse teachers, disciplines, and verified credentials at a glance.",
-        tab2Title: "Search by City & Subject", tab2Sub: "Find local lessons nearby or connect online across borders.",
-        tab3Title: "Auditions & Openings", tab3Sub: "Stay on top of calls, ensembles, and music opportunities.",
-        tab4Title: "AI-Translated Chat", tab4Sub: "Write in your own language with the original always visible.",
-        stageCta: "Open live app.welegato.com →",
-        phoneNote: "Real screenshots from the welegato app (DE · KO · EN).",
-        splitTitle: "Clear from the first glance — for learners and teachers.",
-        splitSub: "No guessing who it's for or what's free. Pick your side.",
-        learnTitle: "I want to learn",
-        learnSub: "For students, parents, and conservatory applicants — from first lessons to auditions.",
-        learn1: "Search, browse profiles, and inquire for free",
-        learn2: "Post what you need and let teachers reach out",
-        learn3: "Agree on lessons, schedule, and rate directly",
-        learnBtn: "Find a teacher →",
-        teachTitle: "I want to teach",
-        teachSub: "For active musicians, coaches, and teachers — in person and online.",
-        teach1: "Create a free teacher profile",
-        teach2: "Verify your training and build trust",
-        teach3: "Set your own lessons, schedule, and rates",
-        teachBtn: "Join as teacher →",
-        trTitle: "Language barrier? Handled.",
-        trSub: "German, English, Korean, Italian, French, Chinese, Spanish, and Russian — tone-aware translation with the original message one tap away.",
-        chat1: "When would you have time for a first lesson?",
-        chat1Orig: "Original: 첫 레슨은 언제가 괜찮으실까요?",
-        chat2: "Tuesday afternoon works great for me!",
-        chat2Orig: "→ 화요일 오후가 좋아요!",
-        finalTitle: "Connected seamlessly, like legato.",
-        finalSub: "Start free in the web app — the very same account works on iOS and Android.",
-        finalBtn: "Open app.welegato.com →",
-        contact: "Contact"
+        chipAll: "All", chipPiano: "Piano", chipVoice: "Voice", chipViolin: "Violin",
+        gridEyebrow: "In-app preview", gridTitle: "Browse verified profiles",
+        demoNote: "Concept preview · Live profiles in app.welegato.com",
+        verified: "✓ Verified",
+        c1Name: "Piano & Coaching", c1Meta: "Berlin · In-person & Online", c1Lang: "DE · EN · Auto-translation in 8 languages",
+        c2Name: "Voice & Opera Prep", c2Meta: "Vienna · In-person & Online", c2Lang: "Technique, role study & diction · 8-language AI chat",
+        c3Name: "Violin & Chamber Music", c3Meta: "Seoul · In-person & Online", c3Lang: "KO · EN · DE · 8-language AI chat",
+        cCta: "View profile in app",
+        appTitle: "Front door and web app — one seamless flow.",
+        appSub: "Tap any card or button to open the live welegato Flutter web app right here as a slide-over — the very same app shipped on iOS and Android.",
+        tHero: "Home", tSearch: "Search", tJobs: "Auditions", tChat: "AI Chat",
+        launchDrawer: "Open live web app here →", openNewTab: "Open in new tab",
+        tr1Title: "Free for students & parents", tr1Body: "Search, browse profiles, post requests, and message directly with zero booking fees.",
+        tr2Title: "Free teacher profiles", tr2Body: "Create a profile, get credentials verified, and set your own lessons, schedule, and rates.",
+        tr3Title: "8-language AI translation", tr3Body: "German, Korean, English, Italian, French, Spanish, Chinese & Russian — original always visible.",
+        newTabShort: "New tab ↗",
+        iframeNote: "If your browser blocks embedding:", openNow: "Open directly →"
       }
     };
 
     const SHOTS = {
-      de: {
-        hero: "shots/hero-de.webp",
-        search: "shots/screen-search-de.webp",
-        jobs: "shots/screen-jobs-de.webp",
-        chat: "shots/screen-chat-room-de.webp"
-      },
-      ko: {
-        hero: "shots/hero-ko.webp",
-        search: "shots/screen-search.webp",
-        jobs: "shots/screen-jobs.webp",
-        chat: "shots/screen-chat-room.webp"
-      },
-      en: {
-        hero: "shots/hero-en.webp",
-        search: "shots/screen-search-en.webp",
-        jobs: "shots/screen-jobs-en.webp",
-        chat: "shots/screen-chat-room-en.webp"
-      }
+      de: { hero: "shots/hero-de.webp", search: "shots/screen-search-de.webp", jobs: "shots/screen-jobs-de.webp", chat: "shots/screen-chat-room-de.webp" },
+      ko: { hero: "shots/hero-ko.webp", search: "shots/screen-search.webp", jobs: "shots/screen-jobs.webp", chat: "shots/screen-chat-room.webp" },
+      en: { hero: "shots/hero-en.webp", search: "shots/screen-search-en.webp", jobs: "shots/screen-jobs-en.webp", chat: "shots/screen-chat-room-en.webp" }
     };
 
-    let currentLang = "de";
-    let currentScreen = "hero";
+    let lang = "de";
+    let screen = "hero";
 
-    const phoneImg = document.getElementById("phonePreview");
+    const phoneImg = document.getElementById("phoneImg");
+    const appSheet = document.getElementById("appSheet");
+    const appFrame = document.getElementById("appFrame");
 
-    function updateAppLinks(lang) {
-      const url = `https://app.welegato.com/?lang=${lang}`;
-      ["navOpenApp", "heroOpenApp", "stageOpenApp", "learnCta", "teachCta", "finalOpenApp", "footerApp"].forEach((id) => {
+    function appUrl() { return `https://app.welegato.com/?lang=${lang}`; }
+
+    function syncLinks() {
+      const u = appUrl();
+      ["directAppLink", "footerApp", "sheetExternal", "fallbackLink"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.href = url;
+        if (el) el.href = u;
       });
-      const contact = document.getElementById("footerContact");
-      if (contact) contact.href = `https://welegato.com/kontakt/?lang=${lang}`;
     }
 
-    function swapPhoneShot() {
-      const nextSrc = (SHOTS[currentLang] && SHOTS[currentLang][currentScreen]) || SHOTS.de.hero;
-      if (phoneImg.getAttribute("src") === nextSrc) return;
+    function swapShot() {
+      const src = (SHOTS[lang] && SHOTS[lang][screen]) || SHOTS.de.hero;
+      if (phoneImg.getAttribute("src") === src) return;
       phoneImg.classList.add("is-swapping");
       setTimeout(() => {
-        phoneImg.src = nextSrc;
+        phoneImg.src = src;
         phoneImg.onload = () => phoneImg.classList.remove("is-swapping");
         setTimeout(() => phoneImg.classList.remove("is-swapping"), 120);
-      }, 140);
+      }, 130);
     }
 
-    function applyLang(lang) {
-      currentLang = COPY[lang] ? lang : "de";
-      document.documentElement.lang = currentLang;
-      const dict = COPY[currentLang];
+    function applyFilter(subject, city = "all") {
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.setAttribute("aria-pressed", c.dataset.filter === subject ? "true" : "false");
+      });
+      document.getElementById("subjectSelect").value = subject;
+      document.querySelectorAll("#cardGrid .t-card").forEach((card) => {
+        const matchSub = subject === "all" || card.dataset.subject === subject;
+        const matchCity = city === "all" || card.dataset.city === city;
+        card.classList.toggle("is-hidden", !(matchSub && matchCity));
+      });
+    }
+
+    function openAppSheet() {
+      syncLinks();
+      if (appFrame.src !== appUrl()) appFrame.src = appUrl();
+      appSheet.classList.add("is-open");
+      appSheet.setAttribute("aria-hidden", "false");
+    }
+
+    function closeAppSheet() {
+      appSheet.classList.remove("is-open");
+      appSheet.setAttribute("aria-hidden", "true");
+    }
+
+    function applyLang(next) {
+      lang = COPY[next] ? next : "de";
+      document.documentElement.lang = lang;
+      const d = COPY[lang];
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (!dict[key]) return;
-        if (key === "heroTitle") el.innerHTML = dict[key];
-        else el.textContent = dict[key];
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
       });
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
       });
-      updateAppLinks(currentLang);
-      swapPhoneShot();
+      syncLinks();
+      swapShot();
     }
 
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-    });
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => applyFilter(c.dataset.filter, document.getElementById("citySelect").value)));
+    document.getElementById("subjectSelect").addEventListener("change", (e) => applyFilter(e.target.value, document.getElementById("citySelect").value));
+    document.getElementById("citySelect").addEventListener("change", (e) => applyFilter(document.getElementById("subjectSelect").value, e.target.value));
+    document.querySelectorAll(".w-tab").forEach((t) => t.addEventListener("click", () => {
+      document.querySelectorAll(".w-tab").forEach((x) => x.setAttribute("aria-selected", "false"));
+      t.setAttribute("aria-selected", "true");
+      screen = t.dataset.screen;
+      swapShot();
+    }));
+    document.querySelectorAll("[data-open-app]").forEach((el) => el.addEventListener("click", openAppSheet));
+    document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); openAppSheet(); });
+    document.getElementById("closeSheet").addEventListener("click", closeAppSheet);
+    appSheet.addEventListener("click", (e) => { if (e.target === appSheet) closeAppSheet(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAppSheet(); });
 
-    document.querySelectorAll(".app-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".app-tab").forEach((t) => t.setAttribute("aria-selected", "false"));
-        tab.setAttribute("aria-selected", "true");
-        currentScreen = tab.dataset.screen;
-        swapPhoneShot();
-      });
-    });
-
-    document.getElementById("jumpSearchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      window.open(`https://app.welegato.com/?lang=${currentLang}`, "_blank", "noopener");
-    });
-
-    // Respect browser language if Korean or English
-    const browserLang = (navigator.language || "").toLowerCase();
-    if (browserLang.startsWith("ko")) applyLang("ko");
-    else if (browserLang.startsWith("en")) applyLang("en");
-    else applyLang("de");
+    const bl = (navigator.language || "").toLowerCase();
+    applyLang(bl.startsWith("ko") ? "ko" : bl.startsWith("en") ? "en" : "de");
   </script>
 </body>
 </html>
