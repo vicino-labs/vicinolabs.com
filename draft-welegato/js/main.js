@@ -396,7 +396,7 @@ function renderPortalStrip() {
         <button type="button" data-pjump="${esc(targetTab)}" style="border:0;background:transparent;color:var(--wine);font-size:0.78rem;font-weight:600;cursor:pointer;padding:0;">${esc(lang === "ko" ? "전체 보기 →" : "All →")}</button>
       </div>
       <div style="display:grid;gap:10px;flex:1;">
-        ${items.slice(0, 3).map((r) => `<button type="button" data-pjump="${esc(targetTab)}" class="press" style="text-align:left;border:0;border-top:1px solid var(--line);background:transparent;padding:10px 0 0;cursor:pointer;font-family:inherit;">
+        ${items.slice(0, 5).map((r) => `<button type="button" data-pjump="${esc(targetTab)}" class="press" style="text-align:left;border:0;border-top:1px solid var(--line);background:transparent;padding:10px 0 0;cursor:pointer;font-family:inherit;">
           <strong style="display:block;font-size:0.88rem;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(getTitle(r))}</strong>
           <span style="display:block;font-size:0.75rem;color:var(--muted);margin-top:3px;">${esc(getMeta(r))}</span>
         </button>`).join("") || `<div style="font-size:0.82rem;color:var(--muted);padding:12px 0;">—</div>`}
