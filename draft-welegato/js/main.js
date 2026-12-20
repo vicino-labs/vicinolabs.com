@@ -596,7 +596,7 @@ function render() {
     const shown = session ? nonPartnerItems : nonPartnerItems.slice(0, PUBLIC_PRO_LIMIT);
     document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length + allPartners.length, totalAll) : d.results(totalAll);
     if (!items.length && !allPartners.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-    const bannerHtml = `<div style="grid-column:1 / -1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+    const bannerHtml = `<div style="grid-column:1 / -1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:0;">
       <div>
         <strong style="display:block;font-size:0.96rem;color:var(--ink);">${esc(lang === "ko" ? "원하는 선생님이 없나요?" : lang === "en" ? "Can't find the right teacher?" : "Keine passende Lehrkraft gefunden?")}</strong>
         <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "어떤 선생님을 찾는지 글로 올리면, 선생님·연주자가 먼저 연락해요." : lang === "en" ? "Post what you're looking for and teachers will reach out." : "Poste deine Suche — Lehrkräfte melden sich direkt bei dir.")}</span>
@@ -620,7 +620,7 @@ function render() {
     const partners = allPartners;
     const regular = shown;
     const partnerStrip = partners.length
-      ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:10px 0 28px;margin-bottom:10px;">
+      ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:2px 0 18px;margin-top:-12px;margin-bottom:4px;">
           <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);margin-bottom:12px;">${esc(lang === "ko" ? "welegato 제휴 (고정)" : "Official Partners")}</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
             ${partners.map((p) => `<button type="button" class="press" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:16px;background:#FFFFFF;padding:18px 20px;display:flex;align-items:center;gap:18px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,0.05);">
