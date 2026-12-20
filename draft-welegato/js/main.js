@@ -260,16 +260,44 @@ function openProDetail(p) {
   const verBox = document.getElementById("verInfoBox");
   if (verBtn && verBox) verBtn.addEventListener("click", () => { verBox.style.display = verBox.style.display === "none" ? "block" : "none"; });
   const trBtn = document.getElementById("trBioBtn");
-  if (trBtn) trBtn.addEventListener("click", async () => {
-    trBtn.disabled = true; trBtn.textContent = "…";
+  const origBio = p.bio || "";
+  const origHeadline = p.headline || "";
+  let trBio = "";
+  let trHeadline = "";
+  let showingOrig = false;
+  const runAutoTr = async () => {
+    if (!origBio && !origHeadline) return;
+    if (trBtn) { trBtn.disabled = true; trBtn.textContent = "…"; }
     const [bRes, hRes] = await Promise.all([
-      sbFn("translate-bio", { kind: "expert", id: p.id, lang, field: "bio" }).catch(() => null),
-      p.headline ? sbFn("translate-bio", { kind: "expert", id: p.id, lang, field: "headline" }).catch(() => null) : Promise.resolve(null)
+      origBio ? sbFn("translate-bio", { kind: "expert", id: p.id, lang, field: "bio" }).catch(() => null) : Promise.resolve(null),
+      origHeadline ? sbFn("translate-bio", { kind: "expert", id: p.id, lang, field: "headline" }).catch(() => null) : Promise.resolve(null)
     ]);
-    if (bRes?.ok && bRes.data?.translation) document.getElementById("proBio").textContent = bRes.data.translation;
-    if (hRes?.ok && hRes.data?.translation && document.getElementById("proHeadline")) document.getElementById("proHeadline").textContent = hRes.data.translation;
-    trBtn.textContent = (bRes?.data?.translation || hRes?.data?.translation) ? (lang === "ko" ? "✓ 번역 완료" : "✓ Translated") : (lang === "ko" ? "이미 이 언어예요" : "Already in this language");
+    if (bRes?.ok && bRes.data?.translation) trBio = bRes.data.translation;
+    if (hRes?.ok && hRes.data?.translation) trHeadline = hRes.data.translation;
+    const bioEl = document.getElementById("proBio");
+    const hdEl = document.getElementById("proHeadline");
+    if (trBio && bioEl) bioEl.textContent = trBio;
+    if (trHeadline && hdEl) hdEl.textContent = trHeadline;
+    if (trBtn) {
+      if (trBio || trHeadline) {
+        trBtn.disabled = false;
+        trBtn.textContent = lang === "ko" ? "원문 보기" : "Show original";
+      } else {
+        trBtn.style.display = "none";
+      }
+    }
+  };
+  if (trBtn) trBtn.addEventListener("click", () => {
+    showingOrig = !showingOrig;
+    const bioEl = document.getElementById("proBio");
+    const hdEl = document.getElementById("proHeadline");
+    if (bioEl) bioEl.textContent = showingOrig ? origBio : (trBio || origBio);
+    if (hdEl) hdEl.textContent = showingOrig ? origHeadline : (trHeadline || origHeadline);
+    trBtn.textContent = showingOrig
+      ? (lang === "ko" ? "번역 보기" : "Show translation")
+      : (lang === "ko" ? "원문 보기" : "Show original");
   });
+  if (origBio || origHeadline) runAutoTr();
   document.getElementById("detailFoot").innerHTML = "";
   const cta = document.getElementById("stickyCtaBox");
   if (session) {
