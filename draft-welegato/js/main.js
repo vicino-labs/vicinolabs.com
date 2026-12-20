@@ -751,6 +751,8 @@ const jumpTab = (nextTab) => {
   document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
 };
 document.getElementById("navFavBtn").addEventListener("click", () => jumpTab("favs"));
+const pbb = document.getElementById("proBannerBtn");
+if (pbb) pbb.addEventListener("click", () => openAuthModal(lang, onSignedIn, "signup"));
 document.getElementById("navConsultsBtn").addEventListener("click", () => jumpTab("consults"));
 document.getElementById("navChatBtn").addEventListener("click", () => jumpTab("chat"));
 document.querySelectorAll(".qcat").forEach((b) => b.addEventListener("click", () => {

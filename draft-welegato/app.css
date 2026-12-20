@@ -370,6 +370,42 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 .msg-me { align-self: flex-end; background: var(--ink); color: #FFFFFF; padding: 9px 13px; max-width: 82%; font-size: 0.9rem; }
 .msg-other { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); padding: 9px 13px; max-width: 82%; font-size: 0.9rem; }
 
+.moments-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.moment-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+.moment-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.moment-card div { padding: 16px 18px 18px; }
+.moment-card strong { display: block; font-size: 0.98rem; color: var(--ink); margin-bottom: 6px; line-height: 1.35; }
+.moment-card span { display: block; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.5; }
+.pro-cta-banner {
+  background: linear-gradient(105deg, rgba(107, 19, 36, 0.94) 0%, rgba(74, 14, 26, 0.88) 55%, rgba(27, 21, 19, 0.92) 100%), url("assets/moments/opera.webp") center/cover no-repeat;
+  color: #FFF8EE; padding: 68px 32px; margin-top: 24px;
+}
+.pro-cta-inner { max-width: 1400px; margin: 0 auto; }
+.dark-footer { background: #1B1513; color: #E8DFD3; padding: 56px 32px 32px; }
+.dark-footer-inner { max-width: 1400px; margin: 0 auto; display: grid; gap: 36px; }
+.df-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.df-top h4 { margin: 0 0 12px; font-size: 0.82rem; font-weight: 700; color: #FFFFFF; letter-spacing: 0.04em; }
+.df-top a { display: block; color: rgba(232,223,211,0.78); text-decoration: none; font-size: 0.84rem; padding: 3px 0; }
+.df-top a:hover { color: #D4B47A; }
+.df-mid {
+  border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+}
+.df-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+  border-radius: 999px; border: 1px solid rgba(232,223,211,0.3);
+  color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 600;
+}
+.df-btn:hover { border-color: #D4B47A; color: #D4B47A; }
+.df-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08); padding-top: 18px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  font-size: 0.78rem; color: rgba(232,223,211,0.62);
+}
+@media (max-width: 900px) {
+  .moments-grid { grid-template-columns: 1fr; }
+  .df-top { grid-template-columns: 1fr 1fr; }
+}
 .footer { border-top: 1px solid var(--line); padding: 36px 32px 52px; max-width: 1400px; margin: 0 auto; font-size: 0.82rem; color: var(--muted); }
 .footer a { color: var(--ink-soft); text-decoration: none; }
 .footer a:hover { color: var(--ink); }

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="app.css?v=swiss15" />
+  <link rel="stylesheet" href="app.css?v=swiss17" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -186,6 +186,19 @@
         </div>
       </section>
 
+      <section class="story-band guest-only" id="momentsSection">
+        <span class="kicker">Momente</span>
+        <h2 class="serif story-h2" style="margin-bottom:20px;">이럴 때 찾아보세요</h2>
+        <div class="moments-grid">
+          <div class="moment-card"><img src="assets/moments/accompanist.webp" alt="Accompanist" /><div><strong>입시가 코앞인데 반주자가 없을 때</strong><span>시험 날짜와 곡을 적어 반주자에게 바로 상담을 신청해 보세요.</span></div></div>
+          <div class="moment-card"><img src="assets/moments/new-city.webp" alt="New city" /><div><strong>새 도시로 옮기고 선생님을 다시 찾을 때</strong><span>도시 이름으로 검색하면 그 지역에서 레슨하는 선생님을 바로 볼 수 있어요.</span></div></div>
+          <div class="moment-card"><img src="assets/moments/musikschule.webp" alt="Musikschule" /><div><strong>음악학교(Musikschule)에 자리가 없을 때</strong><span>시립 음악학교는 대기가 길어요. 우리 동네에서 아이를 가르칠 선생님을 찾아보세요.</span></div></div>
+          <div class="moment-card"><img src="assets/moments/german.webp" alt="German for musicians" /><div><strong>독일어 자격증은 땄는데 말이 잘 안 나올 때</strong><span>레슨과 리허설에서 쓰는 말을 회화 위주로 연습해 줄 선생님을 찾아보세요.</span></div></div>
+          <div class="moment-card"><img src="assets/moments/theory.webp" alt="Music theory" /><div><strong>음대 음악이론 수업만으로는 부족할 때</strong><span>화성학과 청음을 입시와 음대 학사 과정에 맞춰 1:1로 채워 줄 선생님을 찾아보세요.</span></div></div>
+          <div class="moment-card"><img src="assets/moments/opera.webp" alt="Opera singer" /><div><strong>현역 오페라 가수에게 레슨받고 싶을 때</strong><span>무대에서 활동 중인 성악가에게 발성과 배역 준비를 배워 보세요.</span></div></div>
+        </div>
+      </section>
+
       <section class="story-band" id="faqSection">
         <span class="kicker">FAQ</span>
         <h2 class="serif story-h2" style="margin-bottom:16px;">자주 묻는 질문</h2>
@@ -229,30 +242,80 @@
       </section>
     </div>
 
-    <footer class="footer" style="border-top:1px solid var(--line);margin-top:40px;padding:40px 32px 56px;display:grid;gap:22px;max-width:1400px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
-        <div class="brand" style="font-size:1.55rem;">welegato</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <a class="btn btn-outline press" href="https://apps.apple.com/" target="_blank" rel="noopener" style="padding:7px 14px;font-size:0.78rem;">App Store</a>
-          <a class="btn btn-outline press" href="https://play.google.com/store" target="_blank" rel="noopener" style="padding:7px 14px;font-size:0.78rem;">Google Play</a>
+    <section class="pro-cta-banner guest-only">
+      <div class="pro-cta-inner">
+        <span style="display:block;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#E7C98F;margin-bottom:8px;">Für Musiker</span>
+        <h2 class="serif" style="margin:0 0 14px;font-size:clamp(1.85rem,3.6vw,2.6rem);line-height:1.18;color:#FFFFFF;">학생을 가르치고 계신가요?<br />프로 사용자로 등록해 보세요</h2>
+        <p style="max-width:520px;margin:0 0 24px;font-size:0.95rem;line-height:1.65;color:rgba(255,248,238,0.88);">재학생이든, 졸업하고 현지에서 활동 중이든 누구나 무료로 등록할 수 있어요. 학력과 경력을 인증받으면 금색 배지가 붙고, 검색 결과 상단에 소개돼요.</p>
+        <button type="button" id="proBannerBtn" class="btn press" style="background:#C9A66B;color:#1B1513;border:0;font-weight:700;padding:12px 24px;">프로 사용자로 등록하기 →</button>
+      </div>
+    </section>
+
+    <footer class="dark-footer">
+      <div class="dark-footer-inner">
+        <div class="df-top">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+              <img src="assets/moments/w-gold-mark.png" alt="welegato" style="width:32px;height:32px;object-fit:contain;" />
+              <span class="serif" style="font-size:1.65rem;color:#FFFFFF;font-style:italic;">welegato</span>
+            </div>
+            <p style="margin:0 0 12px;font-size:0.84rem;line-height:1.6;color:rgba(232,223,211,0.74);max-width:300px;">We + Legato — 음악으로 이어지는 우리. 유럽과 한국에서 음악을 배우는 사람과 선생님·연주자를 잇는 welegato는 Vicino Labs가 만들고 운영해요.</p>
+            <div style="font-size:0.8rem;color:rgba(232,223,211,0.62);">📍 유럽과 한국 · 온라인 레슨은 어디서나</div>
+          </div>
+          <div>
+            <h4>서비스</h4>
+            <a href="#portalStrip">오늘의 클래식 브리핑</a>
+            <a href="https://welegato.com/de/musik-termine/" target="_blank" rel="noopener">음악 일정(콩쿠르·입시)</a>
+            <a href="https://welegato.com/ko/music-universities/" target="_blank" rel="noopener">독일 음대 유학·입시 안내</a>
+            <a href="https://welegato.com/ko/austria-music-study/" target="_blank" rel="noopener">오스트리아 음대 유학 안내</a>
+            <a href="https://welegato.com/ko/italy-music-study/" target="_blank" rel="noopener">이탈리아 음악원 유학 안내</a>
+          </div>
+          <div>
+            <h4>법적 고지</h4>
+            <a href="https://welegato.com/datenschutz" target="_blank" rel="noopener">개인정보처리방침</a>
+            <a href="https://welegato.com/agb" target="_blank" rel="noopener">이용약관 (AGB)</a>
+            <a href="https://welegato.com/impressum" target="_blank" rel="noopener">Impressum</a>
+            <a href="https://welegato.com/agb" target="_blank" rel="noopener">Verträge hier kündigen</a>
+          </div>
+          <div>
+            <h4>문의</h4>
+            <a href="https://welegato.com/kontakt/?lang=de" target="_blank" rel="noopener">문의하기</a>
+            <a href="mailto:contact@welegato.com">contact@welegato.com</a>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:14px;font-size:0.78rem;">
+              <a href="https://welegato.com/ko/" style="display:inline;padding:0;">한국어</a>
+              <a href="https://welegato.com/en/" style="display:inline;padding:0;">English</a>
+              <a href="https://welegato.com/" style="display:inline;padding:0;">Deutsch</a>
+              <a href="https://welegato.com/it/" style="display:inline;padding:0;">Italiano</a>
+              <a href="https://welegato.com/fr/" style="display:inline;padding:0;">Français</a>
+              <a href="https://welegato.com/es/" style="display:inline;padding:0;">Español</a>
+              <a href="https://welegato.com/zh/" style="display:inline;padding:0;">中文</a>
+              <a href="https://welegato.com/ru/" style="display:inline;padding:0;">Русский</a>
+            </div>
+          </div>
         </div>
-      </div>
-      <div style="display:flex;gap:16px 20px;flex-wrap:wrap;font-size:0.84rem;">
-        <a href="https://welegato.com/impressum" target="_blank" rel="noopener">Impressum</a>
-        <a href="https://welegato.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
-        <a href="https://welegato.com/agb" target="_blank" rel="noopener">AGB</a>
-        <a href="https://welegato.com/kontakt/?lang=de" target="_blank" rel="noopener">Kontakt</a>
-        <a href="https://welegato.com/de/musik-termine/" target="_blank" rel="noopener">Musik-Termine</a>
-        <a href="mailto:contact@welegato.com">contact@welegato.com</a>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:0.78rem;color:var(--muted);">
-        <div>© 2026 Vicino Labs · welegato — Europa &amp; Südkorea</div>
-        <div style="display:flex;gap:16px;flex-wrap:wrap;">
-          <a href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener">app.welegato.com</a>
-          <a href="https://www.instagram.com/we.legato/" target="_blank" rel="noopener">Instagram · @we.legato</a>
-          <a href="https://www.threads.net/@we.legato" target="_blank" rel="noopener">Threads</a>
-          <a href="https://wa.me/15553926953" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://pf.kakao.com/_xhuxhWX" target="_blank" rel="noopener">KakaoTalk</a>
+        <div class="df-mid">
+          <div>
+            <strong style="display:block;font-size:1.1rem;color:#FFFFFF;margin-bottom:4px;">앱으로 더 편하게</strong>
+            <span style="display:block;font-size:0.84rem;color:rgba(232,223,211,0.72);margin-bottom:12px;">안드로이드 앱, 아이폰 앱, 웹앱으로 이용할 수 있어요.</span>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="df-btn" href="https://play.google.com/store" target="_blank" rel="noopener">Google Play</a>
+              <a class="df-btn" href="https://apps.apple.com/" target="_blank" rel="noopener">App Store</a>
+              <a class="df-btn" href="https://app.welegato.com/?lang=de" target="_blank" rel="noopener">웹앱 열기</a>
+            </div>
+          </div>
+          <div style="display:grid;gap:10px;">
+            <span style="font-size:0.78rem;color:rgba(232,223,211,0.68);">물어보기 · 소식</span>
+            <a class="df-btn" href="https://pf.kakao.com/_xhuxhWX" target="_blank" rel="noopener">💬 카카오톡 채널</a>
+            <a class="df-btn" href="https://wa.me/15553926953" target="_blank" rel="noopener">WhatsApp으로 물어보기</a>
+          </div>
+        </div>
+        <div class="df-bottom">
+          <span>© 2026 Vicino Labs · welegato</span>
+          <div style="display:flex;gap:16px;">
+            <a href="https://www.instagram.com/we.legato/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Instagram · @we.legato</a>
+            <a href="https://www.threads.net/@we.legato" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Threads</a>
+          </div>
+          <span>Dortmund, Germany</span>
         </div>
       </div>
     </footer>
@@ -275,7 +338,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss16"></script>
+  <script type="module" src="js/main.js?v=swiss17"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>
