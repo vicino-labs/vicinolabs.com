@@ -4,6 +4,8 @@ import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet
 import { openAuthModal, closeAuthModal } from "./features/auth.js";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
 import { openChatThread } from "./features/consults.js";
+import { openRegionModal } from "./features/region.js";
+import { openSupportSheet } from "./features/support.js";
 
 let lang = (navigator.language || "").toLowerCase().startsWith("ko")
   ? "ko"
@@ -451,6 +453,20 @@ document.getElementById("authBtn").addEventListener("click", () => {
   else openAuthModal(lang, onSignedIn, "login");
 });
 document.getElementById("pointChip").addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail }));
+document.getElementById("locChip").style.cursor = "pointer";
+document.getElementById("locChip").addEventListener("click", () => {
+  openRegionModal({
+    lang,
+    currentCountry: document.getElementById("countrySelect").value,
+    onSelect: (country, cityQuery) => {
+      const sel = document.getElementById("countrySelect");
+      sel.value = country || "ALL";
+      document.getElementById("qInput").value = cityQuery || "";
+      render();
+    }
+  });
+});
+document.getElementById("supportFab").addEventListener("click", () => openSupportSheet({ lang, openDetail }));
 document.querySelectorAll(".m-tab").forEach((t) => t.addEventListener("click", () => {
   document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", "false"));
   t.setAttribute("aria-selected", "true");
