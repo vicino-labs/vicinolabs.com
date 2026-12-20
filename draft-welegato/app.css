@@ -120,6 +120,20 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 }
 
 /* Swiss Gallery Workspace */
+.ws-top-opera {
+  background: linear-gradient(125deg, rgba(27, 21, 19, 0.88) 0%, rgba(107, 19, 36, 0.72) 55%, rgba(27, 21, 19, 0.9) 100%), url("assets/moments/opera.webp") center 35%/cover no-repeat;
+  color: #FFFFFF; padding: 34px 32px 26px; margin-bottom: 0;
+}
+.ws-top-opera-inner { max-width: 1400px; margin: 0 auto; }
+.ws-top-opera .kicker { color: #E7C98F; }
+.ws-top-opera #wsLoggedTitle { color: #FFFFFF !important; }
+.ws-top-opera .loc-chip { background: rgba(255,255,255,0.14); color: #FFF8EE; border-color: rgba(255,255,255,0.28); }
+.ws-top-opera .m-tab { color: rgba(255,248,238,0.78); border-bottom-color: transparent; }
+.ws-top-opera .m-tab[aria-selected="true"] { color: #FFFFFF; border-bottom-color: #E7C98F; }
+.ws-top-opera .m-tab .cnt { color: #E7C98F; }
+.ws-top-opera .search-pill { background: #FFFFFF; color: var(--ink); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.28); border: 0; }
+.ws-top-opera .qcat { background: rgba(255,255,255,0.12); color: #FFFFFF; border-color: rgba(255,255,255,0.24); }
+.ws-top-opera .qcat:hover { background: #E7C98F; color: #1B1513; border-color: #E7C98F; }
 .workspace { max-width: 1400px; margin: 0 auto; padding: 28px 32px 48px; }
 .ws-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 34px; }
 .ws-head h2 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.2rem); color: var(--ink); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
