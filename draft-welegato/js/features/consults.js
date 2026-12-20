@@ -1,5 +1,5 @@
 import { esc } from "../config.js";
-import { getSession, sbGet, sbPost } from "../supabase.js";
+import { getSession, sbGet, sbPost, sbFn } from "../supabase.js";
 
 export async function openChatThread({ convId, title = "💬 Chat", lang, loadingText, chatPh, chatSend, chatEmpty, openDetail }) {
   const session = getSession();
@@ -16,8 +16,22 @@ export async function openChatThread({ convId, title = "💬 Chat", lang, loadin
   async function refresh() {
     const msgs = await sbGet(`messages?conversation_id=eq.${convId}&order=created_at.asc&limit=100`);
     const me = session.user.id;
+    let translations = {};
+    const otherIds = msgs.filter((m) => m.sender_id !== me && m.id).map((m) => m.id).slice(-50);
+    if (otherIds.length) {
+      const tr = await sbFn("translate-message", { ids: otherIds, lang, kind: "message" }).catch(() => null);
+      if (tr?.ok && tr.data?.translations) translations = tr.data.translations;
+    }
     document.getElementById("detailBody").innerHTML = msgs.length
-      ? `<div class="msg-log">${msgs.map((m) => `<div class="${m.sender_id === me ? "msg-me" : "msg-other"}">${esc(m.content || m.body || "")}</div>`).join("")}</div>`
+      ? `<div class="msg-log">${msgs.map((m) => {
+          const orig = m.content || m.body || "";
+          const t = translations[m.id];
+          const isMe = m.sender_id === me;
+          return `<div class="${isMe ? "msg-me" : "msg-other"}">
+            ${esc(t || orig)}
+            ${t && t !== orig ? `<div style="font-size:0.72rem;opacity:0.68;margin-top:3px;">${esc(orig)}</div>` : ""}
+          </div>`;
+        }).join("")}</div>`
       : `<div class="empty">${esc(chatEmpty)}</div>`;
     const b = document.getElementById("detailBody");
     b.scrollTop = b.scrollHeight;
