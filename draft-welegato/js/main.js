@@ -441,7 +441,7 @@ function render() {
       render();
     }));
   }
-  document.getElementById("authStateHint").textContent = session ? d.unlocked : d.guestHint;
+  document.getElementById("authStateHint").textContent = session ? "" : d.guestHint;
   document.getElementById("locChip").textContent = d.locLabel(PREFERRED_COUNTRY || "Global");
 
   const kw = document.getElementById("kickerWs");
