@@ -188,8 +188,8 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
       ${sec(isKo ? "공지사항" : isEn ? "Announcements" : "Ankündigungen")}
       <div style="display:grid;gap:6px;">
         ${(ann || []).map((a) => `<div style="border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--paper);">
-          <strong style="font-size:0.86rem;">${esc(pickI18n(a.title_i18n, lang, a.title || ""))}</strong>
-          <div style="font-size:0.79rem;color:var(--ink-soft);margin-top:3px;">${esc(pickI18n(a.body_i18n, lang, a.body || ""))}</div>
+          <strong style="font-size:0.86rem;">${esc(typeof a.title === "object" && a.title ? pickI18n(a.title, lang, "") : pickI18n(a.title_i18n, lang, a.title || ""))}</strong>
+          <div style="font-size:0.79rem;color:var(--ink-soft);margin-top:3px;">${esc(typeof a.body === "object" && a.body ? pickI18n(a.body, lang, "") : pickI18n(a.body_i18n, lang, a.body || ""))}</div>
         </div>`).join("") || `<div style="font-size:0.82rem;color:var(--muted);">—</div>`}
       </div>`;
 

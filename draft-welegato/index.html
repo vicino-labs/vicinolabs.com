@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="app.css?v=swiss39" />
+  <link rel="stylesheet" href="app.css?v=swiss40" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -22,11 +22,16 @@
         <a class="brand" href="#hero" id="brandLink">welegato <span class="live-dot">LIVE</span></a>
       </div>
       <div class="nav-right">
-        <div class="lang-seg" role="group" aria-label="Language">
-          <button class="lang-btn press" type="button" data-lang="de" aria-pressed="true">DE</button>
-          <button class="lang-btn press" type="button" data-lang="ko" aria-pressed="false">KO</button>
-          <button class="lang-btn press" type="button" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+        <select id="langSelect" aria-label="Language" style="border:1px solid rgba(216,199,166,0.34);background:rgba(14,10,9,0.28);color:#F6EFE3;border-radius:8px;padding:5px 8px;font-size:0.78rem;font-weight:600;cursor:pointer;outline:none;font-family:inherit;">
+          <option value="de" style="color:#111;">DE</option>
+          <option value="ko" style="color:#111;">KO</option>
+          <option value="en" style="color:#111;">EN</option>
+          <option value="it" style="color:#111;">IT</option>
+          <option value="fr" style="color:#111;">FR</option>
+          <option value="es" style="color:#111;">ES</option>
+          <option value="zh" style="color:#111;">ZH</option>
+          <option value="ru" style="color:#111;">RU</option>
+        </select>
         <button class="loc-chip press" type="button" id="pointChip" style="display:none;background:var(--gold-soft);color:#6B4F1F;border-color:rgba(176,141,87,0.4);">0 P</button>
         <button class="btn btn-outline press" type="button" id="navFavBtn" style="padding:7px 12px;font-size:0.82rem;">♥ <span id="navFavCnt">0</span></button>
         <button class="btn btn-outline press" type="button" id="navConsultsBtn" style="display:none;padding:7px 14px;font-size:0.82rem;">상담 요청</button>
@@ -294,14 +299,14 @@
             <a href="https://welegato.com/kontakt/?lang=de" target="_blank" rel="noopener">문의하기</a>
             <a href="mailto:contact@welegato.com">contact@welegato.com</a>
             <div style="display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:14px;font-size:0.78rem;">
-              <a href="https://welegato.com/ko/" style="display:inline;padding:0;">한국어</a>
-              <a href="https://welegato.com/en/" style="display:inline;padding:0;">English</a>
-              <a href="https://welegato.com/" style="display:inline;padding:0;">Deutsch</a>
-              <a href="https://welegato.com/it/" style="display:inline;padding:0;">Italiano</a>
-              <a href="https://welegato.com/fr/" style="display:inline;padding:0;">Français</a>
-              <a href="https://welegato.com/es/" style="display:inline;padding:0;">Español</a>
-              <a href="https://welegato.com/zh/" style="display:inline;padding:0;">中文</a>
-              <a href="https://welegato.com/ru/" style="display:inline;padding:0;">Русский</a>
+              <a href="#" data-flang="ko" style="display:inline;padding:0;">한국어</a>
+              <a href="#" data-flang="en" style="display:inline;padding:0;">English</a>
+              <a href="#" data-flang="de" style="display:inline;padding:0;">Deutsch</a>
+              <a href="#" data-flang="it" style="display:inline;padding:0;">Italiano</a>
+              <a href="#" data-flang="fr" style="display:inline;padding:0;">Français</a>
+              <a href="#" data-flang="es" style="display:inline;padding:0;">Español</a>
+              <a href="#" data-flang="zh" style="display:inline;padding:0;">中文</a>
+              <a href="#" data-flang="ru" style="display:inline;padding:0;">Русский</a>
             </div>
           </div>
         </div>
@@ -349,7 +354,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss39"></script>
+  <script type="module" src="js/main.js?v=swiss40"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>

@@ -1,5 +1,5 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
-import { COPY } from "./i18n.js?v=swiss3";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss40";
 import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js";
 import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
@@ -7,9 +7,8 @@ import { openChatThread } from "./features/consults.js";
 import { openRegionModal } from "./features/region.js";
 import { openSupportSheet } from "./features/support.js";
 
-let lang = (navigator.language || "").toLowerCase().startsWith("ko")
-  ? "ko"
-  : (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "de";
+const _navLang = (navigator.language || "").toLowerCase();
+let lang = SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de";
 let view = "hero"; // "hero" | "app" (separate views — no scrolling from hero into marketplace!)
 let tab = "pros";
 let hiddenProCount = 0;
@@ -58,7 +57,11 @@ function syncAuthUI() {
   document.getElementById("consultTabBtn").style.display = "none";
   document.getElementById("chatTabBtn").style.display = "none";
   const wlt = document.getElementById("wsLoggedTitle");
-  if (wlt) wlt.textContent = lang === "ko" ? "선생님 · 연주자 찾기" : lang === "en" ? "Find teachers & musicians" : "Lehrkräfte & Musiker finden";
+  if (wlt) wlt.textContent = d.wsHeading || "Lehrkräfte & Musiker finden";
+  const kw = document.getElementById("kickerWs");
+  if (kw && d.kickerDir) kw.textContent = d.kickerDir;
+  const ls = document.getElementById("langSelect");
+  if (ls) ls.value = lang;
   document.getElementById("pointChip").style.display = "none";
   document.getElementById("pointChip").textContent = `${pointBalance} P`;
   document.querySelectorAll(".guest-only").forEach((el) => { el.style.display = session ? "none" : ""; });
@@ -402,14 +405,15 @@ function renderPortalStrip() {
         </button>`).join("") || `<div style="font-size:0.82rem;color:var(--muted);padding:12px 0;">—</div>`}
       </div>
     </div>`;
+  const d = COPY[lang] || COPY.de;
   g.innerHTML =
-    col("Auditions & Jobs", lang === "ko" ? "오디션 · 채용" : lang === "en" ? "Auditions & Jobs" : "Vorsingen & Jobs", STORE.jobs || [], "jobs",
+    col("Auditions & Jobs", d.portalJobs || "Vorsingen & Jobs", STORE.jobs || [], "jobs",
       (j) => pickI18n(j.title_i18n, lang, j.title) || j.organization || "Job",
       (j) => [j.country, j.organization, j.deadline ? `~${String(j.deadline).slice(0, 10)}` : ""].filter(Boolean).join(" · ")) +
-    col("Events & Competitions", lang === "ko" ? "콩쿨 · 음악 일정" : lang === "en" ? "Events & Competitions" : "Wettbewerbe & Termine", STORE.events || [], "events",
+    col("Events & Competitions", d.portalEvents || "Wettbewerbe & Termine", STORE.events || [], "events",
       (ev) => pickI18n(ev.title_i18n, lang, ev.title) || ev.name || "Event",
       (ev) => [ev.country, ev.city, ev.start_date ? String(ev.start_date).slice(0, 10) : ""].filter(Boolean).join(" · ")) +
-    col("Classical News", lang === "ko" ? "유럽 · 한국 클래식 뉴스" : lang === "en" ? "Classical News" : "Klassik-News", STORE.news || [], "news",
+    col("Classical News", d.portalNews || "Klassik-News", STORE.news || [], "news",
       (n) => pickI18n(n.title_i18n, lang, n.title) || "News",
       (n) => [n.source, n.published_at ? String(n.published_at).slice(0, 10) : ""].filter(Boolean).join(" · "));
   g.querySelectorAll("[data-pjump]").forEach((b) => b.addEventListener("click", () => jumpTab(b.dataset.pjump)));
@@ -474,7 +478,7 @@ function render() {
       } else if (st === "accepted" && c.conversation_id) {
         actions = `<div style="margin-top:10px;"><button class="btn btn-wine press" type="button" data-open-conv="${esc(c.conversation_id)}" style="padding:7px 14px;font-size:0.8rem;">💬 ${esc(lang === "ko" ? "채팅방 열기" : "Open chat")}</button></div>`;
       }
-      return `<div class="row-card" style="cursor:default;"><div class="row-meta"><span>${esc(stLabel)}</span><span class="muted">${esc((c.created_at || "").slice(0, 16).replace("T", " "))}</span></div><p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);">${esc(c.message || "")}</p>${actions}</div>`;
+      return `<div class="row-card" style="cursor:default;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.03);margin-bottom:10px;"><div class="row-meta"><span style="background:var(--wine-soft);color:var(--wine);padding:3px 9px;border-radius:999px;font-weight:700;font-size:0.74rem;">${esc(stLabel)}</span><span class="muted">${esc((c.created_at || "").slice(0, 16).replace("T", " "))}</span></div><p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);margin:10px 0 0;font-size:0.92rem;line-height:1.5;">${esc(c.message || "")}</p>${actions}</div>`;
     }).join("");
     box.querySelectorAll("[data-resp-id]").forEach((btn) => btn.addEventListener("click", async () => {
       btn.disabled = true;
@@ -553,7 +557,7 @@ function render() {
       if (!body) return;
       try {
         const uid = session?.user?.id;
-        const rows = await sbGet(`/rest/v1/messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=80`, true);
+        const rows = await sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=80`);
         if (!Array.isArray(rows) || !rows.length) { body.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
         body.innerHTML = rows.map((m) => `<div class="${m.sender_id === uid ? "msg-me" : "msg-other"}">
           <div>${esc(m.content || "")}</div>
@@ -753,6 +757,13 @@ const jumpTab = (nextTab) => {
   document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
 };
 document.getElementById("navFavBtn").addEventListener("click", () => jumpTab("favs"));
+const langSel = document.getElementById("langSelect");
+if (langSel) { langSel.value = lang; langSel.addEventListener("change", (e) => applyLang(e.target.value)); }
+document.querySelectorAll("[data-flang]").forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  applyLang(a.dataset.flang);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}));
 const topNav = document.querySelector(".nav");
 const syncNavScroll = () => { if (topNav) topNav.classList.toggle("is-scrolled", window.scrollY > 56); };
 window.addEventListener("scroll", syncNavScroll, { passive: true });
