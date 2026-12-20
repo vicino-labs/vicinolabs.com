@@ -94,6 +94,7 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 }
 .brand {
   font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
   font-size: 1.85rem; font-weight: 600; color: var(--wine);
   text-decoration: none; letter-spacing: -0.03em; line-height: 1; white-space: nowrap;
 }
