@@ -496,20 +496,31 @@ function render() {
     document.getElementById("statusText").textContent = d.results(STORE.consults.length);
     if (!STORE.consults.length) { box.innerHTML = `<div class="empty">${esc(lang === "ko" ? "아직 상담 요청이 없어요." : "No requests yet.")}</div>`; return; }
     const uid = session?.user?.id;
+    const cMap = {
+      de: { acc: "Angenommen", dec: "Abgelehnt", can: "Storniert", inc: "Eingegangen", snt: "Gesendet", open: "Chat öffnen", ok: "Annehmen (Punkte)", no: "Ablehnen", cancel: "Abbrechen" },
+      ko: { acc: "수락됨", dec: "거절됨", can: "취소됨", inc: "받은 요청", snt: "보낸 요청", open: "채팅방 열기", ok: "수락 (포인트 차감)", no: "거절", cancel: "요청 취소" },
+      en: { acc: "Accepted", dec: "Declined", can: "Canceled", inc: "Incoming", snt: "Sent", open: "Open chat", ok: "Accept (uses points)", no: "Decline", cancel: "Cancel" },
+      it: { acc: "Accettato", dec: "Rifiutato", can: "Annullato", inc: "Ricevuta", snt: "Inviata", open: "Apri chat", ok: "Accetta (punti)", no: "Rifiuta", cancel: "Annulla" },
+      fr: { acc: "Accepté", dec: "Refusé", can: "Annulé", inc: "Reçue", snt: "Envoyée", open: "Ouvrir le chat", ok: "Accepter (points)", no: "Refuser", cancel: "Annuler" },
+      es: { acc: "Aceptado", dec: "Rechazado", can: "Cancelado", inc: "Recibida", snt: "Enviada", open: "Abrir chat", ok: "Aceptar (puntos)", no: "Rechazar", cancel: "Cancelar" },
+      zh: { acc: "已接受", dec: "已拒绝", can: "已取消", inc: "收到请求", snt: "已发送", open: "打开聊天", ok: "接受（扣除积分）", no: "拒绝", cancel: "取消请求" },
+      ru: { acc: "Принято", dec: "Отклонено", can: "Отменено", inc: "Входящий", snt: "Отправленный", open: "Открыть чат", ok: "Принять (баллы)", no: "Отклонить", cancel: "Отменить" }
+    };
+    const cm = cMap[lang] || cMap.de;
     box.innerHTML = STORE.consults.map((c) => {
       const incoming = c.recipient_id === uid;
       const st = c.status || "pending";
-      const stLabel = st === "accepted" ? (lang === "ko" ? "수락됨" : "Accepted") : st === "declined" ? (lang === "ko" ? "거절됨" : "Declined") : st === "canceled" ? (lang === "ko" ? "취소됨" : "Canceled") : (incoming ? (lang === "ko" ? "받은 요청" : "Incoming") : (lang === "ko" ? "보낸 요청" : "Sent"));
+      const stLabel = st === "accepted" ? cm.acc : st === "declined" ? cm.dec : st === "canceled" ? cm.can : (incoming ? cm.inc : cm.snt);
       let actions = "";
       if (st === "pending" && incoming) {
         actions = `<div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn btn-wine press" type="button" data-resp-id="${esc(c.id)}" data-accept="true" style="padding:7px 14px;font-size:0.8rem;">${esc(lang === "ko" ? "수락 (포인트 차감)" : "Accept (uses points)")}</button>
-          <button class="btn btn-outline press" type="button" data-resp-id="${esc(c.id)}" data-accept="false" style="padding:7px 14px;font-size:0.8rem;">${esc(lang === "ko" ? "거절" : "Decline")}</button>
+          <button class="btn btn-wine press" type="button" data-resp-id="${esc(c.id)}" data-accept="true" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.ok)}</button>
+          <button class="btn btn-outline press" type="button" data-resp-id="${esc(c.id)}" data-accept="false" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.no)}</button>
         </div>`;
       } else if (st === "pending" && !incoming) {
-        actions = `<div style="margin-top:10px;"><button class="btn btn-outline press" type="button" data-cancel-id="${esc(c.id)}" style="padding:7px 14px;font-size:0.8rem;">${esc(lang === "ko" ? "요청 취소" : "Cancel")}</button></div>`;
+        actions = `<div style="margin-top:10px;"><button class="btn btn-outline press" type="button" data-cancel-id="${esc(c.id)}" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.cancel)}</button></div>`;
       } else if (st === "accepted" && c.conversation_id) {
-        actions = `<div style="margin-top:10px;"><button class="btn btn-wine press" type="button" data-open-conv="${esc(c.conversation_id)}" style="padding:7px 14px;font-size:0.8rem;">💬 ${esc(lang === "ko" ? "채팅방 열기" : "Open chat")}</button></div>`;
+        actions = `<div style="margin-top:10px;"><button class="btn btn-wine press" type="button" data-open-conv="${esc(c.conversation_id)}" style="padding:7px 14px;font-size:0.8rem;">💬 ${esc(cm.open)}</button></div>`;
       }
       return `<div class="row-card" style="cursor:default;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.03);margin-bottom:10px;"><div class="row-meta"><span style="background:var(--wine-soft);color:var(--wine);padding:3px 9px;border-radius:999px;font-weight:700;font-size:0.74rem;">${esc(stLabel)}</span><span class="muted">${esc((c.created_at || "").slice(0, 16).replace("T", " "))}</span></div><p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);margin:10px 0 0;font-size:0.92rem;line-height:1.5;">${esc(c.message || "")}</p>${actions}</div>`;
     }).join("");
