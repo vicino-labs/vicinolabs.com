@@ -1,6 +1,6 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
 import { COPY } from "./i18n.js";
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc } from "./supabase.js";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js";
 import { openAuthModal, closeAuthModal } from "./features/auth.js";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
 import { openChatThread } from "./features/consults.js";
@@ -98,7 +98,9 @@ async function loadData() {
     const [pros, hiddenCnt, students, jobs, events, news] = await Promise.all([
       prosReq,
       session ? Promise.resolve(0) : sbRpc("members_only_pro_count").catch(() => 0),
-      sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => []),
+      (session
+        ? sbRpc("get_lesson_requests_v3", { p_open_only: false }).catch(() => sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => []))
+        : sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => [])),
       sbGet("job_posts?status=eq.approved&order=created_at.desc&limit=200&select=id,org_name,title,country,city,description,apply_url,deadline,starts_on,title_i18n,description_i18n"),
       sbGet("music_events?hidden=eq.false&order=created_at.desc&limit=200&select=id,kind,name,name_i18n,organizer,country,city,apply_until,starts_on,details_i18n,url"),
       sbGet("news_items?status=eq.published&order=published_at.desc&limit=200&select=id,kind,country,city,title_i18n,summary_i18n,source_name,source_url,source_date")
@@ -137,13 +139,26 @@ function openProDetail(p) {
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
       <h2 class="serif" style="margin:0;font-size:1.85rem;line-height:1.1;">${esc(name)}</h2>
       ${p.is_verified ? `<span class="tag" style="background:var(--gold-soft);color:#6B4F1F;">${esc(d.verified)}</span>` : ""}
+      ${p.is_partner ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;">✓ ${esc(lang === "ko" ? "제휴" : "Partner")}</span>` : ""}
     </div>
     <div style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">${esc([p.country, p.postal_code].filter(Boolean).join(" · "))}</div>
     ${cats.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${cats.map((c) => `<span class="tag" style="background:var(--wine-soft);color:var(--wine);">${esc(c)}</span>`).join("")}</div>` : ""}
-    ${p.headline ? `<div style="font-weight:650;margin-bottom:6px;">${esc(p.headline)}</div>` : ""}
-    <div class="d-bio">${esc(p.bio || "")}</div>
+    ${p.headline ? `<div id="proHeadline" style="font-weight:650;margin-bottom:6px;">${esc(p.headline)}</div>` : ""}
+    <div id="proBio" class="d-bio">${esc(p.bio || "")}</div>
+    ${p.bio ? `<button type="button" id="trBioBtn" class="btn btn-outline press" style="padding:5px 12px;font-size:0.78rem;margin-bottom:10px;">🌐 ${esc(lang === "ko" ? "내 언어로 번역 (AI)" : lang === "en" ? "Translate bio (AI)" : "Profil übersetzen (KI)")}</button>` : ""}
     ${p.youtube_url ? `<a class="btn btn-outline press" href="${esc(p.youtube_url)}" target="_blank" rel="noopener">YouTube ↗</a>` : ""}
   `;
+  const trBtn = document.getElementById("trBioBtn");
+  if (trBtn) trBtn.addEventListener("click", async () => {
+    trBtn.disabled = true; trBtn.textContent = "…";
+    const [bRes, hRes] = await Promise.all([
+      sbFn("translate-bio", { kind: "expert", id: p.id, lang, field: "bio" }).catch(() => null),
+      p.headline ? sbFn("translate-bio", { kind: "expert", id: p.id, lang, field: "headline" }).catch(() => null) : Promise.resolve(null)
+    ]);
+    if (bRes?.ok && bRes.data?.translation) document.getElementById("proBio").textContent = bRes.data.translation;
+    if (hRes?.ok && hRes.data?.translation && document.getElementById("proHeadline")) document.getElementById("proHeadline").textContent = hRes.data.translation;
+    trBtn.textContent = (bRes?.data?.translation || hRes?.data?.translation) ? (lang === "ko" ? "✓ 번역 완료" : "✓ Translated") : (lang === "ko" ? "이미 이 언어예요" : "Already in this language");
+  });
   const foot = document.getElementById("detailFoot");
   if (session) {
     foot.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="flex:1;">${esc(lang === "ko" ? "상담 요청 / 채팅 확인 →" : lang === "en" ? "Request / Open chat →" : "Anfrage / Chat →")}</button>`;
@@ -335,15 +350,25 @@ function render() {
       </div>
       <button type="button" class="btn btn-wine press" id="bannerPostBtn">${esc(lang === "ko" ? "찾아요 글 올리기" : lang === "en" ? "Post a request" : "Anfrage posten")}</button>
     </div>`;
-    box.innerHTML = bannerHtml + shown.map((p) => {
+    const renderProCard = (p) => {
       const name = p.display_name || p.display_name_latin || "Musician";
       const photo = p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(name)}" loading="lazy" onerror="this.remove()" />` : `<span class="c-avatar-fallback">${esc(name.charAt(0).toUpperCase())}</span>`;
       const badge = p.is_verified ? `<span class="c-badge">${esc(d.verified)}</span>` : "";
+      const partnerBadge = p.is_partner ? `<span style="position:absolute;bottom:10px;right:10px;background:var(--wine);color:#FFF8EE;font-size:0.7rem;font-weight:750;padding:3px 9px;border-radius:999px;">✓ ${esc(lang === "ko" ? "제휴" : "Partner")}</span>` : "";
       const isFav = favIds.has(p.id);
       const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.92);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;color:${isFav ? "var(--wine)" : "var(--ink-soft)"};box-shadow:0 4px 10px rgba(0,0,0,0.12);">${isFav ? "♥" : "♡"}</span>`;
       const tags = (Array.isArray(p.category_labels) ? p.category_labels : []).slice(0, 3).map((c) => `<span class="tag">${esc(c)}</span>`).join("");
-      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img">${photo}${badge}${favBtn}</div><div class="c-body"><div class="c-top"><h3 class="c-name">${esc(name)}</h3><span class="c-country">${esc(p.country || "")}</span></div>${p.headline ? `<div class="c-cat">${esc(p.headline)}</div>` : ""}${p.bio ? `<div class="c-bio">${esc(p.bio)}</div>` : ""}<div class="c-tags">${tags}</div></div></button>`;
-    }).join("") + gateHtml(totalAll, PUBLIC_PRO_LIMIT);
+      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img">${photo}${badge}${partnerBadge}${favBtn}</div><div class="c-body"><div class="c-top"><h3 class="c-name">${esc(name)}</h3><span class="c-country">${esc(p.country || "")}</span></div>${p.headline ? `<div class="c-cat">${esc(p.headline)}</div>` : ""}${p.bio ? `<div class="c-bio">${esc(p.bio)}</div>` : ""}<div class="c-tags">${tags}</div></div></button>`;
+    };
+    const partners = shown.filter((p) => p.is_partner);
+    const regular = shown.filter((p) => !p.is_partner);
+    const partnerSection = partners.length
+      ? `<div style="grid-column:1 / -1;font-size:1rem;font-weight:750;color:var(--ink);margin-top:4px;">${esc(lang === "ko" ? "welegato 제휴" : lang === "en" ? "welegato partners" : "welegato-Partner")}</div>` + partners.map(renderProCard).join("")
+      : "";
+    const regularHeading = partners.length && regular.length
+      ? `<div style="grid-column:1 / -1;font-size:1rem;font-weight:750;color:var(--ink);margin-top:14px;">${esc(lang === "ko" ? "인증된 선생님·연주자" : lang === "en" ? "Teachers & musicians" : "Lehrkräfte & Musiker")}</div>`
+      : "";
+    box.innerHTML = bannerHtml + partnerSection + regularHeading + regular.map(renderProCard).join("") + gateHtml(totalAll, PUBLIC_PRO_LIMIT);
     const bp = document.getElementById("bannerPostBtn");
     if (bp) bp.addEventListener("click", openPostRequestSheet);
     box.querySelectorAll("[data-fav-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(el.dataset.favId); render(); }));
