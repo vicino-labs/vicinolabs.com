@@ -67,7 +67,7 @@
     <section class="workspace">
       <div class="ws-head">
         <div>
-          <span class="kicker">Spielen wir legato?</span>
+          <span class="kicker" id="kickerWs">Directory</span>
           <h2 class="serif" data-i18n="wsTitle">Direkt stöbern — im Web wie in der App.</h2>
         </div>
         <span class="loc-chip" id="locChip">📍 Region: Auto</span>
@@ -113,19 +113,22 @@
             <option value="VERIFIED" data-i18n="optVerified">Nur Geprüfte</option>
           </select>
         </div>
-        <button class="btn btn-wine press" type="button" id="resetBtn" data-i18n="reset">Zurücksetzen</button>
+        <button class="btn btn-wine press" type="submit" id="searchSubmitBtn" style="padding:0 24px;" data-i18n="lblSearch">Suche</button>
       </form>
 
       <div class="status-bar">
         <span id="statusText">Lade Live-Daten…</span>
-        <span id="authStateHint"></span>
+        <span style="display:flex;align-items:center;gap:14px;">
+          <button type="button" id="resetBtn" style="border:0;background:transparent;color:var(--muted);font-size:0.78rem;text-decoration:underline;cursor:pointer;padding:0;" data-i18n="reset">Zurücksetzen</button>
+          <span id="authStateHint"></span>
+        </span>
       </div>
       <div id="results" class="grid"></div>
     </section>
 
     <div class="story-wrap">
       <section class="story-band">
-        <span class="kicker">So funktioniert's</span>
+        <span class="kicker" id="kickerHow">How it works</span>
         <h2 class="serif story-h2" data-i18n="sHowTitle">Vom ersten Stöbern bis zur Stunde</h2>
         <p class="story-lead" data-i18n="sHowLead"></p>
         <div class="steps-grid">
@@ -138,7 +141,7 @@
       <section class="story-band">
         <div class="tr-grid">
           <div>
-            <span class="kicker">8 Sprachen · KI-Übersetzung</span>
+            <span class="kicker" id="kickerTr">8 Languages · AI Translation</span>
             <h2 class="serif story-h2" data-i18n="trTitle"></h2>
             <p class="story-lead" style="margin-bottom:0;" data-i18n="trLead"></p>
           </div>
@@ -150,7 +153,7 @@
       </section>
     </div>
 
-    <footer class="footer" style="border-top:1px solid var(--line);margin-top:40px;padding:34px 24px 52px;display:grid;gap:18px;max-width:1180px;">
+    <footer class="footer" style="border-top:1px solid var(--line);margin-top:40px;padding:40px 32px 56px;display:grid;gap:20px;max-width:1400px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
         <div class="brand" style="font-size:1.55rem;">welegato</div>
         <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:0.84rem;">

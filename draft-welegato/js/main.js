@@ -285,6 +285,14 @@ function render() {
   document.getElementById("authStateHint").textContent = session ? d.unlocked : d.guestHint;
   document.getElementById("locChip").textContent = d.locLabel(PREFERRED_COUNTRY || "Global");
 
+  const kw = document.getElementById("kickerWs");
+  const kh = document.getElementById("kickerHow");
+  const kt = document.getElementById("kickerTr");
+  if (kw) kw.textContent = lang === "ko" ? "유럽 · 한국 클래식 디렉토리" : lang === "en" ? "Classical Directory" : "Klassik-Verzeichnis";
+  if (kh) kh.textContent = lang === "ko" ? "이용 방법" : lang === "en" ? "How it works" : "So funktioniert's";
+  if (kt) kt.textContent = lang === "ko" ? "8개 언어 · AI 자동 번역" : lang === "en" ? "8 Languages · AI Translation" : "8 Sprachen · KI-Übersetzung";
+  const stEl = document.getElementById("cntStudents");
+  if (stEl) stEl.textContent = session ? String(STORE.students.length) : "🔒";
   if (tab === "consults") {
     box.className = "chat-list";
     document.getElementById("statusText").textContent = d.results(STORE.consults.length);
@@ -343,32 +351,38 @@ function render() {
     const shown = session ? items : items.slice(0, PUBLIC_PRO_LIMIT);
     document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length, totalAll) : d.results(totalAll);
     if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-    const bannerHtml = `<div style="grid-column:1 / -1;background:var(--gold-soft);border:1px solid rgba(176,141,87,0.35);border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
+    const bannerHtml = `<div style="grid-column:1 / -1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
       <div>
         <strong style="display:block;font-size:0.96rem;color:var(--ink);">${esc(lang === "ko" ? "원하는 선생님이 없나요?" : lang === "en" ? "Can't find the right teacher?" : "Keine passende Lehrkraft gefunden?")}</strong>
         <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "어떤 선생님을 찾는지 글로 올리면, 선생님·연주자가 먼저 연락해요." : lang === "en" ? "Post what you're looking for and teachers will reach out." : "Poste deine Suche — Lehrkräfte melden sich direkt bei dir.")}</span>
       </div>
-      <button type="button" class="btn btn-wine press" id="bannerPostBtn">${esc(lang === "ko" ? "찾아요 글 올리기" : lang === "en" ? "Post a request" : "Anfrage posten")}</button>
+      <button type="button" class="btn btn-outline press" id="bannerPostBtn">${esc(lang === "ko" ? "찾아요 글 올리기 →" : lang === "en" ? "Post a request →" : "Anfrage posten →")}</button>
     </div>`;
     const renderProCard = (p) => {
       const name = p.display_name || p.display_name_latin || "Musician";
+      const isLogo = /logo|studio|musikstudio|academy/i.test(p.photo_path || "") || /studio/i.test(name);
       const photo = p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(name)}" loading="lazy" onerror="this.remove()" />` : `<span class="c-avatar-fallback">${esc(name.charAt(0).toUpperCase())}</span>`;
-      const badge = p.is_verified ? `<span class="c-badge">${esc(d.verified)}</span>` : "";
-      const partnerBadge = p.is_partner ? `<span style="position:absolute;bottom:10px;right:10px;background:var(--wine);color:#FFF8EE;font-size:0.7rem;font-weight:750;padding:3px 9px;border-radius:999px;">✓ ${esc(lang === "ko" ? "제휴" : "Partner")}</span>` : "";
+      const badge = p.is_partner
+        ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;">${esc(lang === "ko" ? "제휴" : "Partner")}</span>`
+        : (p.is_verified ? `<span class="c-badge">${esc(lang === "ko" ? "인증" : "Verified")}</span>` : "");
       const isFav = favIds.has(p.id);
-      const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.92);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;color:${isFav ? "var(--wine)" : "var(--ink-soft)"};box-shadow:0 4px 10px rgba(0,0,0,0.12);">${isFav ? "♥" : "♡"}</span>`;
-      const tags = (Array.isArray(p.category_labels) ? p.category_labels : []).slice(0, 3).map((c) => `<span class="tag">${esc(c)}</span>`).join("");
-      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img">${photo}${badge}${partnerBadge}${favBtn}</div><div class="c-body"><div class="c-top"><h3 class="c-name">${esc(name)}</h3><span class="c-country">${esc(p.country || "")}</span></div>${p.headline ? `<div class="c-cat">${esc(p.headline)}</div>` : ""}${p.bio ? `<div class="c-bio">${esc(p.bio)}</div>` : ""}<div class="c-tags">${tags}</div></div></button>`;
+      const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(255,255,255,0.88);display:inline-flex;align-items:center;justify-content:center;font-size:0.95rem;color:${isFav ? "var(--wine)" : "var(--ink)"};">${isFav ? "♥" : "♡"}</span>`;
+      const subLine = [p.country, (p.category_labels || [])[0]].filter(Boolean).join(" — ") || (p.headline || "");
+      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}</div><div class="c-body"><div class="c-top"><h3 class="c-name">${esc(name)}</h3></div><div class="c-cat">${esc(subLine)}</div></div></button>`;
     };
     const partners = shown.filter((p) => p.is_partner);
     const regular = shown.filter((p) => !p.is_partner);
-    const partnerSection = partners.length
-      ? `<div style="grid-column:1 / -1;font-size:1rem;font-weight:750;color:var(--ink);margin-top:4px;">${esc(lang === "ko" ? "welegato 제휴" : lang === "en" ? "welegato partners" : "welegato-Partner")}</div>` + partners.map(renderProCard).join("")
+    const partnerStrip = partners.length
+      ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:12px 0 26px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;">
+          <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);">${esc(lang === "ko" ? "welegato 제휴" : "Partners")}</span>
+          ${partners.map((p) => `<button type="button" class="press" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);background:#FFFFFF;padding:8px 16px 8px 10px;display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-size:0.86rem;font-weight:600;color:var(--ink);">
+            ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:28px;height:28px;object-fit:contain;background:#FFFFFF;" />` : ""}
+            <span>${esc(p.display_name || "")}</span>
+            <span style="color:var(--muted);font-weight:400;font-size:0.76rem;">${esc(p.country || "")}</span>
+          </button>`).join("")}
+        </div>`
       : "";
-    const regularHeading = partners.length && regular.length
-      ? `<div style="grid-column:1 / -1;font-size:1rem;font-weight:750;color:var(--ink);margin-top:14px;">${esc(lang === "ko" ? "인증된 선생님·연주자" : lang === "en" ? "Teachers & musicians" : "Lehrkräfte & Musiker")}</div>`
-      : "";
-    box.innerHTML = bannerHtml + partnerSection + regularHeading + regular.map(renderProCard).join("") + gateHtml(totalAll, PUBLIC_PRO_LIMIT);
+    box.innerHTML = bannerHtml + partnerStrip + regular.map(renderProCard).join("") + gateHtml(totalAll, PUBLIC_PRO_LIMIT);
     const bp = document.getElementById("bannerPostBtn");
     if (bp) bp.addEventListener("click", openPostRequestSheet);
     box.querySelectorAll("[data-fav-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(el.dataset.favId); render(); }));
