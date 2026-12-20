@@ -364,6 +364,38 @@ function openProContactStudentSheet(s) {
   });
 }
 
+function renderPortalStrip() {
+  const g = document.getElementById("portalGrid");
+  if (!g) return;
+  const col = (kicker, title, items, targetTab, getTitle, getMeta) => `
+    <div style="border:1px solid var(--line);border-radius:14px;padding:18px;background:#FFFFFF;display:flex;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+        <div>
+          <span style="display:block;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--wine);">${esc(kicker)}</span>
+          <strong style="font-size:1.06rem;color:var(--ink);">${esc(title)}</strong>
+        </div>
+        <button type="button" data-pjump="${esc(targetTab)}" style="border:0;background:transparent;color:var(--wine);font-size:0.78rem;font-weight:600;cursor:pointer;padding:0;">${esc(lang === "ko" ? "전체 보기 →" : "All →")}</button>
+      </div>
+      <div style="display:grid;gap:10px;flex:1;">
+        ${items.slice(0, 3).map((r) => `<button type="button" data-pjump="${esc(targetTab)}" class="press" style="text-align:left;border:0;border-top:1px solid var(--line);background:transparent;padding:10px 0 0;cursor:pointer;font-family:inherit;">
+          <strong style="display:block;font-size:0.88rem;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(getTitle(r))}</strong>
+          <span style="display:block;font-size:0.75rem;color:var(--muted);margin-top:3px;">${esc(getMeta(r))}</span>
+        </button>`).join("") || `<div style="font-size:0.82rem;color:var(--muted);padding:12px 0;">—</div>`}
+      </div>
+    </div>`;
+  g.innerHTML =
+    col("Auditions & Jobs", lang === "ko" ? "오디션 · 채용" : lang === "en" ? "Auditions & Jobs" : "Vorsingen & Jobs", STORE.jobs || [], "jobs",
+      (j) => pickI18n(j.title_i18n, j.title, lang) || j.organization || "Job",
+      (j) => [j.country, j.organization, j.deadline ? `~${String(j.deadline).slice(0, 10)}` : ""].filter(Boolean).join(" · ")) +
+    col("Events & Competitions", lang === "ko" ? "콩쿨 · 음악 일정" : lang === "en" ? "Events & Competitions" : "Wettbewerbe & Termine", STORE.events || [], "events",
+      (ev) => pickI18n(ev.title_i18n, ev.title, lang) || ev.name || "Event",
+      (ev) => [ev.country, ev.city, ev.start_date ? String(ev.start_date).slice(0, 10) : ""].filter(Boolean).join(" · ")) +
+    col("Classical News", lang === "ko" ? "유럽 · 한국 클래식 뉴스" : lang === "en" ? "Classical News" : "Klassik-News", STORE.news || [], "news",
+      (n) => pickI18n(n.title_i18n, n.title, lang) || "News",
+      (n) => [n.source, n.published_at ? String(n.published_at).slice(0, 10) : ""].filter(Boolean).join(" · "));
+  g.querySelectorAll("[data-pjump]").forEach((b) => b.addEventListener("click", () => jumpTab(b.dataset.pjump)));
+}
+
 function render() {
   const session = getSession();
   const d = COPY[lang];
@@ -531,6 +563,8 @@ function render() {
 
   let items = (STORE[tab] || []).slice();
   if (country !== "ALL") items = items.filter((r) => r.country === country);
+
+  renderPortalStrip();
 
   if (tab === "pros") {
     box.className = "grid";
