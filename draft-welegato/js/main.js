@@ -145,33 +145,51 @@ async function loadData() {
   }
 }
 
+const FALLBACK_SET = new Set([
+  "accordion","bassoon","cello","clarinet","euphonium","flute","guitar","harpsichord",
+  "mandolin","oboe","organ","percussion","piano","saxophone","trombone","trumpet",
+  "viola","violin","voice","accompanist","ensemble","german","italian","practice-room","theory"
+]);
+function matchMajorImg(txt) {
+  if (/euphonium|유포늄/.test(txt)) return "euphonium";
+  if (/mandolin|만돌린/.test(txt)) return "mandolin";
+  if (/반주|korrepet|accompan/.test(txt)) return "accompanist";
+  if (/gesang|voice|vocal|sopran|tenor|bariton|성악|보컬|sing/.test(txt)) return "voice";
+  if (/violin|geige|violine|바이올린/.test(txt)) return "violin";
+  if (/viola|bratsche|비올라/.test(txt)) return "viola";
+  if (/cello|첼로/.test(txt)) return "cello";
+  if (/flute|flöte|플루트|플룻/.test(txt)) return "flute";
+  if (/clarinet|klarinette|클라리넷/.test(txt)) return "clarinet";
+  if (/oboe|오보에/.test(txt)) return "oboe";
+  if (/bassoon|fagott|바순/.test(txt)) return "bassoon";
+  if (/guitar|gitarre|기타/.test(txt)) return "guitar";
+  if (/trumpet|trompete|트럼펫/.test(txt)) return "trumpet";
+  if (/trombone|posaune|트롬본/.test(txt)) return "trombone";
+  if (/saxophon|색소폰/.test(txt)) return "saxophone";
+  if (/organ|orgel|오르간/.test(txt)) return "organ";
+  if (/harpsichord|cembalo|쳄발로/.test(txt)) return "harpsichord";
+  if (/accordion|akkordeon|아코디언/.test(txt)) return "accordion";
+  if (/percussion|schlagzeug|타악/.test(txt)) return "percussion";
+  if (/theory|theorie|작곡|이론/.test(txt)) return "theory";
+  if (/room|raum|연습실|studio/.test(txt)) return "practice-room";
+  if (/german|deutsch|독일어/.test(txt)) return "german";
+  if (/italian|italienisch|이탈리아어/.test(txt)) return "italian";
+  if (/ensemble|앙상블|실내악/.test(txt)) return "ensemble";
+  if (/piano|klavier|피아노|pianist/.test(txt)) return "piano";
+  return "";
+}
 function fallbackProPhoto(p) {
-  const cats = (p.category_labels || []).join(" ").toLowerCase();
-  const txt = cats || [p.headline, p.display_name, p.bio].join(" ").toLowerCase();
-  if (/반주|korrepet|accompan/.test(txt)) return "assets/fallback/accompanist.webp";
-  if (/gesang|voice|vocal|sopran|tenor|bariton|성악|보컬|sing/.test(txt)) return "assets/fallback/voice.webp";
-  if (/violin|geige|violine|바이올린/.test(txt)) return "assets/fallback/violin.webp";
-  if (/viola|bratsche|비올라/.test(txt)) return "assets/fallback/viola.webp";
-  if (/cello|첼로/.test(txt)) return "assets/fallback/cello.webp";
-  if (/flute|flöte|플루트|플룻/.test(txt)) return "assets/fallback/flute.webp";
-  if (/clarinet|klarinette|클라리넷/.test(txt)) return "assets/fallback/clarinet.webp";
-  if (/oboe|오보에/.test(txt)) return "assets/fallback/oboe.webp";
-  if (/bassoon|fagott|바순/.test(txt)) return "assets/fallback/bassoon.webp";
-  if (/guitar|gitarre|기타/.test(txt)) return "assets/fallback/guitar.webp";
-  if (/trumpet|trompete|트럼펫/.test(txt)) return "assets/fallback/trumpet.webp";
-  if (/trombone|posaune|트롬본/.test(txt)) return "assets/fallback/trombone.webp";
-  if (/saxophon|색소폰/.test(txt)) return "assets/fallback/saxophone.webp";
-  if (/organ|orgel|오르간/.test(txt)) return "assets/fallback/organ.webp";
-  if (/harpsichord|cembalo|쳄발로/.test(txt)) return "assets/fallback/harpsichord.webp";
-  if (/accordion|akkordeon|아코디언/.test(txt)) return "assets/fallback/accordion.webp";
-  if (/percussion|schlagzeug|타악/.test(txt)) return "assets/fallback/percussion.webp";
-  if (/theory|theorie|작곡|이론/.test(txt)) return "assets/fallback/theory.webp";
-  if (/room|raum|연습실|studio/.test(txt)) return "assets/fallback/practice-room.webp";
-  if (/german|deutsch|독일어/.test(txt)) return "assets/fallback/german.webp";
-  if (/italian|italienisch|이탈리아어/.test(txt)) return "assets/fallback/italian.webp";
-  if (/ensemble|앙상블|실내악/.test(txt)) return "assets/fallback/ensemble.webp";
-  if (/piano|klavier|피아노|pianist/.test(txt)) return "assets/fallback/piano.webp";
-  if (/악기|instrument/.test(txt)) return "assets/fallback/instrument.webp";
+  const ids = Array.isArray(p.instrument_ids) ? p.instrument_ids : [];
+  for (const id of ids) {
+    const k = String(id || "").toLowerCase();
+    if (FALLBACK_SET.has(k)) return `assets/fallback/${k}.webp`;
+  }
+  const catHit = matchMajorImg((p.category_labels || []).join(" ").toLowerCase());
+  if (catHit) return `assets/fallback/${catHit}.webp`;
+  const headHit = matchMajorImg(String(p.headline || "").toLowerCase());
+  if (headHit) return `assets/fallback/${headHit}.webp`;
+  const bioHit = matchMajorImg(String(p.bio || "").toLowerCase());
+  if (bioHit) return `assets/fallback/${bioHit}.webp`;
   return "assets/fallback/instrument.webp";
 }
 
