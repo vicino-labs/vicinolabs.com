@@ -56,6 +56,7 @@ function syncAuthUI() {
   if (nch) { nch.style.display = session ? "inline-flex" : "none"; nch.textContent = d.tabChat; }
   document.getElementById("pointChip").style.display = "none";
   document.getElementById("pointChip").textContent = `${pointBalance} P`;
+  document.querySelectorAll(".guest-only").forEach((el) => { el.style.display = session ? "none" : ""; });
   document.getElementById("consultTabBtn").style.display = session ? "inline-flex" : "none";
   document.getElementById("chatTabBtn").style.display = session ? "inline-flex" : "none";
   if (!session && (tab === "chat" || tab === "consults")) tab = "pros";
