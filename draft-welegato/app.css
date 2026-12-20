@@ -215,7 +215,10 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 .want-bar, #wantBanner { border-top: 0 !important; border-bottom: 0 !important; background: rgba(255,255,255,0.72) !important; backdrop-filter: blur(8px); border-radius: 12px; }
 .ws-top-opera .kicker { color: #D8C7A6; }
 .ws-top-opera #wsLoggedTitle { color: #F6EFE3 !important; letter-spacing: -0.02em; }
-.ws-top-opera .loc-chip { background: rgba(14,10,9,0.42); color: #F6EFE3; border-color: rgba(216,199,166,0.34); }
+.ws-top-opera .loc-chip {
+  background: transparent; border: 0; color: #F2E2BE;
+  font-weight: 600; font-size: 0.8rem; padding: 4px 6px;
+}
 .ws-top-opera .mode-tabs { border-bottom-color: rgba(246,239,227,0.14); }
 .ws-top-opera .m-tab { color: rgba(246,239,227,0.78); border-bottom-color: transparent; }
 .ws-top-opera .m-tab[aria-selected="true"] { color: #FFFFFF; border-bottom-color: #C9A66B; }
