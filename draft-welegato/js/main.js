@@ -587,10 +587,21 @@ function render() {
         const uid = session?.user?.id;
         const rows = await sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=80`);
         if (!Array.isArray(rows) || !rows.length) { body.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
-        body.innerHTML = rows.map((m) => `<div class="${m.sender_id === uid ? "msg-me" : "msg-other"}">
-          <div>${esc(m.content || "")}</div>
-          <div style="font-size:0.68rem;opacity:0.65;margin-top:3px;">${esc((m.created_at || "").slice(11, 16))}</div>
-        </div>`).join("");
+        let translations = {};
+        const otherIds = rows.filter((m) => m.sender_id !== uid && m.id).map((m) => m.id).slice(-50);
+        if (otherIds.length) {
+          const tr = await sbFn("translate-message", { ids: otherIds, lang, kind: "message" }).catch(() => null);
+          if (tr?.ok && tr.data?.translations) translations = tr.data.translations;
+        }
+        body.innerHTML = rows.map((m) => {
+          const orig = m.content || "";
+          const t = m.sender_id !== uid ? translations[m.id] : "";
+          return `<div class="${m.sender_id === uid ? "msg-me" : "msg-other"}">
+            <div>${esc(t || orig)}</div>
+            ${t && t !== orig ? `<div style="font-size:0.72rem;opacity:0.68;margin-top:3px;">${esc(orig)}</div>` : ""}
+            <div style="font-size:0.68rem;opacity:0.65;margin-top:3px;">${esc((m.created_at || "").slice(11, 16))}</div>
+          </div>`;
+        }).join("");
         body.scrollTop = body.scrollHeight;
       } catch (e) { body.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
     };
