@@ -1,6 +1,6 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
 import { COPY } from "./i18n.js";
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbRpc } from "./supabase.js";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc } from "./supabase.js";
 import { openAuthModal, closeAuthModal } from "./features/auth.js";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
 import { openChatThread } from "./features/consults.js";
@@ -12,6 +12,12 @@ let view = "hero"; // "hero" | "app" (separate views — no scrolling from hero 
 let tab = "pros";
 let hiddenProCount = 0;
 let pointBalance = 0;
+let favIds = new Set();
+try { favIds = new Set(JSON.parse(localStorage.getItem("wl_draft_favs") || "[]")); } catch {}
+function toggleFav(id) {
+  if (favIds.has(id)) favIds.delete(id); else favIds.add(id);
+  try { localStorage.setItem("wl_draft_favs", JSON.stringify([...favIds])); } catch {}
+}
 const STORE = { pros: [], students: [], jobs: [], events: [], news: [], consults: [], chats: [] };
 
 function showView(nextView) {
@@ -170,6 +176,87 @@ function openProDetail(p) {
   openDetail();
 }
 
+function openPostRequestSheet() {
+  if (!getSession()) { openAuthModal(lang, onSignedIn); return; }
+  document.getElementById("dHeadTitle").textContent = lang === "ko" ? "찾아요 글 올리기" : lang === "en" ? "Post a lesson request" : "Anfrage veröffentlichen";
+  document.getElementById("detailBody").innerHTML = `
+    <p style="font-size:0.86rem;color:var(--ink-soft);margin:0 0 14px;">${esc(lang === "ko" ? "어떤 선생님·반주자·레슨을 찾는지 올리면 선생님·연주자가 먼저 연락해요." : lang === "en" ? "Describe what you need and teachers will reach out to you." : "Beschreibe, wen du suchst — Lehrkräfte melden sich direkt bei dir.")}</p>
+    <form id="newLessonReqForm">
+      <div class="field">
+        <label>${esc(lang === "ko" ? "분야" : lang === "en" ? "Category" : "Bereich")}</label>
+        <select id="lrCat">
+          <option value="vocal">${esc(lang === "ko" ? "성악 레슨" : "Voice")}</option>
+          <option value="instrument">${esc(lang === "ko" ? "악기 레슨" : "Instrument")}</option>
+          <option value="accompaniment">${esc(lang === "ko" ? "반주·오페라 코칭" : "Accompaniment / Coaching")}</option>
+          <option value="theory">${esc(lang === "ko" ? "음악이론" : "Music theory")}</option>
+          <option value="performance">${esc(lang === "ko" ? "연주자·앙상블" : "Performance / Ensemble")}</option>
+          <option value="german">${esc(lang === "ko" ? "독일어 과외" : "German")}</option>
+          <option value="italian">${esc(lang === "ko" ? "이탈리아어" : "Italian")}</option>
+          <option value="practice_room">${esc(lang === "ko" ? "연습실" : "Practice room")}</option>
+        </select>
+      </div>
+      <div class="field"><label>${esc(lang === "ko" ? "도시 (예: Düsseldorf, Seoul)" : "City")}</label><input id="lrCity" type="text" placeholder="Düsseldorf" /></div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;margin-bottom:12px;"><input id="lrOnline" type="checkbox" /> ${esc(lang === "ko" ? "온라인 레슨 가능" : "Online possible")}</label>
+      <div class="field"><label>${esc(lang === "ko" ? "찾는 내용" : "Details")}</label><textarea id="lrMsg" rows="4" required placeholder="${esc(lang === "ko" ? "원하는 악기, 수준, 희망 일정/지역을 적어 주세요." : "Describe instrument, level, schedule...")}"></textarea></div>
+      <div class="err-msg" id="lrErr"></div>
+      <button class="btn btn-wine press" type="submit" style="width:100%;padding:12px;">${esc(lang === "ko" ? "글 올리기" : "Post request")}</button>
+    </form>`;
+  document.getElementById("detailFoot").innerHTML = "";
+  openDetail();
+  document.getElementById("newLessonReqForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById("lrErr");
+    errEl.textContent = "";
+    const city = document.getElementById("lrCity").value.trim();
+    try {
+      await sbPost("lesson_requests", {
+        user_id: getSession().user.id,
+        category: document.getElementById("lrCat").value,
+        city: city || null,
+        country: city ? (PREFERRED_COUNTRY || "DE") : null,
+        online_ok: document.getElementById("lrOnline").checked,
+        message: document.getElementById("lrMsg").value.trim(),
+        status: "open"
+      });
+      closeDetail();
+      await loadData();
+      tab = "students";
+      document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === "students" ? "true" : "false"));
+      render();
+    } catch (err) {
+      errEl.textContent = err.message.includes("phone_not_verified")
+        ? (lang === "ko" ? "글 올리기는 휴대폰 인증 후 가능합니다. (app.welegato.com에서 1회 인증)" : "Phone verification required first.")
+        : err.message;
+    }
+  });
+}
+
+function openProContactStudentSheet(s) {
+  if (!getSession()) { openAuthModal(lang, onSignedIn); return; }
+  document.getElementById("dHeadTitle").textContent = s.display_name || (lang === "ko" ? "연락하기" : "Contact");
+  document.getElementById("detailBody").innerHTML = `
+    <div style="background:var(--gold-soft);border:1px solid rgba(176,141,87,0.4);border-radius:12px;padding:10px 12px;font-size:0.82rem;color:#6B4F1F;margin-bottom:12px;">
+      ${esc(lang === "ko" ? "먼저 연락하면 20포인트가 쓰여요. 거절되거나 48시간 안에 답이 없으면 돌려드려요." : lang === "en" ? "Reaching out uses 20 points. Refunded if declined or unanswered within 48h." : "Erste Nachricht kostet 20 Punkte. Rückerstattung bei Ablehnung oder nach 48h.")}
+    </div>
+    <form id="proToStudentForm">
+      <div class="field"><label>${esc(lang === "ko" ? "제안 메시지" : "Message")}</label><textarea id="ptsMsg" rows="4" required placeholder="${esc(lang === "ko" ? "경력, 가능 시간, 수업 방식 등을 간단히 적어 주세요." : "Share your experience and availability...")}"></textarea></div>
+      <div class="err-msg" id="ptsErr"></div>
+      <button class="btn btn-wine press" type="submit" style="width:100%;padding:12px;">${esc(lang === "ko" ? "연락 보내기 (20P)" : "Send (20P)")}</button>
+    </form>`;
+  document.getElementById("detailFoot").innerHTML = "";
+  openDetail();
+  document.getElementById("proToStudentForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      await sbRpc("request_consultation", { recipient: s.user_id, message: document.getElementById("ptsMsg").value.trim(), as_pro: true });
+      await loadMemberData();
+      document.getElementById("detailBody").innerHTML = `<div class="empty" style="color:var(--green);font-weight:700;">✓ ${esc(lang === "ko" ? "연락을 보냈어요! 상담 요청 탭에서 확인하세요." : "Sent! Check the Requests tab.")}</div>`;
+    } catch (err) {
+      document.getElementById("ptsErr").textContent = err.message;
+    }
+  });
+}
+
 function render() {
   const session = getSession();
   const d = COPY[lang];
@@ -239,21 +326,61 @@ function render() {
     const shown = session ? items : items.slice(0, PUBLIC_PRO_LIMIT);
     document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length, totalAll) : d.results(totalAll);
     if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-    box.innerHTML = shown.map((p) => {
+    const bannerHtml = `<div style="grid-column:1 / -1;background:var(--gold-soft);border:1px solid rgba(176,141,87,0.35);border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
+      <div>
+        <strong style="display:block;font-size:0.96rem;color:var(--ink);">${esc(lang === "ko" ? "원하는 선생님이 없나요?" : lang === "en" ? "Can't find the right teacher?" : "Keine passende Lehrkraft gefunden?")}</strong>
+        <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "어떤 선생님을 찾는지 글로 올리면, 선생님·연주자가 먼저 연락해요." : lang === "en" ? "Post what you're looking for and teachers will reach out." : "Poste deine Suche — Lehrkräfte melden sich direkt bei dir.")}</span>
+      </div>
+      <button type="button" class="btn btn-wine press" id="bannerPostBtn">${esc(lang === "ko" ? "찾아요 글 올리기" : lang === "en" ? "Post a request" : "Anfrage posten")}</button>
+    </div>`;
+    box.innerHTML = bannerHtml + shown.map((p) => {
       const name = p.display_name || p.display_name_latin || "Musician";
       const photo = p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(name)}" loading="lazy" onerror="this.remove()" />` : `<span class="c-avatar-fallback">${esc(name.charAt(0).toUpperCase())}</span>`;
       const badge = p.is_verified ? `<span class="c-badge">${esc(d.verified)}</span>` : "";
+      const isFav = favIds.has(p.id);
+      const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.92);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;color:${isFav ? "var(--wine)" : "var(--ink-soft)"};box-shadow:0 4px 10px rgba(0,0,0,0.12);">${isFav ? "♥" : "♡"}</span>`;
       const tags = (Array.isArray(p.category_labels) ? p.category_labels : []).slice(0, 3).map((c) => `<span class="tag">${esc(c)}</span>`).join("");
-      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img">${photo}${badge}</div><div class="c-body"><div class="c-top"><h3 class="c-name">${esc(name)}</h3><span class="c-country">${esc(p.country || "")}</span></div>${p.headline ? `<div class="c-cat">${esc(p.headline)}</div>` : ""}${p.bio ? `<div class="c-bio">${esc(p.bio)}</div>` : ""}<div class="c-tags">${tags}</div></div></button>`;
+      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img">${photo}${badge}${favBtn}</div><div class="c-body"><div class="c-top"><h3 class="c-name">${esc(name)}</h3><span class="c-country">${esc(p.country || "")}</span></div>${p.headline ? `<div class="c-cat">${esc(p.headline)}</div>` : ""}${p.bio ? `<div class="c-bio">${esc(p.bio)}</div>` : ""}<div class="c-tags">${tags}</div></div></button>`;
     }).join("") + gateHtml(totalAll, PUBLIC_PRO_LIMIT);
+    const bp = document.getElementById("bannerPostBtn");
+    if (bp) bp.addEventListener("click", openPostRequestSheet);
+    box.querySelectorAll("[data-fav-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(el.dataset.favId); render(); }));
     box.querySelectorAll("[data-pro-id]").forEach((btn) => btn.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === btn.dataset.proId); if (p) openProDetail(p); }));
   } else if (tab === "students") {
     box.className = "grid-list";
     if (q) items = items.filter((s) => JSON.stringify(s).toLowerCase().includes(q));
     const shown = session ? items : items.slice(0, PUBLIC_PREVIEW_LIMIT);
     document.getElementById("statusText").textContent = (!session && items.length > PUBLIC_PREVIEW_LIMIT) ? d.previewNote(shown.length, items.length) : d.results(items.length);
-    if (!items.length) { box.innerHTML = `<div class="empty">${esc(lang === "ko" ? "등록된 레슨 요청이 없거나 로그인 후 열람할 수 있어요." : d.empty)}</div>`; return; }
-    box.innerHTML = shown.map((s) => `<div class="row-card" style="cursor:default;"><div class="row-meta"><span>${esc(s.subject || s.category || "Lesson")}</span><span class="muted">${esc([s.city, s.country].filter(Boolean).join(" · "))}</span></div><h3 class="row-title">${esc(s.title || s.summary || "")}</h3><p class="row-desc">${esc(s.message || s.description || "")}</p></div>`).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
+    const topBar = `<div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px;">
+      <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "먼저 연락하면 20포인트가 쓰여요. 거절되거나 48시간 안에 답이 없으면 돌려드려요." : lang === "en" ? "Reaching out uses 20 points. Refunded if declined or unanswered within 48h." : "Erste Nachricht kostet 20 Punkte. Rückerstattung bei Ablehnung oder nach 48h.")}</span>
+      <button type="button" class="btn btn-wine press" id="postReqTopBtn" style="padding:7px 14px;font-size:0.82rem;">+ ${esc(lang === "ko" ? "찾아요 글 올리기" : lang === "en" ? "Post request" : "Anfrage posten")}</button>
+    </div>`;
+    if (!items.length) { box.innerHTML = topBar + `<div class="empty">${esc(lang === "ko" ? "등록된 레슨 요청이 없거나 로그인 후 열람할 수 있어요." : d.empty)}</div>`; }
+    else {
+      box.innerHTML = topBar + shown.map((s) => {
+        const isClosed = s.status === "closed";
+        const chip = isClosed
+          ? `<span class="tag" style="background:#F7DFE1;color:#A1202A;font-weight:700;">${esc(lang === "ko" ? "마감" : "Closed")}</span>`
+          : `<span class="tag" style="background:#E7F3EC;color:var(--green);font-weight:700;">${esc(lang === "ko" ? "모집중" : "Open")}</span>`;
+        return `<div class="row-card" style="cursor:default;opacity:${isClosed ? 0.72 : 1};">
+          <div class="row-meta" style="justify-content:space-between;">
+            <span><strong>${esc(s.display_name || "Member")}</strong> · ${esc(s.category || "")} ${esc(s.city ? "· 📍 " + s.city : "")}</span>
+            ${chip}
+          </div>
+          <p class="row-desc" style="-webkit-line-clamp:5;color:var(--ink);white-space:pre-line;">${esc(s.message || "")}</p>
+          <div class="row-foot">
+            <span>${esc((s.created_at || "").slice(0, 10))}</span>
+            ${!isClosed ? `<button type="button" class="btn btn-outline press" data-contact-sid="${esc(s.id)}" style="padding:6px 12px;font-size:0.78rem;">💬 ${esc(lang === "ko" ? "연락하기" : "Contact")}</button>` : ""}
+          </div>
+        </div>`;
+      }).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
+    }
+    const pr = document.getElementById("postReqTopBtn");
+    if (pr) pr.addEventListener("click", openPostRequestSheet);
+    box.querySelectorAll("[data-contact-sid]").forEach((btn) => btn.addEventListener("click", () => {
+      const s = STORE.students.find((x) => x.id === btn.dataset.contactSid);
+      if (s) openProContactStudentSheet(s);
+    }));
   } else if (tab === "jobs") {
     box.className = "grid-list";
     if (q) items = items.filter((j) => [j.org_name, j.city, j.country, j.title, pickI18n(j.title_i18n, lang)].join(" ").toLowerCase().includes(q));
