@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="app.css?v=swiss2" />
+  <link rel="stylesheet" href="app.css?v=swiss4" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -27,7 +27,9 @@
           <button class="lang-btn press" type="button" data-lang="ko" aria-pressed="false">KO</button>
           <button class="lang-btn press" type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <button class="loc-chip press" type="button" id="pointChip" style="display:none;background:var(--gold-soft);color:#6B4F1F;border-color:rgba(176,141,87,0.4);">🪙 0 P</button>
+        <button class="loc-chip press" type="button" id="pointChip" style="display:none;background:var(--gold-soft);color:#6B4F1F;border-color:rgba(176,141,87,0.4);">0 P</button>
+        <button class="btn btn-outline press" type="button" id="navConsultsBtn" style="display:none;padding:7px 14px;font-size:0.82rem;">상담 요청</button>
+        <button class="btn btn-outline press" type="button" id="navChatBtn" style="display:none;padding:7px 14px;font-size:0.82rem;">채팅</button>
         <button class="btn btn-outline press" type="button" id="authBtn" data-i18n="login">Anmelden</button>
       </div>
     </div>
@@ -179,9 +181,9 @@
     <div class="modal" role="dialog" aria-modal="true" aria-label="welegato Auth" id="authModalContent"></div>
   </div>
 
-  <!-- Slide-over Detail / Chat / Stripe Wallet / My Page -->
-  <div class="backdrop is-side" id="detailSheet" aria-hidden="true">
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Detail">
+  <!-- Centered Detail / Profile / Chat / Stripe Wallet / My Page Popup (Superprof / v4 style) -->
+  <div class="backdrop" id="detailSheet" aria-hidden="true">
+    <div class="sheet is-center-modal" role="dialog" aria-modal="true" aria-label="Detail">
       <div class="sheet-head">
         <strong id="dHeadTitle" style="color:var(--wine);font-size:0.95rem;">Detail</strong>
         <button class="icon-btn press" type="button" id="closeDetail" aria-label="Close">×</button>
@@ -191,7 +193,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss3"></script>
+  <script type="module" src="js/main.js?v=swiss4"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>

@@ -1,6 +1,7 @@
 import { TURNSTILE_SITE_KEY, esc } from "../config.js";
 import { signInPassword, signUpPassword, sendPasswordReset, startOAuth } from "../supabase.js";
 
+let targetPro = null;
 let captchaToken = null;
 let turnstileWidgetId = null;
 let mode = "login"; // login | signup | reset
@@ -34,11 +35,20 @@ export function renderAuthModal(lang, onSuccess) {
       ? (isKo ? "회원가입" : isEn ? "Create account" : "Registrieren")
       : (isKo ? "비밀번호 재설정" : isEn ? "Reset password" : "Passwort zurücksetzen");
 
+  const targetBanner = targetPro
+    ? `<div class="auth-target">
+        ${targetPro.photo_path ? `<img src="${esc(targetPro.photo_path)}" alt="${esc(targetPro.display_name || "")}" />` : ""}
+        <strong style="font-size:1.05rem;color:var(--ink);">${esc(isKo ? `${targetPro.display_name || "선생님"}님께 문의하기` : isEn ? `Contact ${targetPro.display_name || "teacher"}` : `Kontaktiere ${targetPro.display_name || "Lehrkraft"}`)}</strong>
+        <span style="font-size:0.78rem;color:var(--muted);">${esc(isKo ? "무료 로그인 후 바로 상담 요청을 보낼 수 있어요." : isEn ? "Sign in free to send your consultation request." : "Kostenlos anmelden und direkt anfragen.")}</span>
+      </div>`
+    : "";
+
   modal.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 class="serif" style="margin:0;font-size:1.75rem;color:var(--wine);">${esc(title)}</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 class="serif" style="margin:0;font-size:1.65rem;color:var(--wine);">${esc(title)}</h3>
       <button class="icon-btn press" type="button" id="closeAuth" aria-label="Close">×</button>
     </div>
+    ${targetBanner}
 
     ${mode !== "reset" ? `
       <div style="display:grid;gap:8px;margin-bottom:6px;">
@@ -114,8 +124,9 @@ export function renderAuthModal(lang, onSuccess) {
   });
 }
 
-export function openAuthModal(lang, onSuccess, initialMode = "login") {
+export function openAuthModal(lang, onSuccess, initialMode = "login", pro = null) {
   mode = initialMode;
+  targetPro = pro || null;
   renderAuthModal(lang, onSuccess);
   const m = document.getElementById("authModal");
   m.classList.add("is-open"); m.setAttribute("aria-hidden", "false");

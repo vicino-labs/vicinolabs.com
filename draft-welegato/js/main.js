@@ -1,7 +1,7 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
 import { COPY } from "./i18n.js?v=swiss3";
 import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js";
-import { openAuthModal, closeAuthModal } from "./features/auth.js";
+import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
 import { openChatThread } from "./features/consults.js";
 import { openRegionModal } from "./features/region.js";
@@ -50,6 +50,10 @@ function syncAuthUI() {
   document.getElementById("heroView").style.display = session ? "none" : "block";
   document.getElementById("appView").style.display = "block";
   document.getElementById("authBtn").textContent = session ? d.myPage : d.login;
+  const nc = document.getElementById("navConsultsBtn");
+  const nch = document.getElementById("navChatBtn");
+  if (nc) { nc.style.display = session ? "inline-flex" : "none"; nc.textContent = d.tabConsults; }
+  if (nch) { nch.style.display = session ? "inline-flex" : "none"; nch.textContent = d.tabChat; }
   document.getElementById("pointChip").style.display = "none";
   document.getElementById("pointChip").textContent = `${pointBalance} P`;
   document.getElementById("consultTabBtn").style.display = session ? "inline-flex" : "none";
@@ -141,19 +145,36 @@ function openProDetail(p) {
   const name = p.display_name || p.display_name_latin || "Musician";
   document.getElementById("dHeadTitle").textContent = name;
   const cats = Array.isArray(p.category_labels) ? p.category_labels : [];
+  const loc = [p.country, p.postal_code].filter(Boolean).join(" · ");
   document.getElementById("detailBody").innerHTML = `
-    ${p.photo_path ? `<img class="d-photo" src="${esc(p.photo_path)}" alt="${esc(name)}" />` : ""}
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-      <h2 class="serif" style="margin:0;font-size:1.85rem;line-height:1.1;">${esc(name)}</h2>
-      ${p.is_verified ? `<span class="tag" style="background:var(--gold-soft);color:#6B4F1F;">${esc(d.verified)}</span>` : ""}
-      ${p.is_partner ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;">✓ ${esc(lang === "ko" ? "제휴" : "Partner")}</span>` : ""}
+    <div class="pro-2col">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <h2 class="serif" style="margin:0;font-size:1.85rem;line-height:1.12;">${esc(name)}</h2>
+          ${p.is_partner ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;">✓ ${esc(lang === "ko" ? "제휴" : "Partner")}</span>` : ""}
+          ${p.is_verified ? `<span class="tag" style="background:var(--gold-soft);color:#6B4F1F;">${esc(d.verified)}</span>` : ""}
+        </div>
+        ${p.headline ? `<div id="proHeadline" style="font-size:1.02rem;font-weight:650;color:var(--ink);margin-bottom:6px;">${esc(p.headline)}</div>` : ""}
+        <div class="pro-facts">
+          <div>📍 ${esc(loc || (lang === "ko" ? "유럽 · 한국" : "Europe & South Korea"))}</div>
+          <div>🎵 ${esc(cats.slice(0, 2).join(", ") || (lang === "ko" ? "클래식 음악" : "Classical music"))}</div>
+          <div>🌐 ${esc(lang === "ko" ? "8개 언어 자동 번역" : "8-language translation")}</div>
+          <div>✓ ${esc(p.is_verified ? (lang === "ko" ? "서류 인증 완료" : "Verified profile") : (lang === "ko" ? "공개 프로필" : "Public profile"))}</div>
+        </div>
+        <div id="proBio" class="d-bio">${esc(p.bio || "")}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          ${p.bio ? `<button type="button" id="trBioBtn" class="btn btn-outline press" style="padding:6px 12px;font-size:0.78rem;">🌐 ${esc(lang === "ko" ? "내 언어로 번역 (AI)" : lang === "en" ? "Translate bio (AI)" : "Profil übersetzen (KI)")}</button>` : ""}
+          ${p.youtube_url ? `<a class="btn btn-outline press" href="${esc(p.youtube_url)}" target="_blank" rel="noopener" style="padding:6px 12px;font-size:0.78rem;">YouTube ↗</a>` : ""}
+        </div>
+      </div>
+      <aside class="pro-sticky">
+        ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(name)}" />` : ""}
+        <strong style="display:block;font-size:1.12rem;margin-bottom:2px;">${esc(name)}</strong>
+        <span style="display:block;font-size:0.8rem;color:var(--muted);margin-bottom:12px;">${esc(loc)}</span>
+        <div id="stickyCtaBox"></div>
+        <span style="display:block;font-size:0.75rem;color:var(--muted);margin-top:8px;">${esc(lang === "ko" ? "학생 무료 · 부담 없이 문의" : "Free for students")}</span>
+      </aside>
     </div>
-    <div style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">${esc([p.country, p.postal_code].filter(Boolean).join(" · "))}</div>
-    ${cats.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${cats.map((c) => `<span class="tag" style="background:var(--wine-soft);color:var(--wine);">${esc(c)}</span>`).join("")}</div>` : ""}
-    ${p.headline ? `<div id="proHeadline" style="font-weight:650;margin-bottom:6px;">${esc(p.headline)}</div>` : ""}
-    <div id="proBio" class="d-bio">${esc(p.bio || "")}</div>
-    ${p.bio ? `<button type="button" id="trBioBtn" class="btn btn-outline press" style="padding:5px 12px;font-size:0.78rem;margin-bottom:10px;">🌐 ${esc(lang === "ko" ? "내 언어로 번역 (AI)" : lang === "en" ? "Translate bio (AI)" : "Profil übersetzen (KI)")}</button>` : ""}
-    ${p.youtube_url ? `<a class="btn btn-outline press" href="${esc(p.youtube_url)}" target="_blank" rel="noopener">YouTube ↗</a>` : ""}
   `;
   const trBtn = document.getElementById("trBioBtn");
   if (trBtn) trBtn.addEventListener("click", async () => {
@@ -166,9 +187,10 @@ function openProDetail(p) {
     if (hRes?.ok && hRes.data?.translation && document.getElementById("proHeadline")) document.getElementById("proHeadline").textContent = hRes.data.translation;
     trBtn.textContent = (bRes?.data?.translation || hRes?.data?.translation) ? (lang === "ko" ? "✓ 번역 완료" : "✓ Translated") : (lang === "ko" ? "이미 이 언어예요" : "Already in this language");
   });
-  const foot = document.getElementById("detailFoot");
+  document.getElementById("detailFoot").innerHTML = "";
+  const cta = document.getElementById("stickyCtaBox");
   if (session) {
-    foot.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="flex:1;">${esc(lang === "ko" ? "상담 요청 / 채팅 확인 →" : lang === "en" ? "Request / Open chat →" : "Anfrage / Chat →")}</button>`;
+    cta.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="width:100%;">${esc(lang === "ko" ? "상담 요청하기 →" : lang === "en" ? "Request consultation →" : "Anfrage senden →")}</button>`;
     document.getElementById("startChatBtn").addEventListener("click", async () => {
       const btn = document.getElementById("startChatBtn");
       btn.disabled = true;
@@ -178,8 +200,8 @@ function openProDetail(p) {
         openChatThread({ convId, title: name, lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail });
         return;
       }
-      foot.innerHTML = `<form id="consultReqForm" style="display:flex;flex-direction:column;gap:8px;width:100%;">
-        <textarea id="consultMsg" rows="3" required placeholder="${esc(lang === "ko" ? "첫 인사·원하는 수업/일정 등을 간단히 적어 주세요" : lang === "en" ? "Introduce yourself..." : "Kurze Nachricht...")}" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:0.9rem;outline:none;"></textarea>
+      cta.innerHTML = `<form id="consultReqForm" style="display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;">
+        <textarea id="consultMsg" rows="3" required placeholder="${esc(lang === "ko" ? "첫 인사·원하는 수업/일정 등을 간단히 적어 주세요" : lang === "en" ? "Introduce yourself..." : "Kurze Nachricht...")}" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.86rem;outline:none;"></textarea>
         <button class="btn btn-wine press" type="submit" style="width:100%;">${esc(lang === "ko" ? "상담 요청 보내기" : lang === "en" ? "Send request" : "Anfrage senden")}</button>
       </form>`;
       document.getElementById("consultReqForm").addEventListener("submit", async (e) => {
@@ -189,13 +211,13 @@ function openProDetail(p) {
         try {
           await sbRpc("request_consultation", { recipient: p.id, message: msg, as_pro: false });
           await loadMemberData();
-          foot.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(lang === "ko" ? "상담 요청을 보냈어요!" : lang === "en" ? "Request sent!" : "Anfrage gesendet!")}</div>`;
+          cta.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(lang === "ko" ? "상담 요청을 보냈어요!" : lang === "en" ? "Request sent!" : "Anfrage gesendet!")}</div>`;
         } catch (err) { alert(err.message); }
       });
     });
   } else {
-    foot.innerHTML = `<button class="btn btn-wine press" type="button" id="detailAuthBtn" style="flex:1;">${esc(lang === "ko" ? "로그인하고 상담 요청 →" : lang === "en" ? "Sign in to request →" : "Zum Anfragen anmelden →")}</button>`;
-    document.getElementById("detailAuthBtn").addEventListener("click", () => { closeDetail(); openAuthModal(lang, onSignedIn); });
+    cta.innerHTML = `<button class="btn btn-wine press" type="button" id="detailAuthBtn" style="width:100%;">${esc(lang === "ko" ? "상담 요청하기 →" : lang === "en" ? "Request lesson →" : "Unterricht anfragen →")}</button>`;
+    document.getElementById("detailAuthBtn").addEventListener("click", () => { closeDetail(); openAuthModal(lang, onSignedIn, "login", p); });
   }
   openDetail();
 }
@@ -374,8 +396,9 @@ function render() {
         : (p.is_verified ? `<span class="c-badge">${esc(lang === "ko" ? "인증" : "Verified")}</span>` : "");
       const isFav = favIds.has(p.id);
       const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(255,255,255,0.88);display:inline-flex;align-items:center;justify-content:center;font-size:0.95rem;color:${isFav ? "var(--wine)" : "var(--ink)"};">${isFav ? "♥" : "♡"}</span>`;
-      const subLine = [p.country, (p.category_labels || [])[0]].filter(Boolean).join(" — ") || (p.headline || "");
-      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}</div><div class="c-body"><div class="c-top"><h3 class="c-name">${esc(name)}</h3></div><div class="c-cat">${esc(subLine)}</div></div></button>`;
+      const subLine = [p.country, (p.category_labels || [])[0]].filter(Boolean).join(" · ");
+      const underText = p.headline || (p.category_labels || []).slice(0, 2).join(" · ");
+      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><strong>${esc(name)}</strong><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
     };
     const partners = shown.filter((p) => p.is_partner);
     const regular = shown.filter((p) => !p.is_partner);
@@ -498,6 +521,15 @@ document.getElementById("authBtn").addEventListener("click", () => {
   if (getSession()) openMyPageSheet({ lang, pointBalance, openDetail, onLogout });
   else openAuthModal(lang, onSignedIn, "login");
 });
+const jumpTab = (nextTab) => {
+  tab = nextTab;
+  document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === nextTab ? "true" : "false"));
+  updateCountryOptions();
+  render();
+  document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
+};
+document.getElementById("navConsultsBtn").addEventListener("click", () => jumpTab("consults"));
+document.getElementById("navChatBtn").addEventListener("click", () => jumpTab("chat"));
 document.getElementById("pointChip").addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail }));
 document.getElementById("locChip").style.cursor = "pointer";
 document.getElementById("locChip").addEventListener("click", () => {
