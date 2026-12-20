@@ -160,7 +160,7 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
   position: relative;
   overflow: hidden;
   margin-top: -64px;
-  padding: 252px 32px 20px;
+  padding: 252px 32px 14px;
   background: #FFFFFF;
   color: #F6EFE3;
   margin-bottom: 0;
@@ -197,7 +197,7 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 .ws-top-opera .m-tab .cnt,
 .ws-top-opera .m-tab[aria-selected="true"] .cnt { color: #F3D99F !important; opacity: 1 !important; text-shadow: 0 1px 10px rgba(0,0,0,0.65); }
 .ws-top-opera #quickCats { justify-content: center; }
-.workspace { position: relative; z-index: 3; max-width: 1400px; margin: 0 auto; padding: 4px 32px 48px; }
+.workspace { position: relative; z-index: 3; max-width: 1400px; margin: 0 auto; padding: 0 32px 48px; }
 .status-bar { border-bottom: 0 !important; padding-bottom: 0 !important; margin-bottom: 6px !important; position: relative; z-index: 3; }
 .want-bar, #wantBanner { border-top: 0 !important; border-bottom: 0 !important; background: rgba(255,255,255,0.72) !important; backdrop-filter: blur(8px); border-radius: 12px; }
 .ws-top-opera .kicker { color: #D8C7A6; }

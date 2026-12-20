@@ -441,6 +441,8 @@ function render() {
       render();
     }));
   }
+  const sb = document.querySelector(".status-bar");
+  if (sb) sb.style.display = session ? "none" : "flex";
   document.getElementById("authStateHint").textContent = session ? "" : d.guestHint;
   document.getElementById("locChip").textContent = d.locLabel(PREFERRED_COUNTRY || "Global");
 
