@@ -146,62 +146,90 @@
     .btn-gold { background: transparent; color: #F6EFE3; border-color: rgba(212, 176, 122, 0.6); }
     .btn-gold:hover { background: rgba(212, 176, 122, 0.16); border-color: #D4B07A; }
 
-    /* FIRST SCREEN: Concept 3 — 50:50 Split (Learn vs Teach) */
+    /* FIRST SCREEN: Concept 3 — Full-Viewport 50:50 Split (Learn vs Teach) */
     .split-hero {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      min-height: min(640px, calc(100vh - 64px));
+      height: calc(100dvh - 60px);
+      min-height: 680px;
       border-bottom: 1px solid var(--line);
+      overflow: hidden;
     }
     .split-side {
-      padding: 48px 40px 44px;
+      position: relative;
+      padding: 64px 48px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       text-align: center;
-      gap: 18px;
+      gap: 16px;
+      overflow: hidden;
+    }
+    .split-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 700ms var(--ease-spring);
+      z-index: 0;
+    }
+    .split-side:hover .split-bg { transform: scale(1.035); }
+    .split-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .split-learn .split-overlay {
+      background: linear-gradient(180deg, rgba(250, 247, 242, 0.08) 0%, rgba(250, 247, 242, 0.42) 48%, rgba(250, 247, 242, 0.94) 86%, rgba(250, 247, 242, 0.98) 100%);
+    }
+    .split-teach .split-overlay {
+      background: linear-gradient(180deg, rgba(35, 19, 26, 0.16) 0%, rgba(35, 19, 26, 0.56) 48%, rgba(35, 19, 26, 0.92) 86%, rgba(35, 19, 26, 0.98) 100%);
+    }
+    .split-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 480px;
     }
     .split-learn { background: var(--ivory); color: var(--ink); }
     .split-teach { background: var(--dark-panel); color: #F6EFE3; }
     .split-side h1, .split-side h2 {
       margin: 0;
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-size: clamp(2.6rem, 4.6vw, 4.2rem);
       font-weight: 600;
-      line-height: 1.06;
+      line-height: 1.04;
     }
     .split-sub {
       margin: 0;
-      font-size: 0.96rem;
+      font-size: 1.02rem;
       max-width: 38ch;
-      opacity: 0.84;
+      opacity: 0.9;
     }
-    .split-photo {
-      width: min(360px, 90%);
-      aspect-ratio: 4 / 3;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(176, 141, 87, 0.25);
-      box-shadow: 0 22px 48px -28px rgba(0, 0, 0, 0.45);
-      background: var(--warm);
-    }
-    .split-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
     .split-center-pill {
       position: absolute;
       left: 50%;
-      top: 22px;
+      top: 26px;
       transform: translateX(-50%);
-      background: var(--paper);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--line);
       color: var(--wine);
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      box-shadow: 0 10px 24px -14px rgba(28, 23, 20, 0.3);
+      box-shadow: 0 10px 24px -14px rgba(28, 23, 20, 0.35);
       white-space: nowrap;
-      z-index: 2;
+      z-index: 3;
     }
 
     /* Live Workspace Section (after clicking into Learn) */
@@ -410,9 +438,9 @@
     .footer a { color: var(--ink-soft); text-decoration: none; }
 
     @media (max-width: 960px) {
-      .split-hero { grid-template-columns: 1fr; min-height: auto; }
+      .split-hero { grid-template-columns: 1fr; height: auto; min-height: auto; }
       .split-center-pill { display: none; }
-      .split-side { padding: 38px 22px; }
+      .split-side { min-height: 460px; padding: 48px 22px 36px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-list, .steps-grid, .tr-grid { grid-template-columns: 1fr; }
       .search-pill { border-radius: 20px; grid-template-columns: 1fr; padding: 14px; gap: 10px; }
@@ -449,28 +477,30 @@
   </header>
 
   <main id="top">
-    <!-- FIRST SCREEN: Concept 3 (50:50 Split — Learn vs Teach) -->
+    <!-- FIRST SCREEN: Concept 3 (Full-Viewport 50:50 Split — Learn vs Teach) -->
     <section class="split-hero" id="splitHero">
       <span class="split-center-pill" id="heroCountPill">Lehrkräfte — · Europa &amp; Südkorea</span>
 
       <div class="split-side split-learn">
-        <span class="kicker">Learn</span>
-        <h1 class="serif" data-i18n="learnTitle">Ich möchte lernen</h1>
-        <p class="split-sub" data-i18n="learnSub">Musiklehrkräfte, Korrepetition, Vorsingen &amp; Termine finden — für Lernende und Eltern kostenlos.</p>
-        <div class="split-photo">
-          <img src="cards/violin.webp" alt="Student learning violin" loading="eager" />
+        <img class="split-bg" src="cards/violin.webp" alt="Student learning violin" loading="eager" />
+        <div class="split-overlay" aria-hidden="true"></div>
+        <div class="split-content">
+          <span class="kicker">Learn</span>
+          <h1 class="serif" data-i18n="learnTitle">Ich möchte lernen</h1>
+          <p class="split-sub" data-i18n="learnSub">Musiklehrkräfte, Korrepetition, Vorsingen &amp; Termine finden — für Lernende und Eltern kostenlos.</p>
+          <button class="btn btn-wine press" type="button" id="goLearnBtn" data-i18n="learnBtn" style="padding:12px 24px;font-size:0.95rem;">Lehrkräfte &amp; Termine entdecken →</button>
         </div>
-        <button class="btn btn-wine press" type="button" id="goLearnBtn" data-i18n="learnBtn">Lehrkräfte &amp; Termine entdecken →</button>
       </div>
 
       <div class="split-side split-teach">
-        <span class="kicker">Teach</span>
-        <h2 class="serif" data-i18n="teachTitle">Ich möchte unterrichten</h2>
-        <p class="split-sub" data-i18n="teachSub">Kostenlos Profil anlegen, Abschlüsse prüfen lassen und im Web oder per App direkt mit Lernenden chatten.</p>
-        <div class="split-photo">
-          <img src="cards/voice.webp" alt="Music teacher in studio" loading="eager" />
+        <img class="split-bg" src="cards/voice.webp" alt="Music teacher in studio" loading="eager" />
+        <div class="split-overlay" aria-hidden="true"></div>
+        <div class="split-content">
+          <span class="kicker">Teach</span>
+          <h2 class="serif" data-i18n="teachTitle">Ich möchte unterrichten</h2>
+          <p class="split-sub" data-i18n="teachSub">Kostenlos Profil anlegen, Abschlüsse prüfen lassen und im Web oder per App direkt mit Lernenden chatten.</p>
+          <button class="btn btn-gold press" type="button" id="goTeachBtn" data-i18n="teachBtn" style="padding:12px 24px;font-size:0.95rem;">Anmelden &amp; als Lehrkraft starten →</button>
         </div>
-        <button class="btn btn-gold press" type="button" id="goTeachBtn" data-i18n="teachBtn">Anmelden &amp; als Lehrkraft starten →</button>
       </div>
     </section>
 
