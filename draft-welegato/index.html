@@ -144,20 +144,70 @@
     .hero {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 34px 22px 18px;
+      padding: 28px 22px 18px;
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .hero-banner {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px -28px rgba(28, 23, 20, 0.35);
+      background: #1B1412;
+    }
+    .hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 28%;
+      display: block;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,14,12,0.02) 45%, rgba(20,14,12,0.58) 100%);
+      pointer-events: none;
+    }
+    .hero-banner-stat {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .h-stat {
+      background: rgba(255, 252, 247, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
     }
     .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+      margin: 0 0 10px;
+      font-size: clamp(2.15rem, 4.2vw, 3.45rem);
       font-weight: 600;
-      line-height: 1.06;
+      line-height: 1.05;
       color: var(--wine);
     }
     .hero-sub {
-      margin: 0 0 22px;
+      margin: 0;
       font-size: 0.98rem;
       color: var(--ink-soft);
-      max-width: 62ch;
+      max-width: 54ch;
     }
 
     /* Main Mode Tabs */
@@ -601,6 +651,8 @@
     .dual-box p { margin: 0; font-size: 0.9rem; opacity: 0.86; }
 
     @media (max-width: 960px) {
+      .hero-top { grid-template-columns: 1fr; gap: 18px; }
+      .hero-banner { min-height: 190px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-list { grid-template-columns: 1fr; }
       .search-pill { border-radius: 20px; grid-template-columns: 1fr; padding: 14px; gap: 10px; }
@@ -641,10 +693,23 @@
 
   <main id="top">
     <section class="hero">
-      <h1 class="serif" data-i18n="heroTitle">Musiklehrer, Vorsingen &amp; Termine — direkt im Web.</h1>
-      <p class="hero-sub" data-i18n="heroSub">
-        Echte Live-Daten aus welegato (Supabase) in einer schnellen nativen Web-Oberfläche — wie Airbnb oder Kleinanzeigen, ohne Flutter-Ladebildschirm.
-      </p>
+      <div class="hero-top">
+        <div>
+          <span class="kicker">Spielen wir legato?</span>
+          <h1 class="serif" data-i18n="heroTitle">Musiklehrer, Vorsingen &amp; Termine — direkt im Web.</h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Echte Live-Daten aus welegato (Supabase) in einer schnellen nativen Web-Oberfläche — wie Airbnb oder Kleinanzeigen, ohne Flutter-Ladebildschirm.
+          </p>
+        </div>
+        <div class="hero-banner">
+          <img src="hero.webp" alt="welegato classical salon" loading="eager" />
+          <div class="hero-banner-stat">
+            <span class="h-stat" id="statPros">Lehrkräfte —</span>
+            <span class="h-stat" id="statJobs">Jobs —</span>
+            <span class="h-stat" id="statEvents">Termine —</span>
+          </div>
+        </div>
+      </div>
 
       <div class="mode-tabs" role="tablist" aria-label="Sections">
         <button class="m-tab press" type="button" role="tab" aria-selected="true" data-tab="pros">
@@ -929,6 +994,7 @@
       ? "ko"
       : (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "de";
     let tab = "pros";
+    let hiddenProCount = 0;
     const STORE = { pros: [], jobs: [], events: [], news: [] };
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1000,7 +1066,12 @@
           });
         }
         const shownPros = items.slice(0, PUBLIC_PRO_LIMIT);
-        document.getElementById("statusText").textContent = items.length > PUBLIC_PRO_LIMIT ? d.previewNote(shownPros.length, items.length) : d.results(items.length);
+        const totalAllPros = (country === "ALL" && extra === "ALL" && !q)
+          ? items.length + hiddenProCount
+          : items.length;
+        document.getElementById("statusText").textContent = totalAllPros > PUBLIC_PRO_LIMIT
+          ? d.previewNote(shownPros.length, totalAllPros)
+          : d.results(totalAllPros);
         if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
         box.innerHTML = shownPros.map((p) => {
           const name = p.display_name || p.display_name_latin || "Musician";
@@ -1020,7 +1091,7 @@
               <div class="c-tags">${tags}</div>
             </div>
           </button>`;
-        }).join("") + gateHtml(items.length, PUBLIC_PRO_LIMIT);
+        }).join("") + gateHtml(totalAllPros, PUBLIC_PRO_LIMIT);
         box.querySelectorAll("[data-pro-id]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const p = STORE.pros.find((x) => x.id === btn.dataset.proId);
@@ -1121,6 +1192,10 @@
       document.getElementById("loginLink").href = `https://app.welegato.com/?lang=${lang}`;
       document.getElementById("footerApp").href = `https://app.welegato.com/?lang=${lang}`;
       document.querySelectorAll(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
+      const totalPros = STORE.pros.length + hiddenProCount;
+      if (totalPros) document.getElementById("statPros").textContent = `${d.tabPros} ${totalPros}`;
+      if (STORE.jobs.length) document.getElementById("statJobs").textContent = `${d.tabJobs} ${STORE.jobs.length}`;
+      if (STORE.events.length) document.getElementById("statEvents").textContent = `${d.tabEvents} ${STORE.events.length}`;
       updateCountryOptions();
       render();
     }
@@ -1128,20 +1203,32 @@
     async function loadAll() {
       document.getElementById("statusText").textContent = COPY[lang].loading;
       try {
-        const [pros, jobs, events, news] = await Promise.all([
+        const [pros, hiddenCnt, jobs, events, news] = await Promise.all([
           sbRpc("public_pros"),
+          sbRpc("members_only_pro_count").catch(() => 0),
           sbGet("job_posts?status=eq.approved&order=created_at.desc&limit=150&select=id,org_name,title,country,city,description,apply_url,deadline,starts_on,title_i18n,description_i18n"),
           sbGet("music_events?hidden=eq.false&order=created_at.desc&limit=150&select=id,kind,name,name_i18n,organizer,country,city,apply_until,starts_on,details_i18n,url"),
           sbGet("news_items?status=eq.published&order=published_at.desc&limit=150&select=id,kind,country,city,title_i18n,summary_i18n,source_name,source_url,source_date")
         ]);
-        STORE.pros = Array.isArray(pros) ? pros : [];
+        STORE.pros = Array.isArray(pros) ? pros.slice() : [];
+        // 방문할 때마다 다른 선생님 6명이 공정하게 보이도록 셔플 (Fisher-Yates)
+        for (let i = STORE.pros.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [STORE.pros[i], STORE.pros[j]] = [STORE.pros[j], STORE.pros[i]];
+        }
+        hiddenProCount = typeof hiddenCnt === "number" ? hiddenCnt : (parseInt(hiddenCnt, 10) || 0);
         STORE.jobs = Array.isArray(jobs) ? jobs : [];
         STORE.events = Array.isArray(events) ? events : [];
         STORE.news = Array.isArray(news) ? news : [];
-        document.getElementById("cntPros").textContent = STORE.pros.length;
+        const totalPros = STORE.pros.length + hiddenProCount;
+        document.getElementById("cntPros").textContent = totalPros;
         document.getElementById("cntJobs").textContent = STORE.jobs.length;
         document.getElementById("cntEvents").textContent = STORE.events.length;
         document.getElementById("cntNews").textContent = STORE.news.length;
+        const d = COPY[lang];
+        document.getElementById("statPros").textContent = `${d.tabPros} ${totalPros}`;
+        document.getElementById("statJobs").textContent = `${d.tabJobs} ${STORE.jobs.length}`;
+        document.getElementById("statEvents").textContent = `${d.tabEvents} ${STORE.events.length}`;
         updateCountryOptions();
         render();
       } catch (err) {
