@@ -64,8 +64,9 @@ function syncAuthUI() {
   if (wlt) wlt.textContent = d.wsHeading || "Lehrkräfte & Musiker finden";
   const kw = document.getElementById("kickerWs");
   if (kw && d.kickerDir) kw.textContent = d.kickerDir;
-  const ls = document.getElementById("langSelect");
-  if (ls) ls.value = lang;
+  const ldLbl = document.getElementById("langDdLabel");
+  if (ldLbl) ldLbl.textContent = lang.toUpperCase();
+  document.querySelectorAll(".ld-opt").forEach((b) => b.classList.toggle("is-active", b.dataset.ld === lang));
   document.getElementById("pointChip").style.display = "none";
   document.getElementById("pointChip").textContent = `${pointBalance} P`;
   document.querySelectorAll(".guest-only").forEach((el) => { el.style.display = session ? "none" : ""; });
@@ -805,8 +806,22 @@ const jumpTab = (nextTab) => {
   document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
 };
 document.getElementById("navFavBtn").addEventListener("click", () => jumpTab("favs"));
-const langSel = document.getElementById("langSelect");
-if (langSel) { langSel.value = lang; langSel.addEventListener("change", (e) => applyLang(e.target.value)); }
+const ldBtn = document.getElementById("langDdBtn");
+const ldMenu = document.getElementById("langDdMenu");
+if (ldBtn && ldMenu) {
+  ldBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    ldMenu.style.display = ldMenu.style.display === "block" ? "none" : "block";
+  });
+  document.querySelectorAll(".ld-opt").forEach((b) => b.addEventListener("click", () => {
+    applyLang(b.dataset.ld);
+    const lbl = document.getElementById("langDdLabel");
+    if (lbl) lbl.textContent = b.dataset.ld.toUpperCase();
+    document.querySelectorAll(".ld-opt").forEach((x) => x.classList.toggle("is-active", x.dataset.ld === b.dataset.ld));
+    ldMenu.style.display = "none";
+  }));
+  document.addEventListener("click", () => { ldMenu.style.display = "none"; });
+}
 document.querySelectorAll("[data-flang]").forEach((a) => a.addEventListener("click", (e) => {
   e.preventDefault();
   applyLang(a.dataset.flang);

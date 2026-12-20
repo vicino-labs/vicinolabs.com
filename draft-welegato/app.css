@@ -61,11 +61,13 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 }
 .nav.is-scrolled .brand { color: var(--wine) !important; }
 .nav.is-scrolled .lang-btn { color: #777777 !important; }
-.nav.is-scrolled #langSelect {
-  background: #FFFFFF !important;
-  color: #111111 !important;
-  border-color: #E0D8CC !important;
+.ld-opt {
+  display: block; width: 100%; text-align: left; border: 0; background: transparent;
+  padding: 8px 12px; border-radius: 8px; font-size: 0.84rem; color: #111111;
+  font-family: inherit; cursor: pointer;
 }
+.ld-opt:hover { background: #F7F3EB; color: var(--wine); }
+.ld-opt.is-active { font-weight: 700; color: var(--wine); background: var(--wine-soft); }
 .ws-top-opera .mode-tabs {
   background: rgba(14, 10, 9, 0.24);
   backdrop-filter: blur(6px);

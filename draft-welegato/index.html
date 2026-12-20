@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="app.css?v=swiss44" />
+  <link rel="stylesheet" href="app.css?v=swiss45" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -22,16 +22,21 @@
         <a class="brand" href="#hero" id="brandLink">welegato <span class="live-dot">LIVE</span></a>
       </div>
       <div class="nav-right">
-        <select id="langSelect" aria-label="Language" style="border:1px solid rgba(216,199,166,0.34);background:rgba(14,10,9,0.28);color:#F6EFE3;border-radius:8px;padding:5px 8px;font-size:0.78rem;font-weight:600;cursor:pointer;outline:none;font-family:inherit;">
-          <option value="de" style="color:#111;">DE</option>
-          <option value="ko" style="color:#111;">KO</option>
-          <option value="en" style="color:#111;">EN</option>
-          <option value="it" style="color:#111;">IT</option>
-          <option value="fr" style="color:#111;">FR</option>
-          <option value="es" style="color:#111;">ES</option>
-          <option value="zh" style="color:#111;">ZH</option>
-          <option value="ru" style="color:#111;">RU</option>
-        </select>
+        <div class="lang-dd" id="langDd" style="position:relative;">
+          <button type="button" id="langDdBtn" class="btn btn-outline press" style="padding:6px 12px;font-size:0.78rem;gap:6px;display:inline-flex;align-items:center;">
+            <span style="opacity:0.85;">文A</span> <span id="langDdLabel">DE</span> <span style="font-size:0.62rem;opacity:0.7;">▾</span>
+          </button>
+          <div id="langDdMenu" style="display:none;position:absolute;right:0;top:calc(100% + 8px);background:#FFFFFF;border:1px solid #EAE4DB;border-radius:12px;box-shadow:0 14px 34px rgba(14,10,9,0.14);padding:6px;min-width:142px;z-index:90;">
+            <button type="button" class="ld-opt" data-ld="de">Deutsch</button>
+            <button type="button" class="ld-opt" data-ld="ko">한국어</button>
+            <button type="button" class="ld-opt" data-ld="en">English</button>
+            <button type="button" class="ld-opt" data-ld="it">Italiano</button>
+            <button type="button" class="ld-opt" data-ld="fr">Français</button>
+            <button type="button" class="ld-opt" data-ld="es">Español</button>
+            <button type="button" class="ld-opt" data-ld="zh">中文</button>
+            <button type="button" class="ld-opt" data-ld="ru">Русский</button>
+          </div>
+        </div>
         <button class="loc-chip press" type="button" id="pointChip" style="display:none;background:var(--gold-soft);color:#6B4F1F;border-color:rgba(176,141,87,0.4);">0 P</button>
         <button class="btn btn-outline press" type="button" id="navFavBtn" style="padding:7px 12px;font-size:0.82rem;">♥ <span id="navFavCnt">0</span></button>
         <button class="btn btn-outline press" type="button" id="navConsultsBtn" style="display:none;padding:7px 14px;font-size:0.82rem;">상담 요청</button>
@@ -354,7 +359,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss44"></script>
+  <script type="module" src="js/main.js?v=swiss45"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>
