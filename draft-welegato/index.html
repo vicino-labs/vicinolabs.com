@@ -465,12 +465,136 @@
     }
     .footer a { color: var(--ink-soft); text-decoration: none; }
 
+    /* Brand Story & Trust Sections (below live discovery) */
+    .story-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 22px 64px;
+      display: grid;
+      gap: 48px;
+    }
+    .story-band {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 40px 36px;
+      box-shadow: 0 12px 32px -26px rgba(28, 23, 20, 0.22);
+    }
+    .kicker {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--gold);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .story-h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .story-lead {
+      margin: 0 0 24px;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      max-width: 62ch;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .step-box {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .step-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .step-box strong { display: block; font-size: 0.98rem; margin-bottom: 5px; }
+    .step-box span { font-size: 0.86rem; color: var(--ink-soft); }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cat-tile {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .cat-tile:hover { border-color: rgba(110, 26, 47, 0.4); background: var(--wine-soft); }
+    .cat-tile strong { display: block; font-size: 0.92rem; color: var(--ink); margin-bottom: 2px; }
+    .cat-tile span { font-size: 0.78rem; color: var(--muted); }
+    .tr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .chat-demo {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-demo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .b-in, .b-out {
+      max-width: 88%;
+      padding: 11px 14px;
+      border-radius: 15px;
+      font-size: 0.89rem;
+      line-height: 1.45;
+    }
+    .b-in { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); }
+    .b-out { align-self: flex-end; background: var(--wine); color: #FFF8EE; }
+    .b-in small, .b-out small { display: block; margin-top: 4px; font-size: 0.74rem; opacity: 0.72; }
+    .dual-pricing {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .dual-box {
+      border-radius: 20px;
+      padding: 26px;
+      border: 1px solid var(--line);
+    }
+    .dual-light { background: var(--ivory); }
+    .dual-dark { background: #23131A; color: #F6EFE3; border-color: #23131A; }
+    .dual-box h3 { margin: 0 0 8px; font-size: 1.35rem; }
+    .dual-box p { margin: 0; font-size: 0.9rem; opacity: 0.86; }
+
     @media (max-width: 960px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-list { grid-template-columns: 1fr; }
       .search-pill { border-radius: 20px; grid-template-columns: 1fr; padding: 14px; gap: 10px; }
       .s-field { padding-right: 0; padding-bottom: 8px; border-right: 0; border-bottom: 1px solid var(--line); }
       .s-field:last-of-type { border-bottom: 0; padding-bottom: 2px; }
+      .steps-grid, .tr-grid, .dual-pricing { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-band { padding: 28px 20px; }
     }
     @media (max-width: 600px) {
       .grid { grid-template-columns: 1fr; }
@@ -556,6 +680,84 @@
         <div class="skeleton"></div>
       </div>
     </section>
+
+    <div class="story-wrap">
+      <section class="story-band">
+        <span class="kicker">Spielen wir legato?</span>
+        <h2 class="serif story-h2" data-i18n="sHowTitle">So funktioniert welegato</h2>
+        <p class="story-lead" data-i18n="sHowLead">Wie beim Legato, wo Töne ohne Unterbrechung ineinanderfließen, verbindet welegato Lernende, Eltern und Musikstudierende direkt mit geprüften Lehrkräften und Musikern in Europa und Südkorea.</p>
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">01</div>
+            <strong data-i18n="st1Title">Fach &amp; Stadt wählen</strong>
+            <span data-i18n="st1Body">Ohne Anmeldung frei stöbern — vor Ort in deiner Stadt oder online über Ländergrenzen hinweg.</span>
+          </div>
+          <div class="step-box">
+            <div class="step-num">02</div>
+            <strong data-i18n="st2Title">Profile &amp; Nachweise prüfen</strong>
+            <span data-i18n="st2Body">Ausbildung, Werdegang und Videos ansehen. Das goldene Zeichen bedeutet: Abschlüsse geprüft.</span>
+          </div>
+          <div class="step-box">
+            <div class="step-num">03</div>
+            <strong data-i18n="st3Title">Anmelden &amp; direkt anfragen</strong>
+            <span data-i18n="st3Body">Erst fragen, dann entscheiden — nach der Zusage öffnet sich der Chat mit KI-Übersetzung.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-band">
+        <span class="kicker">Bereiche</span>
+        <h2 class="serif story-h2" data-i18n="sCatTitle">Was suchst du?</h2>
+        <p class="story-lead" data-i18n="sCatLead">Tippe auf einen Bereich — die Suche oben filtert direkt die Live-Ergebnisse.</p>
+        <div class="cat-grid">
+          <button type="button" class="cat-tile press" data-quick="piano"><strong data-i18n="ct1">Klavier &amp; Instrument</strong><span data-i18n="ct1s">Einzelunterricht &amp; Technik</span></button>
+          <button type="button" class="cat-tile press" data-quick="voice"><strong data-i18n="ct2">Gesang &amp; Oper</strong><span data-i18n="ct2s">Technik, Rollenstudium, Diktion</span></button>
+          <button type="button" class="cat-tile press" data-quick="Korrepetition"><strong data-i18n="ct3">Korrepetition</strong><span data-i18n="ct3s">Prüfungen, Vorspiele, Konzerte</span></button>
+          <button type="button" class="cat-tile press" data-quick="Theorie"><strong data-i18n="ct4">Musiktheorie</strong><span data-i18n="ct4s">Harmonielehre &amp; Gehörbildung</span></button>
+          <button type="button" class="cat-tile press" data-quick="Ensemble"><strong data-i18n="ct5">Musiker &amp; Ensembles</strong><span data-i18n="ct5s">Kammermusik &amp; Aushilfen</span></button>
+          <button type="button" class="cat-tile press" data-quick="Deutsch"><strong data-i18n="ct6">Deutsch · Italienisch</strong><span data-i18n="ct6s">Sprache für Studium &amp; Bühne</span></button>
+          <button type="button" class="cat-tile press" data-quick="Proberaum"><strong data-i18n="ct7">Übungsräume</strong><span data-i18n="ct7s">Räume für Klavier &amp; Gesang</span></button>
+          <button type="button" class="cat-tile press" data-tab-jump="jobs"><strong data-i18n="ct8">Vorsingen &amp; Jobs</strong><span data-i18n="ct8s">Live-Ausschreibungen ansehen</span></button>
+        </div>
+      </section>
+
+      <section class="story-band">
+        <div class="tr-grid">
+          <div>
+            <span class="kicker">KI-Übersetzung · 8 Sprachen</span>
+            <h2 class="serif story-h2" data-i18n="sTrTitle">Sprachbarriere? Kein Problem.</h2>
+            <p class="story-lead" style="margin-bottom:0;" data-i18n="sTrLead">Nachrichten und Profiltexte werden automatisch in deiner Sprache angezeigt — Deutsch, Koreanisch, Englisch, Italienisch, Französisch, Chinesisch, Spanisch und Russisch. Das Original bleibt jederzeit sichtbar.</p>
+          </div>
+          <div class="chat-demo">
+            <div class="chat-demo-head">
+              <span>Minji K. · Gesang</span>
+              <span class="tag" style="background:var(--wine-soft);color:var(--wine);">Auto-Translate</span>
+            </div>
+            <div class="b-in">
+              <span data-i18n="ch1">Wann hätten Sie Zeit für eine erste Stunde?</span>
+              <small data-i18n="ch1o">Original: 첫 레슨은 언제가 괜찮으실까요?</small>
+            </div>
+            <div class="b-out">
+              <span data-i18n="ch2">Am Dienstagnachmittag würde es mir gut passen!</span>
+              <small data-i18n="ch2o">→ 화요일 오후가 좋아요!</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dual-pricing">
+        <div class="dual-box dual-light">
+          <span class="kicker">Learn</span>
+          <h3 class="serif" data-i18n="d1Title">Für Lernende &amp; Eltern kostenlos</h3>
+          <p data-i18n="d1Body">Suchen, Profile prüfen, Gesuche einstellen und direkt anfragen — ohne Vermittlungsgebühr.</p>
+        </div>
+        <div class="dual-box dual-dark">
+          <span class="kicker">Teach</span>
+          <h3 class="serif" data-i18n="d2Title">Lehrkräfte starten kostenlos</h3>
+          <p data-i18n="d2Body">Profil kostenlos anlegen, Ausbildung prüfen lassen und Inhalte, Zeiten &amp; Honorar selbst mit den Lernenden vereinbaren.</p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -598,7 +800,27 @@
         empty: "Keine passenden Einträge gefunden.",
         inquiryBtn: "Anfragen / Chat (Phase 2: Web-Chat) →",
         apply: "Zur Ausschreibung ↗", deadline: "Frist", starts: "Beginn", open: "Details ↗",
-        loadErr: "Live-Daten konnten gerade nicht geladen werden."
+        loadErr: "Live-Daten konnten gerade nicht geladen werden.",
+        sHowTitle: "So funktioniert welegato",
+        sHowLead: "Wie beim Legato, wo Töne ohne Unterbrechung ineinanderfließen, verbindet welegato Lernende, Eltern und Musikstudierende direkt mit geprüften Lehrkräften und Musikern in Europa und Südkorea.",
+        st1Title: "Fach & Stadt wählen", st1Body: "Ohne Anmeldung frei stöbern — vor Ort in deiner Stadt oder online über Ländergrenzen hinweg.",
+        st2Title: "Profile & Nachweise prüfen", st2Body: "Ausbildung, Werdegang und Videos ansehen. Das goldene Zeichen bedeutet: Abschlüsse geprüft.",
+        st3Title: "Anmelden & direkt anfragen", st3Body: "Erst fragen, dann entscheiden — nach der Zusage öffnet sich der Chat mit KI-Übersetzung.",
+        sCatTitle: "Was suchst du?", sCatLead: "Tippe auf einen Bereich — die Suche oben filtert direkt die Live-Ergebnisse.",
+        ct1: "Klavier & Instrument", ct1s: "Einzelunterricht & Technik",
+        ct2: "Gesang & Oper", ct2s: "Technik, Rollenstudium, Diktion",
+        ct3: "Korrepetition", ct3s: "Prüfungen, Vorspiele, Konzerte",
+        ct4: "Musiktheorie", ct4s: "Harmonielehre & Gehörbildung",
+        ct5: "Musiker & Ensembles", ct5s: "Kammermusik & Aushilfen",
+        ct6: "Deutsch · Italienisch", ct6s: "Sprache für Studium & Bühne",
+        ct7: "Übungsräume", ct7s: "Räume für Klavier & Gesang",
+        ct8: "Vorsingen & Jobs", ct8s: "Live-Ausschreibungen ansehen",
+        sTrTitle: "Sprachbarriere? Kein Problem.",
+        sTrLead: "Nachrichten und Profiltexte werden automatisch in deiner Sprache angezeigt — Deutsch, Koreanisch, Englisch, Italienisch, Französisch, Chinesisch, Spanisch und Russisch. Das Original bleibt jederzeit sichtbar.",
+        ch1: "Wann hätten Sie Zeit für eine erste Stunde?", ch1o: "Original: 첫 레슨은 언제가 괜찮으실까요?",
+        ch2: "Am Dienstagnachmittag würde es mir gut passen!", ch2o: "→ 화요일 오후가 좋아요!",
+        d1Title: "Für Lernende & Eltern kostenlos", d1Body: "Suchen, Profile prüfen, Gesuche einstellen und direkt anfragen — ohne Vermittlungsgebühr.",
+        d2Title: "Lehrkräfte starten kostenlos", d2Body: "Profil kostenlos anlegen, Ausbildung prüfen lassen und Inhalte, Zeiten & Honorar selbst mit den Lernenden vereinbaren."
       },
       ko: {
         login: "로그인",
@@ -613,7 +835,27 @@
         empty: "조건에 맞는 결과가 없어요.",
         inquiryBtn: "문의 / 채팅 (2단계: 웹 내장 채팅) →",
         apply: "공고 보기 ↗", deadline: "마감", starts: "시작", open: "원문 보기 ↗",
-        loadErr: "데이터를 불러오지 못했어요."
+        loadErr: "데이터를 불러오지 못했어요.",
+        sHowTitle: "welegato 이용 방법",
+        sHowLead: "끊어지지 않고 이어지는 레가토처럼, 학생·학부모·음대생을 유럽과 대한민국의 인증된 선생님·연주자와 직접 연결합니다.",
+        st1Title: "분야·도시 선택", st1Body: "로그인 없이도 자유롭게 둘러보고, 대면 또는 온라인으로 바로 찾을 수 있어요.",
+        st2Title: "프로필·인증 확인", st2Body: "학력·경력·영상을 확인하세요. 금색 인증 배지는 제출한 증빙을 직접 확인했다는 뜻입니다.",
+        st3Title: "로그인 후 상담 요청", st3Body: "먼저 문의하고 결정하세요. 수락되면 8개 언어 AI 번역 채팅이 바로 열립니다.",
+        sCatTitle: "어떤 분야를 찾으시나요?", sCatLead: "카드를 누르면 위쪽 검색이 바로 해당 분야로 필터링됩니다.",
+        ct1: "피아노 · 기악", ct1s: "개인 레슨 & 테크닉",
+        ct2: "성악 · 오페라", ct2s: "발성, 역할 공부, 딕션",
+        ct3: "반주 · 코레페티션", ct3s: "입시, 오디션, 연주회",
+        ct4: "음악이론 · 청음", ct4s: "화성학 & 시창청음",
+        ct5: "연주자 · 앙상블", ct5s: "실내악 & 객원 연주",
+        ct6: "독일어 · 이탈리아어", ct6s: "유학·무대를 위한 언어",
+        ct7: "연습실", ct7s: "피아노·성악 연습 공간",
+        ct8: "오디션 · 채용", ct8s: "실시간 공고 바로 보기",
+        sTrTitle: "언어 장벽? 걱정 마세요.",
+        sTrLead: "메시지와 프로필이 내 언어로 자동 번역됩니다 — 한국어·독일어·영어·이탈리아어·프랑스어·중국어·스페인어·러시아어. 원문도 언제든 볼 수 있어요.",
+        ch1: "첫 레슨은 언제가 괜찮으실까요?", ch1o: "→ Wann hätten Sie Zeit für eine erste Stunde?",
+        ch2: "화요일 오후가 좋아요!", ch2o: "Original: Am Dienstagnachmittag würde es mir gut passen!",
+        d1Title: "학생 · 학부모 무료", d1Body: "검색, 프로필 열람, 요청 등록, 상담 문의까지 중개 수수료 없이 무료입니다.",
+        d2Title: "선생님 프로필 무료 등록", d2Body: "무료로 프로필을 만들고 학력 인증을 받은 뒤, 수업 내용·시간·비용을 직접 협의합니다."
       },
       en: {
         login: "Log in",
@@ -628,7 +870,27 @@
         empty: "No matching entries found.",
         inquiryBtn: "Inquire / Chat (Phase 2: native web chat) →",
         apply: "View listing ↗", deadline: "Deadline", starts: "Starts", open: "Read more ↗",
-        loadErr: "Could not load live data right now."
+        loadErr: "Could not load live data right now.",
+        sHowTitle: "How welegato works",
+        sHowLead: "Just like legato connects notes seamlessly, welegato connects learners, parents, and music students directly with verified teachers and musicians across Europe and South Korea.",
+        st1Title: "Pick discipline & city", st1Body: "Browse freely without signing in — locally in your city or online across borders.",
+        st2Title: "Check profiles & badges", st2Body: "Review training, background, and videos. The gold badge means credentials were verified.",
+        st3Title: "Sign in & inquire", st3Body: "Ask first, commit later. Once accepted, chat opens with built-in AI translation.",
+        sCatTitle: "What are you looking for?", sCatLead: "Tap any category to filter the live results at the top.",
+        ct1: "Piano & Instruments", ct1s: "Private lessons & technique",
+        ct2: "Voice & Opera", ct2s: "Technique, role study & diction",
+        ct3: "Accompaniment", ct3s: "Exams, auditions & concerts",
+        ct4: "Music Theory", ct4s: "Harmony & ear training",
+        ct5: "Musicians & Ensembles", ct5s: "Chamber music & substitutes",
+        ct6: "German · Italian", ct6s: "Language for study & stage",
+        ct7: "Practice Rooms", ct7s: "Spaces for piano & voice",
+        ct8: "Auditions & Jobs", ct8s: "Browse live openings",
+        sTrTitle: "Language barrier? Handled.",
+        sTrLead: "Messages and profiles translate automatically into your language — German, Korean, English, Italian, French, Chinese, Spanish, and Russian, with the original always visible.",
+        ch1: "When would you have time for a first lesson?", ch1o: "Original: 첫 레슨은 언제가 괜찮으실까요?",
+        ch2: "Tuesday afternoon works great for me!", ch2o: "→ 화요일 오후가 좋아요!",
+        d1Title: "Free for students & parents", d1Body: "Search, browse profiles, post requests, and inquire directly with zero booking fees.",
+        d2Title: "Free teacher profiles", d2Body: "Create a free profile, get verified, and agree on lessons, schedule, and rates directly."
       }
     };
 
@@ -865,6 +1127,27 @@
     document.getElementById("closeDetail").addEventListener("click", closeDetail);
     document.getElementById("detailSheet").addEventListener("click", (e) => { if (e.target.id === "detailSheet") closeDetail(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+
+    document.querySelectorAll("[data-quick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tab = "pros";
+        document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === "pros" ? "true" : "false"));
+        document.getElementById("qInput").value = btn.dataset.quick;
+        updateCountryOptions();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    document.querySelectorAll("[data-tab-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tab = btn.dataset.tabJump;
+        document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === tab ? "true" : "false"));
+        document.getElementById("qInput").value = "";
+        updateCountryOptions();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
 
     applyLang(lang);
     loadAll();
