@@ -658,9 +658,10 @@ function render() {
       const isLogo = /logo|studio|musikstudio|academy/i.test(p.photo_path || "") || /studio/i.test(name);
       const fb = fallbackProPhoto(p);
       const photo = `<img src="${esc(p.photo_path || fb)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(fb)}'" />`;
+      const goldSealIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 9.2 4.1 5.8 3.9 4.7 7.2 2 9.5l1.2 3.3L2 16l2.7 2.3 1.1 3.3 3.4-.2L12 23.5l2.8-2.1 3.4.2 1.1-3.3L22 16l-1.2-3.2L22 9.5l-2.7-2.3-1.1-3.3-3.4.2L12 2zm-1.1 14.3-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>`;
       const badge = p.is_partner
-        ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;">${esc(lang === "ko" ? "제휴" : "Partner")}</span>`
-        : (p.is_verified ? `<span class="c-badge">${esc((d.verified || "Verified").replace(/^✓\s*/, ""))}</span>` : "");
+        ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;border-radius:999px;padding:4px 10px;">${esc(lang === "ko" ? "제휴" : "Partner")}</span>`
+        : (p.is_verified ? `<span class="c-badge is-gold">${goldSealIcon}<span>${esc((d.verified || "Verified").replace(/^✓\s*/, ""))}</span></span>` : "");
       const isFav = favIds.has(p.id);
       const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(255,255,255,0.88);display:inline-flex;align-items:center;justify-content:center;font-size:0.95rem;color:${isFav ? "var(--wine)" : "var(--ink)"};">${isFav ? "♥" : "♡"}</span>`;
       const subLine = [p.country, (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · ");
