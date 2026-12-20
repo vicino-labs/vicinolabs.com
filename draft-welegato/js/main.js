@@ -205,7 +205,7 @@ function ytEmbedId(url) {
 function openProDetail(p) {
   const session = getSession();
   const d = COPY[lang];
-  const name = p.display_name || p.display_name_latin || "Musician";
+  const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
   document.getElementById("dHeadTitle").textContent = name;
   const cats = Array.isArray(p.category_labels) ? p.category_labels : [];
   const loc = [p.country, p.postal_code].filter(Boolean).join(" · ");
@@ -533,7 +533,7 @@ function render() {
       return;
     }
     box.innerHTML = favList.map((p) => {
-      const name = p.display_name || p.display_name_latin || "Musician";
+      const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
       const fb = fallbackProPhoto(p);
       return `<div class="row-card" style="display:flex;gap:16px;align-items:center;cursor:default;">
         <img src="${esc(p.photo_path || fb)}" alt="${esc(name)}" onerror="this.onerror=null;this.src='${esc(fb)}'" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
@@ -649,7 +649,7 @@ function render() {
       <button type="button" class="btn btn-wine press" id="bannerPostBtn" style="padding:10px 18px;font-size:0.85rem;border-radius:10px;">${esc(lang === "ko" ? "찾아요 글 올리기 →" : lang === "en" ? "Post a request →" : "Anfrage posten →")}</button>
     </div>`;
     const renderProCard = (p) => {
-      const name = p.display_name || p.display_name_latin || "Musician";
+      const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
       const isLogo = /logo|studio|musikstudio|academy/i.test(p.photo_path || "") || /studio/i.test(name);
       const fb = fallbackProPhoto(p);
       const photo = `<img src="${esc(p.photo_path || fb)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(fb)}'" />`;
