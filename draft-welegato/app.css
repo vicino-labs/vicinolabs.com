@@ -874,3 +874,7 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
 body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important; border-color: #E2D6C3 !important; color: #2A201B !important; backdrop-filter: none !important; }
 .ws-top-opera #quickCats > button { background: rgba(255,255,255,0.92) !important; color: #2A201B !important; border: 1px solid #E5DCCE !important; border-radius: 999px !important; box-shadow: 0 2px 6px rgba(0,0,0,0.06) !important; }
 .ws-top-opera #quickCats > button.is-on, .ws-top-opera #quickCats > button[aria-pressed="true"] { background: #6B1D2A !important; color: #FFFFFF !important; border-color: #6B1D2A !important; }
+.ws-top-opera .tabs-row { margin-bottom: 10px !important; }
+.ws-top-opera .tabs-row .mode-tabs { padding: 4px 16px 2px !important; border-radius: 10px !important; }
+.ws-top-opera .tabs-row .m-tab { padding: 4px 0 6px !important; font-size: 0.84rem !important; }
+.ws-top-opera .loc-chip-standalone { padding: 5px 12px !important; font-size: 0.76rem !important; }
