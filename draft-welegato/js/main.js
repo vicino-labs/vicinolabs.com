@@ -1110,10 +1110,10 @@ function render() {
     const shown = session ? nonPartnerItems : nonPartnerItems.slice(0, PUBLIC_PRO_LIMIT);
     document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length + allPartners.length, totalAll) : d.results(totalAll);
     if (!items.length && !allPartners.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-    const bannerHtml = `<div style="grid-column:1 / -1;background:#FCF9F4;border:1px solid #E9E0D1;border-radius:14px;padding:15px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:0;">
-      <div>
+    const bannerHtml = `<div class="want-banner" style="grid-column:1 / -1;background:#FCF9F4;border:1px solid #E9E0D1;border-radius:14px;padding:15px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:0;">
+      <div class="want-banner-text">
         <strong class="serif" style="display:block;font-size:1.18rem;font-weight:600;color:var(--ink);letter-spacing:-0.02em;">${esc(lang === "ko" ? "원하는 선생님이 없나요?" : lang === "en" ? "Can't find the right teacher?" : "Keine passende Lehrkraft gefunden?")}</strong>
-        <span style="display:block;margin-top:2px;font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "어떤 선생님을 찾는지 글로 올리면, 선생님·연주자가 먼저 연락해요." : lang === "en" ? "Post what you're looking for and teachers will reach out." : "Poste deine Suche — Lehrkräfte melden sich direkt bei dir.")}</span>
+        <span class="want-banner-sub" style="display:block;margin-top:2px;font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "어떤 선생님을 찾는지 글로 올리면, 선생님·연주자가 먼저 연락해요." : lang === "en" ? "Post what you're looking for and teachers will reach out." : "Poste deine Suche — Lehrkräfte melden sich direkt bei dir.")}</span>
       </div>
       <button type="button" class="btn btn-wine press" id="bannerPostBtn" style="padding:10px 18px;font-size:0.85rem;border-radius:10px;">${esc(lang === "ko" ? "찾아요 글 올리기 →" : lang === "en" ? "Post a request →" : "Anfrage posten →")}</button>
     </div>`;
@@ -1141,11 +1141,11 @@ function render() {
     const partnerStrip = partners.length
       ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:2px 0 18px;margin-top:-12px;margin-bottom:4px;">
           <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);margin-bottom:12px;">${esc(lang === "ko" ? "welegato 제휴 (고정)" : "Official Partners")}</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
-            ${partners.map((p) => `<button type="button" class="press" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:16px;background:#FFFFFF;padding:18px 20px;display:flex;align-items:center;gap:18px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,0.05);">
-              ${p.photo_path ? `<img src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
-              <div style="min-width:0;">
-                <span style="display:inline-block;font-size:0.72rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;">✓ ${esc(lang === "ko" ? "공식 제휴" : "Partner")}</span>
+          <div class="partner-galerie" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+            ${partners.map((p) => `<button type="button" class="press partner-gal-card" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:16px;background:#FFFFFF;padding:18px 20px;display:flex;align-items:center;gap:18px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,0.05);">
+              ${p.photo_path ? `<img class="partner-gal-img" src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span class="partner-gal-img" style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
+              <div class="partner-gal-meta" style="min-width:0;">
+                <span class="partner-gal-badge" style="display:inline-block;font-size:0.72rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;">✓ ${esc(lang === "ko" ? "공식 제휴" : "Partner")}</span>
                 <strong style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc((lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "")}</strong>
                 <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([p.country, (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · "))}</span>
               </div>
@@ -1370,7 +1370,29 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDet
 (async () => {
   loadStoredSession();
   const fromOAuth = await consumeOAuthCallback();
-  applyLang(lang);
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+if (mobileMenuBtn) {
+  const navRightEl = mobileMenuBtn.closest(".nav-right");
+  mobileMenuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = navRightEl.classList.toggle("is-menu-open");
+    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => {
+    if (navRightEl && !navRightEl.contains(e.target)) {
+      navRightEl.classList.remove("is-menu-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+  navRightEl?.querySelectorAll("button:not(#mobileMenuBtn)").forEach((b) => {
+    b.addEventListener("click", () => {
+      navRightEl.classList.remove("is-menu-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+applyLang(lang);
   if (fromOAuth || getSession()) showView("app");
   else showView("hero");
   await loadData();
