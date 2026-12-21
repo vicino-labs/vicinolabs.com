@@ -6,9 +6,10 @@ export async function openWalletSheet({ lang, pointBalance, openDetail, closeDet
   const session = getSession();
   if (!session) return;
   const uid = session.user.id;
-  document.getElementById("dHeadTitle").textContent = lang === "ko" ? "포인트 · 구독 (Stripe)" : lang === "en" ? "Points & Subscription" : "Punkte & Abo";
-  document.getElementById("detailBody").innerHTML = `<div style="color:var(--muted);">…</div>`;
-  document.getElementById("detailFoot").innerHTML = "";
+  document.getElementById("dHeadTitle").textContent = lang === "ko" ? "포인트 · Pro+ 구독" : lang === "en" ? "Points & Pro+" : "Punkte & Pro+";
+  document.getElementById("detailBody").innerHTML = `<div style="color:var(--muted);padding:20px 0;text-align:center;">…</div>`;
+  document.getElementById("detailFoot").innerHTML = `<button type="button" class="btn btn-outline press" id="wlCloseBtn" style="flex:1;">${esc(lang === "ko" ? "닫기" : "Close")}</button>`;
+  document.getElementById("wlCloseBtn")?.addEventListener("click", () => document.getElementById("detailClose")?.click());
   openDetail();
 
   try {
@@ -19,56 +20,70 @@ export async function openWalletSheet({ lang, pointBalance, openDetail, closeDet
       sbGet(`point_transactions?user_id=eq.${uid}&order=created_at.desc&limit=30`).catch(() => [])
     ]);
     const mySub = Array.isArray(subs) && subs[0] ? subs[0] : null;
-    const subStatus = mySub ? `${mySub.status || ""}` : (lang === "ko" ? "구독 없음" : lang === "en" ? "No active subscription" : "Kein aktives Abo");
+    const subStatus = mySub ? `${mySub.status || ""}` : (lang === "ko" ? "구독 없음" : lang === "en" ? "Inactive" : "Kein Abo");
+    const tabBtn = (id, label, active) => `<button type="button" data-wl-tab="${id}" class="btn press ${active ? "btn-wine" : "btn-outline"}" style="flex:1;padding:8px 10px;font-size:0.82rem;border-radius:10px;">${esc(label)}</button>`;
+
+    const pkgsHtml = (pkgs || []).map((k) => {
+      const label = pickI18n(k.label_i18n, lang, k.name || k.id);
+      const price = k.price_cents != null ? `€${(k.price_cents / 100).toFixed(2)}` : (k.price_eur != null ? `€${k.price_eur}` : "");
+      return `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #E9E0D1;border-radius:14px;padding:13px 15px;background:#FFFFFF;">
+        <div><strong style="font-size:0.94rem;">${esc(label)}</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${esc((k.points ?? "") + " P")}</div></div>
+        <button type="button" class="btn btn-wine press" data-buy-pkg="${esc(k.id)}" style="padding:7px 14px;font-size:0.82rem;border-radius:999px;">${esc(price || "Buy")}</button>
+      </div>`;
+    }).join("") || `<div style="font-size:0.84rem;color:var(--muted);padding:18px;text-align:center;">—</div>`;
+
+    const plansHtml = (plans || []).map((pl) => {
+      const label = pickI18n(pl.label_i18n, lang, pl.name || pl.id);
+      const price = pl.price_cents != null ? `€${(pl.price_cents / 100).toFixed(2)}` : (pl.price_eur != null ? `€${pl.price_eur}` : "");
+      return `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #E9E0D1;border-radius:14px;padding:13px 15px;background:#FFFFFF;">
+        <div><strong style="font-size:0.94rem;">${esc(label)}</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${esc(pl.interval || "")}</div></div>
+        <button type="button" class="btn btn-wine press" data-buy-plan="${esc(pl.id)}" style="padding:7px 14px;font-size:0.82rem;border-radius:999px;">${esc(price || "Subscribe")}</button>
+      </div>`;
+    }).join("") || `<div style="font-size:0.84rem;color:var(--muted);padding:18px;text-align:center;">—</div>`;
+
+    const txHtml = (tx || []).map((t) => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.83rem;padding:10px 12px;border-radius:10px;background:#FAF7F2;border:1px solid #EFE9DF;">
+      <span>${esc(t.reason || "")} <small style="color:var(--muted);margin-left:6px;">${esc((t.created_at || "").slice(0, 10))}</small></span>
+      <strong style="color:${t.delta >= 0 ? "#1F6B43" : "#A1202A"};">${t.delta >= 0 ? "+" : ""}${t.delta} P</strong>
+    </div>`).join("") || `<div style="font-size:0.84rem;color:var(--muted);padding:18px;text-align:center;">—</div>`;
 
     document.getElementById("detailBody").innerHTML = `
-      <div style="background:var(--gold-soft);border:1px solid rgba(176,141,87,0.35);border-radius:16px;padding:18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="background:#FCF9F4;border:1px solid #E9E0D1;border-radius:16px;padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
         <div>
-          <div style="font-size:0.74rem;color:#6B4F1F;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">${esc(lang === "ko" ? "보유 포인트" : lang === "en" ? "Balance" : "Guthaben")}</div>
-          <div style="font-size:2rem;font-weight:700;color:var(--wine);line-height:1.1;margin-top:4px;">${pointBalance} P</div>
+          <div style="font-size:0.72rem;color:var(--muted);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">${esc(lang === "ko" ? "보유 포인트" : lang === "en" ? "Balance" : "Guthaben")}</div>
+          <div style="font-size:1.95rem;font-weight:700;color:#6B1D2A;line-height:1.15;margin-top:2px;">${pointBalance} P</div>
         </div>
-        <div style="text-align:right;font-size:0.8rem;color:#6B4F1F;">
+        <div style="text-align:right;font-size:0.8rem;color:var(--ink-soft);">
           <div><strong>Pro+</strong> · ${esc(subStatus)}</div>
-          ${mySub ? `<button type="button" class="btn btn-outline press" id="billingPortalBtn" style="margin-top:8px;padding:5px 12px;font-size:0.75rem;">${esc(lang === "ko" ? "구독 관리 ↗" : "Manage ↗")}</button>` : ""}
+          ${mySub ? `<button type="button" class="btn btn-outline press" id="billingPortalBtn" style="margin-top:8px;padding:5px 12px;font-size:0.75rem;border-radius:999px;">${esc(lang === "ko" ? "구독 관리 ↗" : "Manage ↗")}</button>` : ""}
         </div>
       </div>
 
-      <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.8rem;color:var(--ink-soft);margin-bottom:18px;background:var(--ivory);padding:11px 12px;border-radius:12px;border:1px solid var(--line);">
-        <input type="checkbox" id="waiverChk" style="margin-top:2px;" />
-        <span>${esc(lang === "ko" ? "결제 즉시 디지털 포인트/구독 제공이 시작되며, EU 철회권 포기에 동의합니다." : lang === "en" ? "I agree to immediate delivery and waive the EU 14-day withdrawal right." : "Ich stimme der sofortigen Bereitstellung zu und verzichte auf das Widerrufsrecht.")}</span>
-      </label>
-
-      <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">${esc(lang === "ko" ? "포인트 충전 (Stripe)" : lang === "en" ? "Point packages" : "Punkte-Pakete")}</div>
-      <div style="display:grid;gap:8px;margin-bottom:20px;">
-        ${(pkgs || []).map((k) => {
-          const label = pickI18n(k.label_i18n, lang, k.name || k.id);
-          const price = k.price_cents != null ? `€${(k.price_cents / 100).toFixed(2)}` : (k.price_eur != null ? `€${k.price_eur}` : "");
-          return `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper);">
-            <div><strong>${esc(label)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc((k.points ?? "") + " P")}</div></div>
-            <button type="button" class="btn btn-wine press" data-buy-pkg="${esc(k.id)}" style="padding:7px 14px;font-size:0.8rem;">${esc(price || "Buy")}</button>
-          </div>`;
-        }).join("") || `<div style="font-size:0.84rem;color:var(--muted);">—</div>`}
+      <div style="display:flex;gap:6px;margin-bottom:14px;">
+        ${tabBtn("pkg", lang === "ko" ? "포인트 충전" : lang === "en" ? "Points" : "Punkte", true)}
+        ${tabBtn("sub", lang === "ko" ? "Pro+ 구독" : "Pro+", false)}
+        ${tabBtn("tx", lang === "ko" ? "이용 내역" : lang === "en" ? "History" : "Verlauf", false)}
       </div>
 
-      <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">${esc(lang === "ko" ? "Pro+ 구독 (Stripe)" : lang === "en" ? "Pro+ plans" : "Pro+ Abos")}</div>
-      <div style="display:grid;gap:8px;margin-bottom:20px;">
-        ${(plans || []).map((pl) => {
-          const label = pickI18n(pl.label_i18n, lang, pl.name || pl.id);
-          const price = pl.price_cents != null ? `€${(pl.price_cents / 100).toFixed(2)}` : (pl.price_eur != null ? `€${pl.price_eur}` : "");
-          return `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper);">
-            <div><strong>${esc(label)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(pl.interval || "")}</div></div>
-            <button type="button" class="btn btn-outline press" data-buy-plan="${esc(pl.id)}" style="padding:7px 14px;font-size:0.8rem;">${esc(price || "Subscribe")}</button>
-          </div>`;
-        }).join("") || `<div style="font-size:0.84rem;color:var(--muted);">—</div>`}
+      <div id="wlWaiverWrap">
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.78rem;color:var(--ink-soft);margin-bottom:14px;background:#FAF7F2;padding:10px 12px;border-radius:10px;border:1px solid #EFE9DF;cursor:pointer;">
+          <input type="checkbox" id="waiverChk" style="margin-top:2px;" />
+          <span>${esc(lang === "ko" ? "결제 즉시 디지털 포인트/구독 제공이 시작되며, EU 철회권 포기에 동의합니다." : lang === "en" ? "I agree to immediate delivery and waive the EU 14-day withdrawal right." : "Ich stimme der sofortigen Bereitstellung zu und verzichte auf das Widerrufsrecht.")}</span>
+        </label>
       </div>
 
-      <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">${esc(lang === "ko" ? "최근 포인트 내역" : lang === "en" ? "History" : "Verlauf")}</div>
-      <div style="display:grid;gap:6px;">
-        ${(tx || []).map((t) => `<div style="display:flex;justify-content:space-between;font-size:0.82rem;padding:9px 11px;border-radius:10px;background:var(--ivory);">
-          <span>${esc(t.reason || "")} <small style="color:var(--muted);">${esc((t.created_at || "").slice(0, 10))}</small></span>
-          <strong style="color:${t.delta >= 0 ? "var(--green)" : "#A1202A"};">${t.delta >= 0 ? "+" : ""}${t.delta} P</strong>
-        </div>`).join("") || `<div style="font-size:0.84rem;color:var(--muted);">—</div>`}
-      </div>`;
+      <div id="wlTabPkg" style="display:grid;gap:8px;">${pkgsHtml}</div>
+      <div id="wlTabSub" style="display:none;gap:8px;">${plansHtml}</div>
+      <div id="wlTabTx" style="display:none;gap:6px;">${txHtml}</div>
+      <div style="font-size:0.72rem;color:var(--muted);text-align:center;margin-top:14px;">${esc(lang === "ko" ? "Stripe 안전 결제 · EU 계정 지원" : "Secured by Stripe")}</div>`;
+
+    document.querySelectorAll("[data-wl-tab]").forEach((b) => b.addEventListener("click", () => {
+      const t = b.dataset.wlTab;
+      document.querySelectorAll("[data-wl-tab]").forEach((x) => { x.className = "btn press " + (x.dataset.wlTab === t ? "btn-wine" : "btn-outline"); });
+      document.getElementById("wlTabPkg").style.display = t === "pkg" ? "grid" : "none";
+      document.getElementById("wlTabSub").style.display = t === "sub" ? "grid" : "none";
+      document.getElementById("wlTabTx").style.display = t === "tx" ? "grid" : "none";
+      document.getElementById("wlWaiverWrap").style.display = t === "tx" ? "none" : "block";
+    }));
 
     async function checkout(payload) {
       if (!document.getElementById("waiverChk").checked) {
