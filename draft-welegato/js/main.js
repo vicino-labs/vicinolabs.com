@@ -1042,7 +1042,21 @@ function onLogout() {
 // Init
 document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 document.getElementById("backHeroBtn").addEventListener("click", () => showView("hero"));
-document.getElementById("brandLink").addEventListener("click", (e) => { e.preventDefault(); showView("hero"); });
+document.getElementById("brandLink").addEventListener("click", (e) => {
+  e.preventDefault();
+  tab = "pros";
+  document.querySelectorAll(".m-tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === "pros" ? "true" : "false"));
+  if (getSession()) {
+    updateCountryOptions();
+    render();
+    showView("app");
+  } else {
+    showView("hero");
+    updateCountryOptions();
+    render();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 document.getElementById("goLearnBtn").addEventListener("click", () => showView("app"));
 document.getElementById("goTeachBtn").addEventListener("click", () => {
   if (getSession()) showView("app");
