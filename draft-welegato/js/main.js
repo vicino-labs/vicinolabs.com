@@ -1,6 +1,6 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss71";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss89";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss90";
 import { applyStaticI18n } from "./static_i18n.js?v=swiss76";
 import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen } from "./features/extras.js?v=swiss83";
 const trCat = (lbl) => {
@@ -1159,7 +1159,13 @@ function render() {
     box.className = "grid";
     if (extra === "VERIFIED") items = items.filter((r) => r.is_verified);
     if (extra === "ONLINE") items = items.filter((r) => r.online_ok || /online|zoom|온라인/i.test([r.headline, r.bio, ...(r.category_labels || [])].join(" ")));
-    if (q) items = items.filter((p) => [p.display_name, p.display_name_latin, p.headline, p.bio, p.country, ...(p.category_labels || [])].join(" ").toLowerCase().includes(q));
+    if (q) {
+      const qTerms = q === "통역" ? ["통역", "정착"] : [q];
+      items = items.filter((p) => {
+        const hay = [p.display_name, p.display_name_latin, p.headline, p.bio, p.country, ...(p.category_labels || [])].join(" ").toLowerCase();
+        return qTerms.some((t) => hay.includes(t));
+      });
+    }
     const totalAll = (!session && country === "ALL" && extra === "ALL" && !q) ? items.length + hiddenProCount : items.length;
     const allPartners = STORE.pros.filter((p) => p.is_partner);
     const nonPartnerItems = items.filter((p) => !p.is_partner);
