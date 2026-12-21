@@ -1,5 +1,6 @@
 import { esc, pickI18n } from "../config.js";
 import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss51";
+import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus } from "./extras.js?v=swiss83";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail }) {
   const session = getSession();
@@ -179,10 +180,13 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
         ${menuRow(isKo ? "요금표 보기" : isEn ? "Pricing" : "Preisliste", "", "https://vicinolabs.com/de/welegato/")}
       </div>
 
+      ${isAdminSession() ? `<button type="button" id="mpAdminBtn" class="btn btn-wine press" style="width:100%;margin-bottom:14px;padding:11px 14px;font-size:0.86rem;">🛡 ${esc(isKo ? "관리자 콘솔 (프로 인증 · 회원 · 신고)" : "Admin Console")}</button>` : ""}
       ${sec(isKo ? "설정 · 안내" : isEn ? "Settings & Info" : "Einstellungen")}
       <div style="display:grid;gap:6px;">
         ${menuRow(isKo ? "알림 설정" : isEn ? "Notifications" : "Benachrichtigungen", "", appUrl)}
         ${menuRow(isKo ? "사용 안내" : isEn ? "Usage guide" : "Anleitung", "", appUrl)}
+        <button type="button" id="mpCancelProBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;">${esc(isKo ? "프로 등록 취소" : "Cancel pro registration")}</button>
+        <button type="button" id="mpDelAcctBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;color:#B42318;border-color:#F0C7C5;">${esc(isKo ? "회원 탈퇴 (계정 삭제)" : "Delete account")}</button>
       </div>
 
       ${sec(isKo ? "공지사항" : isEn ? "Announcements" : "Ankündigungen")}
@@ -195,6 +199,23 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
 
     const cBtn = document.getElementById("copyRefBtn");
     if (cBtn) cBtn.addEventListener("click", () => { navigator.clipboard?.writeText(refCode); cBtn.textContent = "✓"; });
+    const admBtn = document.getElementById("mpAdminBtn");
+    if (admBtn) admBtn.addEventListener("click", () => openAdminModal((t, h) => {
+      document.getElementById("dHeadTitle").textContent = t;
+      document.getElementById("detailBody").innerHTML = h;
+      document.getElementById("detailFoot").innerHTML = "";
+    }, esc, lang));
+    const cpBtn = document.getElementById("mpCancelProBtn");
+    if (cpBtn) cpBtn.addEventListener("click", async () => {
+      if (!confirm(isKo ? "프로 등록을 취소할까요?" : "Cancel your pro registration?")) return;
+      try { await cancelProRegistration(); alert(isKo ? "취소되었습니다." : "Canceled."); } catch (e) { alert(e.message || String(e)); }
+    });
+    const daBtn = document.getElementById("mpDelAcctBtn");
+    if (daBtn) daBtn.addEventListener("click", async () => {
+      if (!confirm(isKo ? "정말 계정을 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다." : "Permanently delete your account? This cannot be undone.")) return;
+      try { await deleteMyAccount(); alert(isKo ? "계정이 삭제되었습니다." : "Account deleted."); onLogout(); } catch (e) { alert(e.message || String(e)); }
+    });
+    getMyReferralStatus().catch(() => null);
     const wBtn = document.getElementById("mpOpenWallet");
     const sBtn = document.getElementById("mpOpenSub");
     if (wBtn) wBtn.addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => {} }));
