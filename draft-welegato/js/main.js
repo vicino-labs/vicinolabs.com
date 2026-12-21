@@ -8,6 +8,7 @@ import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet
 import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
 import { openChatThread } from "./features/consults.js";
+import { subscribeConversation } from "./features/realtime.js?v=swiss55";
 import { openRegionModal } from "./features/region.js";
 import { openSupportSheet } from "./features/support.js";
 
@@ -603,10 +604,13 @@ function render() {
     box.querySelectorAll("[data-resp-id]").forEach((btn) => btn.addEventListener("click", async () => {
       btn.disabled = true;
       try {
-        const nm = btn.dataset.otherName || "Chat";
         const convId = await sbRpc("respond_consultation", { consultation_id: btn.dataset.respId, accept: btn.dataset.accept === "true" });
-        await loadMemberData(); render();
-        if (convId) openChatThread({ convId, title: `💬 ${nm}`, lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail });
+        await loadMemberData();
+        if (convId) {
+          window.__wlActiveConvId = convId;
+          tab = "chat";
+        }
+        render();
       } catch (e) { alert(e.message); btn.disabled = false; }
     }));
     box.querySelectorAll("[data-cancel-id]").forEach((btn) => btn.addEventListener("click", async () => {
@@ -614,8 +618,9 @@ function render() {
       try { await sbRpc("cancel_consultation", { consultation_id: btn.dataset.cancelId }); await loadMemberData(); render(); } catch (e) { alert(e.message); btn.disabled = false; }
     }));
     box.querySelectorAll("[data-open-conv]").forEach((btn) => btn.addEventListener("click", () => {
-      const nm = btn.dataset.otherName || "Chat";
-      openChatThread({ convId: btn.dataset.openConv, title: `💬 ${nm}`, lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail });
+      window.__wlActiveConvId = btn.dataset.openConv;
+      tab = "chat";
+      render();
     }));
     return;
   }
@@ -691,30 +696,103 @@ function render() {
         </form>
       </div>
     </div>`;
-    const loadSplitMsgs = async (cid) => {
+    const renderMsgsHtml = (msgs, translations, otherLastReadMs) => {
+      const html = msgs.map((m) => {
+        const orig = m.content || "";
+        const isMe = m.sender_id === uid;
+        const t = !isMe ? translations[m.id] : "";
+        const tsMs = Date.parse(m.created_at || "") || 0;
+        const isRead = isMe && otherLastReadMs > 0 && tsMs > 0 && tsMs <= otherLastReadMs;
+        const checkHtml = isMe ? `<span class="read-check${isRead ? " is-read" : ""}" title="${esc(isRead ? (lang === "ko" ? "읽음" : "Read") : (lang === "ko" ? "전송됨" : "Sent"))}">${isRead ? "✓✓" : "✓"}</span>` : "";
+        return `<div class="${isMe ? "msg-me" : "msg-other"}" data-msg-id="${esc(m.id || "")}">
+          <div class="msg-text">${esc(t || orig)}</div>
+          ${t && t !== orig ? `<div class="msg-orig" style="font-size:0.72rem;opacity:0.68;margin-top:3px;">${esc(orig)}</div>` : ""}
+          <div class="msg-meta"><span>${esc((m.created_at || "").slice(11, 16))}</span>${checkHtml}</div>
+        </div>`;
+      }).join("");
+      return html + (typingOn ? `<div class="typing-bubble" id="typingIndicator" aria-label="${esc(lang === "ko" ? "입력 중…" : "typing…")}"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>` : "");
+    };
+    let currentMsgs = [];
+    let currentTranslations = {};
+    let counterpartLastReadMs = 0;
+    let typingOn = false;
+    const getOtherReadMs = (conv) => {
+      if (!conv || !uid) return 0;
+      const key = conv.user_a === uid ? "last_read_b" : "last_read_a";
+      return Date.parse(conv[key] || "") || 0;
+    };
+    const paintMsgs = (scrollBottom = true) => {
       const body = document.getElementById("scBody");
       if (!body) return;
+      if (!currentMsgs.length && !typingOn) {
+        body.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`;
+        return;
+      }
+      body.innerHTML = renderMsgsHtml(currentMsgs, currentTranslations, counterpartLastReadMs);
+      if (scrollBottom) body.scrollTop = body.scrollHeight;
+    };
+    const closePrevRt = () => {
+      if (window.__wlRtSub) {
+        try { window.__wlRtSub.close(); } catch {}
+        window.__wlRtSub = null;
+      }
+    };
+    const loadSplitMsgs = async (cid) => {
+      closePrevRt();
+      typingOn = false;
+      currentMsgs = [];
+      currentTranslations = {};
+      const convObj = STORE.chats.find((c) => c.id === cid);
+      counterpartLastReadMs = getOtherReadMs(convObj);
+      const body = document.getElementById("scBody");
+      if (!body) return;
+      sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
       try {
-        const uid = session?.user?.id;
-        const rows = await sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=80`);
-        if (!Array.isArray(rows) || !rows.length) { body.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
-        let translations = {};
-        const otherIds = rows.filter((m) => m.sender_id !== uid && m.id).map((m) => m.id).slice(-50);
+        const rows = await sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=100`);
+        currentMsgs = Array.isArray(rows) ? rows : [];
+        const otherIds = currentMsgs.filter((m) => m.sender_id !== uid && m.id).map((m) => m.id).slice(-50);
         if (otherIds.length) {
           const tr = await sbFn("translate-message", { ids: otherIds, lang, kind: "message" }).catch(() => null);
-          if (tr?.ok && tr.data?.translations) translations = tr.data.translations;
+          if (tr?.ok && tr.data?.translations) currentTranslations = tr.data.translations;
         }
-        body.innerHTML = rows.map((m) => {
-          const orig = m.content || "";
-          const t = m.sender_id !== uid ? translations[m.id] : "";
-          return `<div class="${m.sender_id === uid ? "msg-me" : "msg-other"}">
-            <div>${esc(t || orig)}</div>
-            ${t && t !== orig ? `<div style="font-size:0.72rem;opacity:0.68;margin-top:3px;">${esc(orig)}</div>` : ""}
-            <div style="font-size:0.68rem;opacity:0.65;margin-top:3px;">${esc((m.created_at || "").slice(11, 16))}</div>
-          </div>`;
-        }).join("");
-        body.scrollTop = body.scrollHeight;
+        paintMsgs(true);
       } catch (e) { body.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+
+      window.__wlRtSub = subscribeConversation({
+        convId: cid,
+        uid,
+        onNewMessage: async (msg) => {
+          if (!msg?.id || currentMsgs.some((x) => x.id === msg.id)) return;
+          currentMsgs.push(msg);
+          if (msg.sender_id !== uid) {
+            typingOn = false;
+            sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
+          }
+          paintMsgs(true);
+          if (msg.sender_id !== uid) {
+            const tr = await sbFn("translate-message", { ids: [msg.id], lang, kind: "message" }).catch(() => null);
+            if (tr?.ok && tr.data?.translations?.[msg.id]) {
+              currentTranslations[msg.id] = tr.data.translations[msg.id];
+              paintMsgs(false);
+            }
+          }
+        },
+        onConvUpdate: (conv) => {
+          if (!conv) return;
+          const idx = STORE.chats.findIndex((c) => c.id === conv.id);
+          if (idx >= 0) STORE.chats[idx] = { ...STORE.chats[idx], ...conv };
+          const nextMs = getOtherReadMs(conv);
+          if (nextMs > counterpartLastReadMs) {
+            counterpartLastReadMs = nextMs;
+            paintMsgs(false);
+          }
+        },
+        onTyping: (on) => {
+          if (typingOn === on) return;
+          typingOn = on;
+          paintMsgs(true);
+        }
+      });
     };
     loadSplitMsgs(activeId);
     box.querySelectorAll("[data-split-conv]").forEach((btn) => btn.addEventListener("click", () => {
@@ -725,18 +803,33 @@ function render() {
       if (st) st.textContent = `💬 ${convName(picked)}`;
       loadSplitMsgs(window.__wlActiveConvId);
     }));
+    const scInputEl = document.getElementById("scInput");
+    scInputEl.addEventListener("input", () => {
+      if (scInputEl.value.trim()) window.__wlRtSub?.pingTyping();
+      else window.__wlRtSub?.stopTyping();
+    });
+    scInputEl.addEventListener("blur", () => window.__wlRtSub?.stopTyping());
     document.getElementById("scForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const inp = document.getElementById("scInput");
-      const txt = inp.value.trim();
+      const txt = scInputEl.value.trim();
       if (!txt) return;
-      inp.value = "";
+      scInputEl.value = "";
+      window.__wlRtSub?.stopTyping();
       try {
-        await sbPost("messages", { conversation_id: window.__wlActiveConvId, sender_id: session.user.id, content: txt });
-        await loadSplitMsgs(window.__wlActiveConvId);
+        const res = await sbPost("messages", { conversation_id: window.__wlActiveConvId, sender_id: session.user.id, content: txt });
+        const inserted = Array.isArray(res) ? res[0] : res;
+        if (inserted?.id && !currentMsgs.some((x) => x.id === inserted.id)) {
+          currentMsgs.push(inserted);
+          paintMsgs(true);
+        }
       } catch (err) { alert(err.message); }
     });
     return;
+  }
+
+  if (window.__wlRtSub) {
+    try { window.__wlRtSub.close(); } catch {}
+    window.__wlRtSub = null;
   }
 
   let items = (STORE[tab] || []).slice();

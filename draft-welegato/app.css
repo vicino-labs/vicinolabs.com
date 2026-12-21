@@ -546,6 +546,25 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
 .msg-log { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
 .msg-me { align-self: flex-end; background: var(--wine); color: #FFFFFF; padding: 10px 14px; max-width: 82%; font-size: 0.92rem; border-radius: 14px 14px 4px 14px; line-height: 1.45; }
 .msg-other { align-self: flex-start; background: #F6F2EB; border: 1px solid #E9E0D1; color: var(--ink); padding: 10px 14px; max-width: 82%; font-size: 0.92rem; border-radius: 14px 14px 14px 4px; line-height: 1.45; }
+.msg-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 0.68rem; opacity: 0.72; margin-top: 4px; }
+.msg-other .msg-meta { justify-content: flex-start; }
+.read-check { font-weight: 700; letter-spacing: -0.14em; font-size: 0.72rem; }
+.read-check.is-read { color: #F5D599; opacity: 1; }
+.typing-bubble {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 4px;
+  background: #F6F2EB; border: 1px solid #E9E0D1; padding: 11px 14px;
+  border-radius: 14px 14px 14px 4px;
+}
+.typing-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #8A7A68;
+  animation: wlTyping 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0.32s; }
+@keyframes wlTyping {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
 
 .moments-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .moment-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #FFFFFF; }
