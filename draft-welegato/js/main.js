@@ -622,6 +622,7 @@ function renderNoticeBar() {
     });
   }
   const isChatOrConsult = tab === "chat" || tab === "consults";
+  document.body.classList.toggle("is-chat-tab", tab === "chat");
   bar.classList.toggle("is-narrow", isChatOrConsult);
   const locEl = document.getElementById("locChip");
   if (locEl) locEl.style.display = (isChatOrConsult || tab === "favs") ? "none" : "";
@@ -963,6 +964,7 @@ function render() {
       <div class="split-chat-pane">
         <div class="split-chat-head">
           <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            <button type="button" id="scMobileBack" class="sc-mobile-back" aria-label="Back">←</button>
             <span id="scTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(convName(activeConv))}</span>
             <span id="scStatus" style="font-size:0.7rem;color:var(--muted);font-weight:500;flex:0 0 auto;"></span>
           </div>
@@ -1181,11 +1183,15 @@ function render() {
         activeId = btn.dataset.splitConv;
         window.__wlActiveConvId = activeId;
         box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.toggle("is-active", x.dataset.splitConv === activeId));
+        box.classList.add("is-mobile-room");
         const picked = visibleChats.find((c) => c.id === activeId);
         const st = document.getElementById("scTitle");
         if (st) st.textContent = convName(picked);
         loadSplitMsgs(activeId);
       }));
+      document.getElementById("scMobileBack")?.addEventListener("click", () => {
+        box.classList.remove("is-mobile-room");
+      });
     };
     const rerenderSidebar = () => {
       const container = document.getElementById("scRows");
