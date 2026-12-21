@@ -94,40 +94,50 @@ export function renderMusicCalendar(box, events, { lang, esc, pickI18n }) {
     </button>`;
   }
 
-  // Right-side event list
-  const shown = filtered.filter((e) => {
+  const todayIso = isoDate(new Date());
+  const byDate = (a, b) => String(a.apply_until || a.starts_on || "9999").localeCompare(String(b.apply_until || b.starts_on || "9999"));
+  const matched = filtered.filter((e) => {
     const d1 = parseDay(e.apply_until);
     const d2 = parseDay(e.starts_on);
     if (calState.selectedDay) return d1 === calState.selectedDay || d2 === calState.selectedDay;
     if (calState.mode === "calendar") return (d1 && d1.startsWith(monthPrefix)) || (d2 && d2.startsWith(monthPrefix));
     return true;
-  }).sort((a, b) => String(a.apply_until || a.starts_on || "9999").localeCompare(String(b.apply_until || b.starts_on || "9999")));
+  });
+  const isClosed = (e) => { const p = parseDay(e.apply_until); return Boolean(p && p < todayIso); };
+  const openEvents = matched.filter((e) => !isClosed(e)).sort(byDate);
+  const closedEvents = matched.filter(isClosed).sort(byDate).reverse();
 
   const chipStyle = (active) => `padding:6px 13px;border-radius:999px;border:1px solid ${active ? "#6B1D2A" : "#E5DCCE"};background:${active ? "#F4E7E9" : "#FFFFFF"};color:${active ? "#6B1D2A" : "var(--ink)"};font-size:0.8rem;font-weight:${active ? "700" : "500"};cursor:pointer;white-space:nowrap;font-family:inherit;`;
   const kindLbl = (k) => (KIND_LABELS[k] && (KIND_LABELS[k][lang] || KIND_LABELS[k].en)) || k || "";
+  const renderCard = (e, muted = false) => {
+    const title = pickI18n(e.name_i18n, lang, e.name || "");
+    const loc = [e.city, e.country].filter(Boolean).join(", ");
+    const meta = [kindLbl(e.kind), loc].filter(Boolean).join(" · ");
+    const dead = parseDay(e.apply_until);
+    const start = parseDay(e.starts_on);
+    const dateLine = [
+      dead ? `${isKo ? "마감" : "Deadline"} ${dead}` : "",
+      start ? `${isKo ? "일정" : "Date"} ${start}` : ""
+    ].filter(Boolean).join("  ·  ");
+    const tag = e.url ? "a" : "div";
+    const href = e.url ? `href="${esc(e.url)}" target="_blank" rel="noopener"` : "";
+    return `<${tag} ${href} class="press" style="display:block;border:1px solid #E9E0D1;border-radius:14px;background:${muted ? "#F7F3EC" : "#FFFFFF"};padding:15px 18px;text-decoration:none;color:var(--ink);opacity:${muted ? 0.8 : 1};box-shadow:0 2px 8px rgba(0,0,0,0.02);">
+      <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">${esc(meta)}</div>
+      <strong style="display:block;font-size:0.95rem;line-height:1.38;margin-bottom:7px;">${esc(title)}</strong>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:0.78rem;color:var(--ink-soft);">${esc(dateLine)}</span>
+        ${dDayBadge(e.apply_until, lang)}
+      </div>
+    </${tag}>`;
+  };
 
-  const listHtml = shown.length
-    ? shown.map((e) => {
-        const title = pickI18n(e.name_i18n, lang, e.name || "");
-        const loc = [e.city, e.country].filter(Boolean).join(", ");
-        const meta = [kindLbl(e.kind), loc].filter(Boolean).join(" · ");
-        const dead = parseDay(e.apply_until);
-        const start = parseDay(e.starts_on);
-        const dateLine = [
-          dead ? `${isKo ? "마감" : "Deadline"} ${dead}` : "",
-          start ? `${isKo ? "일정" : "Date"} ${start}` : ""
-        ].filter(Boolean).join("  ·  ");
-        const tag = e.url ? "a" : "div";
-        const href = e.url ? `href="${esc(e.url)}" target="_blank" rel="noopener"` : "";
-        return `<${tag} ${href} class="press" style="display:block;border:1px solid #E9E0D1;border-radius:14px;background:#FFFFFF;padding:15px 18px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,0.02);">
-          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">${esc(meta)}</div>
-          <strong style="display:block;font-size:0.95rem;line-height:1.38;margin-bottom:7px;">${esc(title)}</strong>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:0.78rem;color:var(--ink-soft);">${esc(dateLine)}</span>
-            ${dDayBadge(e.apply_until, lang)}
-          </div>
-        </${tag}>`;
-      }).join("")
+  const listHtml = (openEvents.length || closedEvents.length)
+    ? (openEvents.length
+        ? openEvents.map((e) => renderCard(e, false)).join("")
+        : `<div style="border:1px dashed #DFD5C6;border-radius:14px;padding:22px 16px;text-align:center;color:var(--muted);font-size:0.84rem;">${esc(isKo ? "현재 접수 중인 일정이 없어요." : "No open events right now.")}</div>`)
+      + (closedEvents.length
+        ? `<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--muted);padding:8px 4px;list-style:none;">${esc(isKo ? `접수 마감된 일정 (${closedEvents.length}) ▾` : `Closed events (${closedEvents.length}) ▾`)}</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">${closedEvents.map((e) => renderCard(e, true)).join("")}</div></details>`
+        : "")
     : `<div style="border:1px dashed #DFD5C6;border-radius:14px;padding:34px 18px;text-align:center;color:var(--muted);font-size:0.86rem;">${esc(calState.selectedDay ? (isKo ? `${calState.selectedDay} 일정이 없어요.` : "No events on this day.") : (isKo ? "이 달에 등록된 일정이 없어요." : "No events this month."))}</div>`;
 
   box.className = "mcal-wrap";
