@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>welegato — Musiklehrer in Ihrer Nähe finden | Europa &amp; Südkorea</title>
+<meta name="description" content="Klavier-, Gesangs- und Instrumentallehrer sowie Korrepetitoren in Ihrer Nähe. Für Schülerinnen und Schüler kostenlos, mit automatischer Übersetzung im Chat.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="./">welegato<span>.</span></a>
+  <nav>
+    <a href="#lehrer">Lehrer finden</a><a href="#so">So geht es</a>
+    <a href="#unterrichten">Unterrichten</a><a href="#stellen">Stellen &amp; Vorsingen</a>
+  </nav>
+  <div class="sp"></div>
+  <a href="ko/" style="color:var(--muted);font-size:15px">한국어</a>
+  <a class="btn ghost" href="https://app.welegato.com">Anmelden</a>
+</div></header>
+
+<div class="wrap hero">
+  <p class="eyebrow">Europa · Südkorea · Online</p>
+  <h1>Musiklehrer in <em>Ihrer Nähe</em> finden</h1>
+  <p class="sub">Klavier, Gesang, Streicher, Bläser und Korrepetition. Profile ansehen, Anfrage schreiben, im Chat automatisch übersetzen lassen.</p>
+  <form class="search" id="suche">
+    <label><small>Instrument</small>
+      <select id="f-inst"><option value="">Alle</option><option>Klavier</option><option>Gesang</option><option>Violine</option><option>Cello</option><option>Korrepetition</option><option>Musiktheorie</option></select></label>
+    <label><small>Stadt</small>
+      <select id="f-city"><option value="">Überall</option><option>Dortmund</option><option>Berlin</option><option>Wien</option><option>Seoul</option><option>Online</option></select></label>
+    <label><small>Niveau</small>
+      <select id="f-level"><option value="">Alle</option><option>Anfänger</option><option>Musikstudierende</option><option>Aufnahmeprüfung</option><option>Profis</option></select></label>
+    <button class="btn" type="submit">Suchen</button>
+  </form>
+  <p><span class="free">Für Schülerinnen und Schüler kostenlos.</span> Keine Provision auf das Honorar.</p>
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="">Alle</button>
+    <button class="chip" data-f="Klavier">Klavier</button>
+    <button class="chip" data-f="Gesang">Gesang</button>
+    <button class="chip" data-f="Korrepetition">Korrepetition</button>
+    <button class="chip" data-f="Online">Online</button>
+  </div>
+</div>
+
+<section id="lehrer"><div class="wrap">
+  <div class="sec-head"><div><h2>Lehrerinnen und Lehrer in Ihrer Nähe</h2></div>
+  <p>Jedes Profil hat eine eigene Seite, die auch über Google gefunden wird. So kommen Anfragen nicht nur aus der App, sondern von überall.</p></div>
+  <div class="cards" id="cards"></div>
+  <p class="note">Beispielprofile zur Veranschaulichung. In der echten Version stehen hier die registrierten Lehrerinnen und Lehrer mit ihren öffentlichen Profilseiten.</p>
+</div></section>
+
+<section><div class="wrap"><div class="band"><div class="chat">
+  <div>
+    <p class="eyebrow">8 Sprachen · Automatische Übersetzung</p>
+    <h2>Schreiben Sie in Ihrer Sprache.<br>Verstanden wird auf beiden Seiten.</h2>
+    <p style="margin-top:16px;color:#e8d9c2">Koreanisch, Deutsch, Englisch, Italienisch, Französisch, Spanisch, Russisch und Chinesisch. Profiltexte und Chatnachrichten werden übersetzt, das Original bleibt immer sichtbar.</p>
+  </div>
+  <div>
+    <div class="phone" id="phone"></div>
+    <div class="toggle" id="langtoggle">
+      <button data-l="de" class="on">Deutsch</button>
+      <button data-l="ko">한국어</button>
+      <button data-l="en">English</button>
+    </div>
+  </div>
+</div></div></div></section>
+
+<section id="so"><div class="wrap">
+  <div class="sec-head"><h2>Von der Suche bis zur Stunde</h2></div>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Profil ansehen</h3><p>Ausbildung, Unterrichtsort, Sprachen und Honorar stehen offen im Profil. Geprüfte Profile tragen ein Verifizierungszeichen.</p></div>
+    <div class="step"><b>2</b><h3>Anfrage schreiben</h3><p>Schülerinnen und Schüler schreiben kostenlos. Ziel, Niveau und Wunschtermine gleich mitschicken, das spart Rückfragen.</p></div>
+    <div class="step"><b>3</b><h3>Im Chat klären</h3><p>Nach der Annahme geht es im Chat weiter, mit Übersetzung. Termin und Honorar vereinbaren Sie direkt miteinander.</p></div>
+    <div class="step"><b>4</b><h3>Unterricht beginnen</h3><p>Vor Ort oder online. welegato nimmt keine Provision auf das Honorar.</p></div>
+  </div>
+</div></section>
+
+<section id="unterrichten"><div class="wrap"><div class="split">
+  <div class="panel">
+    <h2>Ich suche Unterricht</h2>
+    <ul>
+      <li>Suche und Anfrage sind kostenlos</li>
+      <li>Auch Korrepetition für Prüfung und Vorsingen</li>
+      <li>Für Koreanerinnen und Koreaner in Europa: Dolmetschen und Hilfe beim Ankommen</li>
+      <li>Sprachunterricht für Musiker, etwa Deutsch für Probe und Studium</li>
+    </ul>
+    <a class="btn" href="#lehrer">Lehrer ansehen</a>
+  </div>
+  <div class="panel dark">
+    <h2>Ich unterrichte</h2>
+    <ul>
+      <li>Profil kostenlos anlegen, eigene Seite für Google</li>
+      <li>20 Punkte, wenn Sie eine Anfrage annehmen</li>
+      <li>Lehnt man ab oder antwortet 48 Stunden nicht, gehen die Punkte zurück</li>
+      <li>Keine Provision auf Ihr Honorar</li>
+    </ul>
+    <a class="btn light" href="https://app.welegato.com">Profil anlegen</a>
+  </div>
+</div></div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>Nach Stadt und Instrument</h2>
+  <p>Diese Seiten sind der Kern der neuen Struktur: Jede Kombination bekommt eine eigene Adresse, die Google indexieren kann.</p></div>
+  <div class="links">
+    <a href="klavier/dortmund/">Klavierlehrer in Dortmund</a>
+    <a href="gesang/berlin/">Gesangslehrer in Berlin</a>
+    <a href="klavier/dortmund/">Klavierlehrer in Köln</a>
+    <a href="gesang/berlin/">Gesangslehrer in Wien</a>
+    <a href="klavier/dortmund/">Korrepetitoren in Düsseldorf</a>
+    <a href="gesang/berlin/">Violinlehrer in München</a>
+    <a href="klavier/dortmund/">Cellolehrer in Hamburg</a>
+    <a href="gesang/berlin/">Musiktheorie in Seoul</a>
+  </div>
+</div></section>
+
+<section id="stellen"><div class="wrap">
+  <div class="sec-head"><h2>Stellen, Vorsingen, Wettbewerbe</h2>
+  <p>Jede Woche neu zusammengestellt, aus den offiziellen Ausschreibungen der Häuser und Hochschulen.</p></div>
+  <div class="jobs">
+    <div class="job"><small>Stelle</small><h3>Chor und Orchester</h3><p>Aktuelle Ausschreibungen aus Deutschland, Österreich und Südkorea, mit Einsendeschluss.</p></div>
+    <div class="job"><small>Vorsingen</small><h3>Oper und Konzert</h3><p>Vorsingtermine und Probespiele, bevor die Frist vorbei ist.</p></div>
+    <div class="job"><small>Wettbewerb</small><h3>Meisterkurse und Preise</h3><p>Wettbewerbe und Meisterkurse für Studierende und junge Profis.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>Häufige Fragen</h2></div>
+  <details><summary>Ist welegato für Schülerinnen und Schüler wirklich kostenlos?</summary>
+  <p>Ja. Suchen, Anfragen schreiben und nach der Annahme chatten kostet nichts. Es gibt keine Provision und keinen Monatspass.</p></details>
+  <details><summary>Was bedeutet das Verifizierungszeichen?</summary>
+  <p>Entweder wurden Abschluss und Werdegang anhand von Unterlagen geprüft, oder welegato hat die Tätigkeit direkt bestätigt. Im Profil steht, welcher Weg es war.</p></details>
+  <details><summary>Wir sprechen keine gemeinsame Sprache. Geht das trotzdem?</summary>
+  <p>Ja. Profiltexte und Chat werden zwischen acht Sprachen übersetzt. Sie schreiben in Ihrer Sprache und lesen die Antwort in Ihrer.</p></details>
+  <details><summary>Was passiert, wenn eine Anfrage abgelehnt wird?</summary>
+  <p>Die Punkte, die beim ersten Kontakt eingesetzt wurden, gehen bei Ablehnung oder nach 48 Stunden ohne Antwort automatisch zurück.</p></details>
+  <details><summary>Wie wird das Honorar bezahlt?</summary>
+  <p>Das vereinbaren Sie nach der Annahme direkt im Chat. welegato behält nichts vom Honorar ein.</p></details>
+</div></section>
+
+<div class="wrap cta">
+  <p class="slur">Spielen wir legato?</p>
+  <p style="color:var(--muted);margin:14px 0 24px">Auch als App für iPhone, iPad und Android.</p>
+  <a class="btn" href="https://apps.apple.com/de/app/id6832262905">App Store</a>
+  <a class="btn ghost" href="https://play.google.com/store/apps/details?id=app.welegato.welegato">Google Play</a>
+</div>
+
+<footer><div class="wrap foot">
+  <div><a class="logo" href="./">welegato<span>.</span></a>
+  <p style="margin-top:10px">Musiklehrer in Europa und Südkorea finden.</p></div>
+  <div><b>Entdecken</b><a href="#lehrer">Lehrer finden</a><a href="#stellen">Stellen &amp; Vorsingen</a><a href="ko/">한국어</a></div>
+  <div><b>welegato</b><a href="#unterrichten">Unterrichten</a><a href="https://app.welegato.com">Anmelden</a><a href="mailto:contact@welegato.com">contact@welegato.com</a></div>
+</div></footer>
+
+<script>
+const TEACHERS=[
+ {n:"Anna Beispiel",i:"Klavier",c:"Dortmund",l:"Aufnahmeprüfung",p:"45 € / 60 Min.",v:1,col:"#661a26",t:["Klavier","Musiktheorie","Deutsch · Englisch"]},
+ {n:"Min-Jun Beispiel",i:"Gesang",c:"Berlin",l:"Musikstudierende",p:"60 € / 60 Min.",v:1,col:"#7a5c1e",t:["Gesang","Oper","한국어 · Deutsch"]},
+ {n:"Clara Beispiel",i:"Korrepetition",c:"Online",l:"Profis",p:"50 € / 60 Min.",v:1,col:"#3d4a3a",t:["Korrepetition","Vorsingen","Online"]},
+ {n:"Ji-Woo Beispiel",i:"Violine",c:"Wien",l:"Anfänger",p:"40 € / 45 Min.",v:0,col:"#4a3a5c",t:["Violine","Kinder","한국어 · Deutsch"]},
+ {n:"Marco Beispiel",i:"Gesang",c:"Online",l:"Musikstudierende",p:"55 € / 60 Min.",v:1,col:"#5c3a2a",t:["Gesang","Italienisch","Online"]},
+ {n:"Sara Beispiel",i:"Klavier",c:"Seoul",l:"Anfänger",p:"50.000 ₩ / 60 Min.",v:0,col:"#2a4a5c",t:["Klavier","Kinder","한국어"]},
+ {n:"David Beispiel",i:"Cello",c:"Dortmund",l:"Musikstudierende",p:"48 € / 60 Min.",v:1,col:"#661a26",t:["Cello","Kammermusik","Deutsch"]},
+ {n:"Elena Beispiel",i:"Musiktheorie",c:"Online",l:"Aufnahmeprüfung",p:"35 € / 60 Min.",v:0,col:"#7a5c1e",t:["Gehörbildung","Harmonielehre","Online"]}
+];
+const cards=document.getElementById('cards');
+function render(f){
+  cards.innerHTML=TEACHERS.filter(t=>!f||t.i===f||t.c===f||t.t.includes(f)).map(t=>`
+  <a class="card" href="lehrer/beispiel-profil/">
+    <div class="ava" style="background:${t.col}">${t.n[0]}</div>
+    <h3>${t.n} ${t.v?'<span class="badge" title="Geprüft">✓</span>':''}</h3>
+    <p class="meta">${t.i} · ${t.c} · ${t.l}</p>
+    <div class="tags">${t.t.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+    <div class="row"><span class="price">${t.p}</span><span class="badge">Profil ansehen →</span></div>
+  </a>`).join('')||'<p class="note">Keine Beispielprofile für diese Auswahl.</p>';
+}
+render('');
+document.getElementById('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');
+  render(b.dataset.f);
+});
+document.getElementById('suche').addEventListener('submit',e=>{
+  e.preventDefault();
+  render(document.getElementById('f-inst').value||document.getElementById('f-city').value);
+  document.getElementById('lehrer').scrollIntoView({behavior:'smooth'});
+});
+const CHAT={
+ de:[["them","Guten Tag! Ich bereite mich auf die Aufnahmeprüfung vor. Hätten Sie ab März Zeit?","안녕하세요! 입시 준비 중입니다. 3월부터 시간이 되실까요?"],
+     ["me","네, 가능합니다. 어떤 곡으로 준비하고 계세요?","Ja, gern. Mit welchen Stücken bereiten Sie sich vor?"]],
+ ko:[["them","안녕하세요! 입시 준비 중입니다. 3월부터 시간이 되실까요?","Guten Tag! Ich bereite mich auf die Aufnahmeprüfung vor. Hätten Sie ab März Zeit?"],
+     ["me","Ja, gern. Mit welchen Stücken bereiten Sie sich vor?","네, 가능합니다. 어떤 곡으로 준비하고 계세요?"]],
+ en:[["them","Hello! I am preparing for my entrance exam. Would you have time from March?","안녕하세요! 입시 준비 중입니다. 3월부터 시간이 되실까요?"],
+     ["me","네, 가능합니다. 어떤 곡으로 준비하고 계세요?","Yes, gladly. Which pieces are you preparing?"]]
+};
+const phone=document.getElementById('phone');
+function chat(l){phone.innerHTML=CHAT[l].map(m=>`<div class="msg ${m[0]}">${m[1]}<small>${m[2]}</small></div>`).join('');}
+chat('de');
+document.getElementById('langtoggle').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#langtoggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  chat(b.dataset.l);
+});
+</script>
+</body>
+</html>
