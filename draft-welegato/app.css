@@ -911,3 +911,8 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
   body.is-chat-tab .split-chat.is-mobile-room .split-chat-pane { display: flex !important; height: 74dvh !important; }
   body.is-chat-tab .sc-mobile-back { display: inline-flex !important; }
 }
+@media (max-width: 820px) {
+  body.is-chat-tab .chat-summary-bar { display: none !important; }
+  body.is-chat-tab .split-chat .split-chat-list { max-height: 78dvh !important; }
+  body.is-chat-tab .split-chat.is-mobile-room .split-chat-pane { height: 78dvh !important; }
+}

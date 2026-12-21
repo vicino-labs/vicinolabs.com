@@ -229,9 +229,10 @@ async function loadData() {
       }
       return await sbRpc("public_pros").catch(() => []);
     };
-    const [pros, hiddenCnt, adminProsList, students, jobs, events, news] = await Promise.all([
+    const [pros, hiddenCnt, totalProRpc, adminProsList, students, jobs, events, news] = await Promise.all([
       loadPros(),
       sbRpc("members_only_pro_count").catch(() => 0),
+      sbRpc("total_pro_count").catch(() => 0),
       (session && isAdminSession() ? sbRpc("admin_list_pros").catch(() => null) : Promise.resolve(null)),
       (session
         ? sbRpc("get_lesson_requests_v3", {
@@ -262,7 +263,8 @@ async function loadData() {
     STORE.news = Array.isArray(news) ? news : [];
 
     const adminTotalPros = Array.isArray(adminProsList) ? adminProsList.length : 0;
-    const totalPros = adminTotalPros > 0 ? adminTotalPros : (session ? STORE.pros.length : (STORE.pros.length + hiddenProCount));
+    const rpcTotal = typeof totalProRpc === "number" ? totalProRpc : (parseInt(totalProRpc, 10) || 0);
+    const totalPros = rpcTotal > 0 ? rpcTotal : (adminTotalPros > 0 ? adminTotalPros : (session ? STORE.pros.length : (STORE.pros.length + hiddenProCount)));
     document.getElementById("cntPros").textContent = totalPros;
     document.getElementById("cntStudents").textContent = STORE.students.length;
     document.getElementById("cntJobs").textContent = STORE.jobs.length;
