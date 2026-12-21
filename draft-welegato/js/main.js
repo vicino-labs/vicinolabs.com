@@ -625,6 +625,50 @@ function renderNoticeBar() {
   bar.classList.toggle("is-narrow", isChatOrConsult);
   const locEl = document.getElementById("locChip");
   if (locEl) locEl.style.display = (isChatOrConsult || tab === "favs") ? "none" : "";
+
+  const searchFormEl = document.getElementById("searchForm");
+  const quickCatsEl = document.getElementById("quickCats");
+  let sumBar = document.getElementById("wlChatSummaryBar");
+  if (isChatOrConsult && searchFormEl && searchFormEl.parentNode) {
+    searchFormEl.style.display = "none";
+    if (quickCatsEl) quickCatsEl.style.display = "none";
+    if (!sumBar) {
+      sumBar = document.createElement("div");
+      sumBar.id = "wlChatSummaryBar";
+      sumBar.className = "chat-summary-bar";
+      searchFormEl.parentNode.insertBefore(sumBar, searchFormEl);
+    }
+    const uid = getSession()?.user?.id;
+    const isUnread = (c) => {
+      if (!c?.last_message_at) return false;
+      const myRead = c.user_a === uid ? c.last_read_a : c.last_read_b;
+      if (!myRead) return false;
+      return Date.parse(c.last_message_at) > Date.parse(myRead);
+    };
+    const unreadCnt = (STORE.chats || []).filter(isUnread).length;
+    const consCnt = (STORE.consults || []).length;
+    const trOn = window.__wlChatShowTr !== false;
+    const goTab = tab === "chat" ? "consults" : "chat";
+    const goLabel = tab === "chat"
+      ? (lang === "ko" ? `상담 요청 보기 (${consCnt}) →` : `Consults (${consCnt}) →`)
+      : (lang === "ko" ? `채팅 보기 →` : `Open chat →`);
+    sumBar.style.display = "flex";
+    sumBar.innerHTML = `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0;">
+      <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(lang === "ko" ? "상담 요청" : "Consults")} ${consCnt}</strong></span>
+      <span style="color:#DDD3C5;">·</span>
+      <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(lang === "ko" ? "안 읽은 메시지" : "Unread")} ${unreadCnt}</strong></span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:600;background:${trOn ? "#F4E7E9" : "#F3EFE8"};color:${trOn ? "#6B1D2A" : "var(--muted)"};border:1px solid ${trOn ? "#E3C7CC" : "#E5DCCE"};">文A ${esc(lang === "ko" ? (trOn ? "자동 번역 ON" : "자동 번역 OFF") : (trOn ? "Auto-translate ON" : "Auto-translate OFF"))}</span>
+    </div>
+    <button type="button" class="btn btn-wine press" id="sumGoBtn" style="padding:9px 18px;font-size:0.83rem;border-radius:999px;flex:0 0 auto;white-space:nowrap;">${esc(goLabel)}</button>`;
+    document.getElementById("sumGoBtn")?.addEventListener("click", () => {
+      tab = goTab;
+      render();
+    });
+  } else {
+    if (sumBar) sumBar.style.display = "none";
+    if (searchFormEl && tab !== "favs") searchFormEl.style.display = "";
+    if (quickCatsEl && tab === "pros") quickCatsEl.style.display = "";
+  }
   bar.innerHTML = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📢 <strong style="font-weight:600;color:#6B1D2A;margin-right:6px;">${esc(lang === "ko" ? "공지" : "Notice")}</strong>${esc(title)}</span><span style="flex:0 0 auto;font-size:0.78rem;color:var(--muted);">${esc(lang === "ko" ? `전체 ${list.length} →` : `All ${list.length} →`)}</span>`;
 }
 
