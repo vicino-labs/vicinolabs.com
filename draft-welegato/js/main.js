@@ -164,7 +164,7 @@ async function loadMemberData() {
   const [bal, cons, rows] = await Promise.all([
     sbRpc("get_my_point_balance").catch(() => 0),
     sbGet(`consultations?or=(requester_id.eq.${uid},recipient_id.eq.${uid})&order=created_at.desc&limit=100`).catch(() => []),
-    sbGet(`conversations?or=(user_a.eq.${uid},user_b.eq.${uid})&order=last_message_at.desc&limit=50`).catch(() => [])
+    sbGet(`conversations?or=(user_a.eq.${uid},user_b.eq.${uid})&order=last_message_at.desc.nullslast&limit=50`).catch(() => [])
   ]);
   pointBalance = typeof bal === "number" ? bal : (parseInt(bal, 10) || 0);
   STORE.consults = Array.isArray(cons) ? cons : [];
@@ -262,7 +262,7 @@ async function loadData() {
     STORE.news = Array.isArray(news) ? news : [];
 
     const adminTotalPros = Array.isArray(adminProsList) ? adminProsList.length : 0;
-    const totalPros = Math.max(STORE.pros.length + hiddenProCount, adminTotalPros);
+    const totalPros = adminTotalPros > 0 ? adminTotalPros : (session ? STORE.pros.length : (STORE.pros.length + hiddenProCount));
     document.getElementById("cntPros").textContent = totalPros;
     document.getElementById("cntStudents").textContent = STORE.students.length;
     document.getElementById("cntJobs").textContent = STORE.jobs.length;
@@ -808,7 +808,11 @@ function render() {
       if (!myRead) return false;
       return Date.parse(c.last_message_at) > Date.parse(myRead);
     };
-    const visibleChats = (STORE.chats || []).filter((c) => !isDeletedForMe(c));
+    const visibleChats = (STORE.chats || [])
+      .filter((c) => !isDeletedForMe(c) && (Boolean(c.last_message_at) || c.id === window.__wlActiveConvId))
+      .sort((a, b) => (Date.parse(b.last_message_at || "") || 0) - (Date.parse(a.last_message_at || "") || 0));
+    const cntEl = document.getElementById("cntChats");
+    if (cntEl) cntEl.textContent = visibleChats.length;
     document.getElementById("statusText").textContent = d.results(visibleChats.length);
     if (!visibleChats.length) { box.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
 
