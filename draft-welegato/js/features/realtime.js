@@ -4,20 +4,31 @@ import { getSession, refreshSession } from "../supabase.js?v=swiss51";
 let clientPromise = null;
 let lastToken = null;
 
+async function loadSupabaseCreateClient() {
+  try {
+    const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    if (mod?.createClient) return mod.createClient;
+  } catch {}
+  try {
+    const mod = await import("https://esm.sh/@supabase/supabase-js@2");
+    if (mod?.createClient) return mod.createClient;
+  } catch {}
+  return null;
+}
+
 export async function getRealtimeClient() {
   const session = getSession();
   const token = session?.access_token;
   if (!token) return null;
   if (!clientPromise) {
-    clientPromise = import("https://esm.sh/@supabase/supabase-js@2")
-      .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_KEY, {
+    clientPromise = loadSupabaseCreateClient().then((createClient) => {
+      if (!createClient) { clientPromise = null; return null; }
+      return createClient(SUPABASE_URL, SUPABASE_KEY, {
         auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+        global: { headers: { Authorization: `Bearer ${token}` } },
         realtime: { params: { eventsPerSecond: 10 } }
-      }))
-      .catch(() => {
-        clientPromise = null;
-        return null;
       });
+    });
   }
   const client = await clientPromise;
   if (!client) return null;
@@ -36,7 +47,7 @@ export async function getRealtimeClient() {
   return client;
 }
 
-export function subscribeConversation({ convId, uid, onNewMessage, onConvUpdate, onTyping }) {
+export function subscribeConversation({ convId, uid, onNewMessage, onConvUpdate, onTyping, onStatus }) {
   let active = true;
   let msgCh = null;
   let convCh = null;
@@ -58,7 +69,7 @@ export function subscribeConversation({ convId, uid, onNewMessage, onConvUpdate,
 
   (async () => {
     const client = await getRealtimeClient();
-    if (!client || !active) return;
+    if (!client || !active) { onStatus?.("poll"); return; }
 
     msgCh = client
       .channel(`wl-msgs-${convId}-${Date.now()}`)
@@ -67,7 +78,11 @@ export function subscribeConversation({ convId, uid, onNewMessage, onConvUpdate,
         { event: "INSERT", schema: "public", table: "messages", filter: `conversation_id=eq.${convId}` },
         (payload) => { if (active && payload?.new) onNewMessage?.(payload.new); }
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (!active) return;
+        if (status === "SUBSCRIBED") onStatus?.("live");
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") onStatus?.("poll");
+      });
 
     convCh = client
       .channel(`wl-conv-${convId}-${Date.now()}`)

@@ -8,7 +8,7 @@ import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet
 import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
 import { openChatThread } from "./features/consults.js";
-import { subscribeConversation } from "./features/realtime.js?v=swiss55";
+import { subscribeConversation } from "./features/realtime.js?v=swiss56";
 import { openRegionModal } from "./features/region.js";
 import { openSupportSheet } from "./features/support.js";
 
@@ -687,12 +687,12 @@ function render() {
       <div class="split-chat-pane">
         <div class="split-chat-head">
           <span id="scTitle">💬 ${esc(convName(activeConv))}</span>
-          <span style="font-size:0.74rem;color:var(--muted);font-weight:500;">${esc(lang === "ko" ? "실시간 번역" : "Live translation")}</span>
+          <span id="scStatus" style="font-size:0.74rem;color:var(--muted);font-weight:500;">${esc(lang === "ko" ? "실시간 번역" : "Live translation")}</span>
         </div>
         <div class="split-chat-body" id="scBody"><div class="empty">${esc(d.loading)}</div></div>
         <form class="split-chat-form" id="scForm">
           <input id="scInput" type="text" placeholder="${esc(d.chatPh)}" required />
-          <button type="submit" class="btn btn-wine press" style="padding:0 18px;">${esc(d.chatSend)}</button>
+          <button type="submit" class="btn btn-wine press" aria-label="${esc(d.chatSend)}">➤</button>
         </form>
       </div>
     </div>`;
@@ -704,9 +704,11 @@ function render() {
         const tsMs = Date.parse(m.created_at || "") || 0;
         const isRead = isMe && otherLastReadMs > 0 && tsMs > 0 && tsMs <= otherLastReadMs;
         const checkHtml = isMe ? `<span class="read-check${isRead ? " is-read" : ""}" title="${esc(isRead ? (lang === "ko" ? "읽음" : "Read") : (lang === "ko" ? "전송됨" : "Sent"))}">${isRead ? "✓✓" : "✓"}</span>` : "";
-        return `<div class="${isMe ? "msg-me" : "msg-other"}" data-msg-id="${esc(m.id || "")}">
-          <div class="msg-text">${esc(t || orig)}</div>
-          ${t && t !== orig ? `<div class="msg-orig" style="font-size:0.72rem;opacity:0.68;margin-top:3px;">${esc(orig)}</div>` : ""}
+        return `<div class="msg-row ${isMe ? "is-me" : "is-other"}" data-msg-id="${esc(m.id || "")}">
+          <div class="${isMe ? "msg-me" : "msg-other"}">
+            <div class="msg-text">${esc(t || orig)}</div>
+            ${t && t !== orig ? `<div class="msg-orig" style="font-size:0.74rem;opacity:0.72;margin-top:3px;">${esc(orig)}</div>` : ""}
+          </div>
           <div class="msg-meta"><span>${esc((m.created_at || "").slice(11, 16))}</span>${checkHtml}</div>
         </div>`;
       }).join("");
@@ -732,6 +734,7 @@ function render() {
       if (scrollBottom) body.scrollTop = body.scrollHeight;
     };
     const closePrevRt = () => {
+      if (window.__wlChatPoll) { clearInterval(window.__wlChatPoll); window.__wlChatPoll = null; }
       if (window.__wlRtSub) {
         try { window.__wlRtSub.close(); } catch {}
         window.__wlRtSub = null;
@@ -791,8 +794,51 @@ function render() {
           if (typingOn === on) return;
           typingOn = on;
           paintMsgs(true);
+        },
+        onStatus: (st) => {
+          const el = document.getElementById("scStatus");
+          if (!el) return;
+          if (st === "live") el.innerHTML = `<span style="color:#1F8A4C;">●</span> ${esc(lang === "ko" ? "실시간 연결됨" : "Live")}`;
+          else el.innerHTML = `<span style="color:#B08D57;">●</span> ${esc(lang === "ko" ? "자동 동기화" : "Sync")}`;
         }
       });
+
+      // Fallback sync every 2.5s so new messages & read receipts never stall
+      window.__wlChatPoll = setInterval(async () => {
+        if (tab !== "chat" || window.__wlActiveConvId !== cid || document.hidden) return;
+        try {
+          const [latestMsgs, latestConv] = await Promise.all([
+            sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=100`),
+            sbGet(`conversations?id=eq.${encodeURIComponent(cid)}&select=id,user_a,user_b,last_read_a,last_read_b`).catch(() => [])
+          ]);
+          let changed = false;
+          const addedOther = [];
+          if (Array.isArray(latestMsgs)) {
+            latestMsgs.forEach((m) => {
+              if (m?.id && !currentMsgs.some((x) => x.id === m.id)) {
+                currentMsgs.push(m);
+                changed = true;
+                if (m.sender_id !== uid) addedOther.push(m.id);
+              }
+            });
+          }
+          if (Array.isArray(latestConv) && latestConv[0]) {
+            const nextMs = getOtherReadMs(latestConv[0]);
+            if (nextMs > counterpartLastReadMs) { counterpartLastReadMs = nextMs; changed = true; }
+          }
+          if (changed) {
+            if (addedOther.length) sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
+            paintMsgs(addedOther.length > 0);
+            if (addedOther.length) {
+              const tr = await sbFn("translate-message", { ids: addedOther, lang, kind: "message" }).catch(() => null);
+              if (tr?.ok && tr.data?.translations) {
+                Object.assign(currentTranslations, tr.data.translations);
+                paintMsgs(false);
+              }
+            }
+          }
+        } catch {}
+      }, 2500);
     };
     loadSplitMsgs(activeId);
     box.querySelectorAll("[data-split-conv]").forEach((btn) => btn.addEventListener("click", () => {
@@ -827,6 +873,7 @@ function render() {
     return;
   }
 
+  if (window.__wlChatPoll) { clearInterval(window.__wlChatPoll); window.__wlChatPoll = null; }
   if (window.__wlRtSub) {
     try { window.__wlRtSub.close(); } catch {}
     window.__wlRtSub = null;

@@ -512,9 +512,10 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
 .split-chat-list .conv-row.is-active { background: var(--surface); border-left: 3px solid var(--wine); }
 .split-chat-pane { display: flex; flex-direction: column; height: 560px; }
 .split-chat-head { padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-.split-chat-body { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
-.split-chat-form { padding: 12px 14px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
-.split-chat-form input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.9rem; outline: none; }
+.split-chat-body { flex: 1; overflow-y: auto; padding: 18px 18px; display: flex; flex-direction: column; gap: 10px; background: #F9F4EC; }
+.split-chat-form { padding: 10px 14px; border-top: 1px solid #EAE1D3; display: flex; align-items: center; gap: 8px; background: #F9F4EC; }
+.split-chat-form input { flex: 1; border: 1.5px solid var(--wine); border-radius: 14px; padding: 10px 14px; font-family: inherit; font-size: 0.92rem; outline: none; background: #FFFFFF; }
+.split-chat-form button[type="submit"] { width: 42px; height: 42px; padding: 0 !important; border-radius: 50% !important; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 42px; font-size: 1.05rem; }
 .active-chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
   border-radius: 999px; background: var(--wine-soft); color: var(--wine);
@@ -544,16 +545,18 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
 }
 .conv-row:hover { opacity: 0.75; }
 .msg-log { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
-.msg-me { align-self: flex-end; background: var(--wine); color: #FFFFFF; padding: 10px 14px; max-width: 82%; font-size: 0.92rem; border-radius: 14px 14px 4px 14px; line-height: 1.45; }
-.msg-other { align-self: flex-start; background: #F6F2EB; border: 1px solid #E9E0D1; color: var(--ink); padding: 10px 14px; max-width: 82%; font-size: 0.92rem; border-radius: 14px 14px 14px 4px; line-height: 1.45; }
-.msg-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 0.68rem; opacity: 0.72; margin-top: 4px; }
-.msg-other .msg-meta { justify-content: flex-start; }
-.read-check { font-weight: 700; letter-spacing: -0.14em; font-size: 0.72rem; }
-.read-check.is-read { color: #F5D599; opacity: 1; }
+.msg-row { display: flex; flex-direction: column; gap: 3px; max-width: 82%; }
+.msg-row.is-me { align-self: flex-end; align-items: flex-end; }
+.msg-row.is-other { align-self: flex-start; align-items: flex-start; }
+.msg-me { background: var(--wine); color: #FFFFFF; padding: 10px 16px; font-size: 0.93rem; border-radius: 20px; line-height: 1.42; word-break: break-word; }
+.msg-other { background: #EDE5D8; border: 0; color: var(--ink); padding: 10px 16px; font-size: 0.93rem; border-radius: 20px; line-height: 1.42; word-break: break-word; }
+.msg-meta { display: flex; align-items: center; gap: 4px; font-size: 0.72rem; color: #7C7062; padding: 0 4px; }
+.read-check { font-weight: 700; letter-spacing: -0.14em; font-size: 0.76rem; color: #9C8F7F; }
+.read-check.is-read { color: var(--wine); opacity: 1; }
 .typing-bubble {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 4px;
-  background: #F6F2EB; border: 1px solid #E9E0D1; padding: 11px 14px;
-  border-radius: 14px 14px 14px 4px;
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 5px;
+  background: #EDE5D8; border: 0; padding: 11px 16px;
+  border-radius: 20px;
 }
 .typing-dot {
   width: 6px; height: 6px; border-radius: 50%; background: #8A7A68;
@@ -671,6 +674,9 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
   .ws-top-opera { padding: 118px 12px 10px; margin-top: -48px; }
   .ws-top-opera .ws-head { margin-bottom: 6px; }
   .ws-top-opera #wsLoggedTitle { font-size: 1.35rem !important; }
+  .ws-top-opera #quickCats { gap: 4px !important; }
+  .ws-top-opera #quickCats > button { padding: 4px 7px !important; font-size: 0.7rem !important; }
+  .support-fab { width: 42px !important; height: 42px !important; right: 14px !important; bottom: 16px !important; font-size: 1rem !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .press, .card, .split-bg, .c-img img, .modal, .sheet, .backdrop { transition: none !important; }
