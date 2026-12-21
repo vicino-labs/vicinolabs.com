@@ -255,6 +255,50 @@ export function applyStaticI18n(lang) {
   if (momSec) {
     const h2 = momSec.querySelector("h2");
     if (h2) h2.textContent = s.momentsTitle;
+    const selCountry = document.getElementById("countryFilter")?.value || "";
+    const prefCountry = window.__welegatoCountry || "";
+    const isKR = (selCountry === "KR") || (!selCountry || selCountry === "ALL" ? prefCountry === "KR" : false);
+    const krMoments = [
+      ["유럽 음대 유학을 준비할 때", "유럽 음대를 나오고 현지에서 활동하는 선생님께 입시곡 레슨을 받아 보세요."],
+      ["독일어·이탈리아어 딕션을 제대로 배우고 싶을 때", "외국어 딕션을 현지에서 노래하는 성악가에게 배워 보세요."],
+      ["가고 싶은 학교 이야기를 직접 듣고 싶을 때", "그 학교 출신 선생님께 입시 준비와 학교 생활을 먼저 물어보세요."],
+      ["학력·경력이 확인된 선생님을 찾을 때", "인증 배지가 있는 선생님은 학력과 경력을 저희가 직접 확인했어요."],
+      ["유럽 무대에서 활동 중인 성악가에게 배우고 싶을 때", "무대에서 활동 중인 성악가에게 발성과 배역 준비를 배워 보세요."],
+      ["유럽으로 유학·공연·연주를 앞두고 있을 때", "현지 반주자와 통역·유럽 정착 도움을 미리 찾아 두세요."]
+    ];
+    const deMoments = [
+      ["Die Aufnahmeprüfung naht und Ihnen fehlt ein Korrepetitor", "Senden Sie Prüfungstermin und Stücke und fragen Sie direkt an."],
+      ["Umgezogen und eine neue Lehrkraft gesucht", "Suchen Sie nach Ihrer neuen Stadt und sehen Sie sofort, wer dort unterrichtet."],
+      ["Kein Platz an der Musikschule", "Viele Musikschulen haben lange Wartelisten. Finden Sie private Lehrkräfte in Ihrer Stadt."],
+      ["Deutschzertifikat bestanden, aber das Sprechen fällt noch schwer", "Üben Sie die Sprache von Unterricht und Proben mit einer Lehrkraft vor Ort."],
+      ["Der Theorieunterricht an der Hochschule reicht nicht", "Harmonielehre und Gehörbildung im Einzelunterricht für Aufnahmeprüfung und Studium."],
+      ["Gesangsunterricht bei aktiven Opernsängerinnen und -sängern", "Lernen Sie Technik und Rollenstudium von Sängerinnen und Sängern auf der Bühne."]
+    ];
+    const koDeMoments = [
+      ["입시가 코앞인데 반주자가 없을 때", "시험 날짜와 곡을 적어서 반주자에게 바로 상담을 신청해 보세요."],
+      ["새 도시로 옮기고 선생님을 다시 찾을 때", "도시 이름으로 검색하면 그 도시에서 레슨하는 선생님을 바로 볼 수 있어요."],
+      ["음악학교(Musikschule)에 자리가 없을 때", "시립 음악학교는 대기가 길어요. 우리 동네에서 아이를 가르칠 선생님을 찾아보세요."],
+      ["독일어 자격증은 땄는데 말이 잘 안 나올 때", "레슨과 리허설에서 쓰는 말을 회화 위주로 연습해 줄 선생님을 찾아보세요."],
+      ["음대 음악이론 수업만으로는 부족할 때", "화성학과 청음을 입시와 음대 학사 과정에 맞춰 1:1로 채워 줄 선생님을 찾아보세요."],
+      ["현역 오페라 가수에게 레슨받고 싶을 때", "무대에서 활동 중인 성악가에게 발성과 배역 준비를 배워 보세요."]
+    ];
+    const enMoments = [
+      ["Audition coming up without an accompanist", "Send your exam date and repertoire to reach an accompanist directly."],
+      ["Moved to a new city and need a teacher", "Search by city to see verified teachers active right in your area."],
+      ["No spot at the local Musikschule", "Many music schools have long waiting lists. Find private teachers near you."],
+      ["Passed a German exam, but speaking feels hard", "Practice lesson and rehearsal conversation with a local teacher."],
+      ["University music theory classes aren't enough", "Fill gaps in harmony and ear training 1-on-1 for exams and studies."],
+      ["Want to learn from active opera singers", "Study vocal technique and roles with singers performing on stage."]
+    ];
+    const chosen = isKR ? krMoments : (lang === "de" ? deMoments : (lang === "ko" ? koDeMoments : enMoments));
+    momSec.querySelectorAll(".moment-card").forEach((card, i) => {
+      const pair = chosen[i];
+      if (!pair) return;
+      const st = card.querySelector("strong");
+      const sp = card.querySelector("span");
+      if (st) st.textContent = pair[0];
+      if (sp) sp.textContent = pair[1];
+    });
   }
   const proBan = document.querySelector(".pro-cta-banner");
   if (proBan) {
