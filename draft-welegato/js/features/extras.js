@@ -122,12 +122,42 @@ export async function openAdminModal(openSheetFn, esc, lang = "ko") {
           });
         });
       } else if (t === "users") {
-        const rows = await adminListUsers();
-        body.innerHTML = `<div style="margin-bottom:8px;color:var(--muted);font-size:0.78rem;">${isKo ? `총 ${(rows || []).length}명` : `Total ${(rows || []).length}`}</div>` +
-          (rows || []).map((u) => `<div style="padding:9px 4px;border-bottom:1px solid #EFE9DF;">
-            <strong>${esc(u.name || u.display_name || "—")}</strong>
-            <span style="font-size:0.75rem;color:var(--muted);margin-left:6px;">${esc([u.email, u.role || (u.is_pro ? "PRO" : "")].filter(Boolean).join(" · "))}</span>
-          </div>`).join("");
+        const all = (await adminListUsers()) || [];
+        const prosCnt = all.filter((u) => u.is_pro).length;
+        const memCnt = all.length - prosCnt;
+        let uf = "all", uq = "";
+        const renderUsers = () => {
+          const list = all.filter((u) => {
+            if (uf === "members" && u.is_pro) return false;
+            if (uf === "pros" && !u.is_pro) return false;
+            if (uq && ![u.name, u.display_name, u.email, u.phone].join(" ").toLowerCase().includes(uq)) return false;
+            return true;
+          });
+          document.getElementById("admUserList").innerHTML = list.map((u) => {
+            const dStr = u.created_at ? new Date(u.created_at).toLocaleDateString(isKo ? "ko-KR" : "de-DE") : "";
+            const ph = u.phone ? esc(u.phone) : (isKo ? "휴대폰 미인증" : "No phone");
+            return `<div style="padding:10px 4px;border-bottom:1px solid #EFE9DF;">
+              <strong style="display:block;font-size:0.9rem;">${esc(u.name || u.display_name || "—")}${u.is_pro ? ` <span style="font-weight:500;color:var(--wine);font-size:0.78rem;">· ${isKo ? "프로" : "PRO"}</span>` : ""}</strong>
+              <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${esc([u.email, dStr ? (isKo ? `가입 ${dStr}` : dStr) : "", ph].filter(Boolean).join(" · "))}</div>
+            </div>`;
+          }).join("") || `<div style="padding:20px;text-align:center;color:var(--muted);">No data</div>`;
+        };
+        body.innerHTML = `
+          <input id="admUserSearch" type="search" placeholder="${isKo ? "이름·이메일로 찾기" : "Search name or email"}" style="width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:999px;font-family:inherit;font-size:0.84rem;margin-bottom:10px;outline:none;" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="btn btn-wine press" data-uf="all" style="padding:5px 11px;font-size:0.76rem;">${isKo ? `전체 ${all.length}` : `All ${all.length}`}</button>
+            <button type="button" class="btn btn-outline press" data-uf="members" style="padding:5px 11px;font-size:0.76rem;">${isKo ? `일반 회원 ${memCnt}` : `Members ${memCnt}`}</button>
+            <button type="button" class="btn btn-outline press" data-uf="pros" style="padding:5px 11px;font-size:0.76rem;">${isKo ? `프로 ${prosCnt}` : `Pros ${prosCnt}`}</button>
+          </div>
+          <div id="admUserList"></div>
+        `;
+        body.querySelectorAll("[data-uf]").forEach((b) => b.addEventListener("click", () => {
+          uf = b.dataset.uf;
+          body.querySelectorAll("[data-uf]").forEach((x) => { x.className = "btn press " + (x.dataset.uf === uf ? "btn-wine" : "btn-outline"); });
+          renderUsers();
+        }));
+        document.getElementById("admUserSearch").addEventListener("input", (e) => { uq = e.target.value.trim().toLowerCase(); renderUsers(); });
+        renderUsers();
       } else {
         const rows = await adminListReports(true);
         body.innerHTML = (rows || []).map((r) => `<div style="padding:10px 4px;border-bottom:1px solid #EFE9DF;">

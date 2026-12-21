@@ -2,14 +2,14 @@ import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18
 window.__welegatoCountry = PREFERRED_COUNTRY;
 import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss90";
 import { applyStaticI18n } from "./static_i18n.js?v=swiss76";
-import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen } from "./features/extras.js?v=swiss83";
+import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen } from "./features/extras.js?v=swiss92";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
 import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss51";
 import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss84";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss92";
 import { openChatThread } from "./features/consults.js";
 import { subscribeConversation } from "./features/realtime.js?v=swiss56";
 import { openRegionModal } from "./features/region.js";
