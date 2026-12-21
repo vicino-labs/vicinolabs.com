@@ -673,7 +673,7 @@ function renderNoticeBar() {
   } else {
     if (sumBar) sumBar.style.display = "none";
     if (searchFormEl && tab !== "favs") searchFormEl.style.display = "";
-    if (quickCatsEl && tab === "pros") quickCatsEl.style.display = "";
+    if (quickCatsEl) quickCatsEl.style.display = tab === "pros" ? "flex" : "none";
   }
   bar.innerHTML = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📢 <strong style="font-weight:600;color:#6B1D2A;margin-right:6px;">${esc(lang === "ko" ? "공지" : "Notice")}</strong>${esc(title)}</span><span style="flex:0 0 auto;font-size:0.78rem;color:var(--muted);">${esc(lang === "ko" ? `전체 ${list.length} →` : `All ${list.length} →`)}</span>`;
 }
