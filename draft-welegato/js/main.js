@@ -655,12 +655,33 @@ function render() {
 
   if (tab === "chat") {
     box.className = "";
-    document.getElementById("statusText").textContent = d.results(STORE.chats.length);
-    if (!STORE.chats.length) { box.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
-    let activeId = window.__wlActiveConvId || STORE.chats[0].id;
-    if (!STORE.chats.some((c) => c.id === activeId)) activeId = STORE.chats[0].id;
-    window.__wlActiveConvId = activeId;
     const uid = session?.user?.id;
+    const isArchived = (c) => {
+      if (!c || !uid) return false;
+      return Boolean(c.user_a === uid ? c.archived_a : c.archived_b);
+    };
+    const isDeletedForMe = (c) => {
+      if (!c || !uid) return false;
+      const delAt = c.user_a === uid ? c.deleted_at_a : c.deleted_at_b;
+      if (!delAt) return false;
+      if (!c.last_message_at) return true;
+      return Date.parse(c.last_message_at) <= Date.parse(delAt);
+    };
+    const isUnread = (c) => {
+      if (!c || !uid || !c.last_message_at) return false;
+      const myRead = c.user_a === uid ? c.last_read_a : c.last_read_b;
+      if (!myRead) return false;
+      return Date.parse(c.last_message_at) > Date.parse(myRead);
+    };
+    const visibleChats = (STORE.chats || []).filter((c) => !isDeletedForMe(c));
+    document.getElementById("statusText").textContent = d.results(visibleChats.length);
+    if (!visibleChats.length) { box.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
+
+    let chatFilter = window.__wlChatFilter || "all"; // all | unread | archived
+    let chatSearch = window.__wlChatSearch || "";
+    let showTr = window.__wlChatShowTr !== false;
+    window.__wlChatShowTr = showTr;
+
     const convName = (c) => {
       if (!c) return "Chat";
       const otherId = convOtherId(c, uid);
@@ -674,33 +695,129 @@ function render() {
       }
       return c.last_message_preview || "Chat";
     };
-    const activeConv = STORE.chats.find((c) => c.id === activeId);
+    const convPhoto = (c) => {
+      if (!c) return "";
+      const otherId = convOtherId(c, uid);
+      const pro = (STORE.pros || []).find((p) => p.id === otherId || p.user_id === otherId);
+      return pro?.photo_path || STORE.people?.[otherId]?.photo_path || "";
+    };
+    const avatarHtml = (c, nm) => {
+      const ph = convPhoto(c);
+      if (ph) return `<img class="conv-avatar" src="${esc(ph)}" alt="${esc(nm)}" onerror="this.style.display='none'" />`;
+      return `<span class="conv-avatar">${esc((nm || "?").trim().slice(0, 1).toUpperCase())}</span>`;
+    };
+    const filteredList = () => visibleChats.filter((c) => {
+      if (chatFilter === "archived" && !isArchived(c)) return false;
+      if (chatFilter === "all" && isArchived(c)) return false;
+      if (chatFilter === "unread" && (!isUnread(c) || isArchived(c))) return false;
+      if (chatSearch) {
+        const hay = `${convName(c)} ${c.last_message_preview || ""}`.toLowerCase();
+        if (!hay.includes(chatSearch.toLowerCase())) return false;
+      }
+      return true;
+    });
+
+    const initialList = filteredList();
+    let activeId = window.__wlActiveConvId;
+    if (!activeId || !visibleChats.some((c) => c.id === activeId)) {
+      activeId = (initialList[0] || visibleChats[0]).id;
+    }
+    window.__wlActiveConvId = activeId;
+    const activeConv = visibleChats.find((c) => c.id === activeId);
+
+    const lblAll = lang === "ko" ? "전체" : "All";
+    const lblUnread = lang === "ko" ? "안 읽음" : "Unread";
+    const lblArch = lang === "ko" ? "보관" : "Archived";
+    const lblUnarch = lang === "ko" ? "보관 해제" : "Unarchive";
+    const lblDel = lang === "ko" ? "삭제" : "Delete";
+    const cntAll = visibleChats.filter((c) => !isArchived(c)).length;
+    const cntUnread = visibleChats.filter((c) => !isArchived(c) && isUnread(c)).length;
+    const cntArch = visibleChats.filter((c) => isArchived(c)).length;
+
+    const rowsHtml = (list) => list.length
+      ? list.map((c) => {
+          const nm = convName(c);
+          const unread = isUnread(c);
+          return `<button type="button" class="conv-row press${c.id === activeId ? " is-active" : ""}" data-split-conv="${esc(c.id)}">
+            ${avatarHtml(c, nm)}
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <strong style="font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(nm)}</strong>
+                <span style="font-size:0.68rem;color:var(--muted);flex:0 0 auto;">${esc((c.last_message_at || "").slice(5, 16).replace("T", " "))}</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
+                <span style="font-size:0.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.last_message_preview || "")}</span>
+                ${unread ? `<span style="width:8px;height:8px;border-radius:50%;background:var(--wine);flex:0 0 8px;"></span>` : ""}
+              </div>
+            </div>
+          </button>`;
+        }).join("")
+      : `<div style="padding:20px 14px;font-size:0.82rem;color:var(--muted);text-align:center;">${esc(lang === "ko" ? "해당 대화방이 없어요." : "No conversations.")}</div>`;
+
     box.innerHTML = `<div class="split-chat">
       <div class="split-chat-list">
-        ${STORE.chats.map((c) => `<button type="button" class="conv-row press${c.id === activeId ? " is-active" : ""}" data-split-conv="${esc(c.id)}">
-          <div style="min-width:0;">
-            <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(convName(c))}</strong>
-            <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc((c.last_message_at || "").slice(0, 16).replace("T", " "))}</div>
+        <div class="sc-sidebar-top">
+          <input id="scSearch" class="sc-search" type="search" value="${esc(chatSearch)}" placeholder="${esc(lang === "ko" ? "이름, 내용 검색…" : "Search chats…")}" />
+          <div class="sc-filters">
+            <button type="button" class="sc-filter-btn${chatFilter === "all" ? " is-active" : ""}" data-sc-filter="all">${esc(lblAll)} ${cntAll}</button>
+            <button type="button" class="sc-filter-btn${chatFilter === "unread" ? " is-active" : ""}" data-sc-filter="unread">${esc(lblUnread)} ${cntUnread}</button>
+            <button type="button" class="sc-filter-btn${chatFilter === "archived" ? " is-active" : ""}" data-sc-filter="archived">${esc(lblArch)} ${cntArch}</button>
           </div>
-        </button>`).join("")}
+        </div>
+        <div id="scRows">${rowsHtml(initialList)}</div>
       </div>
       <div class="split-chat-pane">
         <div class="split-chat-head">
-          <span id="scTitle">💬 ${esc(convName(activeConv))}</span>
-          <span id="scStatus" style="font-size:0.74rem;color:var(--muted);font-weight:500;">${esc(lang === "ko" ? "실시간 번역" : "Live translation")}</span>
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            <span id="scTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(convName(activeConv))}</span>
+            <span id="scStatus" style="font-size:0.7rem;color:var(--muted);font-weight:500;flex:0 0 auto;"></span>
+          </div>
+          <div class="sc-head-actions">
+            <button type="button" id="scTrToggle" class="sc-icon-btn${showTr ? " is-on" : ""}" title="${esc(lang === "ko" ? "자동 번역 켜기/끄기" : "Toggle translation")}">文A</button>
+            <button type="button" id="scArchBtn" class="sc-icon-btn">${esc(isArchived(activeConv) ? lblUnarch : lblArch)}</button>
+            <button type="button" id="scDelBtn" class="sc-icon-btn is-danger">${esc(lblDel)}</button>
+          </div>
         </div>
         <div class="split-chat-body" id="scBody"><div class="empty">${esc(d.loading)}</div></div>
         <form class="split-chat-form" id="scForm">
+          <button type="button" id="scClipBtn" class="sc-clip-btn press" title="${esc(lang === "ko" ? "Vicino 클라우드 파일 공유" : "Share cloud file")}" aria-label="Share file">📎</button>
           <input id="scInput" type="text" placeholder="${esc(d.chatPh)}" required />
           <button type="submit" class="btn btn-wine press" aria-label="${esc(d.chatSend)}">➤</button>
         </form>
       </div>
     </div>`;
+
+    let currentMsgs = [];
+    let currentShares = {};
+    let currentTranslations = {};
+    let counterpartLastReadMs = 0;
+    let typingOn = false;
+
+    const getOtherReadMs = (conv) => {
+      if (!conv || !uid) return 0;
+      const key = conv.user_a === uid ? "last_read_b" : "last_read_a";
+      return Date.parse(conv[key] || "") || 0;
+    };
+    const renderShareCardHtml = (sh) => {
+      if (!sh || sh.revoked_at) return "";
+      const kb = sh.size ? `${Math.max(1, Math.round(sh.size / 1024))} KB` : "";
+      const isMine = sh.sender_id === uid;
+      return `<div class="share-card">
+        <div class="share-card-top"><span>${esc(sh.app || "Vicino")} · ${esc(sh.kind || "file")}</span><span>${esc(kb)}</span></div>
+        <div class="share-card-title">${esc(sh.title || "Shared file")}</div>
+        ${sh.subtitle ? `<div class="share-card-sub">${esc(sh.subtitle)}</div>` : ""}
+        <div class="share-card-actions">
+          <button type="button" class="btn btn-wine press" data-open-share="${esc(sh.id)}" style="padding:5px 12px;font-size:0.74rem;">${esc(lang === "ko" ? "열기" : "Open")}</button>
+          ${isMine ? `<button type="button" class="btn btn-outline press" data-revoke-share="${esc(sh.id)}" style="padding:5px 10px;font-size:0.74rem;">${esc(lang === "ko" ? "취소" : "Revoke")}</button>` : ""}
+        </div>
+      </div>`;
+    };
     const renderMsgsHtml = (msgs, translations, otherLastReadMs) => {
+      const shareCards = Object.values(currentShares || {}).map(renderShareCardHtml).filter(Boolean);
       const html = msgs.map((m) => {
         const orig = m.content || "";
         const isMe = m.sender_id === uid;
-        const t = !isMe ? translations[m.id] : "";
+        const t = (!isMe && showTr) ? translations[m.id] : "";
         const tsMs = Date.parse(m.created_at || "") || 0;
         const isRead = isMe && otherLastReadMs > 0 && tsMs > 0 && tsMs <= otherLastReadMs;
         const checkHtml = isMe ? `<span class="read-check${isRead ? " is-read" : ""}" title="${esc(isRead ? (lang === "ko" ? "읽음" : "Read") : (lang === "ko" ? "전송됨" : "Sent"))}">${isRead ? "✓✓" : "✓"}</span>` : "";
@@ -712,25 +829,38 @@ function render() {
           <div class="msg-meta"><span>${esc((m.created_at || "").slice(11, 16))}</span>${checkHtml}</div>
         </div>`;
       }).join("");
-      return html + (typingOn ? `<div class="typing-bubble" id="typingIndicator" aria-label="${esc(lang === "ko" ? "입력 중…" : "typing…")}"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>` : "");
+      const sharesHtml = shareCards.length ? `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px;">${shareCards.join("")}</div>` : "";
+      return sharesHtml + html + (typingOn ? `<div class="typing-bubble" id="typingIndicator" aria-label="${esc(lang === "ko" ? "입력 중…" : "typing…")}"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>` : "");
     };
-    let currentMsgs = [];
-    let currentTranslations = {};
-    let counterpartLastReadMs = 0;
-    let typingOn = false;
-    const getOtherReadMs = (conv) => {
-      if (!conv || !uid) return 0;
-      const key = conv.user_a === uid ? "last_read_b" : "last_read_a";
-      return Date.parse(conv[key] || "") || 0;
+    const bindShareActions = () => {
+      const body = document.getElementById("scBody");
+      if (!body) return;
+      body.querySelectorAll("[data-open-share]").forEach((b) => b.addEventListener("click", async () => {
+        b.disabled = true;
+        const r = await sbFn("chat-share", { action: "open", shareId: b.dataset.openShare }).catch(() => null);
+        b.disabled = false;
+        const files = r?.ok && Array.isArray(r.data?.files) ? r.data.files : [];
+        if (files[0]?.url) window.open(files[0].url, "_blank", "noopener");
+        else alert(r?.data?.error || (lang === "ko" ? "열 수 없는 파일이에요." : "Cannot open file."));
+      }));
+      body.querySelectorAll("[data-revoke-share]").forEach((b) => b.addEventListener("click", async () => {
+        if (!confirm(lang === "ko" ? "이 파일 공유를 취소할까요?" : "Revoke this share?")) return;
+        const sid = b.dataset.revokeShare;
+        const r = await sbFn("chat-share", { action: "revoke", shareId: sid }).catch(() => null);
+        if (r?.ok) { delete currentShares[sid]; paintMsgs(false); }
+        else alert(r?.data?.error || "Failed");
+      }));
     };
     const paintMsgs = (scrollBottom = true) => {
       const body = document.getElementById("scBody");
       if (!body) return;
-      if (!currentMsgs.length && !typingOn) {
+      const hasShares = Object.values(currentShares || {}).some((s) => s && !s.revoked_at);
+      if (!currentMsgs.length && !hasShares && !typingOn) {
         body.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`;
         return;
       }
       body.innerHTML = renderMsgsHtml(currentMsgs, currentTranslations, counterpartLastReadMs);
+      bindShareActions();
       if (scrollBottom) body.scrollTop = body.scrollHeight;
     };
     const closePrevRt = () => {
@@ -744,15 +874,22 @@ function render() {
       closePrevRt();
       typingOn = false;
       currentMsgs = [];
+      currentShares = {};
       currentTranslations = {};
-      const convObj = STORE.chats.find((c) => c.id === cid);
+      const convObj = visibleChats.find((c) => c.id === cid);
       counterpartLastReadMs = getOtherReadMs(convObj);
+      const archBtn = document.getElementById("scArchBtn");
+      if (archBtn) archBtn.textContent = isArchived(convObj) ? lblUnarch : lblArch;
       const body = document.getElementById("scBody");
       if (!body) return;
       sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
       try {
-        const rows = await sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=100`);
+        const [rows, shareRows] = await Promise.all([
+          sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=100`),
+          sbGet(`chat_file_shares?conversation_id=eq.${encodeURIComponent(cid)}&select=id,sender_id,app,kind,title,subtitle,size,expires_at,revoked_at`).catch(() => [])
+        ]);
         currentMsgs = Array.isArray(rows) ? rows : [];
+        if (Array.isArray(shareRows)) shareRows.forEach((s) => { if (s?.id) currentShares[s.id] = s; });
         const otherIds = currentMsgs.filter((m) => m.sender_id !== uid && m.id).map((m) => m.id).slice(-50);
         if (otherIds.length) {
           const tr = await sbFn("translate-message", { ids: otherIds, lang, kind: "message" }).catch(() => null);
@@ -803,7 +940,6 @@ function render() {
         }
       });
 
-      // Fallback sync every 2.5s so new messages & read receipts never stall
       window.__wlChatPoll = setInterval(async () => {
         if (tab !== "chat" || window.__wlActiveConvId !== cid || document.hidden) return;
         try {
@@ -840,15 +976,92 @@ function render() {
         } catch {}
       }, 2500);
     };
-    loadSplitMsgs(activeId);
-    box.querySelectorAll("[data-split-conv]").forEach((btn) => btn.addEventListener("click", () => {
-      window.__wlActiveConvId = btn.dataset.splitConv;
-      box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.toggle("is-active", x.dataset.splitConv === window.__wlActiveConvId));
-      const picked = STORE.chats.find((c) => c.id === window.__wlActiveConvId);
-      const st = document.getElementById("scTitle");
-      if (st) st.textContent = `💬 ${convName(picked)}`;
-      loadSplitMsgs(window.__wlActiveConvId);
+
+    const bindRowClicks = () => {
+      box.querySelectorAll("[data-split-conv]").forEach((btn) => btn.addEventListener("click", () => {
+        activeId = btn.dataset.splitConv;
+        window.__wlActiveConvId = activeId;
+        box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.toggle("is-active", x.dataset.splitConv === activeId));
+        const picked = visibleChats.find((c) => c.id === activeId);
+        const st = document.getElementById("scTitle");
+        if (st) st.textContent = convName(picked);
+        loadSplitMsgs(activeId);
+      }));
+    };
+    const rerenderSidebar = () => {
+      const container = document.getElementById("scRows");
+      if (!container) return;
+      container.innerHTML = rowsHtml(filteredList());
+      bindRowClicks();
+    };
+    document.getElementById("scSearch").addEventListener("input", (e) => {
+      chatSearch = e.target.value;
+      window.__wlChatSearch = chatSearch;
+      rerenderSidebar();
+    });
+    box.querySelectorAll("[data-sc-filter]").forEach((btn) => btn.addEventListener("click", () => {
+      chatFilter = btn.dataset.scFilter;
+      window.__wlChatFilter = chatFilter;
+      box.querySelectorAll("[data-sc-filter]").forEach((x) => x.classList.toggle("is-active", x.dataset.scFilter === chatFilter));
+      rerenderSidebar();
     }));
+    document.getElementById("scTrToggle").addEventListener("click", (e) => {
+      showTr = !showTr;
+      window.__wlChatShowTr = showTr;
+      e.currentTarget.classList.toggle("is-on", showTr);
+      paintMsgs(false);
+    });
+    document.getElementById("scArchBtn").addEventListener("click", async () => {
+      const cur = visibleChats.find((c) => c.id === window.__wlActiveConvId);
+      if (!cur) return;
+      const next = !isArchived(cur);
+      try {
+        await sbRpc("set_conversation_archived", { conversation_id: cur.id, archived: next });
+        await loadMemberData();
+        render();
+      } catch (err) { alert(err.message); }
+    });
+    document.getElementById("scDelBtn").addEventListener("click", async () => {
+      const cur = visibleChats.find((c) => c.id === window.__wlActiveConvId);
+      if (!cur) return;
+      if (!confirm(lang === "ko" ? "내 목록에서만 이 대화방을 삭제할까요? (상대방에게는 남아 있어요)" : "Delete this chat from your list only?")) return;
+      try {
+        await sbRpc("delete_conversation_for_me", { conversation_id: cur.id });
+        window.__wlActiveConvId = null;
+        await loadMemberData();
+        render();
+      } catch (err) { alert(err.message); }
+    });
+    document.getElementById("scClipBtn").addEventListener("click", async () => {
+      const cid = window.__wlActiveConvId;
+      document.getElementById("dHeadTitle").textContent = lang === "ko" ? "📎 Vicino 클라우드 파일 공유" : "📎 Share Cloud File";
+      document.getElementById("detailBody").innerHTML = `<div class="empty">${esc(d.loading)}</div>`;
+      document.getElementById("detailFoot").innerHTML = "";
+      openDetail();
+      const r = await sbFn("chat-share", { action: "list" }).catch(() => null);
+      const items = r?.ok && Array.isArray(r.data?.items) ? r.data.items : [];
+      if (!items.length) {
+        document.getElementById("detailBody").innerHTML = `<div class="empty">${esc(lang === "ko" ? "공유 가능한 클라우드 파일이 없어요." : "No shareable cloud items.")}</div>`;
+        return;
+      }
+      document.getElementById("detailBody").innerHTML = items.map((it) => `
+        <div class="row-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:default;margin-bottom:8px;">
+          <div style="min-width:0;">
+            <strong style="display:block;font-size:0.9rem;">${esc(it.title || it.key)}</strong>
+            <span style="font-size:0.76rem;color:var(--muted);">${esc([it.app, it.kind, it.subtitle].filter(Boolean).join(" · "))}</span>
+          </div>
+          <button type="button" class="btn btn-wine press" data-share-app="${esc(it.app)}" data-share-key="${esc(it.key)}" style="padding:6px 12px;font-size:0.78rem;flex:0 0 auto;">${esc(lang === "ko" ? "보내기" : "Share")}</button>
+        </div>`).join("");
+      document.querySelectorAll("[data-share-key]").forEach((btn) => btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        const sr = await sbFn("chat-share", { action: "share", conversationId: cid, app: btn.dataset.shareApp, key: btn.dataset.shareKey }).catch(() => null);
+        if (sr?.ok) { closeDetail(); await loadSplitMsgs(cid); }
+        else { alert(sr?.data?.error || "Failed"); btn.disabled = false; }
+      }));
+    });
+
+    bindRowClicks();
+    loadSplitMsgs(activeId);
     const scInputEl = document.getElementById("scInput");
     scInputEl.addEventListener("input", () => {
       if (scInputEl.value.trim()) window.__wlRtSub?.pingTyping();
