@@ -130,9 +130,8 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
   document.getElementById("mpLogoutBtn").addEventListener("click", onLogout);
 
   try {
-    const [refCode, ann, myReqs, expertRows] = await Promise.all([
+    const [refCode, myReqs, expertRows] = await Promise.all([
       sbRpc("get_my_referral_code").catch(() => null),
-      sbGet("announcements?order=created_at.desc&limit=5").catch(() => []),
       sbGet(`lesson_requests?user_id=eq.${uid}&order=created_at.desc&limit=20`).catch(() => []),
       sbGet(`expert_profiles?id=eq.${uid}&select=id,display_name,is_verified,is_partner,listed_in_search`).catch(() => [])
     ]);
@@ -194,14 +193,6 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
         ${menuRow(isKo ? "내 프로필 상태" : isEn ? "My profile status" : "Profilstatus", myPro ? (myPro.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : (isKo ? "공개" : "Public")) : (isKo ? "일반" : "Member"), null, "mpProfileStatusBtn")}
         <button type="button" id="mpCancelProBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;">${esc(isKo ? "프로 등록 취소" : "Cancel pro registration")}</button>
         <button type="button" id="mpDelAcctBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;color:#B42318;border-color:#F0C7C5;">${esc(isKo ? "회원 탈퇴 (계정 삭제)" : "Delete account")}</button>
-      </div>
-
-      ${sec(isKo ? "공지사항" : isEn ? "Announcements" : "Ankündigungen")}
-      <div style="display:grid;gap:6px;">
-        ${(ann || []).map((a) => `<div style="border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--paper);">
-          <strong style="font-size:0.86rem;">${esc(typeof a.title === "object" && a.title ? pickI18n(a.title, lang, "") : pickI18n(a.title_i18n, lang, a.title || ""))}</strong>
-          <div style="font-size:0.79rem;color:var(--ink-soft);margin-top:3px;">${esc(typeof a.body === "object" && a.body ? pickI18n(a.body, lang, "") : pickI18n(a.body_i18n, lang, a.body || ""))}</div>
-        </div>`).join("") || `<div style="font-size:0.82rem;color:var(--muted);">—</div>`}
       </div>`;
 
     const cBtn = document.getElementById("copyRefBtn");
