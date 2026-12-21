@@ -173,9 +173,12 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         YouTube URL
         <input id="ppYt" value="${esc(row.youtube_url || "")}" placeholder="https://youtu.be/..." style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
       </label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer;padding:6px 2px;">
-        <input type="checkbox" id="ppListed" ${row.listed_in_search !== false ? "checked" : ""} />
-        <span>${isKo ? "선생님 검색 결과에 공개" : "Show in public search"}</span>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.84rem;cursor:pointer;padding:6px 2px;">
+        <input type="checkbox" id="ppListed" checked style="margin-top:2px;" />
+        <span>
+          ${isKo ? "선생님 검색 결과에 공개" : "Show in public search"}
+          ${row.listed_in_search === false ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${isKo ? "현재 비공개 상태 · 체크 해제하고 저장하면 비공개 유지" : "Currently hidden · uncheck to keep hidden"}</div>` : ""}
+        </span>
       </label>
       <button type="submit" id="ppSaveBtn" class="btn btn-wine press" style="padding:11px;font-size:0.9rem;">${isKo ? "저장" : "Save"}</button>
     </form>
