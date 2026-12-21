@@ -3,14 +3,17 @@ import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss51";
 import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss94";
 import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss103";
 
-export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail }) {
+export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail, onBack }) {
   const session = getSession();
   if (!session) return;
   const uid = session.user.id;
   document.getElementById("dHeadTitle").textContent = lang === "ko" ? "포인트 · Pro+ 구독" : lang === "en" ? "Points & Pro+" : "Punkte & Pro+";
   document.getElementById("detailBody").innerHTML = `<div style="color:var(--muted);padding:20px 0;text-align:center;">…</div>`;
-  document.getElementById("detailFoot").innerHTML = `<button type="button" class="btn btn-outline press" id="wlCloseBtn" style="flex:1;">${esc(lang === "ko" ? "닫기" : "Close")}</button>`;
-  document.getElementById("wlCloseBtn")?.addEventListener("click", () => document.getElementById("detailClose")?.click());
+  document.getElementById("detailFoot").innerHTML =
+    (onBack ? `<button type="button" class="btn btn-outline press" id="wlBackBtn" style="flex:1;">${esc(lang === "ko" ? "← 마이페이지로" : "← Back")}</button>` : "")
+    + `<button type="button" class="btn btn-outline press" id="wlCloseBtn" style="flex:1;">${esc(lang === "ko" ? "닫기" : "Close")}</button>`;
+  document.getElementById("wlBackBtn")?.addEventListener("click", onBack);
+  document.getElementById("wlCloseBtn")?.addEventListener("click", () => (typeof closeDetail === "function" ? closeDetail() : document.getElementById("closeDetail")?.click()));
   openDetail();
 
   try {
@@ -25,10 +28,11 @@ export async function openWalletSheet({ lang, pointBalance, openDetail, closeDet
     const tabBtn = (id, label, active) => `<button type="button" data-wl-tab="${id}" class="btn press ${active ? "btn-wine" : "btn-outline"}" style="flex:1;padding:8px 10px;font-size:0.82rem;border-radius:10px;">${esc(label)}</button>`;
 
     const pkgsHtml = (pkgs || []).map((k) => {
-      const label = pickI18n(k.label_i18n, lang, k.name || k.id);
+      const rawName = pickI18n(k.label_i18n, lang, "");
+      const label = (rawName && !/^points_\d+$/.test(rawName)) ? rawName : (lang === "ko" ? `${Number(k.points || 0).toLocaleString()} 포인트` : `${Number(k.points || 0).toLocaleString()} Points`);
       const price = k.price_cents != null ? `€${(k.price_cents / 100).toFixed(2)}` : (k.price_eur != null ? `€${k.price_eur}` : "");
       return `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #E9E0D1;border-radius:14px;padding:13px 15px;background:#FFFFFF;">
-        <div><strong style="font-size:0.94rem;">${esc(label)}</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${esc((k.points ?? "") + " P")}</div></div>
+        <div><strong style="font-size:0.94rem;">${esc(label)}</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${esc(`${Number(k.points ?? 0).toLocaleString()} P`)}</div></div>
         <button type="button" class="btn btn-wine press" data-buy-pkg="${esc(k.id)}" style="padding:7px 14px;font-size:0.82rem;border-radius:999px;">${esc(price || "Buy")}</button>
       </div>`;
     }).join("") || `<div style="font-size:0.84rem;color:var(--muted);padding:18px;text-align:center;">—</div>`;
@@ -254,8 +258,8 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     getMyReferralStatus().catch(() => null);
     const wBtn = document.getElementById("mpOpenWallet");
     const sBtn = document.getElementById("mpOpenSub");
-    if (wBtn) wBtn.addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => {} }));
-    if (sBtn) sBtn.addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => {} }));
+    if (wBtn) wBtn.addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => document.getElementById("closeDetail")?.click(), onBack: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }));
+    if (sBtn) sBtn.addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => document.getElementById("closeDetail")?.click(), onBack: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }));
     document.getElementById("claimRefForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = document.getElementById("claimRefInput").value.trim();
