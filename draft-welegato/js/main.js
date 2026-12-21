@@ -190,6 +190,8 @@ async function loadMemberData() {
     STORE.people = people;
   }
 
+  const annRows = await sbGet("announcements?order=created_at.desc&limit=5").catch(() => []);
+  STORE.announcements = Array.isArray(annRows) ? annRows : [];
   document.getElementById("cntConsults").textContent = STORE.consults.length;
   document.getElementById("cntChats").textContent = STORE.chats.length;
   document.getElementById("pointChip").textContent = `🪙 ${pointBalance} P`;
@@ -563,6 +565,43 @@ function openProContactStudentSheet(s) {
       document.getElementById("ptsErr").textContent = err.message;
     }
   });
+}
+
+function renderNoticeBar() {
+  let bar = document.getElementById("wlNoticeBar");
+  const list = STORE.announcements || [];
+  if (!getSession() || !list.length) {
+    if (bar) bar.remove();
+    return;
+  }
+  const latest = list[0];
+  const title = typeof latest.title === "object" && latest.title
+    ? pickI18n(latest.title, lang, "")
+    : pickI18n(latest.title_i18n, lang, latest.title || "");
+  if (!title) { if (bar) bar.remove(); return; }
+  if (!bar) {
+    bar = document.createElement("button");
+    bar.id = "wlNoticeBar";
+    bar.type = "button";
+    bar.className = "press";
+    bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 14px;padding:10px 16px;border:1px solid #E9E0D1;border-radius:12px;background:#FCF9F4;color:var(--ink);font-family:inherit;font-size:0.84rem;text-align:left;cursor:pointer;";
+    const anchor = document.getElementById("activeFilters") || document.getElementById("results");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
+    bar.addEventListener("click", () => {
+      document.getElementById("dHeadTitle").textContent = lang === "ko" ? "공지사항" : lang === "en" ? "Announcements" : "Ankündigungen";
+      document.getElementById("detailBody").innerHTML = (STORE.announcements || []).map((a) => {
+        const t = typeof a.title === "object" && a.title ? pickI18n(a.title, lang, "") : pickI18n(a.title_i18n, lang, a.title || "");
+        const b = typeof a.body === "object" && a.body ? pickI18n(a.body, lang, "") : pickI18n(a.body_i18n, lang, a.body || "");
+        return `<div style="border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--paper);margin-bottom:8px;">
+          <strong style="display:block;font-size:0.92rem;margin-bottom:4px;">${esc(t)}</strong>
+          <div style="font-size:0.84rem;color:var(--ink-soft);line-height:1.5;white-space:pre-line;">${esc(b)}</div>
+        </div>`;
+      }).join("");
+      document.getElementById("detailFoot").innerHTML = "";
+      openDetail();
+    });
+  }
+  bar.innerHTML = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📢 <strong style="font-weight:600;color:#6B1D2A;margin-right:6px;">${esc(lang === "ko" ? "공지" : "Notice")}</strong>${esc(title)}</span><span style="flex:0 0 auto;font-size:0.78rem;color:var(--muted);">${esc(lang === "ko" ? `전체 ${list.length} →` : `All ${list.length} →`)}</span>`;
 }
 
 function renderPortalStrip() {
@@ -1166,6 +1205,7 @@ function render() {
   let items = (STORE[tab] || []).slice();
   if (country !== "ALL") items = items.filter((r) => r.country === country);
 
+  renderNoticeBar();
   renderPortalStrip();
 
   if (tab !== "students") box.style.cssText = "";
