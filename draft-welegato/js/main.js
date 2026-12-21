@@ -797,13 +797,14 @@ function render() {
       const otherId = convOtherId(c, uid);
       const resolved = resolvePersonName(otherId, "");
       if (resolved) return resolved;
+      if (!otherId) return lang === "ko" ? "탈퇴한 회원" : lang === "en" ? "Former member" : "Gelöschtes Mitglied";
       const cons = (STORE.consults || []).find((x) => x.conversation_id === c.id);
       if (cons) {
         const cOther = cons.requester_id === uid ? cons.recipient_id : cons.requester_id;
         const cName = resolvePersonName(cOther, cons.requester_name || "");
         if (cName) return cName;
       }
-      return c.last_message_preview || "Chat";
+      return lang === "ko" ? "회원" : lang === "en" ? "Member" : "Mitglied";
     };
     const convPhoto = (c) => {
       if (!c) return "";
