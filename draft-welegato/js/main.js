@@ -1,5 +1,6 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
 import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss44";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss63";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
@@ -97,6 +98,7 @@ function syncAuthUI() {
   document.getElementById("consultTabBtn").style.display = session ? "inline-flex" : "none";
   document.getElementById("chatTabBtn").style.display = session ? "inline-flex" : "none";
   if (!session && (tab === "chat" || tab === "consults")) tab = "pros";
+  applyStaticI18n(lang);
 }
 
 function gateHtml(total, limit) {
@@ -1219,6 +1221,7 @@ function render() {
 function applyLang(next) {
   lang = COPY[next] ? next : "de";
   document.documentElement.lang = lang;
+  applyStaticI18n(lang);
   const d = COPY[lang];
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const k = el.getAttribute("data-i18n");
