@@ -238,7 +238,7 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
 .split-teach { background: var(--dark-panel); color: #FFFFFF; }
 .split-learn .kicker { color: rgba(26,19,12,0.58) !important; font-weight: 600; letter-spacing: 0.16em; }
 .split-teach .kicker { color: rgba(255,248,238,0.72) !important; font-weight: 600; letter-spacing: 0.16em; }
-.split-side h1, .split-side h2 { margin: 0; font-size: clamp(2.4rem, 4.0vw, 3.75rem); font-weight: 500; line-height: 1.08; word-break: keep-all; }
+.split-side h1, .split-side h2 { margin: 0; font-size: clamp(2.15rem, 3.55vw, 3.45rem); font-weight: 500; line-height: 1.08; word-break: keep-all; white-space: nowrap; }
 .split-sub { margin: 0; font-size: 0.98rem; line-height: 1.62; max-width: 36ch; opacity: 0.9; word-break: keep-all; white-space: pre-line; }
 .split-center-pill {
   position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
@@ -691,7 +691,7 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
   .split-hero { grid-template-columns: 1fr; height: auto; min-height: auto; }
   .split-center-pill { display: none; }
   .split-side { min-height: 400px; padding: 48px 20px 36px; }
-  .split-side h1, .split-side h2 { font-size: 2.3rem; }
+  .split-side h1, .split-side h2 { font-size: 2.1rem; white-space: normal; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
   .grid > .card:nth-child(even) { margin-top: 0; }
   .grid-list { grid-template-columns: 1fr; }
