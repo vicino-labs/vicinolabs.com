@@ -661,11 +661,15 @@ function renderNoticeBar() {
         <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(lang === "ko" ? "상담 요청" : "Consults")} ${consCnt}</strong></span>
         <span style="color:#DDD3C5;">·</span>
         <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(lang === "ko" ? "안 읽은 메시지" : "Unread")} ${unreadCnt}</strong></span>
-        <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:600;background:${trOn ? "#F4E7E9" : "#F3EFE8"};color:${trOn ? "#6B1D2A" : "var(--muted)"};border:1px solid ${trOn ? "#E3C7CC" : "#E5DCCE"};">文A ${esc(lang === "ko" ? (trOn ? "자동 번역 ON" : "자동 번역 OFF") : (trOn ? "Auto-translate ON" : "Auto-translate OFF"))}</span>
+        <button type="button" id="sumTrToggle" class="press" style="display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:inherit;background:${trOn ? "#F4E7E9" : "#F3EFE8"};color:${trOn ? "#6B1D2A" : "var(--muted)"};border:1px solid ${trOn ? "#E3C7CC" : "#E5DCCE"};">文A ${esc(lang === "ko" ? (trOn ? "자동 번역 ON" : "자동 번역 OFF") : (trOn ? "Auto-translate ON" : "Auto-translate OFF"))}</button>
       </div>
       <button type="button" class="btn btn-wine press" id="sumGoBtn" style="padding:9px 18px;font-size:0.83rem;border-radius:999px;flex:0 0 auto;white-space:nowrap;">${esc(goLabel)}</button>
     </div>
     <div style="font-size:0.74rem;color:var(--muted);padding-top:6px;border-top:1px solid #F0EAE0;">${esc(lang === "ko" ? "위레가토는 레슨비를 중개하지 않아요. 직거래 송금·선입금·개인정보 요구 시 사기에 유의해 주세요." : lang === "en" ? "welegato does not process lesson fees. Please watch out for scams when sending direct payments or personal info." : "welegato vermittelt keine Unterrichtsgebühren. Bitte achten Sie bei Direktzahlungen und persönlichen Daten auf Betrugsversuche.")}</div>`;
+    document.getElementById("sumTrToggle")?.addEventListener("click", () => {
+      window.__wlChatShowTr = !(window.__wlChatShowTr !== false);
+      render();
+    });
     document.getElementById("sumGoBtn")?.addEventListener("click", () => {
       tab = goTab;
       render();
