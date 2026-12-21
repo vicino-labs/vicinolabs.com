@@ -667,7 +667,7 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
   .ws-top-opera .mode-tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 11px; padding: 6px 10px 2px; }
   .ws-top-opera .mode-tabs::-webkit-scrollbar { display: none; }
   .ws-top-opera .m-tab { white-space: nowrap; flex: 0 0 auto; font-size: 0.78rem; }
-  .ws-top-opera #quickCats { justify-content: flex-start !important; overflow-x: auto; flex-wrap: nowrap !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .ws-top-opera #quickCats { justify-content: center !important; overflow-x: auto; flex-wrap: nowrap !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
   .ws-top-opera #quickCats::-webkit-scrollbar { display: none; }
   .ws-top-opera #quickCats > button { flex: 0 0 auto; white-space: nowrap; }
   .nav-inner { padding: 10px 12px; gap: 6px; }
@@ -692,14 +692,15 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
   .c-badge.is-gold svg { width: 10px; height: 10px; flex: 0 0 10px; }
   .fav-btn { width: 28px !important; height: 28px !important; font-size: 0.85rem !important; top: 8px !important; right: 8px !important; }
   .seo-grid { grid-template-columns: 1fr !important; }
-  .nav-inner { padding: 8px 10px; gap: 4px; }
-  .brand { font-size: 1.2rem; }
-  .nav .btn, .nav .nav-btn, .nav .btn-outline, .nav .btn-wine { padding: 5px 6px !important; font-size: 0.66rem !important; }
-  .ws-top-opera { padding: 118px 12px 10px; margin-top: -48px; }
+  .nav-inner { padding: 10px 10px; gap: 5px; }
+  .brand { font-size: 1.38rem; }
+  .nav-right { gap: 4px; }
+  .nav .btn, .nav .nav-btn, .nav .btn-outline, .nav .btn-wine { padding: 6px 8px !important; font-size: 0.73rem !important; }
+  .ws-top-opera { padding: 126px 12px 10px; margin-top: -50px; }
   .ws-top-opera .ws-head { margin-bottom: 6px; }
-  .ws-top-opera #wsLoggedTitle { font-size: 1.35rem !important; }
-  .ws-top-opera #quickCats { gap: 4px !important; }
-  .ws-top-opera #quickCats > button { padding: 4px 7px !important; font-size: 0.7rem !important; }
+  .ws-top-opera #wsLoggedTitle { font-size: 1.38rem !important; }
+  .ws-top-opera #quickCats { gap: 5px !important; justify-content: center !important; }
+  .ws-top-opera #quickCats > button { padding: 5px 8px !important; font-size: 0.72rem !important; }
   .support-fab { width: 42px !important; height: 42px !important; right: 14px !important; bottom: 16px !important; font-size: 1rem !important; }
 }
 @media (prefers-reduced-motion: reduce) {

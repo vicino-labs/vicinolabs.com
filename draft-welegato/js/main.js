@@ -347,13 +347,13 @@ function openProDetail(p) {
   let showingOrig = false;
   const runAutoTr = async () => {
     if (!origBio && !origHeadline) return;
-    if (trBtn) { trBtn.disabled = true; trBtn.textContent = "…"; }
+    if (trBtn) { trBtn.disabled = true; trBtn.textContent = lang === "ko" ? "번역 중…" : "Translating…"; }
     const [bRes, hRes] = await Promise.all([
       origBio ? sbFn("translate-bio", { kind: "expert", id: p.id, lang, field: "bio" }).catch(() => null) : Promise.resolve(null),
       origHeadline ? sbFn("translate-bio", { kind: "expert", id: p.id, lang, field: "headline" }).catch(() => null) : Promise.resolve(null)
     ]);
-    if (bRes?.ok && bRes.data?.translation) trBio = bRes.data.translation;
-    if (hRes?.ok && hRes.data?.translation) trHeadline = hRes.data.translation;
+    if (bRes?.ok && bRes.data?.translation && bRes.data.translation !== origBio) trBio = bRes.data.translation;
+    if (hRes?.ok && hRes.data?.translation && hRes.data.translation !== origHeadline) trHeadline = hRes.data.translation;
     const bioEl = document.getElementById("proBio");
     const hdEl = document.getElementById("proHeadline");
     if (trBio && bioEl) bioEl.textContent = trBio;
