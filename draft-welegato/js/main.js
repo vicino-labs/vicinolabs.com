@@ -212,7 +212,19 @@ async function loadData() {
       loadPros(),
       session ? Promise.resolve(0) : sbRpc("members_only_pro_count").catch(() => 0),
       (session
-        ? sbRpc("get_lesson_requests_v3", { p_open_only: false }).catch(() => sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => []))
+        ? sbRpc("get_lesson_requests_v3", {
+            p_category: null,
+            p_instrument: null,
+            p_city: null,
+            p_age_group: null,
+            p_track: null,
+            p_skill_level: null,
+            p_language: null,
+            p_cefr_level: null,
+            p_language_goal: null,
+            p_accompaniment_type: null,
+            p_open_only: false
+          }).catch(() => sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => []))
         : sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => [])),
       sbGet("job_posts?status=eq.approved&order=created_at.desc&limit=200&select=id,org_name,title,country,city,description,apply_url,deadline,starts_on,title_i18n,description_i18n").catch(() => []),
       sbGet("music_events?hidden=eq.false&order=created_at.desc&limit=200&select=id,kind,name,name_i18n,organizer,country,city,apply_until,starts_on,details_i18n,url").catch(() => []),
