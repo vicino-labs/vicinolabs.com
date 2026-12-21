@@ -1,6 +1,6 @@
 import { esc, pickI18n } from "../config.js";
 import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss51";
-import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus } from "./extras.js?v=swiss83";
+import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss83";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail }) {
   const session = getSession();
@@ -143,7 +143,7 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
           <strong style="display:block;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(myPro?.display_name || session.user.email || "")}</strong>
           <div style="font-size:0.78rem;color:var(--muted);">${esc(session.user.email || "")}</div>
         </div>
-        ${myPro ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;font-weight:700;">PRO</span>` : `<a class="btn btn-outline press" href="${esc(appUrl)}" target="_blank" rel="noopener" style="padding:5px 10px;font-size:0.74rem;">${esc(isKo ? "프로 등록" : "Join as Pro")}</a>`}
+        ${myPro ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;font-weight:700;">PRO</span>` : `<span class="tag" style="background:var(--ivory);color:var(--ink-soft);border:1px solid var(--line);font-size:0.72rem;">${esc(isKo ? "일반 회원" : "Member")}</span>`}
       </div>
 
       ${sec(isKo ? "초대 · 이벤트" : isEn ? "Invites & Events" : "Einladungen")}
@@ -156,35 +156,24 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
           <input id="claimRefInput" type="text" placeholder="${esc(isKo ? "친구 코드 입력" : "Enter referral code")}" required style="flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-family:inherit;font-size:0.84rem;outline:none;" />
           <button class="btn btn-wine press" type="submit" style="padding:7px 13px;font-size:0.8rem;">${esc(isKo ? "등록" : "Claim")}</button>
         </form>
-        ${menuRow(isKo ? "런칭 이벤트" : isEn ? "Launch event" : "Launch-Event", "", appUrl)}
-      </div>
-
-      ${sec(isKo ? "계정 · 프로필" : isEn ? "Account & Profile" : "Konto & Profil")}
-      <div style="display:grid;gap:6px;">
-        ${menuRow(isKo ? "계정 정보 수정" : isEn ? "Account settings" : "Kontodaten", "", appUrl)}
-        ${menuRow(myPro ? (isKo ? "내 프로 프로필 편집" : "Edit pro profile") : (isKo ? "프로(선생님) 등록하기" : "Register as teacher"), "", appUrl)}
-        ${menuRow(isKo ? "인증 배지 신청/관리" : isEn ? "Verification badge" : "Verifizierung", myPro?.is_verified ? "✓" : "", appUrl)}
-        ${menuRow(isKo ? "공개 범위 설정" : isEn ? "Profile visibility" : "Sichtbarkeit", myPro?.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : "", appUrl)}
       </div>
 
       ${sec(isKo ? "활동" : isEn ? "Activity" : "Aktivität")}
       <div style="display:grid;gap:6px;">
         ${menuRow(isKo ? "즐겨찾기(찜)" : isEn ? "Favorites" : "Favoriten", `${favCount}`, null, "mpFavInfo")}
-        ${menuRow(isKo ? "내가 올린 찾아요 글" : isEn ? "My lesson requests" : "Meine Anfragen", `${(myReqs || []).length}`, appUrl)}
+        ${menuRow(isKo ? "내가 올린 찾아요 글" : isEn ? "My lesson requests" : "Meine Anfragen", `${(myReqs || []).length}`, null, "mpMyReqsBtn")}
       </div>
 
       ${sec(isKo ? "결제 · 구독" : isEn ? "Billing" : "Zahlung")}
       <div style="display:grid;gap:6px;">
         ${menuRow(isKo ? "포인트 충전 · 내역 (Stripe)" : isEn ? "Points & History (Stripe)" : "Punkte (Stripe)", `${pointBalance} P`, null, "mpOpenWallet")}
         ${menuRow(isKo ? "Pro+ 구독 관리" : isEn ? "Pro+ subscription" : "Pro+ Abo", "", null, "mpOpenSub")}
-        ${menuRow(isKo ? "요금표 보기" : isEn ? "Pricing" : "Preisliste", "", "https://vicinolabs.com/de/welegato/")}
       </div>
 
       ${isAdminSession() ? `<button type="button" id="mpAdminBtn" class="btn btn-wine press" style="width:100%;margin-bottom:14px;padding:11px 14px;font-size:0.86rem;">🛡 ${esc(isKo ? "관리자 콘솔 (프로 인증 · 회원 · 신고)" : "Admin Console")}</button>` : ""}
       ${sec(isKo ? "설정 · 안내" : isEn ? "Settings & Info" : "Einstellungen")}
       <div style="display:grid;gap:6px;">
-        ${menuRow(isKo ? "알림 설정" : isEn ? "Notifications" : "Benachrichtigungen", "", appUrl)}
-        ${menuRow(isKo ? "사용 안내" : isEn ? "Usage guide" : "Anleitung", "", appUrl)}
+        ${menuRow(isKo ? "내 프로필 상태" : isEn ? "My profile status" : "Profilstatus", myPro ? (myPro.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : (isKo ? "공개" : "Public")) : (isKo ? "일반" : "Member"), null, "mpProfileStatusBtn")}
         <button type="button" id="mpCancelProBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;">${esc(isKo ? "프로 등록 취소" : "Cancel pro registration")}</button>
         <button type="button" id="mpDelAcctBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;color:#B42318;border-color:#F0C7C5;">${esc(isKo ? "회원 탈퇴 (계정 삭제)" : "Delete account")}</button>
       </div>
@@ -199,6 +188,40 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
 
     const cBtn = document.getElementById("copyRefBtn");
     if (cBtn) cBtn.addEventListener("click", () => { navigator.clipboard?.writeText(refCode); cBtn.textContent = "✓"; });
+    const reqsBtn = document.getElementById("mpMyReqsBtn");
+    if (reqsBtn) reqsBtn.addEventListener("click", () => {
+      document.getElementById("dHeadTitle").textContent = isKo ? "내가 올린 찾아요 글" : "My lesson requests";
+      document.getElementById("detailBody").innerHTML = (myReqs || []).length
+        ? (myReqs || []).map((r) => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:var(--paper);">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <strong style="font-size:0.9rem;">${esc(r.title || r.instrument || "—")}</strong>
+              <span class="tag">${esc(r.status || "open")}</span>
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${esc(r.city || "")}</div>
+            ${r.status && r.status !== "open" ? `<button type="button" class="btn btn-outline press" data-reopen-id="${esc(r.id)}" style="margin-top:8px;padding:4px 10px;font-size:0.76rem;">${esc(isKo ? "다시 열기" : "Reopen")}</button>` : ""}
+          </div>`).join("")
+        : `<div style="padding:20px;text-align:center;color:var(--muted);">${esc(isKo ? "아직 올린 글이 없어요." : "No requests yet.")}</div>`;
+      document.querySelectorAll("[data-reopen-id]").forEach((b) => b.addEventListener("click", async () => {
+        b.disabled = true;
+        try { await reopenLessonRequest(b.dataset.reopenId); alert(isKo ? "다시 열었어요!" : "Reopened!"); } catch (e) { alert(e.message); b.disabled = false; }
+      }));
+    });
+    const favBtn = document.getElementById("mpFavInfo");
+    if (favBtn) favBtn.addEventListener("click", () => {
+      const topFav = document.getElementById("navFavBtn");
+      document.getElementById("detailClose")?.click();
+      topFav?.click();
+    });
+    const profStatBtn = document.getElementById("mpProfileStatusBtn");
+    if (profStatBtn) profStatBtn.addEventListener("click", () => {
+      document.getElementById("dHeadTitle").textContent = isKo ? "내 프로필 상태" : "My profile status";
+      document.getElementById("detailBody").innerHTML = `<div style="border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);display:grid;gap:8px;font-size:0.88rem;">
+        <div><strong>${esc(isKo ? "계정" : "Account")}</strong>: ${esc(session.user.email || "")}</div>
+        <div><strong>${esc(isKo ? "프로 등록" : "Pro")}</strong>: ${myPro ? (isKo ? "등록됨" : "Active") : (isKo ? "미등록" : "Not registered")}</div>
+        <div><strong>${esc(isKo ? "인증 배지" : "Verified")}</strong>: ${myPro?.is_verified ? "✓ " + (isKo ? "인증됨" : "Verified") : (isKo ? "미인증" : "Unverified")}</div>
+        <div><strong>${esc(isKo ? "검색 노출" : "Visibility")}</strong>: ${myPro?.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : (isKo ? "공개" : "Public")}</div>
+      </div>`;
+    });
     const admBtn = document.getElementById("mpAdminBtn");
     if (admBtn) admBtn.addEventListener("click", () => openAdminModal((t, h) => {
       document.getElementById("dHeadTitle").textContent = t;
