@@ -2,7 +2,7 @@ import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18
 window.__welegatoCountry = PREFERRED_COUNTRY;
 import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss90";
 import { applyStaticI18n } from "./static_i18n.js?v=swiss76";
-import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen } from "./features/extras.js?v=swiss94";
+import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss94";
 import { renderMusicCalendar } from "./features/calendar.js?v=swiss104";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
@@ -186,6 +186,18 @@ async function loadMemberData() {
     }
     if (Array.isArray(extraExperts)) {
       extraExperts.forEach((r) => { if (r?.id) people[r.id] = { ...(people[r.id] || {}), ...r }; });
+    }
+    if (isAdminSession()) {
+      const adminUsers = await sbRpc("admin_list_users").catch(() => []);
+      if (Array.isArray(adminUsers)) {
+        adminUsers.forEach((u) => {
+          if (!u?.id) return;
+          const nm = u.pro_name || u.account_name || "";
+          if (!nm) return;
+          const cur = people[u.id] || {};
+          if (!cur.display_name) people[u.id] = { ...cur, display_name: nm };
+        });
+      }
     }
     STORE.people = people;
   }
