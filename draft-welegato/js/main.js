@@ -3,7 +3,7 @@ window.__welegatoCountry = PREFERRED_COUNTRY;
 import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss90";
 import { applyStaticI18n } from "./static_i18n.js?v=swiss76";
 import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen } from "./features/extras.js?v=swiss94";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss101";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss102";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;

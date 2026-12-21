@@ -172,9 +172,9 @@ export function renderMusicCalendar(box, events, { lang, esc, pickI18n }) {
         <button type="button" data-cal-kind="masterclass" style="${chipStyle(calState.kind === "masterclass")}">${kindLbl("masterclass")}</button>
       </div>
 
-      <div style="display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 4px;">
         <button type="button" data-cal-c="ALL" style="${chipStyle(calState.country === "ALL")}">${isKo ? "모든 나라" : "All"}</button>
-        ${allCountries.slice(0, 14).map((c) => `<button type="button" data-cal-c="${esc(c)}" style="${chipStyle(calState.country === c)}">${esc(c)}</button>`).join("")}
+        ${allCountries.map((c) => `<button type="button" data-cal-c="${esc(c)}" style="${chipStyle(calState.country === c)}">${esc(c)}</button>`).join("")}
       </div>
 
       <div style="display:inline-flex;border:1px solid #D9CEC0;border-radius:10px;overflow:hidden;margin-top:8px;">
