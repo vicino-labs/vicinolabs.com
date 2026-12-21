@@ -127,6 +127,7 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
   const isEn = lang === "en";
   const appUrl = `https://app.welegato.com/?lang=${lang}`;
 
+  window.__wlDetailBack = null;
   document.getElementById("dHeadTitle").textContent = isKo ? "마이페이지" : isEn ? "Account" : "Mein Konto";
   document.getElementById("detailBody").innerHTML = `<div style="color:var(--muted);">…</div>`;
   document.getElementById("detailFoot").innerHTML = `<button class="btn btn-outline press" type="button" id="mpLogoutBtn" style="flex:1;color:#A1202A;border-color:#E7C3C6;">${esc(isKo ? "로그아웃" : isEn ? "Log out" : "Abmelden")}</button>`;
@@ -202,9 +203,9 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     const cBtn = document.getElementById("copyRefBtn");
     if (cBtn) cBtn.addEventListener("click", () => { navigator.clipboard?.writeText(refCode); cBtn.textContent = "✓"; });
     const euBtn = document.getElementById("mpEditUserBtn");
-    if (euBtn) euBtn.addEventListener("click", () => openUserProfileEdit({ lang, openDetail, onDone: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }));
+    if (euBtn) euBtn.addEventListener("click", () => { window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); openUserProfileEdit({ lang, openDetail, onDone: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }); });
     const epBtn = document.getElementById("mpEditProBtn");
-    if (epBtn) epBtn.addEventListener("click", () => openProProfileEdit({ lang, openDetail, onDone: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }));
+    if (epBtn) epBtn.addEventListener("click", () => { window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); openProProfileEdit({ lang, openDetail, onDone: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }); });
     const reqsBtn = document.getElementById("mpMyReqsBtn");
     if (reqsBtn) reqsBtn.addEventListener("click", () => {
       document.getElementById("dHeadTitle").textContent = isKo ? "내가 올린 찾아요 글" : "My lesson requests";
@@ -258,8 +259,8 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     getMyReferralStatus().catch(() => null);
     const wBtn = document.getElementById("mpOpenWallet");
     const sBtn = document.getElementById("mpOpenSub");
-    if (wBtn) wBtn.addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => document.getElementById("closeDetail")?.click(), onBack: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }));
-    if (sBtn) sBtn.addEventListener("click", () => openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => document.getElementById("closeDetail")?.click(), onBack: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }));
+    if (wBtn) wBtn.addEventListener("click", () => { window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => { window.__wlDetailBack = null; document.getElementById("closeDetail")?.click(); }, onBack: () => { window.__wlDetailBack = null; openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); } }); });
+    if (sBtn) sBtn.addEventListener("click", () => { window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); openWalletSheet({ lang, pointBalance, openDetail, closeDetail: () => { window.__wlDetailBack = null; document.getElementById("closeDetail")?.click(); }, onBack: () => { window.__wlDetailBack = null; openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); } }); });
     document.getElementById("claimRefForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = document.getElementById("claimRefInput").value.trim();

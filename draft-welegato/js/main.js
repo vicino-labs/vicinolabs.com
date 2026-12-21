@@ -10,7 +10,7 @@ const trCat = (lbl) => {
 };
 import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss51";
 import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss112";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss113";
 import { openChatThread } from "./features/consults.js";
 import { subscribeConversation } from "./features/realtime.js?v=swiss56";
 import { openRegionModal } from "./features/region.js";
@@ -96,6 +96,12 @@ function openDetail() {
   s.classList.add("is-open"); s.setAttribute("aria-hidden", "false");
 }
 function closeDetail() {
+  if (typeof window.__wlDetailBack === "function") {
+    const fn = window.__wlDetailBack;
+    window.__wlDetailBack = null;
+    fn();
+    return;
+  }
   const s = document.getElementById("detailSheet");
   s.classList.remove("is-open"); s.setAttribute("aria-hidden", "true");
 }
