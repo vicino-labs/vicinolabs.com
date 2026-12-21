@@ -72,7 +72,7 @@ export const COPY = {
     locLabel: (c) => `📍 지역 우선: ${c}`,
     chatSend: "보내기", chatPh: "메시지 입력...", chatEmpty: "아직 대화 내역이 없어요.",
     portalTitle: "오늘의 클래식 브리핑", portalJobs: "오디션 · 채용", portalEvents: "콩쿨 · 음악 일정", portalNews: "유럽 · 한국 클래식 뉴스", portalAll: "전체 보기 →",
-    qcats: ["전체", "피아노", "성악", "바이올린", "첼로", "반주", "이론", "연습실"],
+    qcats: ["전체", "피아노", "성악", "바이올린", "첼로", "반주", "이론", "연습실", "통역", "유럽 정착 도움"],
     cats: {}
   },
   en: {

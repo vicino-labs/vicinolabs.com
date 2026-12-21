@@ -1,6 +1,6 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss71";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss80";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss89";
 import { applyStaticI18n } from "./static_i18n.js?v=swiss76";
 import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen } from "./features/extras.js?v=swiss83";
 const trCat = (lbl) => {
@@ -1290,6 +1290,9 @@ function applyLang(next) {
       if (d.qcats[idx]) btn.textContent = d.qcats[idx];
     });
   }
+  document.querySelectorAll("#quickCats .qcat-ko").forEach((btn) => {
+    btn.style.display = lang === "ko" ? "" : "none";
+  });
   document.getElementById("qInput").placeholder = d.searchPh;
   document.querySelectorAll(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
   syncAuthUI();
