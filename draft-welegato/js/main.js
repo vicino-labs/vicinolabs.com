@@ -1045,12 +1045,12 @@ function render() {
         return;
       }
       document.getElementById("detailBody").innerHTML = items.map((it) => `
-        <div class="row-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:default;margin-bottom:8px;">
-          <div style="min-width:0;">
-            <strong style="display:block;font-size:0.9rem;">${esc(it.title || it.key)}</strong>
-            <span style="font-size:0.76rem;color:var(--muted);">${esc([it.app, it.kind, it.subtitle].filter(Boolean).join(" · "))}</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid #EFE9DF;text-align:left;">
+          <div style="min-width:0;flex:1;">
+            <strong style="display:block;font-size:0.94rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.title || it.key)}</strong>
+            <span style="display:block;font-size:0.78rem;color:var(--muted);margin-top:2px;">${esc([it.app, it.kind, it.subtitle].filter(Boolean).join(" · "))}</span>
           </div>
-          <button type="button" class="btn btn-wine press" data-share-app="${esc(it.app)}" data-share-key="${esc(it.key)}" style="padding:6px 12px;font-size:0.78rem;flex:0 0 auto;">${esc(lang === "ko" ? "보내기" : "Share")}</button>
+          <button type="button" class="btn btn-wine press" data-share-app="${esc(it.app)}" data-share-key="${esc(it.key)}" style="padding:7px 14px;font-size:0.8rem;flex:0 0 auto;">${esc(lang === "ko" ? "보내기" : "Share")}</button>
         </div>`).join("");
       document.querySelectorAll("[data-share-key]").forEach((btn) => btn.addEventListener("click", async () => {
         btn.disabled = true;
