@@ -854,3 +854,5 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
   .press, .card, .split-bg, .c-img img, .modal, .sheet, .backdrop { transition: none !important; }
   .press:active { transform: none !important; }
 }
+
+img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }

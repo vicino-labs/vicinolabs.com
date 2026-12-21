@@ -1493,6 +1493,15 @@ if (mobileMenuBtn && mobileTabMenu) {
   });
 }
 
+document.addEventListener("contextmenu", (e) => {
+  if (e.target && e.target.closest && e.target.closest("img, iframe, video, .c-img, .partner-gal-img, .pro-sticky img, #ytWrap")) {
+    e.preventDefault();
+  }
+});
+document.addEventListener("dragstart", (e) => {
+  if (e.target && e.target.tagName === "IMG") e.preventDefault();
+});
+
 applyLang(lang);
   if (fromOAuth || getSession()) showView("app");
   else showView("hero");
