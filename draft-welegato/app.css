@@ -133,6 +133,9 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 .btn-kakao { background: #FEE500; color: #191919; border-color: #F0D600; }
 
 /* Seamless transparent header over logged-out split hero (frosted on scroll) */
+.nav .btn-outline,
+.nav .nav-btn,
+.nav .lang-dd-btn { border-radius: 999px !important; }
 body.is-hero #navFavBtn { display: none !important; }
 body.is-hero .nav {
   position: fixed !important;
