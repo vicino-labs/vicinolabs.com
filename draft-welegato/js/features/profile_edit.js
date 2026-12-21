@@ -1,5 +1,5 @@
 // Profile editors (Member + Pro) & Supabase Storage avatar upload (1080px full + 480px thumb)
-import { SUPABASE_URL, SUPABASE_ANON_KEY, esc } from "../config.js";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js";
 import { getSession, sbGet } from "../supabase.js?v=swiss51";
 
 async function resizeJpeg(file, maxSide, quality) {
@@ -28,7 +28,7 @@ async function uploadAvatar(folder, file) {
     resizeJpeg(file, 480, 0.80)
   ]);
   const headers = {
-    apikey: SUPABASE_ANON_KEY,
+    apikey: SUPABASE_KEY,
     Authorization: `Bearer ${s.access_token}`,
     "Content-Type": "image/jpeg",
     "x-upsert": "true",
@@ -51,7 +51,7 @@ async function sbRestWrite(path, method, body) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     method,
     headers: {
-      apikey: SUPABASE_ANON_KEY,
+      apikey: SUPABASE_KEY,
       Authorization: `Bearer ${s.access_token}`,
       "Content-Type": "application/json",
       Prefer: "return=representation,resolution=merge-duplicates"

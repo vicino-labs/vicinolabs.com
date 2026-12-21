@@ -1,7 +1,7 @@
 import { esc, pickI18n } from "../config.js";
 import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss51";
 import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss94";
-import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss100";
+import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss103";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail }) {
   const session = getSession();
