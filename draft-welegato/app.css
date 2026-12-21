@@ -147,9 +147,24 @@ body.is-hero .nav .lang-btn { color: #1A130C !important; }
 body.is-hero .nav .btn-outline,
 body.is-hero .nav .nav-btn,
 body.is-hero .nav .lang-dd-btn {
-  background: rgba(255,255,255,0.82) !important;
-  backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255,255,255,0.65) !important;
+  background: rgba(18,14,12,0.26) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255,248,238,0.42) !important;
+  border-radius: 999px !important;
+  color: #FFFFFF !important;
+  padding: 7px 16px !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+body.is-hero .nav .btn-outline:hover,
+body.is-hero .nav .lang-dd-btn:hover {
+  background: rgba(255,248,238,0.18) !important;
+  border-color: rgba(255,248,238,0.82) !important;
+}
+body.is-hero .nav.is-scrolled .btn-outline,
+body.is-hero .nav.is-scrolled .nav-btn,
+body.is-hero .nav.is-scrolled .lang-dd-btn {
+  background: #FFFFFF !important;
+  border-color: #DCD4C7 !important;
   color: #111111 !important;
 }
 body.is-hero .nav.is-scrolled {
