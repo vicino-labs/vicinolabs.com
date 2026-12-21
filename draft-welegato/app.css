@@ -884,3 +884,8 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
 @media (max-width: 820px) { .ws-top-opera #quickCats { max-width: 100% !important; } }
 .chat-summary-bar { margin-top: 18px !important; }
 @media (min-width: 821px) { #wlNoticeBar.is-narrow { margin-top: -14px !important; margin-bottom: 12px !important; } }
+@media (min-width: 821px) {
+  .split-chat { align-items: stretch !important; }
+  .split-chat-pane { height: 620px !important; }
+  .split-chat-list { max-height: 620px !important; overflow-y: auto !important; }
+}
