@@ -10,7 +10,7 @@ const trCat = (lbl) => {
 };
 import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss51";
 import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss113";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss114";
 import { openChatThread } from "./features/consults.js";
 import { subscribeConversation } from "./features/realtime.js?v=swiss56";
 import { openRegionModal } from "./features/region.js";

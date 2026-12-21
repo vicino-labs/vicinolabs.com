@@ -208,7 +208,9 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     if (epBtn) epBtn.addEventListener("click", () => { window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); openProProfileEdit({ lang, openDetail, onDone: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }); });
     const reqsBtn = document.getElementById("mpMyReqsBtn");
     if (reqsBtn) reqsBtn.addEventListener("click", () => {
+      window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout });
       document.getElementById("dHeadTitle").textContent = isKo ? "내가 올린 찾아요 글" : "My lesson requests";
+      document.getElementById("detailFoot").innerHTML = "";
       document.getElementById("detailBody").innerHTML = (myReqs || []).length
         ? (myReqs || []).map((r) => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:var(--paper);">
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
@@ -227,12 +229,15 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     const favBtn = document.getElementById("mpFavInfo");
     if (favBtn) favBtn.addEventListener("click", () => {
       const topFav = document.getElementById("navFavBtn");
-      document.getElementById("detailClose")?.click();
+      window.__wlDetailBack = null;
+      document.getElementById("closeDetail")?.click();
       topFav?.click();
     });
     const profStatBtn = document.getElementById("mpProfileStatusBtn");
     if (profStatBtn) profStatBtn.addEventListener("click", () => {
+      window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout });
       document.getElementById("dHeadTitle").textContent = isKo ? "내 프로필 상태" : "My profile status";
+      document.getElementById("detailFoot").innerHTML = "";
       document.getElementById("detailBody").innerHTML = `<div style="border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);display:grid;gap:8px;font-size:0.88rem;">
         <div><strong>${esc(isKo ? "계정" : "Account")}</strong>: ${esc(session.user.email || "")}</div>
         <div><strong>${esc(isKo ? "프로 등록" : "Pro")}</strong>: ${myPro ? (isKo ? "등록됨" : "Active") : (isKo ? "미등록" : "Not registered")}</div>
@@ -241,11 +246,14 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
       </div>`;
     });
     const admBtn = document.getElementById("mpAdminBtn");
-    if (admBtn) admBtn.addEventListener("click", () => openAdminModal((t, h) => {
-      document.getElementById("dHeadTitle").textContent = t;
-      document.getElementById("detailBody").innerHTML = h;
-      document.getElementById("detailFoot").innerHTML = "";
-    }, esc, lang));
+    if (admBtn) admBtn.addEventListener("click", () => {
+      window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout });
+      openAdminModal((t, h) => {
+        document.getElementById("dHeadTitle").textContent = t;
+        document.getElementById("detailBody").innerHTML = h;
+        document.getElementById("detailFoot").innerHTML = "";
+      }, esc, lang);
+    });
     const cpBtn = document.getElementById("mpCancelProBtn");
     if (cpBtn) cpBtn.addEventListener("click", async () => {
       if (!confirm(isKo ? "프로 등록을 취소할까요?" : "Cancel your pro registration?")) return;
