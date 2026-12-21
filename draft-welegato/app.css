@@ -416,7 +416,8 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
   text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .gate-card strong { font-size: 1.08rem; color: var(--ink); font-weight: 650; }
-.gate-card span { font-size: 0.88rem; color: var(--ink-soft); max-width: 50ch; }
+.gate-card span { font-size: 0.88rem; color: var(--ink-soft); max-width: 100%; word-break: keep-all; }
+#portalGrid strong, #portalGrid h3, #portalGrid span, #portalGrid a { word-break: keep-all; }
 .empty { grid-column: 1 / -1; text-align: center; padding: 52px 20px; color: var(--muted); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
 /* Quiet Editorial Story Bands */
