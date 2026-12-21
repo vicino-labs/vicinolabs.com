@@ -619,9 +619,10 @@ function renderNoticeBar() {
       openDetail();
     });
   }
-  bar.classList.toggle("is-narrow", tab === "chats" || tab === "consults");
+  const isChatOrConsult = tab === "chat" || tab === "consults";
+  bar.classList.toggle("is-narrow", isChatOrConsult);
   const locEl = document.getElementById("locChip");
-  if (locEl) locEl.style.display = (tab === "chats" || tab === "consults" || tab === "favs") ? "none" : "";
+  if (locEl) locEl.style.display = (isChatOrConsult || tab === "favs") ? "none" : "";
   bar.innerHTML = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📢 <strong style="font-weight:600;color:#6B1D2A;margin-right:6px;">${esc(lang === "ko" ? "공지" : "Notice")}</strong>${esc(title)}</span><span style="flex:0 0 auto;font-size:0.78rem;color:var(--muted);">${esc(lang === "ko" ? `전체 ${list.length} →` : `All ${list.length} →`)}</span>`;
 }
 
