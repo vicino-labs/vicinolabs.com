@@ -135,6 +135,8 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 /* Seamless transparent header over logged-out split hero (frosted on scroll) */
 .nav .btn-outline,
 .nav .nav-btn,
+.nav #langDdBtn,
+.nav #mobileMenuBtn,
 .nav .lang-dd-btn { border-radius: 999px !important; }
 body.is-hero #navFavBtn { display: none !important; }
 body.is-hero .nav {
@@ -742,26 +744,27 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
 .mobile-menu-btn { display: none; }
 .mobile-tab-menu { display: none; }
 @media (max-width: 680px) {
-  .mobile-menu-btn { display: inline-flex !important; align-items: center; justify-content: center; width: 36px; height: 34px; padding: 0 !important; font-size: 1.15rem !important; line-height: 1; }
+  .mobile-menu-btn { display: inline-flex !important; align-items: center; justify-content: center; width: 36px; height: 34px; padding: 0 !important; font-size: 1.15rem !important; line-height: 1; border-radius: 999px !important; position: relative; z-index: 98; }
   .nav-right { position: relative; }
   .nav-right > #navFavBtn,
   .nav-right > #navConsultsBtn,
   .nav-right > #navChatBtn,
   .nav-right > #authBtn { display: none !important; }
-  .nav-right.is-menu-open > .mobile-tab-menu {
-    display: flex !important;
+  .mobile-tab-menu {
+    display: none;
     flex-direction: column;
     position: fixed;
-    top: 54px;
+    top: 56px;
     right: 12px;
-    width: 212px;
+    width: 220px;
     background: #FFFFFF;
     border: 1px solid #EAE2D4;
-    border-radius: 12px;
-    box-shadow: 0 14px 32px rgba(14,10,9,0.16);
+    border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(14,10,9,0.18);
     overflow: hidden;
-    z-index: 96;
+    z-index: 999;
   }
+  .nav-right.is-menu-open > .mobile-tab-menu { display: flex !important; }
   .mobile-tab-menu button {
     width: 100%;
     height: 41px;

@@ -1379,11 +1379,12 @@ function renderMobileTabMenu() {
   const cntOf = (id) => document.getElementById(id)?.textContent || "";
   const tabs = [
     ["pros", d.tabPros || "Lehrkräfte", cntOf("cntPros")],
-    ["requests", d.tabRequests || "Gesuche", cntOf("cntReq")],
+    ["students", d.tabStudents || "Schüler gesucht", cntOf("cntStudents")],
     ["jobs", d.tabJobs || "Auditions & Jobs", cntOf("cntJobs")],
     ["events", d.tabEvents || "Termine", cntOf("cntEvents")],
     ["news", d.tabNews || "News", cntOf("cntNews")],
   ];
+  const isLoggedIn = !!getSession();
   const favTxt = document.getElementById("navFavBtn")?.textContent?.trim() || "♥ 0";
   const cBtn = document.getElementById("navConsultsBtn");
   const chBtn = document.getElementById("navChatBtn");
@@ -1391,15 +1392,16 @@ function renderMobileTabMenu() {
   mobileTabMenu.innerHTML = tabs.map(([key, label, cnt]) =>
     `<button type="button" data-mtab="${key}" class="${tab === key ? "is-active" : ""}"><span>${esc(label)}</span><span class="mtm-cnt">${esc(cnt)}</span></button>`
   ).join("") + `<div class="mtm-sep"></div>` +
-    (session ? `<button type="button" data-mact="navFavBtn"><span>${esc(favTxt)}</span></button>` : "") +
-    (session && cBtn ? `<button type="button" data-mact="navConsultsBtn"><span>${esc(cBtn.textContent.trim())}</span></button>` : "") +
-    (session && chBtn ? `<button type="button" data-mact="navChatBtn"><span>${esc(chBtn.textContent.trim())}</span></button>` : "") +
+    (isLoggedIn ? `<button type="button" data-mact="navFavBtn"><span>${esc(favTxt)}</span></button>` : "") +
+    (isLoggedIn && cBtn ? `<button type="button" data-mact="navConsultsBtn"><span>${esc(cBtn.textContent.trim())}</span></button>` : "") +
+    (isLoggedIn && chBtn ? `<button type="button" data-mact="navChatBtn"><span>${esc(chBtn.textContent.trim())}</span></button>` : "") +
     (authEl ? `<button type="button" data-mact="authBtn"><span>${esc(authEl.textContent.trim())}</span></button>` : "");
   mobileTabMenu.querySelectorAll("[data-mtab]").forEach((b) => {
     b.addEventListener("click", () => {
       const k = b.getAttribute("data-mtab");
       document.querySelector(`.mode-tabs .m-tab[data-tab="${k}"]`)?.click();
       mobileMenuBtn.closest(".nav-right")?.classList.remove("is-menu-open");
+      mobileTabMenu.style.display = "none";
       mobileMenuBtn.setAttribute("aria-expanded", "false");
       document.getElementById("appView")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -1409,21 +1411,26 @@ function renderMobileTabMenu() {
       const id = b.getAttribute("data-mact");
       document.getElementById(id)?.click();
       mobileMenuBtn.closest(".nav-right")?.classList.remove("is-menu-open");
+      mobileTabMenu.style.display = "none";
       mobileMenuBtn.setAttribute("aria-expanded", "false");
     });
   });
 }
-if (mobileMenuBtn) {
+if (mobileMenuBtn && mobileTabMenu) {
   const navRightEl = mobileMenuBtn.closest(".nav-right");
   mobileMenuBtn.addEventListener("click", (e) => {
+    e.preventDefault();
     e.stopPropagation();
-    renderMobileTabMenu();
-    const open = navRightEl.classList.toggle("is-menu-open");
-    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    const willOpen = !navRightEl.classList.contains("is-menu-open");
+    if (willOpen) renderMobileTabMenu();
+    navRightEl.classList.toggle("is-menu-open", willOpen);
+    mobileTabMenu.style.display = willOpen ? "flex" : "none";
+    mobileMenuBtn.setAttribute("aria-expanded", String(willOpen));
   });
   document.addEventListener("click", (e) => {
     if (navRightEl && !navRightEl.contains(e.target)) {
       navRightEl.classList.remove("is-menu-open");
+      mobileTabMenu.style.display = "none";
       mobileMenuBtn.setAttribute("aria-expanded", "false");
     }
   });
