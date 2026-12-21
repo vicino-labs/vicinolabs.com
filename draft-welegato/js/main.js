@@ -1,7 +1,7 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss71";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss70";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss74";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss76";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss76";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
