@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="app.css?v=swiss109" />
+  <link rel="stylesheet" href="app.css?v=swiss111" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -88,6 +88,7 @@
           </div>
         </div>
 
+        <div class="tabs-row">
         <div class="mode-tabs" role="tablist" aria-label="Sections" style="align-items:center;">
           <button class="m-tab press" type="button" role="tab" aria-selected="true" data-tab="pros">
             <span data-i18n="tabPros">Lehrkräfte</span> <span class="cnt" id="cntPros">—</span>
@@ -110,7 +111,8 @@
           <button class="m-tab press" type="button" role="tab" aria-selected="false" data-tab="chat" id="chatTabBtn" style="display:none !important;">
             <span>💬</span> <span data-i18n="tabChat">Chats</span> <span class="cnt" id="cntChats">0</span>
           </button>
-          <span class="loc-chip" id="locChip" style="margin-left:auto;margin-bottom:6px;">📍 Region: Auto</span>
+        </div>
+        <span class="loc-chip loc-chip-standalone" id="locChip">📍 Region: Auto</span>
         </div>
 
         <form class="search-pill" id="searchForm">
@@ -362,7 +364,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss110"></script>
+  <script type="module" src="js/main.js?v=swiss111"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>
