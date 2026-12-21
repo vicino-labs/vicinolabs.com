@@ -12,42 +12,43 @@
 <header><div class="wrap nav">
   <a class="logo" href="./">welegato<span>.</span></a>
   <nav>
-    <a href="#lehrer">Lehrer finden</a><a href="#so">So geht es</a>
-    <a href="#unterrichten">Unterrichten</a><a href="#stellen">Stellen &amp; Vorsingen</a>
+    <a href="#lehrer">Lehrkräfte</a><a href="#stellen">Jobs &amp; Auditions</a><a href="#unterrichten">Unterrichten</a>
   </nav>
   <div class="sp"></div>
   <a href="ko/" style="color:var(--muted);font-size:15px">한국어</a>
-  <a class="btn ghost" href="https://app.welegato.com">Anmelden</a>
+  <a class="btn ghost" data-login href="#">Anmelden</a>
 </div></header>
 
 <div class="wrap hero">
-  <p class="eyebrow">Europa · Südkorea · Online</p>
-  <h1>Musiklehrer in <em>Ihrer Nähe</em> finden</h1>
-  <p class="sub">Klavier, Gesang, Streicher, Bläser und Korrepetition. Profile ansehen, Anfrage schreiben, im Chat automatisch übersetzen lassen.</p>
+  <p class="eyebrow">Europa &amp; Südkorea · Schüler kostenlos</p>
+  <h1>Finden Sie Ihre Lehrkraft. <em>Wie ein Programmheft,</em> nur in Ihrer Nähe.</h1>
+  <p class="sub">Klavier in Dortmund, Gesang in Berlin, Begleitung vor der Prüfung. Suchen, anfragen, im Chat automatisch übersetzt sprechen.</p>
   <form class="search" id="suche">
     <label><small>Instrument</small>
-      <select id="f-inst"><option value="">Alle</option><option>Klavier</option><option>Gesang</option><option>Violine</option><option>Cello</option><option>Korrepetition</option><option>Musiktheorie</option></select></label>
+      <select id="f-inst"><option value="">Alle</option><option value="piano">Klavier</option><option value="voice">Gesang</option><option value="violin">Violine</option><option value="cello">Cello</option><option value="accompaniment">Korrepetition</option><option value="theory">Musiktheorie</option></select></label>
     <label><small>Stadt</small>
       <select id="f-city"><option value="">Überall</option><option>Dortmund</option><option>Berlin</option><option>Wien</option><option>Seoul</option><option>Online</option></select></label>
     <label><small>Niveau</small>
-      <select id="f-level"><option value="">Alle</option><option>Anfänger</option><option>Musikstudierende</option><option>Aufnahmeprüfung</option><option>Profis</option></select></label>
+      <select id="f-level"><option value="">Alle</option><option value="Anfänger">Anfänger</option><option value="Studierende">Musikstudierende</option><option value="Aufnahmeprüfung">Aufnahmeprüfung</option><option value="Profis">Profis</option></select></label>
     <button class="btn" type="submit">Suchen</button>
   </form>
   <p><span class="free">Für Schülerinnen und Schüler kostenlos.</span> Keine Provision auf das Honorar.</p>
   <div class="chips" id="chips">
     <button class="chip on" data-f="">Alle</button>
-    <button class="chip" data-f="Klavier">Klavier</button>
-    <button class="chip" data-f="Gesang">Gesang</button>
-    <button class="chip" data-f="Korrepetition">Korrepetition</button>
+    <button class="chip" data-f="voice">Gesang</button>
+    <button class="chip" data-f="violin">Violine</button>
+    <button class="chip" data-f="accompaniment">Begleitung</button>
     <button class="chip" data-f="Online">Online</button>
+    <button class="chip" data-f="theory">Musiktheorie</button>
   </div>
 </div>
 
 <section id="lehrer"><div class="wrap">
   <div class="sec-head"><div><h2>Lehrerinnen und Lehrer in Ihrer Nähe</h2></div>
   <p>Jedes Profil hat eine eigene Seite, die auch über Google gefunden wird. So kommen Anfragen nicht nur aus der App, sondern von überall.</p></div>
-  <div class="cards" id="cards"></div>
-  <p class="note">Beispielprofile zur Veranschaulichung. In der echten Version stehen hier die registrierten Lehrerinnen und Lehrer mit ihren öffentlichen Profilseiten.</p>
+  <div class="cards" id="cards" data-profile-base="lehrer/beispiel-profil/"></div>
+  <p class="status" id="cards-status"></p>
+  <p class="note">Öffentliche Profile kommen direkt vom welegato-Server (public_pros). Eingeloggt sehen Sie alle gelisteten Profile.</p>
 </div></section>
 
 <section><div class="wrap"><div class="band"><div class="chat">
@@ -145,6 +146,7 @@
   <a class="btn ghost" href="https://play.google.com/store/apps/details?id=app.welegato.welegato">Google Play</a>
 </div>
 
+<div id="meine-seite"></div>
 <footer><div class="wrap foot">
   <div><a class="logo" href="./">welegato<span>.</span></a>
   <p style="margin-top:10px">Musiklehrer in Europa und Südkorea finden.</p></div>
@@ -153,38 +155,6 @@
 </div></footer>
 
 <script>
-const TEACHERS=[
- {n:"Anna Beispiel",i:"Klavier",c:"Dortmund",l:"Aufnahmeprüfung",p:"45 € / 60 Min.",v:1,col:"#661a26",t:["Klavier","Musiktheorie","Deutsch · Englisch"]},
- {n:"Min-Jun Beispiel",i:"Gesang",c:"Berlin",l:"Musikstudierende",p:"60 € / 60 Min.",v:1,col:"#7a5c1e",t:["Gesang","Oper","한국어 · Deutsch"]},
- {n:"Clara Beispiel",i:"Korrepetition",c:"Online",l:"Profis",p:"50 € / 60 Min.",v:1,col:"#3d4a3a",t:["Korrepetition","Vorsingen","Online"]},
- {n:"Ji-Woo Beispiel",i:"Violine",c:"Wien",l:"Anfänger",p:"40 € / 45 Min.",v:0,col:"#4a3a5c",t:["Violine","Kinder","한국어 · Deutsch"]},
- {n:"Marco Beispiel",i:"Gesang",c:"Online",l:"Musikstudierende",p:"55 € / 60 Min.",v:1,col:"#5c3a2a",t:["Gesang","Italienisch","Online"]},
- {n:"Sara Beispiel",i:"Klavier",c:"Seoul",l:"Anfänger",p:"50.000 ₩ / 60 Min.",v:0,col:"#2a4a5c",t:["Klavier","Kinder","한국어"]},
- {n:"David Beispiel",i:"Cello",c:"Dortmund",l:"Musikstudierende",p:"48 € / 60 Min.",v:1,col:"#661a26",t:["Cello","Kammermusik","Deutsch"]},
- {n:"Elena Beispiel",i:"Musiktheorie",c:"Online",l:"Aufnahmeprüfung",p:"35 € / 60 Min.",v:0,col:"#7a5c1e",t:["Gehörbildung","Harmonielehre","Online"]}
-];
-const cards=document.getElementById('cards');
-function render(f){
-  cards.innerHTML=TEACHERS.filter(t=>!f||t.i===f||t.c===f||t.t.includes(f)).map(t=>`
-  <a class="card" href="lehrer/beispiel-profil/">
-    <div class="ava" style="background:${t.col}">${t.n[0]}</div>
-    <h3>${t.n} ${t.v?'<span class="badge" title="Geprüft">✓</span>':''}</h3>
-    <p class="meta">${t.i} · ${t.c} · ${t.l}</p>
-    <div class="tags">${t.t.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
-    <div class="row"><span class="price">${t.p}</span><span class="badge">Profil ansehen →</span></div>
-  </a>`).join('')||'<p class="note">Keine Beispielprofile für diese Auswahl.</p>';
-}
-render('');
-document.getElementById('chips').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');
-  render(b.dataset.f);
-});
-document.getElementById('suche').addEventListener('submit',e=>{
-  e.preventDefault();
-  render(document.getElementById('f-inst').value||document.getElementById('f-city').value);
-  document.getElementById('lehrer').scrollIntoView({behavior:'smooth'});
-});
 const CHAT={
  de:[["them","Guten Tag! Ich bereite mich auf die Aufnahmeprüfung vor. Hätten Sie ab März Zeit?","안녕하세요! 입시 준비 중입니다. 3월부터 시간이 되실까요?"],
      ["me","네, 가능합니다. 어떤 곡으로 준비하고 계세요?","Ja, gern. Mit welchen Stücken bereiten Sie sich vor?"]],
@@ -202,5 +172,6 @@ document.getElementById('langtoggle').addEventListener('click',e=>{
   chat(b.dataset.l);
 });
 </script>
+<script src="app.js"></script>
 </body>
 </html>

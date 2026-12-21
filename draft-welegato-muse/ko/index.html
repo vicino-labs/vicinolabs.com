@@ -14,17 +14,17 @@
   <nav><a href="#lehrer">선생님 찾기</a><a href="#so">이용 방법</a><a href="#unterrichten">선생님으로 등록</a></nav>
   <div class="sp"></div>
   <a href="../" style="color:var(--muted);font-size:15px">Deutsch</a>
-  <a class="btn ghost" href="https://app.welegato.com">로그인</a>
+  <a class="btn ghost" data-login href="#">로그인</a>
 </div></header>
 
 <div class="wrap hero">
-  <p class="eyebrow">유럽 · 한국 · 온라인</p>
-  <h1>가까운 곳에서 <em>음악 선생님</em> 찾기</h1>
+  <p class="eyebrow">유럽 · 한국 · 학생 무료</p>
+  <h1>가까운 곳에서 선생님을 찾으세요. <em>프로그램북처럼,</em> 내 동네에서.</h1>
   <p class="sub">피아노, 성악, 현악, 관악, 반주까지. 프로필을 보고 상담을 신청하면 채팅이 자동으로 번역됩니다.</p>
-  <form class="search">
-    <label><small>악기</small><select><option>전체</option><option>피아노</option><option>성악</option><option>바이올린</option><option>첼로</option><option>반주</option><option>음악이론</option></select></label>
-    <label><small>도시</small><select><option>어디든</option><option>도르트문트</option><option>베를린</option><option>빈</option><option>서울</option><option>온라인</option></select></label>
-    <label><small>수준</small><select><option>전체</option><option>입문</option><option>음대생</option><option>입시</option><option>전문 연주자</option></select></label>
+  <form class="search" id="suche">
+    <label><small>악기</small><select id="f-inst"><option value="">전체</option><option value="piano">피아노</option><option value="voice">성악</option><option value="violin">바이올린</option><option value="cello">첼로</option><option value="accompaniment">반주</option><option value="theory">음악이론</option></select></label>
+    <label><small>도시</small><select id="f-city"><option value="">어디든</option><option>Dortmund</option><option>Berlin</option><option>Wien</option><option>Seoul</option><option>Online</option></select></label>
+    <label><small>수준</small><select id="f-level"><option value="">전체</option><option value="Anfänger">입문</option><option value="Studierende">음대생</option><option value="Aufnahmeprüfung">입시</option></select></label>
     <button class="btn" type="submit">찾기</button>
   </form>
   <p><span class="free">학생은 무료입니다.</span> 레슨비 수수료도 없습니다.</p>
@@ -33,25 +33,9 @@
 <section id="lehrer"><div class="wrap">
   <div class="sec-head"><h2>가까운 선생님</h2>
   <p>프로필마다 따로 페이지가 있어 구글 검색으로도 찾아올 수 있습니다.</p></div>
-  <div class="cards">
-    <a class="card" href="../lehrer/beispiel-profil/"><div class="ava" style="background:#661a26">A</div>
-      <h3>Anna 선생님 <span class="badge">✓</span></h3><p class="meta">피아노 · 도르트문트 · 입시</p>
-      <div class="tags"><span class="tag">피아노</span><span class="tag">음악이론</span><span class="tag">독일어·영어</span></div>
-      <div class="row"><span class="price">45 € / 60분</span><span class="badge">프로필 보기 →</span></div></a>
-    <a class="card" href="../lehrer/beispiel-profil/"><div class="ava" style="background:#7a5c1e">M</div>
-      <h3>민준 선생님 <span class="badge">✓</span></h3><p class="meta">성악 · 베를린 · 음대생</p>
-      <div class="tags"><span class="tag">성악</span><span class="tag">오페라</span><span class="tag">한국어·독일어</span></div>
-      <div class="row"><span class="price">60 € / 60분</span><span class="badge">프로필 보기 →</span></div></a>
-    <a class="card" href="../lehrer/beispiel-profil/"><div class="ava" style="background:#3d4a3a">C</div>
-      <h3>Clara 선생님 <span class="badge">✓</span></h3><p class="meta">반주 · 온라인 · 오디션</p>
-      <div class="tags"><span class="tag">반주</span><span class="tag">오디션</span><span class="tag">온라인</span></div>
-      <div class="row"><span class="price">50 € / 60분</span><span class="badge">프로필 보기 →</span></div></a>
-    <a class="card" href="../lehrer/beispiel-profil/"><div class="ava" style="background:#2a4a5c">S</div>
-      <h3>서연 선생님</h3><p class="meta">피아노 · 서울 · 입문</p>
-      <div class="tags"><span class="tag">피아노</span><span class="tag">어린이</span><span class="tag">한국어</span></div>
-      <div class="row"><span class="price">50,000원 / 60분</span><span class="badge">프로필 보기 →</span></div></a>
-  </div>
-  <p class="note">예시 프로필입니다. 실제 서비스에서는 등록된 선생님 프로필이 이 자리에 들어갑니다.</p>
+  <div class="cards" id="cards" data-profile-base="../lehrer/beispiel-profil/"></div>
+  <p class="status" id="cards-status"></p>
+  <p class="note">공개 프로필은 welegato 서버에서 바로 불러옵니다. 로그인하면 등록된 프로필을 모두 볼 수 있습니다.</p>
 </div></section>
 
 <section id="so"><div class="wrap">
@@ -85,10 +69,12 @@
   <a class="btn ghost" href="https://play.google.com/store/apps/details?id=app.welegato.welegato">Google Play</a>
 </div>
 
+<div id="meine-seite"></div>
 <footer><div class="wrap foot">
   <div><a class="logo" href="../">welegato<span>.</span></a><p style="margin-top:10px">유럽과 한국에서 음악 선생님 찾기.</p></div>
   <div><b>둘러보기</b><a href="#lehrer">선생님 찾기</a><a href="../">Deutsch</a></div>
   <div><b>위레가토</b><a href="https://app.welegato.com">로그인</a><a href="mailto:contact@welegato.com">contact@welegato.com</a></div>
 </div></footer>
+<script src="../app.js"></script>
 </body>
 </html>
