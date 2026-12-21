@@ -1253,7 +1253,7 @@ function render() {
     const allPartners = STORE.pros.filter((p) => p.is_partner);
     const nonPartnerItems = items.filter((p) => !p.is_partner);
     const shown = session ? nonPartnerItems : nonPartnerItems.slice(0, PUBLIC_PRO_LIMIT);
-    document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length + allPartners.length, totalAll) : d.results(totalAll);
+    document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length, totalAll) : d.results(totalAll);
     if (!items.length && !allPartners.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
     const bannerHtml = `<div class="want-banner" style="grid-column:1 / -1;background:#FCF9F4;border:1px solid #E9E0D1;border-radius:14px;padding:15px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:0;">
       <div class="want-banner-text">
