@@ -2,6 +2,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
+let refreshPromise = null;
 
 export function loadStoredSession() {
   try {
@@ -43,33 +44,78 @@ export async function consumeOAuthCallback() {
   return false;
 }
 
+export async function refreshSession() {
+  if (!currentSession?.refresh_token) return null;
+  if (refreshPromise) return refreshPromise;
+  refreshPromise = (async () => {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh_token: currentSession.refresh_token })
+      });
+      if (!r.ok) {
+        saveSession(null);
+        return null;
+      }
+      const data = await r.json().catch(() => null);
+      if (!data?.access_token) {
+        saveSession(null);
+        return null;
+      }
+      saveSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || currentSession.refresh_token,
+        user: data.user || currentSession.user
+      });
+      return currentSession;
+    } catch {
+      return null;
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+  return refreshPromise;
+}
+
 export function authHeaders(extra = {}) {
   const token = currentSession?.access_token || SUPABASE_KEY;
   return { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, ...extra };
 }
 
+async function fetchWithRetry(url, makeInit) {
+  let r = await fetch(url, makeInit());
+  if (r.status === 401 && currentSession?.refresh_token) {
+    const refreshed = await refreshSession();
+    if (refreshed?.access_token) {
+      r = await fetch(url, makeInit());
+    }
+  }
+  return r;
+}
+
 export async function sbGet(path) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: authHeaders() });
+  const r = await fetchWithRetry(`${SUPABASE_URL}/rest/v1/${path}`, () => ({ headers: authHeaders() }));
   if (!r.ok) throw new Error(`GET ${path} → ${r.status}`);
   return r.json();
 }
 
 export async function sbPost(path, body) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+  const r = await fetchWithRetry(`${SUPABASE_URL}/rest/v1/${path}`, () => ({
     method: "POST",
     headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
     body: JSON.stringify(body)
-  });
+  }));
   if (!r.ok) throw new Error(`POST ${path} → ${r.status}`);
   return r.json();
 }
 
 export async function sbRpc(name, params = {}) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+  const r = await fetchWithRetry(`${SUPABASE_URL}/rest/v1/rpc/${name}`, () => ({
     method: "POST",
     headers: authHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify(params)
-  });
+  }));
   if (!r.ok) {
     const d = await r.json().catch(() => ({}));
     throw new Error(d.message || `RPC ${name} → ${r.status}`);
@@ -78,11 +124,11 @@ export async function sbRpc(name, params = {}) {
 }
 
 export async function sbFn(name, body = {}) {
-  const r = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
+  const r = await fetchWithRetry(`${SUPABASE_URL}/functions/v1/${name}`, () => ({
     method: "POST",
     headers: authHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify(body)
-  });
+  }));
   const data = await r.json().catch(() => ({}));
   return { ok: r.ok, status: r.status, data };
 }

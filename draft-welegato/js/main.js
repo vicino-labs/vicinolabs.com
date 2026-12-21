@@ -4,7 +4,7 @@ const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss51";
 import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
 import { openWalletSheet, openMyPageSheet } from "./features/account.js";
 import { openChatThread } from "./features/consults.js";
@@ -23,7 +23,29 @@ function toggleFav(id) {
   if (favIds.has(id)) favIds.delete(id); else favIds.add(id);
   try { localStorage.setItem("wl_draft_favs", JSON.stringify([...favIds])); } catch {}
 }
-const STORE = { pros: [], students: [], jobs: [], events: [], news: [], consults: [], chats: [] };
+const STORE = { pros: [], students: [], jobs: [], events: [], news: [], consults: [], chats: [], people: {} };
+
+function pickPersonName(p) {
+  if (!p) return "";
+  return (lang === "ko" ? (p.display_name || p.full_name || p.display_name_latin) : (p.display_name_latin || p.display_name || p.full_name)) || "";
+}
+function convOtherId(c, uid) {
+  if (!c || !uid) return "";
+  const a = c.user_a;
+  const b = c.user_b;
+  if (a || b) return a === uid ? (b || "") : (a || "");
+  return c.pro_user === uid ? (c.student_user || c.member_user || "") : (c.pro_user || "");
+}
+function resolvePersonName(otherId, fallback = "") {
+  if (!otherId) return fallback;
+  const pro = (STORE.pros || []).find((p) => p.id === otherId || p.user_id === otherId);
+  const proName = pickPersonName(pro);
+  if (proName) return proName;
+  const person = STORE.people?.[otherId];
+  const pName = pickPersonName(person);
+  if (pName) return pName;
+  return fallback;
+}
 
 function showView(nextView) {
   const authed = Boolean(getSession());
@@ -50,6 +72,7 @@ function closeDetail() {
 function syncAuthUI() {
   const session = getSession();
   const d = COPY[lang];
+  document.body.classList.toggle("is-hero", !session);
   document.getElementById("heroView").style.display = session ? "none" : "block";
   document.getElementById("appView").style.display = "block";
   document.getElementById("navFavCnt").textContent = String(favIds.size);
@@ -108,28 +131,64 @@ async function loadMemberData() {
   pointBalance = typeof bal === "number" ? bal : (parseInt(bal, 10) || 0);
   STORE.consults = Array.isArray(cons) ? cons : [];
   STORE.chats = Array.isArray(rows) ? rows : [];
+
+  // Resolve counterpart names for both conversations (user_a/user_b) and consultations
+  const idSet = new Set();
+  STORE.consults.forEach((c) => {
+    const other = c.requester_id === uid ? c.recipient_id : c.requester_id;
+    if (other) idSet.add(other);
+  });
+  STORE.chats.forEach((c) => {
+    const other = convOtherId(c, uid);
+    if (other) idSet.add(other);
+  });
+  const ids = [...idSet].filter(Boolean);
+  if (ids.length) {
+    const [memberRows, extraExperts] = await Promise.all([
+      sbRpc("get_conversation_counterpart_names", { user_ids: ids }).catch(() => []),
+      sbGet(`expert_profiles?id=in.(${ids.map(encodeURIComponent).join(",")})&select=id,display_name,display_name_latin,photo_path,category_labels`).catch(() => [])
+    ]);
+    const people = { ...(STORE.people || {}) };
+    if (Array.isArray(memberRows)) {
+      memberRows.forEach((r) => { if (r?.id) people[r.id] = { ...(people[r.id] || {}), ...r }; });
+    }
+    if (Array.isArray(extraExperts)) {
+      extraExperts.forEach((r) => { if (r?.id) people[r.id] = { ...(people[r.id] || {}), ...r }; });
+    }
+    STORE.people = people;
+  }
+
   document.getElementById("cntConsults").textContent = STORE.consults.length;
   document.getElementById("cntChats").textContent = STORE.chats.length;
   document.getElementById("pointChip").textContent = `🪙 ${pointBalance} P`;
 }
 
 async function loadData() {
-  const session = getSession();
+  let session = getSession();
   document.getElementById("statusText").textContent = COPY[lang].loading;
   try {
-    const prosReq = session
-      ? sbGet("expert_profiles?listed_in_search=eq.true&order=created_at.desc&limit=200")
-      : sbRpc("public_pros");
+    const loadPros = async () => {
+      if (session) {
+        try { return await sbGet("expert_profiles?listed_in_search=eq.true&order=created_at.desc&limit=200"); }
+        catch (e) {
+          // Fallback to public pros if token expired/failed so grid is never blank
+          return await sbRpc("public_pros").catch(() => []);
+        }
+      }
+      return await sbRpc("public_pros").catch(() => []);
+    };
     const [pros, hiddenCnt, students, jobs, events, news] = await Promise.all([
-      prosReq,
+      loadPros(),
       session ? Promise.resolve(0) : sbRpc("members_only_pro_count").catch(() => 0),
       (session
         ? sbRpc("get_lesson_requests_v3", { p_open_only: false }).catch(() => sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => []))
         : sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => [])),
-      sbGet("job_posts?status=eq.approved&order=created_at.desc&limit=200&select=id,org_name,title,country,city,description,apply_url,deadline,starts_on,title_i18n,description_i18n"),
-      sbGet("music_events?hidden=eq.false&order=created_at.desc&limit=200&select=id,kind,name,name_i18n,organizer,country,city,apply_until,starts_on,details_i18n,url"),
-      sbGet("news_items?status=eq.published&order=published_at.desc&limit=200&select=id,kind,country,city,title_i18n,summary_i18n,source_name,source_url,source_date")
+      sbGet("job_posts?status=eq.approved&order=created_at.desc&limit=200&select=id,org_name,title,country,city,description,apply_url,deadline,starts_on,title_i18n,description_i18n").catch(() => []),
+      sbGet("music_events?hidden=eq.false&order=created_at.desc&limit=200&select=id,kind,name,name_i18n,organizer,country,city,apply_until,starts_on,details_i18n,url").catch(() => []),
+      sbGet("news_items?status=eq.published&order=published_at.desc&limit=200&select=id,kind,country,city,title_i18n,summary_i18n,source_name,source_url,source_date").catch(() => [])
     ]);
+    // If refresh cleared dead session inside supabase.js, reflect it cleanly
+    session = getSession();
     STORE.pros = prioritizeAndShuffle(Array.isArray(pros) ? pros : []);
     hiddenProCount = typeof hiddenCnt === "number" ? hiddenCnt : (parseInt(hiddenCnt, 10) || 0);
     STORE.students = Array.isArray(students) ? students : [];
@@ -509,34 +568,40 @@ function render() {
     const cm = cMap[lang] || cMap.de;
     box.innerHTML = STORE.consults.map((c) => {
       const incoming = c.recipient_id === uid;
+      const otherId = incoming ? c.requester_id : c.recipient_id;
+      const otherName = resolvePersonName(otherId, c.requester_name || "");
       const st = c.status || "pending";
       const stLabel = st === "accepted" ? cm.acc : st === "declined" ? cm.dec : st === "canceled" ? cm.can : (incoming ? cm.inc : cm.snt);
       let actions = "";
       if (st === "pending" && incoming) {
-        actions = `<div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn btn-wine press" type="button" data-resp-id="${esc(c.id)}" data-accept="true" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.ok)}</button>
+        actions = `<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-wine press" type="button" data-resp-id="${esc(c.id)}" data-accept="true" data-other-name="${esc(otherName)}" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.ok)}</button>
           <button class="btn btn-outline press" type="button" data-resp-id="${esc(c.id)}" data-accept="false" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.no)}</button>
         </div>`;
       } else if (st === "pending" && !incoming) {
         actions = `<div style="margin-top:10px;"><button class="btn btn-outline press" type="button" data-cancel-id="${esc(c.id)}" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.cancel)}</button></div>`;
       } else if (st === "accepted" && c.conversation_id) {
-        actions = `<div style="margin-top:10px;"><button class="btn btn-wine press" type="button" data-open-conv="${esc(c.conversation_id)}" style="padding:7px 14px;font-size:0.8rem;">💬 ${esc(cm.open)}</button></div>`;
+        actions = `<div style="margin-top:10px;"><button class="btn btn-wine press" type="button" data-open-conv="${esc(c.conversation_id)}" data-other-name="${esc(otherName)}" style="padding:7px 14px;font-size:0.8rem;">💬 ${esc(cm.open)}</button></div>`;
       }
-      return `<div class="row-card" style="cursor:default;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.03);margin-bottom:10px;"><div class="row-meta"><span style="background:var(--wine-soft);color:var(--wine);padding:3px 9px;border-radius:999px;font-weight:700;font-size:0.74rem;">${esc(stLabel)}</span><span class="muted">${esc((c.created_at || "").slice(0, 16).replace("T", " "))}</span></div><p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);margin:10px 0 0;font-size:0.92rem;line-height:1.5;">${esc(c.message || "")}</p>${actions}</div>`;
+      return `<div class="row-card" style="cursor:default;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.03);margin-bottom:10px;"><div class="row-meta" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span style="background:var(--wine-soft);color:var(--wine);padding:3px 9px;border-radius:999px;font-weight:700;font-size:0.74rem;">${esc(stLabel)}</span>${otherName ? `<strong style="font-size:0.9rem;color:var(--ink);">${esc(otherName)}</strong>` : ""}<span class="muted" style="margin-left:auto;">${esc((c.created_at || "").slice(0, 16).replace("T", " "))}</span></div><p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);margin:10px 0 0;font-size:0.92rem;line-height:1.5;">${esc(c.message || "")}</p>${actions}</div>`;
     }).join("");
     box.querySelectorAll("[data-resp-id]").forEach((btn) => btn.addEventListener("click", async () => {
       btn.disabled = true;
       try {
+        const nm = btn.dataset.otherName || "Chat";
         const convId = await sbRpc("respond_consultation", { consultation_id: btn.dataset.respId, accept: btn.dataset.accept === "true" });
         await loadMemberData(); render();
-        if (convId) openChatThread({ convId, title: "💬 Chat", lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail });
+        if (convId) openChatThread({ convId, title: `💬 ${nm}`, lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail });
       } catch (e) { alert(e.message); btn.disabled = false; }
     }));
     box.querySelectorAll("[data-cancel-id]").forEach((btn) => btn.addEventListener("click", async () => {
       btn.disabled = true;
       try { await sbRpc("cancel_consultation", { consultation_id: btn.dataset.cancelId }); await loadMemberData(); render(); } catch (e) { alert(e.message); btn.disabled = false; }
     }));
-    box.querySelectorAll("[data-open-conv]").forEach((btn) => btn.addEventListener("click", () => openChatThread({ convId: btn.dataset.openConv, title: "💬 Chat", lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail })));
+    box.querySelectorAll("[data-open-conv]").forEach((btn) => btn.addEventListener("click", () => {
+      const nm = btn.dataset.otherName || "Chat";
+      openChatThread({ convId: btn.dataset.openConv, title: `💬 ${nm}`, lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail });
+    }));
     return;
   }
 
@@ -578,11 +643,15 @@ function render() {
     const uid = session?.user?.id;
     const convName = (c) => {
       if (!c) return "Chat";
-      const otherId = c.pro_user === uid ? (c.student_user || c.member_user) : c.pro_user;
-      const pro = (STORE.pros || []).find((p) => p.id === otherId || p.user_id === otherId);
-      if (pro) return (lang === "ko" ? (pro.display_name || pro.display_name_latin) : (pro.display_name_latin || pro.display_name)) || "Chat";
+      const otherId = convOtherId(c, uid);
+      const resolved = resolvePersonName(otherId, "");
+      if (resolved) return resolved;
       const cons = (STORE.consults || []).find((x) => x.conversation_id === c.id);
-      if (cons?.requester_name) return cons.requester_name;
+      if (cons) {
+        const cOther = cons.requester_id === uid ? cons.recipient_id : cons.requester_id;
+        const cName = resolvePersonName(cOther, cons.requester_name || "");
+        if (cName) return cName;
+      }
       return c.last_message_preview || "Chat";
     };
     const activeConv = STORE.chats.find((c) => c.id === activeId);

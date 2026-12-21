@@ -1,5 +1,5 @@
 import { esc, pickI18n } from "../config.js";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss51";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail }) {
   const session = getSession();
