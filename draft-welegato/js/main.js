@@ -1185,14 +1185,14 @@ function render() {
         activeId = btn.dataset.splitConv;
         window.__wlActiveConvId = activeId;
         box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.toggle("is-active", x.dataset.splitConv === activeId));
-        box.classList.add("is-mobile-room");
+        box.querySelector(".split-chat")?.classList.add("is-mobile-room");
         const picked = visibleChats.find((c) => c.id === activeId);
         const st = document.getElementById("scTitle");
         if (st) st.textContent = convName(picked);
         loadSplitMsgs(activeId);
       }));
       document.getElementById("scMobileBack")?.addEventListener("click", () => {
-        box.classList.remove("is-mobile-room");
+        box.querySelector(".split-chat")?.classList.remove("is-mobile-room");
       });
     };
     const rerenderSidebar = () => {
