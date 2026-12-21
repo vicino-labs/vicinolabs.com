@@ -3,6 +3,7 @@ window.__welegatoCountry = PREFERRED_COUNTRY;
 import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss90";
 import { applyStaticI18n } from "./static_i18n.js?v=swiss76";
 import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen } from "./features/extras.js?v=swiss94";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss97";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
@@ -1283,12 +1284,9 @@ function render() {
     if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
     box.innerHTML = shown.map((j) => `<a class="row-card press" href="${esc(j.apply_url || '#')}" target="_blank" rel="noopener"><div class="row-meta"><span>${esc(j.org_name || "")}</span><span class="muted">${esc([j.city, j.country].filter(Boolean).join(" · "))}</span></div><h3 class="row-title">${esc(pickI18n(j.title_i18n, lang, j.title))}</h3><p class="row-desc">${esc(pickI18n(j.description_i18n, lang, j.description))}</p><div class="row-foot"><span>${esc(j.deadline ? `${d.deadline}: ${j.deadline}` : (j.starts_on ? `${d.starts}: ${j.starts_on}` : ""))}</span><span style="color:var(--wine);font-weight:700;">${esc(d.apply)}</span></div></a>`).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
   } else if (tab === "events") {
-    box.className = "grid-list";
     if (q) items = items.filter((e) => [e.name, e.organizer, e.city, e.country, pickI18n(e.name_i18n, lang)].join(" ").toLowerCase().includes(q));
-    const shown = session ? items : items.slice(0, PUBLIC_PREVIEW_LIMIT);
-    document.getElementById("statusText").textContent = (!session && items.length > PUBLIC_PREVIEW_LIMIT) ? d.previewNote(shown.length, items.length) : d.results(items.length);
-    if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-    box.innerHTML = shown.map((e) => `<a class="row-card press" href="${esc(e.url || '#')}" target="_blank" rel="noopener"><div class="row-meta"><span>${esc(e.kind || "event")}</span><span class="muted">${esc([e.city, e.country].filter(Boolean).join(" · "))}</span></div><h3 class="row-title">${esc(pickI18n(e.name_i18n, lang, e.name))}</h3><p class="row-desc">${esc(pickI18n(e.details_i18n, lang, ""))}</p><div class="row-foot"><span>${esc(e.apply_until ? `${d.deadline}: ${e.apply_until}` : (e.starts_on ? `${d.starts}: ${e.starts_on}` : ""))}</span><span style="color:var(--wine);font-weight:700;">${esc(d.open)}</span></div></a>`).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
+    document.getElementById("statusText").textContent = d.results(items.length);
+    renderMusicCalendar(box, items, { lang, esc, pickI18n });
   } else {
     box.className = "grid-list";
     if (q) items = items.filter((n) => [n.city, n.country, n.source_name, pickI18n(n.title_i18n, lang)].join(" ").toLowerCase().includes(q));

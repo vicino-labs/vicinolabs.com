@@ -1,0 +1,205 @@
+// Music Calendar 2-column view (matches original app's MusicCalendarScreen)
+const calState = {
+  year: new Date().getFullYear(),
+  month: new Date().getMonth(), // 0-indexed
+  selectedDay: null, // YYYY-MM-DD or null
+  kind: "ALL",
+  country: "ALL",
+  mode: "calendar", // "calendar" | "list"
+};
+
+const KIND_LABELS = {
+  competition: { ko: "콩쿠르", en: "Competition", de: "Wettbewerb" },
+  admission: { ko: "음대 입시", en: "Admission", de: "Aufnahme" },
+  masterclass: { ko: "마스터클래스", en: "Masterclass", de: "Meisterkurs" },
+};
+
+function isoDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function parseDay(s) {
+  if (!s) return null;
+  const m = String(s).match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : null;
+}
+
+function dDayBadge(applyUntil, lang) {
+  const p = parseDay(applyUntil);
+  if (!p) return "";
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const tgt = new Date(p + "T00:00:00");
+  const diff = Math.round((tgt - now) / 86400000);
+  if (diff < 0) return `<span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#EFEAE2;color:#6E6259;font-size:0.72rem;font-weight:600;">${lang === "ko" ? "접수 마감" : "Closed"}</span>`;
+  if (diff === 0) return `<span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#6B1D2A;color:#FFFFFF;font-size:0.72rem;font-weight:700;">D-Day</span>`;
+  return `<span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#F3ECE2;color:#5A4331;font-size:0.72rem;font-weight:600;">D-${diff}</span>`;
+}
+
+export function renderMusicCalendar(box, events, { lang, esc, pickI18n }) {
+  const isKo = lang === "ko";
+  const isEn = lang === "en";
+  const todayStr = isoDate(new Date());
+  const allCountries = [...new Set((events || []).map((e) => e.country).filter(Boolean))].sort();
+
+  const filtered = (events || []).filter((e) => {
+    if (calState.kind !== "ALL" && (e.kind || "") !== calState.kind) return false;
+    if (calState.country !== "ALL" && (e.country || "") !== calState.country) return false;
+    return true;
+  });
+
+  // Build dot map: date -> Set<"deadline"|"start"|"event">
+  const dots = new Map();
+  const addDot = (ds, type) => {
+    if (!ds) return;
+    if (!dots.has(ds)) dots.set(ds, new Set());
+    dots.get(ds).add(type);
+  };
+  filtered.forEach((e) => {
+    addDot(parseDay(e.apply_until), "deadline");
+    addDot(parseDay(e.starts_on), "event");
+  });
+
+  const y = calState.year;
+  const m = calState.month;
+  const firstDow = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const monthPrefix = `${y}-${String(m + 1).padStart(2, "0")}`;
+  const monthLabel = isKo ? `${y}년 ${m + 1}월` : new Date(y, m, 1).toLocaleDateString(isEn ? "en-US" : "de-DE", { year: "numeric", month: "long" });
+  const wdays = isKo ? ["일", "월", "화", "수", "목", "금", "토"] : isEn ? ["S", "M", "T", "W", "T", "F", "S"] : ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+
+  let cells = "";
+  for (let i = 0; i < firstDow; i++) cells += `<div></div>`;
+  for (let day = 1; day <= daysInMonth; day++) {
+    const ds = `${monthPrefix}-${String(day).padStart(2, "0")}`;
+    const isToday = ds === todayStr;
+    const isSel = ds === calState.selectedDay;
+    const set = dots.get(ds);
+    let dotHtml = "";
+    if (set) {
+      const items = [];
+      if (set.has("deadline")) items.push(`<span style="width:6px;height:6px;border-radius:50%;background:#6B1D2A;display:inline-block;"></span>`);
+      if (set.has("event")) items.push(`<span style="width:6px;height:6px;border-radius:50%;background:#C9A66B;display:inline-block;"></span>`);
+      dotHtml = `<div style="display:flex;gap:3px;justify-content:center;margin-top:3px;height:7px;">${items.join("")}</div>`;
+    } else {
+      dotHtml = `<div style="height:10px;"></div>`;
+    }
+    const border = isSel ? "1.5px solid #6B1D2A" : isToday ? "1.5px solid #B08A90" : "1px solid transparent";
+    const bg = isSel ? "#F7ECEE" : "transparent";
+    cells += `<button type="button" data-cal-day="${ds}" class="press" style="border:${border};background:${bg};border-radius:12px;padding:7px 2px 5px;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;">
+      <span style="font-size:0.9rem;font-weight:${isToday || isSel ? "700" : "500"};line-height:1.2;">${day}</span>
+      ${dotHtml}
+    </button>`;
+  }
+
+  // Right-side event list
+  const shown = filtered.filter((e) => {
+    const d1 = parseDay(e.apply_until);
+    const d2 = parseDay(e.starts_on);
+    if (calState.selectedDay) return d1 === calState.selectedDay || d2 === calState.selectedDay;
+    if (calState.mode === "calendar") return (d1 && d1.startsWith(monthPrefix)) || (d2 && d2.startsWith(monthPrefix));
+    return true;
+  }).sort((a, b) => String(a.apply_until || a.starts_on || "9999").localeCompare(String(b.apply_until || b.starts_on || "9999")));
+
+  const chipStyle = (active) => `padding:6px 13px;border-radius:999px;border:1px solid ${active ? "#6B1D2A" : "#E5DCCE"};background:${active ? "#F4E7E9" : "#FFFFFF"};color:${active ? "#6B1D2A" : "var(--ink)"};font-size:0.8rem;font-weight:${active ? "700" : "500"};cursor:pointer;white-space:nowrap;font-family:inherit;`;
+  const kindLbl = (k) => (KIND_LABELS[k] && (KIND_LABELS[k][lang] || KIND_LABELS[k].en)) || k || "";
+
+  const listHtml = shown.length
+    ? shown.map((e) => {
+        const title = pickI18n(e.name_i18n, lang, e.name || "");
+        const loc = [e.city, e.country].filter(Boolean).join(", ");
+        const meta = [kindLbl(e.kind), loc].filter(Boolean).join(" · ");
+        const dead = parseDay(e.apply_until);
+        const start = parseDay(e.starts_on);
+        const dateLine = [
+          dead ? `${isKo ? "마감" : "Deadline"} ${dead}` : "",
+          start ? `${isKo ? "일정" : "Date"} ${start}` : ""
+        ].filter(Boolean).join("  ·  ");
+        const tag = e.url ? "a" : "div";
+        const href = e.url ? `href="${esc(e.url)}" target="_blank" rel="noopener"` : "";
+        return `<${tag} ${href} class="press" style="display:block;border:1px solid #E9E0D1;border-radius:14px;background:#FFFFFF;padding:15px 18px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,0.02);">
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">${esc(meta)}</div>
+          <strong style="display:block;font-size:0.95rem;line-height:1.38;margin-bottom:7px;">${esc(title)}</strong>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;color:var(--ink-soft);">${esc(dateLine)}</span>
+            ${dDayBadge(e.apply_until, lang)}
+          </div>
+        </${tag}>`;
+      }).join("")
+    : `<div style="border:1px dashed #DFD5C6;border-radius:14px;padding:34px 18px;text-align:center;color:var(--muted);font-size:0.86rem;">${esc(calState.selectedDay ? (isKo ? `${calState.selectedDay} 일정이 없어요.` : "No events on this day.") : (isKo ? "이 달에 등록된 일정이 없어요." : "No events this month."))}</div>`;
+
+  box.className = "mcal-wrap";
+  box.style.cssText = "";
+  box.innerHTML = `
+    <div class="mcal-grid-wrap">
+      <div style="border:1px solid #E9E0D1;border-radius:18px;background:#FFFFFF;padding:20px 18px;box-shadow:0 2px 12px rgba(0,0,0,0.025);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <button type="button" id="calPrev" class="press" aria-label="Previous" style="border:0;background:transparent;font-size:1.2rem;cursor:pointer;padding:4px 10px;color:var(--ink);">‹</button>
+          <strong style="font-size:1.05rem;font-weight:700;">${esc(monthLabel)}</strong>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <button type="button" id="calNext" class="press" aria-label="Next" style="border:0;background:transparent;font-size:1.2rem;cursor:pointer;padding:4px 10px;color:var(--ink);">›</button>
+            <button type="button" id="calToday" class="press" style="border:0;background:transparent;font-size:0.82rem;font-weight:700;color:#6B1D2A;cursor:pointer;padding:4px 8px;">${isKo ? "오늘" : "Today"}</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:0.74rem;color:var(--muted);margin-bottom:6px;">
+          ${wdays.map((w) => `<div>${w}</div>`).join("")}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;">
+          ${cells}
+        </div>
+        <div style="display:flex;gap:14px;justify-content:center;align-items:center;font-size:0.74rem;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px solid #F2ECE2;">
+          <span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#6B1D2A;margin-right:4px;"></i>${isKo ? "마감" : "Deadline"}</span>
+          <span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#C9A66B;margin-right:4px;"></i>${isKo ? "대회·시험" : "Event"}</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" data-cal-kind="ALL" style="${chipStyle(calState.kind === "ALL")}">${isKo ? "전체" : "All"}</button>
+        <button type="button" data-cal-kind="competition" style="${chipStyle(calState.kind === "competition")}">${kindLbl("competition")}</button>
+        <button type="button" data-cal-kind="admission" style="${chipStyle(calState.kind === "admission")}">${kindLbl("admission")}</button>
+        <button type="button" data-cal-kind="masterclass" style="${chipStyle(calState.kind === "masterclass")}">${kindLbl("masterclass")}</button>
+      </div>
+
+      <div style="display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;">
+        <button type="button" data-cal-c="ALL" style="${chipStyle(calState.country === "ALL")}">${isKo ? "모든 나라" : "All"}</button>
+        ${allCountries.slice(0, 14).map((c) => `<button type="button" data-cal-c="${esc(c)}" style="${chipStyle(calState.country === c)}">${esc(c)}</button>`).join("")}
+      </div>
+
+      <div style="display:inline-flex;border:1px solid #D9CEC0;border-radius:10px;overflow:hidden;margin-top:8px;">
+        <button type="button" data-cal-mode="calendar" style="padding:7px 14px;border:0;background:${calState.mode === "calendar" ? "#EDE3D5" : "#FFFFFF"};font-size:0.8rem;font-weight:${calState.mode === "calendar" ? "700" : "500"};cursor:pointer;font-family:inherit;color:var(--ink);">📅 ${isKo ? "달력" : "Calendar"}</button>
+        <button type="button" data-cal-mode="list" style="padding:7px 14px;border:0;border-left:1px solid #D9CEC0;background:${calState.mode === "list" ? "#EDE3D5" : "#FFFFFF"};font-size:0.8rem;font-weight:${calState.mode === "list" ? "700" : "500"};cursor:pointer;font-family:inherit;color:var(--ink);">${isKo ? "목록" : "List"}</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+      ${calState.selectedDay ? `<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:#6B1D2A;font-weight:700;padding:0 2px;"><span>${esc(calState.selectedDay)}</span><button type="button" id="calClearDay" style="border:0;background:transparent;color:var(--muted);font-size:0.78rem;cursor:pointer;text-decoration:underline;">${isKo ? "달 전체 보기" : "Show full month"}</button></div>` : ""}
+      ${listHtml}
+    </div>
+  `;
+
+  const redraw = () => renderMusicCalendar(box, events, { lang, esc, pickI18n });
+  document.getElementById("calPrev").addEventListener("click", () => {
+    calState.month--; if (calState.month < 0) { calState.month = 11; calState.year--; }
+    calState.selectedDay = null; redraw();
+  });
+  document.getElementById("calNext").addEventListener("click", () => {
+    calState.month++; if (calState.month > 11) { calState.month = 0; calState.year++; }
+    calState.selectedDay = null; redraw();
+  });
+  document.getElementById("calToday").addEventListener("click", () => {
+    const n = new Date(); calState.year = n.getFullYear(); calState.month = n.getMonth();
+    calState.selectedDay = isoDate(n); redraw();
+  });
+  const clr = document.getElementById("calClearDay");
+  if (clr) clr.addEventListener("click", () => { calState.selectedDay = null; redraw(); });
+  box.querySelectorAll("[data-cal-day]").forEach((b) => b.addEventListener("click", () => {
+    const d = b.dataset.calDay;
+    calState.selectedDay = calState.selectedDay === d ? null : d;
+    redraw();
+  }));
+  box.querySelectorAll("[data-cal-kind]").forEach((b) => b.addEventListener("click", () => { calState.kind = b.dataset.calKind; redraw(); }));
+  box.querySelectorAll("[data-cal-c]").forEach((b) => b.addEventListener("click", () => { calState.country = b.dataset.calC; redraw(); }));
+  box.querySelectorAll("[data-cal-mode]").forEach((b) => b.addEventListener("click", () => { calState.mode = b.dataset.calMode; calState.selectedDay = null; redraw(); }));
+}
