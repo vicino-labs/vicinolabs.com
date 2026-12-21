@@ -292,7 +292,7 @@ function openProDetail(p) {
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <h2 class="serif" style="margin:0;font-size:1.85rem;line-height:1.12;">${esc(name)}</h2>
           ${p.is_partner ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;">✓ ${esc(lang === "ko" ? "제휴" : "Partner")}</span>` : ""}
-          ${p.is_verified ? `<button type="button" id="verInfoBtn" class="tag press" style="border:0;cursor:pointer;background:var(--gold-soft);color:#6B4F1F;">✓ ${esc(d.verified)} ⓘ</button>` : ""}
+          ${p.is_verified ? `<button type="button" id="verInfoBtn" class="tag press" style="border:0;cursor:pointer;background:var(--gold-soft);color:#6B4F1F;">✓ ${esc(String(d.verified || "").replace(/^[✓\s]+/, ""))} ⓘ</button>` : ""}
         </div>
         ${p.is_verified ? `<div id="verInfoBox" style="display:none;margin:8px 0 12px;padding:12px 14px;border:1px solid rgba(176,141,87,0.45);border-radius:10px;background:var(--gold-soft);font-size:0.84rem;color:#533D16;">
           <strong style="display:block;margin-bottom:3px;">${esc(verifiedLabel)}</strong>
@@ -305,6 +305,21 @@ function openProDetail(p) {
           <div>🌐 ${esc(lang === "ko" ? "8개 언어 자동 번역" : "8-language translation")}</div>
           <div>✓ ${esc(p.is_verified ? verifiedLabel : (lang === "ko" ? "공개 프로필" : "Public profile"))}</div>
         </div>
+        ${(() => {
+          const placeLabels = {
+            student_home: lang === "ko" ? "방문 레슨(학생 집)" : lang === "en" ? "Student's home" : "Beim Schüler",
+            teacher_place: lang === "ko" ? "선생님 레슨실" : lang === "en" ? "Teacher's studio" : "Im Studio",
+            online: lang === "ko" ? "온라인 레슨" : lang === "en" ? "Online lessons" : "Online"
+          };
+          const langLabels = { ko: "한국어", de: "Deutsch", en: "English", it: "Italiano", fr: "Français", es: "Español", zh: "中文", ru: "Русский", ja: "日本語" };
+          const places = Array.isArray(p.lesson_places) ? p.lesson_places.map((c) => placeLabels[c]).filter(Boolean) : [];
+          const langs = Array.isArray(p.lesson_languages) ? p.lesson_languages.map((c) => langLabels[c] || c).filter(Boolean) : [];
+          const chipStyle = "display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:0.78rem;color:var(--ink);font-weight:500;";
+          let html = "";
+          if (places.length) html += `<div style="margin-top:12px;"><div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;">${esc(lang === "ko" ? "레슨 장소" : lang === "en" ? "Lesson location" : "Unterrichtsort")}</div><div style="display:flex;flex-wrap:wrap;gap:6px;">${places.map((x) => `<span style="${chipStyle}">${esc(x)}</span>`).join("")}</div></div>`;
+          if (langs.length) html += `<div style="margin-top:12px;"><div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;">${esc(lang === "ko" ? "레슨 가능한 언어" : lang === "en" ? "Teaching languages" : "Unterrichtssprachen")}</div><div style="display:flex;flex-wrap:wrap;gap:6px;">${langs.map((x) => `<span style="${chipStyle}">${esc(x)}</span>`).join("")}</div></div>`;
+          return html;
+        })()}
         <div id="proBio" class="d-bio">${esc(p.bio || "")}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           ${p.bio ? `<button type="button" id="trBioBtn" class="btn btn-outline press" style="padding:6px 12px;font-size:0.78rem;">🌐 ${esc(lang === "ko" ? "내 언어로 번역 (AI)" : lang === "en" ? "Translate bio (AI)" : "Profil übersetzen (KI)")}</button>` : ""}
