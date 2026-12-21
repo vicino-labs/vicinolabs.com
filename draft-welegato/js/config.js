@@ -1,7 +1,7 @@
 export const SUPABASE_URL = "https://zowwxefjkvklmzzzznvr.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_GWm8fIiIeGt33SiRdQbXAg_aUiwMUQz";
 export const TURNSTILE_SITE_KEY = "0x4AAAAAAE-DPE-XNwkkeKAg";
-export const PUBLIC_PRO_LIMIT = 6;
+export const PUBLIC_PRO_LIMIT = 8;
 export const PUBLIC_PREVIEW_LIMIT = 4;
 
 const TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");

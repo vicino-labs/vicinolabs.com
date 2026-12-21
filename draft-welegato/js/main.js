@@ -1,4 +1,4 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss71";
 import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss70";
 import { applyStaticI18n } from "./static_i18n.js?v=swiss70";
 const trCat = (lbl) => {
