@@ -1,6 +1,6 @@
 import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js";
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss44";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss63";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss70";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss70";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;

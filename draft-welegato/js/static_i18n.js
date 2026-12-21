@@ -204,6 +204,21 @@ export const STATIC_I18N = {
 
 export function applyStaticI18n(lang) {
   const s = STATIC_I18N[lang] || STATIC_I18N.de;
+  const heroKickers = {
+    ko: ["LERNEN", "UNTERRICHTEN"],
+    de: ["LERNEN", "UNTERRICHTEN"],
+    en: ["LEARN", "TEACH"],
+    it: ["IMPARARE", "INSEGNARE"],
+    fr: ["APPRENDRE", "ENSEIGNER"],
+    es: ["APRENDER", "ENSEÑAR"],
+    zh: ["学习", "教学"],
+    ru: ["УЧИТЬСЯ", "ПРЕПОДАВАТЬ"],
+  };
+  const hk = heroKickers[lang] || heroKickers.de;
+  const kl = document.querySelector(".split-learn .kicker");
+  const kt = document.querySelector(".split-teach .kicker");
+  if (kl) kl.textContent = hk[0];
+  if (kt) kt.textContent = hk[1];
   const pStrip = document.getElementById("portalStrip");
   if (pStrip) {
     const h2 = pStrip.querySelector("h2");

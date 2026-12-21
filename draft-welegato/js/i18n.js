@@ -41,10 +41,10 @@ export const COPY = {
   ko: {
     login: "로그인", logout: "로그아웃", myPage: "내 계정",
     learnTitle: "배우고 싶어요",
-    learnSub: "음악 선생님, 반주자, 오디션·콩쿨 일정을 찾아보세요 — 학생과 학부모는 무료입니다.",
+    learnSub: "음악 선생님, 반주자, 오디션·콩쿨 일정을 찾아보세요.\n학생과 학부모는 무료입니다.",
     learnBtn: "선생님·일정 둘러보기 →",
     teachTitle: "선생님이에요",
-    teachSub: "무료로 프로필을 등록하고 인증을 받은 뒤, 웹과 앱에서 바로 학생과 연결하세요.",
+    teachSub: "무료로 프로필을 등록하고 인증을 받은 뒤,\n웹과 앱에서 학생과 바로 연결하세요.",
     teachBtn: "로그인 · 선생님으로 시작 →",
     wsTitle: "", wsHeading: "선생님 · 연주자 찾기", kickerDir: "유럽 · 한국 클래식 디렉토리",
     tabPros: "선생님", tabStudents: "찾아요", tabJobs: "오디션·채용", tabEvents: "음악 일정", tabNews: "뉴스", tabConsults: "상담 요청", tabChat: "채팅",
