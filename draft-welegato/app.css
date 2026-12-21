@@ -756,7 +756,7 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
     position: fixed;
     top: 56px;
     right: 12px;
-    width: 220px;
+    width: 168px;
     background: #FFFFFF;
     border: 1px solid #EAE2D4;
     border-radius: 14px;
@@ -774,13 +774,13 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
     color: var(--ink);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 15px;
+    justify-content: flex-end;
+    padding: 0 16px;
     font-family: inherit;
     font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
-    text-align: left;
+    text-align: right;
   }
   .mobile-tab-menu button:last-child { border-bottom: 0; }
   .mobile-tab-menu button.is-active { background: var(--wine-soft); color: var(--wine); }

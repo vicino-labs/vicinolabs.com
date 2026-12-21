@@ -1404,8 +1404,8 @@ function renderMobileTabMenu() {
   const cBtn = document.getElementById("navConsultsBtn");
   const chBtn = document.getElementById("navChatBtn");
   const authEl = document.getElementById("authBtn");
-  mobileTabMenu.innerHTML = tabs.map(([key, label, cnt]) =>
-    `<button type="button" data-mtab="${key}" class="${tab === key ? "is-active" : ""}"><span>${esc(label)}</span><span class="mtm-cnt">${esc(cnt)}</span></button>`
+  mobileTabMenu.innerHTML = tabs.map(([key, label]) =>
+    `<button type="button" data-mtab="${key}" class="${tab === key ? "is-active" : ""}"><span>${esc(label)}</span></button>`
   ).join("") + `<div class="mtm-sep"></div>` +
     (isLoggedIn ? `<button type="button" data-mact="navFavBtn"><span>${esc(favTxt)}</span></button>` : "") +
     (isLoggedIn && cBtn ? `<button type="button" data-mact="navConsultsBtn"><span>${esc(cBtn.textContent.trim())}</span></button>` : "") +
