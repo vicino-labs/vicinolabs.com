@@ -4,7 +4,7 @@ export const COPY = {
   de: {
     login: "Anmelden", logout: "Abmelden", myPage: "Mein Konto",
     learnTitle: "Lehrer & Musiker",
-    learnSub: "Musiklehrkräfte, Korrepetition, Vorsingen & Termine finden — für Lernende und Eltern kostenlos.",
+    learnSub: "Musiklehrkräfte, Korrepetition, Vorsingen & Termine finden.\nFür Lernende und Eltern kostenlos.",
     learnBtn: "Lehrkräfte & Termine entdecken →",
     teachTitle: "Als Profi starten",
     teachSub: "Kostenlos Profil anlegen, Abschlüsse prüfen lassen und im Web oder per App direkt mit Lernenden chatten.",
@@ -78,7 +78,7 @@ export const COPY = {
   en: {
     login: "Log in", logout: "Log out", myPage: "Account",
     learnTitle: "Teachers & Musicians",
-    learnSub: "Find music teachers, coaches, auditions, and events — free for students and parents.",
+    learnSub: "Find music teachers, coaches, auditions, and events.\nFree for students and parents.",
     learnBtn: "Browse teachers & events →",
     teachTitle: "Start as a Pro",
     teachSub: "Create a free profile, get credentials verified, and connect directly on web and mobile.",
@@ -115,7 +115,7 @@ export const COPY = {
   it: {
     login: "Accedi", logout: "Esci", myPage: "Account",
     learnTitle: "Insegnanti e Musicisti",
-    learnSub: "Trova insegnanti di musica, pianisti accompagnatori, audizioni ed eventi — gratuito per studenti e famiglie.",
+    learnSub: "Trova insegnanti, pianisti accompagnatori, audizioni ed eventi.\nGratuito per studenti e famiglie.",
     learnBtn: "Scopri insegnanti ed eventi →",
     teachTitle: "Inizia come Pro",
     teachSub: "Crea un profilo gratuito, verifica i tuoi titoli e connettiti subito via web e app.",
@@ -152,7 +152,7 @@ export const COPY = {
   fr: {
     login: "Connexion", logout: "Déconnexion", myPage: "Compte",
     learnTitle: "Professeurs & Musiciens",
-    learnSub: "Trouvez des professeurs, accompagnateurs, auditions et concours — gratuit pour les élèves et parents.",
+    learnSub: "Trouvez des professeurs, accompagnateurs, auditions et concours.\nGratuit pour les élèves et parents.",
     learnBtn: "Explorer professeurs & événements →",
     teachTitle: "Devenir Pro",
     teachSub: "Créez un profil gratuit, faites vérifier vos diplômes et échangez sur le web et l'app.",
@@ -189,7 +189,7 @@ export const COPY = {
   es: {
     login: "Iniciar sesión", logout: "Salir", myPage: "Cuenta",
     learnTitle: "Profesores y Músicos",
-    learnSub: "Encuentra profesores, acompañantes, audiciones y concursos — gratis para estudiantes y familias.",
+    learnSub: "Encuentra profesores, acompañantes, audiciones y concursos.\nGratis para estudiantes y familias.",
     learnBtn: "Explorar profesores y eventos →",
     teachTitle: "Empezar como Pro",
     teachSub: "Crea tu perfil gratis, verifica tu formación y conecta directamente por web y app.",
@@ -226,7 +226,7 @@ export const COPY = {
   zh: {
     login: "登录", logout: "退出", myPage: "我的账户",
     learnTitle: "寻找老师与演奏家",
-    learnSub: "寻找古典音乐老师、伴奏、试奏招聘与比赛日程 — 学生与家长完全免费。",
+    learnSub: "寻找古典音乐老师、伴奏、试奏招聘与比赛日程。\n学生与家长完全免费。",
     learnBtn: "浏览老师与日程 →",
     teachTitle: "成为专业用户",
     teachSub: "免费创建主页、完成学历认证，在网页与手机端直接联系学生。",
@@ -263,7 +263,7 @@ export const COPY = {
   ru: {
     login: "Войти", logout: "Выйти", myPage: "Аккаунт",
     learnTitle: "Преподаватели и музыканты",
-    learnSub: "Находите преподавателей, концертмейстеров, прослушивания и конкурсы — бесплатно для учеников и родителей.",
+    learnSub: "Находите преподавателей, концертмейстеров, прослушивания и конкурсы.\nБесплатно для учеников и родителей.",
     learnBtn: "Смотреть преподавателей и события →",
     teachTitle: "Начать как Pro",
     teachSub: "Создайте бесплатный профиль, пройдите проверку дипломов и общайтесь с учениками на сайте и в приложении.",
