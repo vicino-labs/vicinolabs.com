@@ -29,6 +29,32 @@ function toggleFav(id) {
 }
 const STORE = { pros: [], students: [], jobs: [], events: [], news: [], consults: [], chats: [], people: {} };
 
+const ROM_CACHE = new Map();
+function romanizeMissingNames(root) {
+  if (!root || lang === "ko") return;
+  const targets = [...root.querySelectorAll("[data-rom-id]")];
+  targets.forEach((el) => {
+    const id = el.dataset.romId;
+    const raw = (el.textContent || "").trim();
+    if (!id || !/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(raw)) return;
+    const key = `${id}:${lang}`;
+    if (ROM_CACHE.has(key)) {
+      const hit = ROM_CACHE.get(key);
+      if (hit) el.textContent = hit;
+      return;
+    }
+    ROM_CACHE.set(key, "");
+    sbFn("translate-bio", { kind: "expert", field: "name", id, lang })
+      .then((res) => {
+        const t = (res?.translation || res?.text || "").trim();
+        if (!t) return;
+        ROM_CACHE.set(key, t);
+        document.querySelectorAll(`[data-rom-id="${id}"]`).forEach((node) => { node.textContent = t; });
+      })
+      .catch(() => {});
+  });
+}
+
 function pickPersonName(p) {
   if (!p) return "";
   return (lang === "ko" ? (p.display_name || p.full_name || p.display_name_latin) : (p.display_name_latin || p.display_name || p.full_name)) || "";
@@ -1151,7 +1177,7 @@ function render() {
       const underText = (rawHeadline && (lang === "ko" || !hasHangul))
         ? rawHeadline
         : (p.category_labels || []).slice(0, 2).map(trCat).join(" · ");
-      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><strong>${esc(name)}</strong><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
+      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><strong data-rom-id="${esc(p.id)}">${esc(name)}</strong><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
     };
     const partners = allPartners;
     const regular = shown;
@@ -1163,7 +1189,7 @@ function render() {
               ${p.photo_path ? `<img class="partner-gal-img" src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span class="partner-gal-img" style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
               <div class="partner-gal-meta" style="min-width:0;">
                 <span class="partner-gal-badge" style="display:inline-block;font-size:0.72rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;">✓ ${esc(lang === "ko" ? "공식 제휴" : "Partner")}</span>
-                <strong style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc((lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "")}</strong>
+                <strong data-rom-id="${esc(p.id)}" style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc((lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "")}</strong>
                 <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([p.country, (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · "))}</span>
               </div>
             </button>`).join("")}
@@ -1175,6 +1201,7 @@ function render() {
     if (bp) bp.addEventListener("click", openPostRequestSheet);
     box.querySelectorAll("[data-fav-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(el.dataset.favId); render(); }));
     box.querySelectorAll("[data-pro-id]").forEach((btn) => btn.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === btn.dataset.proId); if (p) openProDetail(p); }));
+    romanizeMissingNames(box);
   } else if (tab === "students") {
     box.className = "grid-list";
     if (q) items = items.filter((s) => JSON.stringify(s).toLowerCase().includes(q));
