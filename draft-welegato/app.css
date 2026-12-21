@@ -869,3 +869,5 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
 .tabs-row { width: 100%; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 14px; }
 .tabs-row .mode-tabs { width: fit-content !important; flex: 0 1 auto !important; display: inline-flex !important; max-width: calc(100% - 140px); margin: 0 !important; }
 .tabs-row .loc-chip-standalone { margin: 0 !important; align-self: center !important; }
+.ws-top-opera .tabs-row { max-width: 80% !important; margin: 0 auto !important; }
+@media (max-width: 820px) { .ws-top-opera .tabs-row { max-width: 100% !important; } }

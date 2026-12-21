@@ -662,6 +662,7 @@ function renderPortalStrip() {
 function render() {
   const session = getSession();
   const d = COPY[lang];
+  renderNoticeBar();
   const q = document.getElementById("qInput").value.trim().toLowerCase();
   const country = document.getElementById("countrySelect").value;
   const extra = document.getElementById("extraSelect").value;
@@ -1018,17 +1019,22 @@ function render() {
       sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
       try {
         const [rows, shareRows] = await Promise.all([
-          sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=100`),
+          sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.desc&limit=100`),
           sbGet(`chat_file_shares?conversation_id=eq.${encodeURIComponent(cid)}&select=id,sender_id,app,kind,title,subtitle,size,expires_at,revoked_at`).catch(() => [])
         ]);
-        currentMsgs = Array.isArray(rows) ? rows : [];
+        currentMsgs = Array.isArray(rows) ? rows.slice().reverse() : [];
         if (Array.isArray(shareRows)) shareRows.forEach((s) => { if (s?.id) currentShares[s.id] = s; });
+        paintMsgs(true);
         const otherIds = currentMsgs.filter((m) => m.sender_id !== uid && m.id).map((m) => m.id).slice(-50);
         if (otherIds.length) {
-          const tr = await sbFn("translate-message", { ids: otherIds, lang, kind: "message" }).catch(() => null);
-          if (tr?.ok && tr.data?.translations) currentTranslations = tr.data.translations;
+          sbFn("translate-message", { ids: otherIds, lang, kind: "message" })
+            .then((tr) => {
+              if (tr?.ok && tr.data?.translations && window.__wlActiveConvId === cid) {
+                currentTranslations = tr.data.translations;
+                paintMsgs(false);
+              }
+            }).catch(() => {});
         }
-        paintMsgs(true);
       } catch (e) { body.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
 
       window.__wlRtSub = subscribeConversation({
