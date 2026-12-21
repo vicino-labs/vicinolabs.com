@@ -132,27 +132,39 @@ html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", ser
 .btn-social { width: 100%; background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); padding: 11px 14px; font-size: 0.88rem; }
 .btn-kakao { background: #FEE500; color: #191919; border-color: #F0D600; }
 
-/* Clean solid header on logged-out split hero (no white-on-white wash) */
+/* Seamless transparent header over logged-out split hero (frosted on scroll) */
+body.is-hero #navFavBtn { display: none !important; }
 body.is-hero .nav {
-  background: #FFFFFF !important;
-  border-bottom: 1px solid var(--line) !important;
+  position: fixed !important;
+  top: 0; left: 0; right: 0;
+  background: transparent !important;
+  border-bottom: 0 !important;
   backdrop-filter: none !important;
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
-body.is-hero .nav .brand { color: var(--wine) !important; }
-body.is-hero .nav .lang-btn { color: #666666 !important; }
+body.is-hero .nav .brand { color: var(--wine) !important; text-shadow: 0 1px 12px rgba(255,255,255,0.72); }
+body.is-hero .nav .lang-btn { color: #1A130C !important; }
 body.is-hero .nav .btn-outline,
-body.is-hero .nav .nav-btn {
-  background: #FFFFFF !important;
-  border-color: #DCD4C7 !important;
+body.is-hero .nav .nav-btn,
+body.is-hero .nav .lang-dd-btn {
+  background: rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255,255,255,0.65) !important;
   color: #111111 !important;
 }
+body.is-hero .nav.is-scrolled {
+  background: rgba(255,255,255,0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(224,216,204,0.8) !important;
+}
+body.is-hero .nav.is-scrolled .brand { text-shadow: none; }
 body.is-hero .nav .btn-dark,
 body.is-hero .nav .btn-wine {
   background: #111111 !important;
   border-color: #111111 !important;
   color: #FFFFFF !important;
 }
-body.is-hero #heroView { background: #FFFFFF; }
+body.is-hero #heroView { background: #FFFFFF; margin-top: 0; }
 body.is-hero .ws-top-opera {
   margin-top: 0;
   padding: 40px 32px 14px;

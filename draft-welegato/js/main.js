@@ -1390,7 +1390,7 @@ function renderMobileTabMenu() {
   mobileTabMenu.innerHTML = tabs.map(([key, label, cnt]) =>
     `<button type="button" data-mtab="${key}" class="${tab === key ? "is-active" : ""}"><span>${esc(label)}</span><span class="mtm-cnt">${esc(cnt)}</span></button>`
   ).join("") + `<div class="mtm-sep"></div>` +
-    `<button type="button" data-mact="navFavBtn"><span>${esc(favTxt)}</span></button>` +
+    (session ? `<button type="button" data-mact="navFavBtn"><span>${esc(favTxt)}</span></button>` : "") +
     (session && cBtn ? `<button type="button" data-mact="navConsultsBtn"><span>${esc(cBtn.textContent.trim())}</span></button>` : "") +
     (session && chBtn ? `<button type="button" data-mact="navChatBtn"><span>${esc(chBtn.textContent.trim())}</span></button>` : "") +
     (authEl ? `<button type="button" data-mact="authBtn"><span>${esc(authEl.textContent.trim())}</span></button>` : "");
