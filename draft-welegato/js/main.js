@@ -229,9 +229,10 @@ async function loadData() {
       }
       return await sbRpc("public_pros").catch(() => []);
     };
-    const [pros, hiddenCnt, students, jobs, events, news] = await Promise.all([
+    const [pros, hiddenCnt, adminProsList, students, jobs, events, news] = await Promise.all([
       loadPros(),
-      session ? Promise.resolve(0) : sbRpc("members_only_pro_count").catch(() => 0),
+      sbRpc("members_only_pro_count").catch(() => 0),
+      (session && isAdminSession() ? sbRpc("admin_list_pros").catch(() => null) : Promise.resolve(null)),
       (session
         ? sbRpc("get_lesson_requests_v3", {
             p_category: null,
@@ -260,7 +261,8 @@ async function loadData() {
     STORE.events = Array.isArray(events) ? events : [];
     STORE.news = Array.isArray(news) ? news : [];
 
-    const totalPros = STORE.pros.length + hiddenProCount;
+    const adminTotalPros = Array.isArray(adminProsList) ? adminProsList.length : 0;
+    const totalPros = Math.max(STORE.pros.length + hiddenProCount, adminTotalPros);
     document.getElementById("cntPros").textContent = totalPros;
     document.getElementById("cntStudents").textContent = STORE.students.length;
     document.getElementById("cntJobs").textContent = STORE.jobs.length;
