@@ -106,6 +106,14 @@ export function renderMusicCalendar(box, events, { lang, esc, pickI18n }) {
   const isClosed = (e) => { const p = parseDay(e.apply_until); return Boolean(p && p < todayIso); };
   const openEvents = matched.filter((e) => !isClosed(e)).sort(byDate);
   const closedEvents = matched.filter(isClosed).sort(byDate).reverse();
+  const needUpcoming = !calState.selectedDay && calState.mode === "calendar" && openEvents.length < 5;
+  const openIds = new Set(openEvents.map((e) => e.id));
+  const upcomingExtra = needUpcoming
+    ? filtered
+        .filter((e) => !isClosed(e) && !openIds.has(e.id) && (parseDay(e.apply_until) || parseDay(e.starts_on) || "") > `${monthPrefix}-31`)
+        .sort(byDate)
+        .slice(0, Math.max(0, 5 - openEvents.length))
+    : [];
 
   const chipStyle = (active) => `padding:6px 13px;border-radius:999px;border:1px solid ${active ? "#6B1D2A" : "#E5DCCE"};background:${active ? "#F4E7E9" : "#FFFFFF"};color:${active ? "#6B1D2A" : "var(--ink)"};font-size:0.8rem;font-weight:${active ? "700" : "500"};cursor:pointer;white-space:nowrap;font-family:inherit;`;
   const kindLbl = (k) => (KIND_LABELS[k] && (KIND_LABELS[k][lang] || KIND_LABELS[k].en)) || k || "";
@@ -131,10 +139,13 @@ export function renderMusicCalendar(box, events, { lang, esc, pickI18n }) {
     </${tag}>`;
   };
 
-  const listHtml = (openEvents.length || closedEvents.length)
+  const listHtml = (openEvents.length || upcomingExtra.length || closedEvents.length)
     ? (openEvents.length
         ? openEvents.map((e) => renderCard(e, false)).join("")
-        : `<div style="border:1px dashed #DFD5C6;border-radius:14px;padding:22px 16px;text-align:center;color:var(--muted);font-size:0.84rem;">${esc(isKo ? "현재 접수 중인 일정이 없어요." : "No open events right now.")}</div>`)
+        : (upcomingExtra.length ? "" : `<div style="border:1px dashed #DFD5C6;border-radius:14px;padding:22px 16px;text-align:center;color:var(--muted);font-size:0.84rem;">${esc(isKo ? "현재 접수 중인 일정이 없어요." : "No open events right now.")}</div>`))
+      + (upcomingExtra.length
+        ? `<div style="font-size:0.78rem;font-weight:700;color:var(--muted);padding:10px 4px 2px;letter-spacing:0.01em;">${esc(isKo ? "다가오는 일정" : "Upcoming")}</div>` + upcomingExtra.map((e) => renderCard(e, false)).join("")
+        : "")
       + (closedEvents.length
         ? `<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--muted);padding:8px 4px;list-style:none;">${esc(isKo ? `접수 마감된 일정 (${closedEvents.length}) ▾` : `Closed events (${closedEvents.length}) ▾`)}</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">${closedEvents.map((e) => renderCard(e, true)).join("")}</div></details>`
         : "")
