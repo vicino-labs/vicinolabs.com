@@ -1371,10 +1371,52 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDet
   loadStoredSession();
   const fromOAuth = await consumeOAuthCallback();
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileTabMenu = document.getElementById("mobileTabMenu");
+function renderMobileTabMenu() {
+  if (!mobileTabMenu) return;
+  const d = COPY[lang] || COPY.de;
+  const cntOf = (id) => document.getElementById(id)?.textContent || "";
+  const tabs = [
+    ["pros", d.tabPros || "Lehrkräfte", cntOf("cntPros")],
+    ["requests", d.tabRequests || "Gesuche", cntOf("cntReq")],
+    ["jobs", d.tabJobs || "Auditions & Jobs", cntOf("cntJobs")],
+    ["events", d.tabEvents || "Termine", cntOf("cntEvents")],
+    ["news", d.tabNews || "News", cntOf("cntNews")],
+  ];
+  const favTxt = document.getElementById("navFavBtn")?.textContent?.trim() || "♥ 0";
+  const cBtn = document.getElementById("navConsultsBtn");
+  const chBtn = document.getElementById("navChatBtn");
+  const authEl = document.getElementById("authBtn");
+  mobileTabMenu.innerHTML = tabs.map(([key, label, cnt]) =>
+    `<button type="button" data-mtab="${key}" class="${tab === key ? "is-active" : ""}"><span>${esc(label)}</span><span class="mtm-cnt">${esc(cnt)}</span></button>`
+  ).join("") + `<div class="mtm-sep"></div>` +
+    `<button type="button" data-mact="navFavBtn"><span>${esc(favTxt)}</span></button>` +
+    (session && cBtn ? `<button type="button" data-mact="navConsultsBtn"><span>${esc(cBtn.textContent.trim())}</span></button>` : "") +
+    (session && chBtn ? `<button type="button" data-mact="navChatBtn"><span>${esc(chBtn.textContent.trim())}</span></button>` : "") +
+    (authEl ? `<button type="button" data-mact="authBtn"><span>${esc(authEl.textContent.trim())}</span></button>` : "");
+  mobileTabMenu.querySelectorAll("[data-mtab]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const k = b.getAttribute("data-mtab");
+      document.querySelector(`.mode-tabs .m-tab[data-tab="${k}"]`)?.click();
+      mobileMenuBtn.closest(".nav-right")?.classList.remove("is-menu-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      document.getElementById("appView")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  mobileTabMenu.querySelectorAll("[data-mact]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const id = b.getAttribute("data-mact");
+      document.getElementById(id)?.click();
+      mobileMenuBtn.closest(".nav-right")?.classList.remove("is-menu-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 if (mobileMenuBtn) {
   const navRightEl = mobileMenuBtn.closest(".nav-right");
   mobileMenuBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    renderMobileTabMenu();
     const open = navRightEl.classList.toggle("is-menu-open");
     mobileMenuBtn.setAttribute("aria-expanded", String(open));
   });
@@ -1383,12 +1425,6 @@ if (mobileMenuBtn) {
       navRightEl.classList.remove("is-menu-open");
       mobileMenuBtn.setAttribute("aria-expanded", "false");
     }
-  });
-  navRightEl?.querySelectorAll("button:not(#mobileMenuBtn)").forEach((b) => {
-    b.addEventListener("click", () => {
-      navRightEl.classList.remove("is-menu-open");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-    });
   });
 }
 
