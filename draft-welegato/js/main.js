@@ -279,8 +279,9 @@ function openProDetail(p) {
   const loc = [p.country, p.postal_code].filter(Boolean).join(" · ");
   const ytId = ytEmbedId(p.youtube_url);
   const ytEmbedHtml = ytId
-    ? `<div style="position:relative;margin-top:16px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;">
-        <iframe src="https://www.youtube-nocookie.com/embed/${esc(ytId)}?rel=0&modestbranding=1&iv_load_policy=3" title="Performance video" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0;"></iframe>
+    ? `<div id="ytWrap" style="position:relative;margin-top:16px;aspect-ratio:16/9;background:#120E0C;border-radius:12px;overflow:hidden;cursor:pointer;" data-yt-id="${esc(ytId)}">
+        <img src="https://i.ytimg.com/vi/${esc(ytId)}/hqdefault.jpg" alt="Performance preview" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.86);" />
+        <button type="button" id="ytPlayBtn" aria-label="Play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:0;background:rgba(107,29,42,0.92);color:#FFFFFF;font-size:1.35rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,0.42);">▶</button>
       </div>
       <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">${esc(lang === "ko" ? "외부 이탈 방지를 위해 welegato 안에서만 재생돼요." : "Plays directly inside welegato.")}</div>`
     : "";
@@ -339,6 +340,20 @@ function openProDetail(p) {
       </aside>
     </div>
   `;
+  const ytWrap = document.getElementById("ytWrap");
+  if (ytWrap) {
+    ytWrap.addEventListener("click", () => {
+      const id = ytWrap.getAttribute("data-yt-id");
+      if (!id || ytWrap.dataset.playing) return;
+      ytWrap.dataset.playing = "1";
+      ytWrap.style.cursor = "default";
+      ytWrap.innerHTML = `
+        <iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0" title="Performance video" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0;"></iframe>
+        <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:52px;background:transparent;z-index:2;"></div>
+        <div aria-hidden="true" style="position:absolute;bottom:0;right:0;width:142px;height:44px;background:transparent;z-index:2;"></div>
+        <div aria-hidden="true" style="position:absolute;bottom:0;left:0;width:58px;height:44px;background:transparent;z-index:2;"></div>`;
+    });
+  }
   const verBtn = document.getElementById("verInfoBtn");
   const verBox = document.getElementById("verInfoBox");
   if (verBtn && verBox) verBtn.addEventListener("click", () => { verBox.style.display = verBox.style.display === "none" ? "block" : "none"; });
