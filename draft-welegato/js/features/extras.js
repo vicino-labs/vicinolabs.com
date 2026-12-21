@@ -174,9 +174,28 @@ export async function openAdminModal(openSheetFn, esc, lang = "ko") {
                 <div><strong>${isKo ? "최근 로그인" : "Last sign-in"}</strong>: ${esc(lStr)}</div>
                 <div><strong>${isKo ? "휴대폰 인증" : "Phone"}</strong>: ${u.phone_verified ? (u.phone_country ? `+${esc(u.phone_country)} ✓` : "✓") : (isKo ? "미인증" : "Unverified")}</div>
                 <div style="font-size:0.74rem;color:var(--muted);word-break:break-all;">ID: ${esc(u.id)}</div>
+                <button type="button" id="admChatUserBtn" class="btn btn-wine press" style="margin-top:6px;padding:9px 14px;font-size:0.84rem;">💬 ${isKo ? "채팅방 열기 / 바로 메시지 보내기" : "Open chat / Message"}</button>
               </div>
             `;
             document.getElementById("admBackUsers").addEventListener("click", () => loadTab("users"));
+            document.getElementById("admChatUserBtn").addEventListener("click", async () => {
+              const btn = document.getElementById("admChatUserBtn");
+              btn.disabled = true;
+              try {
+                const cid = await sbRpc("find_conversation_with", { other_user: u.id }).catch(() => null);
+                if (cid) {
+                  document.getElementById("detailClose")?.click();
+                  window.dispatchEvent(new CustomEvent("wl:open-chat", { detail: { id: cid, otherId: u.id, name: nm } }));
+                } else {
+                  const msg = prompt(isKo ? `${nm}님에게 보낼 첫 메시지를 입력하세요:` : `First message to ${nm}:`);
+                  if (msg && msg.trim()) {
+                    await sbRpc("request_consultation", { recipient: u.id, message: msg.trim(), as_pro: false });
+                    alert(isKo ? "✓ 메시지를 보냈습니다!" : "✓ Message sent!");
+                  }
+                }
+              } catch (err) { alert(err.message || String(err)); }
+              btn.disabled = false;
+            });
           }));
         };
         body.innerHTML = `
