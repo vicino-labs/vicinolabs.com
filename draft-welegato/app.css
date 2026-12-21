@@ -153,7 +153,28 @@ body.is-hero .nav .btn-wine {
   color: #FFFFFF !important;
 }
 body.is-hero #heroView { background: #FFFFFF; }
-body.is-hero .ws-top-opera { margin-top: 0; }
+body.is-hero .ws-top-opera {
+  margin-top: 0;
+  padding: 40px 32px 14px;
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+}
+body.is-hero .ws-top-opera::before,
+body.is-hero .ws-top-opera::after { display: none !important; }
+body.is-hero .ws-top-opera .kicker { color: var(--wine) !important; text-shadow: none !important; }
+body.is-hero .ws-top-opera #wsLoggedTitle { color: var(--ink) !important; text-shadow: none !important; }
+body.is-hero .ws-top-opera .mode-tabs {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-radius: 0;
+  padding: 6px 0 0;
+  border-bottom: 1px solid var(--line) !important;
+}
+body.is-hero .ws-top-opera .m-tab { color: var(--ink-soft) !important; text-shadow: none !important; }
+body.is-hero .ws-top-opera .m-tab[aria-selected="true"] { color: var(--ink) !important; border-bottom-color: var(--wine) !important; }
+body.is-hero .ws-top-opera .m-tab .cnt,
+body.is-hero .ws-top-opera .m-tab[aria-selected="true"] .cnt { color: var(--wine) !important; text-shadow: none !important; }
+body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
 
 /* Full-Viewport Concept 3 Split Hero (kept sharp & clean) */
 .split-hero {
