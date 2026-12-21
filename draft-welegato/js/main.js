@@ -359,7 +359,7 @@ function openProDetail(p) {
         ${ytEmbedHtml}
       </div>
       <aside class="pro-sticky">
-        <img id="proZoomImg" src="${esc(p.photo_path || fallbackProPhoto(p))}" alt="${esc(name)}" title="${esc(lang === "ko" ? "클릭해 크게 보기" : "Click to enlarge")}" style="cursor:zoom-in;" onerror="this.onerror=null;this.src='${esc(fallbackProPhoto(p))}'" />
+        <img id="proZoomImg" src="${esc(p.photo_path || fallbackProPhoto(p))}" alt="${esc(name)}" title="${esc(lang === "ko" ? "클릭해 크게 보기" : "Click to enlarge")}" draggable="false" oncontextmenu="return false" style="cursor:zoom-in;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;" onerror="this.onerror=null;this.src='${esc(fallbackProPhoto(p))}'" />
         <strong style="display:block;font-size:1.12rem;margin-bottom:2px;">${esc(name)}</strong>
         <span style="display:block;font-size:0.8rem;color:var(--muted);margin-bottom:12px;">${esc(loc)}</span>
         <div id="stickyCtaBox"></div>
@@ -372,7 +372,7 @@ function openProDetail(p) {
     zoomImg.addEventListener("click", () => {
       const ov = document.createElement("div");
       ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(12,10,9,0.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;";
-      ov.innerHTML = `<button type="button" aria-label="Close" style="position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,0.35);background:rgba(0,0,0,0.45);color:#FFFFFF;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">×</button><img src="${esc(zoomImg.currentSrc || zoomImg.src)}" alt="${esc(name)}" style="max-width:94vw;max-height:90vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,0.55);" />`;
+      ov.innerHTML = `<button type="button" aria-label="Close" style="position:absolute;top:18px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,0.35);background:rgba(0,0,0,0.45);color:#FFFFFF;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">×</button><div style="position:relative;display:inline-block;" oncontextmenu="return false"><img src="${esc(zoomImg.currentSrc || zoomImg.src)}" alt="${esc(name)}" draggable="false" oncontextmenu="return false" style="max-width:94vw;max-height:90vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,0.55);-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;pointer-events:none;display:block;" /><div style="position:absolute;inset:0;z-index:1;"></div></div>`;
       const close = () => { ov.remove(); document.removeEventListener("keydown", onKey); };
       const onKey = (e) => { if (e.key === "Escape") close(); };
       ov.addEventListener("click", close);
