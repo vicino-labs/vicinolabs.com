@@ -1167,6 +1167,7 @@ function render() {
 
   renderPortalStrip();
 
+  if (tab !== "students") box.style.cssText = "";
   if (tab === "pros") {
     box.className = "grid";
     if (extra === "VERIFIED") items = items.filter((r) => r.is_verified);
@@ -1234,30 +1235,36 @@ function render() {
     box.querySelectorAll("[data-pro-id]").forEach((btn) => btn.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === btn.dataset.proId); if (p) openProDetail(p); }));
     romanizeMissingNames(box);
   } else if (tab === "students") {
-    box.className = "grid-list";
+    box.className = "req-list";
+    box.style.cssText = "display:flex;flex-direction:column;gap:14px;width:100%;max-width:860px;margin:0 auto;";
     if (q) items = items.filter((s) => JSON.stringify(s).toLowerCase().includes(q));
     const shown = session ? items : items.slice(0, PUBLIC_PREVIEW_LIMIT);
     document.getElementById("statusText").textContent = (!session && items.length > PUBLIC_PREVIEW_LIMIT) ? d.previewNote(shown.length, items.length) : d.results(items.length);
-    const topBar = `<div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px;">
+    const topBar = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px 6px;">
       <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(lang === "ko" ? "먼저 연락하면 20포인트가 쓰여요. 거절되거나 48시간 안에 답이 없으면 돌려드려요." : lang === "en" ? "Reaching out uses 20 points. Refunded if declined or unanswered within 48h." : "Erste Nachricht kostet 20 Punkte. Rückerstattung bei Ablehnung oder nach 48h.")}</span>
-      <button type="button" class="btn btn-wine press" id="postReqTopBtn" style="padding:7px 14px;font-size:0.82rem;">+ ${esc(lang === "ko" ? "찾아요 글 올리기" : lang === "en" ? "Post request" : "Anfrage posten")}</button>
+      <button type="button" class="btn btn-wine press" id="postReqTopBtn" style="padding:8px 16px;font-size:0.84rem;border-radius:999px;">+ ${esc(lang === "ko" ? "찾아요 글 올리기" : lang === "en" ? "Post request" : "Anfrage posten")}</button>
     </div>`;
     if (!items.length) { box.innerHTML = topBar + `<div class="empty">${esc(lang === "ko" ? "등록된 레슨 요청이 없거나 로그인 후 열람할 수 있어요." : d.empty)}</div>`; }
     else {
       box.innerHTML = topBar + shown.map((s) => {
         const isClosed = s.status === "closed";
         const chip = isClosed
-          ? `<span class="tag" style="background:#F7DFE1;color:#A1202A;font-weight:700;">${esc(lang === "ko" ? "마감" : "Closed")}</span>`
-          : `<span class="tag" style="background:#E7F3EC;color:var(--green);font-weight:700;">${esc(lang === "ko" ? "모집중" : "Open")}</span>`;
-        return `<div class="row-card" style="cursor:default;opacity:${isClosed ? 0.72 : 1};">
-          <div class="row-meta" style="justify-content:space-between;">
-            <span><strong>${esc(s.display_name || "Member")}</strong> · ${esc(s.category || "")} ${esc(s.city ? "· 📍 " + s.city : "")}</span>
+          ? `<span style="padding:4px 10px;border-radius:999px;background:#F7DFE1;color:#A1202A;font-size:0.75rem;font-weight:700;flex:0 0 auto;">${esc(lang === "ko" ? "마감" : "Closed")}</span>`
+          : `<span style="padding:4px 10px;border-radius:999px;background:#E7F3EC;color:#1F6B43;font-size:0.75rem;font-weight:700;flex:0 0 auto;">${esc(lang === "ko" ? "모집중" : "Open")}</span>`;
+        const tags = [s.category, s.city ? `📍 ${s.city}` : ""].filter(Boolean)
+          .map((t) => `<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#F5EFE5;color:var(--ink-soft);font-size:0.75rem;font-weight:500;">${esc(t)}</span>`).join("");
+        return `<div style="border:1px solid #E9E0D1;border-radius:16px;background:${isClosed ? "#F7F3EC" : "#FFFFFF"};padding:20px 22px;opacity:${isClosed ? 0.78 : 1};box-shadow:0 2px 10px rgba(0,0,0,0.025);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+            <strong style="font-size:1rem;color:var(--ink);">${esc(s.display_name || "Member")}</strong>
             ${chip}
           </div>
-          <p class="row-desc" style="-webkit-line-clamp:5;color:var(--ink);white-space:pre-line;">${esc(s.message || "")}</p>
-          <div class="row-foot">
-            <span>${esc((s.created_at || "").slice(0, 10))}</span>
-            ${!isClosed ? `<button type="button" class="btn btn-outline press" data-contact-sid="${esc(s.id)}" style="padding:6px 12px;font-size:0.78rem;">💬 ${esc(lang === "ko" ? "연락하기" : "Contact")}</button>` : ""}
+          ${tags ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${tags}</div>` : ""}
+          <p style="margin:0 0 14px;font-size:0.92rem;line-height:1.58;color:var(--ink);white-space:pre-line;">${esc(s.message || "")}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid #F0EAE0;">
+            <span style="font-size:0.78rem;color:var(--muted);">${esc((s.created_at || "").slice(0, 10))}</span>
+            ${!isClosed
+              ? `<button type="button" class="btn btn-wine press" data-contact-sid="${esc(s.id)}" style="padding:7px 14px;font-size:0.8rem;border-radius:999px;">💬 ${esc(lang === "ko" ? "연락하기" : "Contact")}</button>`
+              : `<span style="font-size:0.76rem;color:var(--muted);">${esc(lang === "ko" ? "마감된 요청" : "Closed")}</span>`}
           </div>
         </div>`;
       }).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
