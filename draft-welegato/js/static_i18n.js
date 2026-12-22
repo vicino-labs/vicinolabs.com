@@ -3,7 +3,7 @@ export const STATIC_I18N = {
   de: {
     portalTitle: "Klassik-Briefing heute",
     portalSub: "Vorspiele & Jobs · Wettbewerbe · News — wöchentlich aktualisiert",
-    trust: ["🔒 Sichere Zahlung mit Stripe", "🇪🇺 Hosting in Europa", "🛡 DSGVO-konform", "✓ Kostenlos für Schüler"],
+    trust: ["Sichere Zahlung mit Stripe", "🇪🇺 Hosting in Europa", "DSGVO-konform", "✓ Kostenlos für Schüler"],
     faqTitle: "Häufige Fragen",
     faqs: [
       ["Ist welegato für Schüler wirklich kostenlos?", "Ja. Suche, Beratungsanfrage, Chat nach Annahme und Echtzeit-Übersetzung sind für Schüler komplett kostenlos — ohne Abo oder Vermittlungsgebühr."],
@@ -19,7 +19,7 @@ export const STATIC_I18N = {
     proBannerDesc: "Ob im Studium oder bereits auf der Bühne — die Registrierung ist kostenlos. Verifizierte Profile erhalten ein goldenes Siegel und erscheinen weiter oben.",
     proBannerBtn: "Als Pro registrieren →",
     footerDesc: "We + Legato — verbunden durch Musik. welegato bringt Musiklernende und Lehrkräfte in Europa und Korea zusammen. Entwickelt von Vicino Labs.",
-    footerLoc: "📍 Europa & Südkorea · Online überall",
+    footerLoc: "Europa & Südkorea · Online überall",
     fCol1: "Service", fCol2: "Rechtliches", fCol3: "Kontakt",
     fLinks1: ["Klassik-Briefing", "Musik-Termine", "Studium in Deutschland", "Studium in Österreich", "Studium in Italien"],
     fLinks2: ["Datenschutz", "AGB", "Impressum", "Verträge hier kündigen"],
@@ -28,7 +28,7 @@ export const STATIC_I18N = {
   ko: {
     portalTitle: "오늘의 클래식 브리핑",
     portalSub: "오디션·채용 · 콩쿨·일정 · 뉴스 — 매주 업데이트",
-    trust: ["🔒 Stripe 안전 결제", "🇪🇺 유럽 서버 호스팅", "🛡 DSGVO 개인정보 보호", "✓ 학생 이용 무료"],
+    trust: ["Stripe 안전 결제", "🇪🇺 유럽 서버 호스팅", "DSGVO 개인정보 보호", "✓ 학생 이용 무료"],
     faqTitle: "자주 묻는 질문",
     faqs: [
       ["학생은 정말 무료인가요?", "네. 선생님 검색, 상담 요청 보내기, 수락 후 채팅, 실시간 번역까지 학생은 모두 무료입니다. 수수료나 월 패스가 없습니다."],
@@ -44,7 +44,7 @@ export const STATIC_I18N = {
     proBannerDesc: "재학생이든, 졸업하고 현지에서 활동 중이든 누구나 무료로 등록할 수 있습니다. 학력과 경력을 인증받으면 금색 배지가 붙고, 검색 결과 상단에 소개됩니다.",
     proBannerBtn: "프로 사용자로 등록하기 →",
     footerDesc: "We + Legato — 음악으로 이어지는 우리. 유럽과 한국에서 음악을 배우는 사람과 선생님·연주자를 잇는 welegato는 Vicino Labs가 만들고 운영합니다.",
-    footerLoc: "📍 유럽과 한국 · 온라인 레슨은 어디서나",
+    footerLoc: "유럽과 한국 · 온라인 레슨은 어디서나",
     fCol1: "서비스", fCol2: "법적 고지", fCol3: "문의",
     fLinks1: ["오늘의 클래식 브리핑", "음악 일정(콩쿠르·입시)", "독일 음대 유학·입시 안내", "오스트리아 음대 유학 안내", "이탈리아 음악원 유학 안내"],
     fLinks2: ["개인정보처리방침", "이용약관 (AGB)", "Impressum", "Verträge hier kündigen"],
@@ -53,7 +53,7 @@ export const STATIC_I18N = {
   en: {
     portalTitle: "Today's Classical Briefing",
     portalSub: "Auditions & Jobs · Competitions · News — Updated weekly",
-    trust: ["🔒 Secure Stripe payments", "🇪🇺 Hosted in Europe", "🛡 GDPR compliant", "✓ Free for students"],
+    trust: ["Secure Stripe payments", "🇪🇺 Hosted in Europe", "GDPR compliant", "✓ Free for students"],
     faqTitle: "Frequently Asked Questions",
     faqs: [
       ["Is it really free for students?", "Yes. Searching teachers, sending consultation requests, chatting after acceptance, and live translation are completely free for students."],
@@ -69,7 +69,7 @@ export const STATIC_I18N = {
     proBannerDesc: "Whether you are studying or performing professionally, registration is free. Verified profiles receive a gold seal and higher visibility.",
     proBannerBtn: "Register as Pro →",
     footerDesc: "We + Legato — connected through music. welegato connects learners with classical teachers and musicians across Europe and Korea, built by Vicino Labs.",
-    footerLoc: "📍 Europe & South Korea · Online worldwide",
+    footerLoc: "Europe & South Korea · Online worldwide",
     fCol1: "Service", fCol2: "Legal", fCol3: "Contact",
     fLinks1: ["Classical Briefing", "Music Dates", "Music Study in Germany", "Music Study in Austria", "Music Study in Italy"],
     fLinks2: ["Privacy Policy", "Terms (AGB)", "Impressum", "Cancel contract"],
@@ -78,7 +78,7 @@ export const STATIC_I18N = {
   it: {
     portalTitle: "Briefing Classico di Oggi",
     portalSub: "Audizioni & Lavoro · Concorsi · Notizie — aggiornamento settimanale",
-    trust: ["🔒 Pagamenti sicuri Stripe", "🇪🇺 Server in Europa", "🛡 Conforme GDPR", "✓ Gratuito per studenti"],
+    trust: ["Pagamenti sicuri Stripe", "🇪🇺 Server in Europa", "Conforme GDPR", "✓ Gratuito per studenti"],
     faqTitle: "Domande frequenti",
     faqs: [
       ["È davvero gratuito per gli studenti?", "Sì. Ricerca, richieste, chat dopo l’accettazione e traduzione automatica sono gratuite per gli studenti."],
@@ -94,7 +94,7 @@ export const STATIC_I18N = {
     proBannerDesc: "La registrazione è gratuita per studenti e professionisti. I profili verificati ricevono il sigillo dorato.",
     proBannerBtn: "Registrati come Pro →",
     footerDesc: "We + Legato — uniti dalla musica. Creato e gestito da Vicino Labs.",
-    footerLoc: "📍 Europa & Corea · Online ovunque",
+    footerLoc: "Europa & Corea · Online ovunque",
     fCol1: "Servizi", fCol2: "Note legali", fCol3: "Contatti",
     fLinks1: ["Briefing Classico", "Calendario musicale", "Studiare in Germania", "Studiare in Austria", "Studiare in Italia"],
     fLinks2: ["Privacy", "Termini (AGB)", "Impressum", "Disdici contratto"],
@@ -103,7 +103,7 @@ export const STATIC_I18N = {
   fr: {
     portalTitle: "Briefing Classique du Jour",
     portalSub: "Auditions & Emplois · Concours · Actualités — mis à jour chaque semaine",
-    trust: ["🔒 Paiements sécurisés Stripe", "🇪🇺 Hébergé en Europe", "🛡 Conforme RGPD", "✓ Gratuit pour les élèves"],
+    trust: ["Paiements sécurisés Stripe", "🇪🇺 Hébergé en Europe", "Conforme RGPD", "✓ Gratuit pour les élèves"],
     faqTitle: "Questions fréquentes",
     faqs: [
       ["Est-ce vraiment gratuit pour les élèves ?", "Oui. Recherche, demandes, chat et traduction en temps réel sont gratuits pour les élèves."],
@@ -119,7 +119,7 @@ export const STATIC_I18N = {
     proBannerDesc: "Inscription gratuite. Les profils vérifiés reçoivent un sceau doré.",
     proBannerBtn: "S’inscrire en Pro →",
     footerDesc: "We + Legato — unis par la musique. Conçu par Vicino Labs.",
-    footerLoc: "📍 Europe & Corée · En ligne partout",
+    footerLoc: "Europe & Corée · En ligne partout",
     fCol1: "Service", fCol2: "Mentions légales", fCol3: "Contact",
     fLinks1: ["Briefing Classique", "Calendrier musical", "Étudier en Allemagne", "Étudier en Autriche", "Étudier en Italie"],
     fLinks2: ["Confidentialité", "CGU (AGB)", "Impressum", "Résilier un contrat"],
@@ -128,7 +128,7 @@ export const STATIC_I18N = {
   es: {
     portalTitle: "Resumen Clásico de Hoy",
     portalSub: "Audiciones y Empleo · Concursos · Noticias — actualización semanal",
-    trust: ["🔒 Pagos seguros Stripe", "🇪🇺 Servidores en Europa", "🛡 Cumple RGPD", "✓ Gratis para estudiantes"],
+    trust: ["Pagos seguros Stripe", "🇪🇺 Servidores en Europa", "Cumple RGPD", "✓ Gratis para estudiantes"],
     faqTitle: "Preguntas frecuentes",
     faqs: [
       ["¿Es realmente gratis para estudiantes?", "Sí. Buscar profesores, enviar solicitudes, chatear y traducir es gratis para estudiantes."],
@@ -144,7 +144,7 @@ export const STATIC_I18N = {
     proBannerDesc: "Registro gratuito. Los perfiles verificados reciben un sello dorado.",
     proBannerBtn: "Registrarse como Pro →",
     footerDesc: "We + Legato — unidos por la música. Creado por Vicino Labs.",
-    footerLoc: "📍 Europa y Corea · Online en todo el mundo",
+    footerLoc: "Europa y Corea · Online en todo el mundo",
     fCol1: "Servicio", fCol2: "Legal", fCol3: "Contacto",
     fLinks1: ["Resumen Clásico", "Agenda musical", "Estudiar en Alemania", "Estudiar en Austria", "Estudiar en Italia"],
     fLinks2: ["Privacidad", "Términos (AGB)", "Impressum", "Cancelar contrato"],
@@ -153,7 +153,7 @@ export const STATIC_I18N = {
   zh: {
     portalTitle: "今日古典音乐简报",
     portalSub: "试音与招聘 · 比赛日程 · 新闻 — 每周更新",
-    trust: ["🔒 Stripe 安全支付", "🇪🇺 欧洲服务器托管", "🛡 符合 GDPR 保护", "✓ 学生免费使用"],
+    trust: ["Stripe 安全支付", "🇪🇺 欧洲服务器托管", "符合 GDPR 保护", "✓ 学生免费使用"],
     faqTitle: "常见问题",
     faqs: [
       ["学生真的免费吗？", "是的。搜索老师、发起咨询、接受后聊天以及实时翻译对学生完全免费。"],
@@ -169,7 +169,7 @@ export const STATIC_I18N = {
     proBannerDesc: "无论是音乐学院在读还是职业乐手均可免费注册。通过认证后获得金色徽章并优先展示。",
     proBannerBtn: "注册专业用户 →",
     footerDesc: "We + Legato — 用音乐相连。由 Vicino Labs 开发与运营。",
-    footerLoc: "📍 欧洲与韩国 · 全球线上课程",
+    footerLoc: "欧洲与韩国 · 全球线上课程",
     fCol1: "服务", fCol2: "法律声明", fCol3: "联系我们",
     fLinks1: ["古典音乐简报", "音乐日程", "德国音乐学院留学", "奥地利音乐留学", "意大利音乐留学"],
     fLinks2: ["隐私政策", "服务条款 (AGB)", "Impressum", "取消合同"],
@@ -178,7 +178,7 @@ export const STATIC_I18N = {
   ru: {
     portalTitle: "Классический дайджест",
     portalSub: "Прослушивания и вакансии · Конкурсы · Новости — еженедельное обновление",
-    trust: ["🔒 Безопасная оплата Stripe", "🇪🇺 Хостинг в Европе", "🛡 Соответствие GDPR", "✓ Бесплатно для учеников"],
+    trust: ["Безопасная оплата Stripe", "🇪🇺 Хостинг в Европе", "Соответствие GDPR", "✓ Бесплатно для учеников"],
     faqTitle: "Частые вопросы",
     faqs: [
       ["Это действительно бесплатно для учеников?", "Да. Поиск преподавателей, запросы, чат и перевод в реальном времени бесплатны для учеников."],
@@ -194,7 +194,7 @@ export const STATIC_I18N = {
     proBannerDesc: "Регистрация бесплатна. Проверенные профили получают золотой знак и приоритет в поиске.",
     proBannerBtn: "Стать Pro →",
     footerDesc: "We + Legato — объединены музыкой. Создано Vicino Labs.",
-    footerLoc: "📍 Европа и Корея · Онлайн по всему миру",
+    footerLoc: "Европа и Корея · Онлайн по всему миру",
     fCol1: "Сервис", fCol2: "Правовая информация", fCol3: "Контакты",
     fLinks1: ["Классический дайджест", "Музыкальный календарь", "Учёба в Германии", "Учёба в Австрии", "Учёба в Италии"],
     fLinks2: ["Конфиденциальность", "Условия (AGB)", "Impressum", "Расторжение договора"],

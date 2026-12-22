@@ -1,7 +1,7 @@
 // All remaining welegato RPCs & Edge Functions (excluding Play Billing which is Android-only)
-import { SUPABASE_URL } from "../config.js?v=swiss156";
-import { safetyText } from "./safety.js?v=swiss156";
-import { sbRpc, sbGet, sbFn, sbChange, sbStorage, getSession } from "../supabase.js?v=swiss156";
+import { SUPABASE_URL } from "../config.js?v=swiss157";
+import { safetyText } from "./safety.js?v=swiss157";
+import { sbRpc, sbGet, sbFn, sbChange, sbStorage, getSession } from "../supabase.js?v=swiss157";
 
 export const ADMIN_EMAIL = "vicinolabs@gmail.com";
 
@@ -140,7 +140,7 @@ async function renderVerifications(body, esc, isKo, reload) {
 // Full 6-tab Admin Console matching the original Flutter app
 export async function openAdminModal(openSheetFn, esc, lang = "ko") {
   const isKo = lang === "ko";
-  openSheetFn(isKo ? "🛡 관리자 콘솔" : "🛡 Admin Console", `
+  openSheetFn(isKo ? "관리자 콘솔" : "Admin Console", `
     <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
       <button type="button" class="btn btn-wine press" data-adm-tab="pros" style="padding:6px 11px;font-size:0.78rem;">${isKo ? "프로 전체" : "Pros"}</button>
       <button type="button" class="btn btn-outline press" data-adm-tab="users" style="padding:6px 11px;font-size:0.78rem;">${isKo ? "회원 전체" : "Users"}</button>
@@ -253,7 +253,7 @@ export async function openAdminModal(openSheetFn, esc, lang = "ko") {
                 <div><strong>${isKo ? "최근 로그인" : "Last sign-in"}</strong>: ${esc(lStr)}</div>
                 <div><strong>${isKo ? "휴대폰 인증" : "Phone"}</strong>: ${u.phone_verified ? (u.phone_country ? `+${esc(u.phone_country)} ✓` : "✓") : (isKo ? "미인증" : "Unverified")}</div>
                 <div style="font-size:0.74rem;color:var(--muted);word-break:break-all;">ID: ${esc(u.id)}</div>
-                <button type="button" id="admChatUserBtn" class="btn btn-wine press" style="margin-top:6px;padding:9px 14px;font-size:0.84rem;">💬 ${isKo ? "채팅방 열기 / 바로 메시지 보내기" : "Open chat / Message"}</button>
+                <button type="button" id="admChatUserBtn" class="btn btn-wine press" style="margin-top:6px;padding:9px 14px;font-size:0.84rem;">${isKo ? "채팅방 열기 / 바로 메시지 보내기" : "Open chat / Message"}</button>
               </div>
             `;
             document.getElementById("admBackUsers").addEventListener("click", () => loadTab("users"));

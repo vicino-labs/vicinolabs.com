@@ -1201,3 +1201,27 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .sum-go { font-size: 1.5rem; line-height: 1; color: var(--ink-soft); }
 .sum-note { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.74rem; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 .sc-filter-btn.is-active { background: var(--ink); border-color: var(--ink); }
+
+/* 그림 문자 대신 쓰는 선 아이콘. */
+.ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.support-fab .ic { width: 22px; height: 22px; }
+.filter-btn { display: none; }
+/* 휴대폰: 앱처럼 탭 한 줄, 검색창 옆 필터 하나. PC 배치는 그대로. */
+@media (max-width: 900px) {
+  .ws-top-opera .mode-tabs { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 18px !important; padding: 0 2px !important; }
+  .ws-top-opera .m-tab { font-size: 0.9rem !important; min-height: 44px; }
+  .ws-top-opera .search-pill { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-rows: auto !important; box-shadow: none !important; border: 0 !important; background: transparent !important; padding: 0 !important; gap: 8px !important; }
+  .ws-top-opera .search-pill .s-field:first-of-type { grid-row: 1; grid-column: 1; border: 0 !important; background: #F7F7F5; border-radius: 999px; padding: 4px 18px !important; min-height: 48px; display: flex; align-items: center; }
+  .ws-top-opera .search-pill .s-field:first-of-type input { width: 100%; background: transparent; }
+  .search-pill #searchSubmitBtn { display: none !important; }
+  .filter-btn { grid-row: 1; grid-column: 2; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #F7F7F5; color: var(--ink); cursor: pointer; }
+  .filter-btn .ic { width: 22px; height: 22px; }
+  .filter-btn.is-on, .is-filter-open .filter-btn { background: var(--ink); color: #FFFFFF; }
+  .ws-top-opera .search-pill .s-field:nth-of-type(2), .ws-top-opera .search-pill .s-field:nth-of-type(3) { display: none; }
+  .is-filter-open .ws-top-opera .search-pill .s-field:nth-of-type(2), .is-filter-open .ws-top-opera .search-pill .s-field:nth-of-type(3) { display: block; grid-column: 1 / -1; grid-row: auto; border: 1px solid var(--line) !important; border-radius: 999px; padding: 6px 16px !important; background: #FFFFFF; }
+  .ws-top-opera .search-pill select { width: 100%; }
+  body:not(.is-filter-open) .ws-top-opera #quickCats { display: none !important; }
+  .ws-top-opera #quickCats { flex-wrap: wrap !important; justify-content: flex-start !important; }
+  body[data-tab="events"] .ws-top-opera .search-pill { display: none !important; }
+  body[data-tab="students"] .filter-btn { display: grid; }
+}

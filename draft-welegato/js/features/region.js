@@ -1,5 +1,5 @@
-import { ui } from "../ui_text.js?v=swiss156";
-import { esc, cityName } from "../config.js?v=swiss156";
+import { ui } from "../ui_text.js?v=swiss157";
+import { esc, cityName } from "../config.js?v=swiss157";
 
 const REGIONS = {
   DE: { label: { ko: "독일", de: "Deutschland", en: "Germany" }, cities: ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Stuttgart", "Düsseldorf"] },
@@ -39,7 +39,7 @@ export function openRegionModal({ lang, currentCountry, onSelect }) {
         <input id="regQuery" type="text" placeholder="${esc(ui(lang, "우편번호 또는 도시 입력"))}" style="flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;outline:none;" />
         <button type="submit" class="btn btn-wine press" style="padding:8px 14px;font-size:0.84rem;flex:0 0 auto;">${esc(ui(lang, "적용"))}</button>
       </form>
-      <button type="button" id="regAllBtn" class="btn btn-outline press" style="width:100%;margin-bottom:14px;font-size:0.84rem;">🌐 ${esc(ui(lang, "전체 지역 보기"))}</button>
+      <button type="button" id="regAllBtn" class="btn btn-outline press" style="width:100%;margin-bottom:14px;font-size:0.84rem;">${esc(ui(lang, "전체 지역 보기"))}</button>
       <div style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">${esc(ui(lang, "지역별 도시"))}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         ${Object.entries(REGIONS).map(([code, r]) => {

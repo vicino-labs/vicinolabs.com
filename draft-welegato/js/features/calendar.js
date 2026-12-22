@@ -1,7 +1,8 @@
-import { cityName } from "../config.js?v=swiss156";
-import { webUrl } from "../links.js?v=swiss156";
-import { getSession } from "../supabase.js?v=swiss156";
-import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss156";
+import { countryLabel } from "./pro_text.js?v=swiss157";
+import { cityName } from "../config.js?v=swiss157";
+import { webUrl } from "../links.js?v=swiss157";
+import { getSession } from "../supabase.js?v=swiss157";
+import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss157";
 // Music Calendar 2-column view (matches original app's MusicCalendarScreen)
 const calState = {
   year: new Date().getFullYear(),
@@ -147,7 +148,7 @@ export function renderMusicCalendar(box, events, opts) {
     </button>`).join("");
   const renderCard = (e, muted = false) => {
     const title = pickI18n(e.name_i18n, lang, e.name || "");
-    const place = [cityName(e.city, lang), e.country].filter(Boolean).join(", ");
+    const place = [cityName(e.city, lang), countryLabel(e.country, lang)].filter(Boolean).join(", ");
     const meta = [kindLbl(e.kind), place].filter(Boolean).join(" · ");
     const dead = parseDay(e.apply_until);
     const start = parseDay(e.starts_on);
@@ -221,11 +222,11 @@ export function renderMusicCalendar(box, events, opts) {
 
       <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 4px;">
         <button type="button" data-cal-c="ALL" style="${chipStyle(calState.country === "ALL")}">${t.musicCountryAll}</button>
-        ${allCountries.map((c) => `<button type="button" data-cal-c="${esc(c)}" style="${chipStyle(calState.country === c)}">${esc(c)}</button>`).join("")}
+        ${allCountries.map((c) => `<button type="button" data-cal-c="${esc(c)}" style="${chipStyle(calState.country === c)}">${esc(countryLabel(c, lang))}</button>`).join("")}
       </div>
 
       <div style="display:inline-flex;border:1px solid #D9CEC0;border-radius:10px;overflow:hidden;margin-top:8px;">
-        <button type="button" data-cal-mode="calendar" style="padding:7px 14px;border:0;background:${calState.mode === "calendar" ? "#EDE3D5" : "#FFFFFF"};font-size:0.8rem;font-weight:${calState.mode === "calendar" ? "700" : "500"};cursor:pointer;font-family:inherit;color:var(--ink);">📅 ${t.musicViewCalendar}</button>
+        <button type="button" data-cal-mode="calendar" style="padding:7px 14px;border:0;background:${calState.mode === "calendar" ? "#EDE3D5" : "#FFFFFF"};font-size:0.8rem;font-weight:${calState.mode === "calendar" ? "700" : "500"};cursor:pointer;font-family:inherit;color:var(--ink);">${t.musicViewCalendar}</button>
         <button type="button" data-cal-mode="list" style="padding:7px 14px;border:0;border-left:1px solid #D9CEC0;background:${calState.mode === "list" ? "#EDE3D5" : "#FFFFFF"};font-size:0.8rem;font-weight:${calState.mode === "list" ? "700" : "500"};cursor:pointer;font-family:inherit;color:var(--ink);">${t.musicViewList}</button>
       </div>
     </div>
