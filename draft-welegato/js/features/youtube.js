@@ -1,7 +1,7 @@
 // 프로필 유튜브 영상. 위레가토 안에서만 재생되고 유튜브로 나가는 단추(링크 복사, 유튜브에서 보기)는 쓸 수 없다.
 // 유튜브 화면은 누를 수 없게 하고(inert) 우리 단추로 움직인다. 재생 중이 아닐 때는 우리 그림으로 덮는다.
 // 미리보기 그림은 우리 저장소의 사본이라, 재생을 누르기 전에는 구글에 접속하지 않는다(처리방침과 같음).
-import { SUPABASE_URL, esc } from "../config.js?v=swiss152";
+import { SUPABASE_URL, esc } from "../config.js?v=swiss153";
 
 const HOST = "https://www.youtube-nocookie.com";
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
