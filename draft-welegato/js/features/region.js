@@ -1,4 +1,4 @@
-import { esc } from "../config.js?v=swiss141";
+import { esc } from "../config.js?v=swiss142";
 
 const REGIONS = {
   DE: { label: { ko: "독일", de: "Deutschland", en: "Germany" }, cities: ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Stuttgart", "Düsseldorf"] },

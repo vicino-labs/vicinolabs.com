@@ -1,29 +1,32 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss141";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss142";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss141";
-import { ui } from "./ui_text.js?v=swiss141";
-import { matchesPro } from "./pro_search.js?v=swiss141";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss141";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss141";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss141";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss141";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss142";
+import { ui } from "./ui_text.js?v=swiss142";
+import { matchesPro } from "./pro_search.js?v=swiss142";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss142";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss142";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss142";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss142";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss141";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss141";
-import { openProRegister } from "./features/pro_register.js?v=swiss141";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss141";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss141";
-import { showReturnError } from "./features/account_settings.js?v=swiss141";
-import { openChatThread } from "./features/consults.js?v=swiss141";
-import { subscribeConversation } from "./features/realtime.js?v=swiss141";
-import { openRegionModal } from "./features/region.js?v=swiss141";
-import { openSupportSheet } from "./features/support.js?v=swiss141";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss142";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss142";
+import { openProRegister } from "./features/pro_register.js?v=swiss142";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss142";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss142";
+import { showReturnError } from "./features/account_settings.js?v=swiss142";
+import { openChatThread } from "./features/consults.js?v=swiss142";
+import { subscribeConversation } from "./features/realtime.js?v=swiss142";
+import { openRegionModal } from "./features/region.js?v=swiss142";
+import { openSupportSheet } from "./features/support.js?v=swiss142";
 
 const _navLang = (navigator.language || "").toLowerCase();
-let lang = SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de";
+// 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
+let _savedLang = null;
+try { _savedLang = localStorage.getItem("wl_lang"); } catch {}
+let lang = SUPPORTED_LANGS.includes(_savedLang) ? _savedLang : (SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de");
 let view = "hero"; // "hero" | "app" (separate views — no scrolling from hero into marketplace!)
 let tab = "pros";
 let hiddenProCount = 0;
@@ -1580,6 +1583,11 @@ function render() {
   box.querySelectorAll("[data-open-auth]").forEach((b) => b.addEventListener("click", () => openAuthModal(lang, onSignedIn)));
 }
 
+function chooseLang(next) {
+  applyLang(next);
+  try { localStorage.setItem("wl_lang", lang); } catch {}
+}
+
 function applyLang(next) {
   lang = COPY[next] ? next : "de";
   document.documentElement.lang = lang;
@@ -1632,7 +1640,7 @@ function onLogout() {
 }
 
 // Init
-document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => chooseLang(b.dataset.lang)));
 document.getElementById("backHeroBtn").addEventListener("click", () => showView("hero"));
 document.getElementById("brandLink").addEventListener("click", (e) => {
   e.preventDefault();
@@ -1675,7 +1683,7 @@ if (ldBtn && ldMenu) {
     ldMenu.style.display = ldMenu.style.display === "block" ? "none" : "block";
   });
   document.querySelectorAll(".ld-opt").forEach((b) => b.addEventListener("click", () => {
-    applyLang(b.dataset.ld);
+    chooseLang(b.dataset.ld);
     const lbl = document.getElementById("langDdLabel");
     if (lbl) lbl.textContent = b.dataset.ld.toUpperCase();
     document.querySelectorAll(".ld-opt").forEach((x) => x.classList.toggle("is-active", x.dataset.ld === b.dataset.ld));
@@ -1685,7 +1693,7 @@ if (ldBtn && ldMenu) {
 }
 document.querySelectorAll("[data-flang]").forEach((a) => a.addEventListener("click", (e) => {
   e.preventDefault();
-  applyLang(a.dataset.flang);
+  chooseLang(a.dataset.flang);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }));
 const topNav = document.querySelector(".nav");
