@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss184";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss185";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;

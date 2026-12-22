@@ -1,5 +1,5 @@
 // 선생님 검색. 고른 악기·분야를 8개 언어 이름으로 찾고, 말할 때 쓰는 이름(Geige, Bratsche)도 알아듣는다.
-import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./features/pro_text.js?v=swiss184";
+import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./features/pro_text.js?v=swiss185";
 
 const ALSO = {
   violin: "geige fiddle", viola: "bratsche 비올라", cello: "cello violoncello", doubleBass: "bass kontrabass 더블베이스",
@@ -41,8 +41,10 @@ const SHORT = [["gesang", 0], ["성악", 0], ["声乐", 0], ["theorie", 2], ["�
   ["독일어", 5], ["이탈리아어", 6], ["영어", 7], ["übungsraum", 8], ["통역", 9]];
 const NAMES = [...all.flatMap((t) => t.categories.map((n, i) => [n, i])), ...SHORT].map(([n, i]) => [plain(n), i]).sort((a, b) => b[0].length - a[0].length);
 const FILLER = new Set("unterricht lehrer lehrerin in lesson lessons teacher teachers cours professeur lezioni lezione insegnante clases clase profesor уроки 레슨 과외 선생님 선생 老师 课".split(" ").map(plain));
+// 붙여 쓴 「성악레슨」「피아노선생님」도 띄어 쓴 것과 같게.
+const GLUED = new RegExp(`(\\S)(${["레슨", "과외", "선생님"].map(plain).join("|")})(?=\\s|$)`, "g");
 function split(query) {
-  const q = plain(query).trim().replace(/\s+/g, " ");
+  const q = plain(query).trim().replace(/\s+/g, " ").replace(GLUED, "$1 $2");
   const hit = NAMES.find(([n]) => q === n || q.startsWith(`${n} `) || q.endsWith(` ${n}`));
   if (!hit) return { cat: -1, rest: q };
   return { cat: hit[1], rest: (q.startsWith(hit[0]) ? q.slice(hit[0].length) : q.slice(0, -hit[0].length)).trim() };
