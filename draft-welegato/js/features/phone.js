@@ -1,10 +1,10 @@
 // 휴대폰 인증. 앱의 phone_gate / phone_verification_screen 과 같은 규칙:
 // 선생님 등록 · 상담 요청 · 메시지 · 찾아요 글 앞에서만 묻는다(서버도 같은 자리를 막는다).
 // 문자는 Firebase 가 보내고, 번호 저장은 서버(verify-phone)가 토큰을 확인한 뒤에만 한다.
-import { esc } from "../config.js?v=swiss136";
-import { getSession, sbGet, sbFn } from "../supabase.js?v=swiss136";
-import { toast } from "./safety.js?v=swiss136";
-import { PRO_TEXT, PHONE_CODES } from "./pro_text.js?v=swiss136";
+import { esc } from "../config.js?v=swiss137";
+import { getSession, sbGet, sbFn } from "../supabase.js?v=swiss137";
+import { toast } from "./safety.js?v=swiss137";
+import { PRO_TEXT, PHONE_CODES } from "./pro_text.js?v=swiss137";
 
 const API = "https://identitytoolkit.googleapis.com/v1";
 const KEY = "AIzaSyDSEi0BznCcb1eQmriTHDUUzLuacYXlAvA"; // 공개용 웹 키(앱의 웹판과 같음)
@@ -68,7 +68,10 @@ export async function ensurePhoneVerified(lang, reason) {
   return openPhoneModal(lang, reason);
 }
 
-function openPhoneModal(lang, reason) {
+/** 계정 설정에서 번호를 새로 등록하거나 바꾼다. */
+export const changePhone = (lang, title) => openPhoneModal(lang, "change", title);
+
+function openPhoneModal(lang, reason, title) {
   const t = PRO_TEXT[lang] || PRO_TEXT.en;
   const why = { pro: t.phoneGateForProProfile, consultation: t.phoneGateForConsultation, message: t.phoneGateForMessage, lesson: t.phoneGateForLessonRequest }[reason];
   return new Promise((resolve) => {
@@ -76,8 +79,8 @@ function openPhoneModal(lang, reason) {
     const wrap = document.createElement("div");
     wrap.className = "backdrop is-open ph-wrap"; // <dialog> 로 열면 구글 확인 창이 그 뒤에 깔려 눌리지 않는다.
     wrap.innerHTML = `<div class="modal ph-modal" role="dialog" aria-modal="true" aria-labelledby="phTitle">
-      <div class="auth-head"><h3 class="serif" id="phTitle">${esc(t.phoneVerificationGateTitle)}</h3><button type="button" class="icon-btn press" id="phClose" aria-label="${esc(t.phoneGateLater)}">×</button></div>
-      <p class="auth-lead">${esc(why)}</p><p class="auth-hint">${esc(t.phoneGateWhy)}</p>
+      <div class="auth-head"><h3 class="serif" id="phTitle">${esc(title || t.phoneVerificationGateTitle)}</h3><button type="button" class="icon-btn press" id="phClose" aria-label="${esc(t.phoneGateLater)}">×</button></div>
+      ${why ? `<p class="auth-lead">${esc(why)}</p>` : ""}<p class="auth-hint">${esc(t.phoneGateWhy)}</p>
       <form id="phForm" novalidate>
         <div class="field"><label for="phNum">${esc(t.phoneLabel)}</label><div class="ph-row">
           <select id="phIso" aria-label="+">${PHONE_CODES.map(([iso, code, flag, name]) => `<option value="${iso}">${flag} ${code} ${esc(name)}</option>`).join("")}</select>

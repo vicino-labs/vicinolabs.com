@@ -1,9 +1,11 @@
-import { renderPasskeySection } from "./passkey.js?v=swiss136";
-import { esc, pickI18n } from "../config.js?v=swiss136";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss136";
-import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss136";
-import { PRO_TEXT } from "./pro_text.js?v=swiss136";
-import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss136";
+import { renderPasskeySection } from "./passkey.js?v=swiss137";
+import { esc, pickI18n } from "../config.js?v=swiss137";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss137";
+import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss137";
+import { openAccountSettings } from "./account_settings.js?v=swiss137";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss137";
+import { PRO_TEXT } from "./pro_text.js?v=swiss137";
+import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss137";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail, onBack }) {
   const session = getSession();
@@ -160,16 +162,17 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     const sec = (t) => `<div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;">${esc(t)}</div>`;
 
     document.getElementById("detailBody").innerHTML = `
-      <div style="display:flex;align-items:center;gap:14px;background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:6px;">
+      <button type="button" id="mpAccountBtn" class="press as-card">
         <div style="width:48px;height:48px;border-radius:50%;background:var(--wine-soft);color:var(--wine);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.15rem;">
           ${esc((myName || session.user.email || "?").charAt(0).toUpperCase())}
         </div>
         <div style="flex:1;min-width:0;">
           <strong style="display:block;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(myName || session.user.email || "")}</strong>
           ${myName ? `<div style="font-size:0.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;">${esc(session.user.email || "")}</div>` : ""}
+          <span class="as-link">${esc((ACCOUNT_TEXT[lang] || ACCOUNT_TEXT.en).accountInfoEntryTitle)} ›</span>
         </div>
         ${myPro ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;font-weight:700;">PRO</span>` : `<span class="tag" style="background:var(--ivory);color:var(--ink-soft);border:1px solid var(--line);font-size:0.72rem;">${esc(isKo ? "일반 회원" : "Member")}</span>`}
-      </div>
+      </button>
 
       ${sec(isKo ? "초대 · 이벤트" : isEn ? "Invites & Events" : "Einladungen")}
       <div style="display:grid;gap:6px;">
@@ -208,6 +211,10 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
       <div id="mpPasskeys"></div>`;
     renderPasskeySection(document.getElementById("mpPasskeys"), lang, esc);
 
+    document.getElementById("mpAccountBtn").addEventListener("click", () => {
+      window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout });
+      openAccountSettings({ lang, openDetail });
+    });
     const cBtn = document.getElementById("copyRefBtn");
     if (cBtn) cBtn.addEventListener("click", () => { navigator.clipboard?.writeText(refCode); cBtn.textContent = "✓"; });
     const euBtn = document.getElementById("mpEditUserBtn");

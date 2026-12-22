@@ -1070,3 +1070,30 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
 .pr-done { padding: 34px 8px; text-align: center; }
 .pr-done h3 { margin: 0 0 12px; font-size: 1.7rem; font-weight: 500; color: var(--wine); }
 .pr-done p { max-width: 440px; margin: 0 auto; line-height: 1.65; white-space: pre-line; word-break: keep-all; }
+
+/* 계정 설정 */
+.as-card { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 6px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--ivory); color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; }
+.as-link { display: inline-block; margin-top: 5px; font-size: 0.78rem; font-weight: 600; color: var(--wine); }
+.as-wait { padding: 20px; text-align: center; color: var(--muted); }
+.as-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.as-text { min-width: 0; flex: 1; }
+.as-label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--ink-soft); }
+.as-value { display: block; margin-top: 3px; font-size: 0.94rem; overflow-wrap: anywhere; }
+.as-ok { font-size: 0.78rem; font-weight: 600; color: #2F6B4F; white-space: nowrap; }
+.as-btn { flex: 0 1 auto; max-width: 48%; padding: 8px 13px; font-size: 0.8rem; }
+.as-form { padding: 14px 0 16px; border-bottom: 1px solid var(--line); }
+.as-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.as-actions .btn { padding: 10px 18px; font-size: 0.86rem; }
+.as-head { margin: 26px 0 4px; font-size: 1.16rem; font-weight: 500; color: var(--wine); }
+.as-note { margin: 8px 0 0; }
+
+/* PC: 머리글 세 줄은 두 사람 사이 가운데에 둔다(왼쪽이면 얼굴 바로 아래에 붙는다). */
+@media (min-width: 821px) {
+  body:not(.is-hero) .ws-top-opera .ws-head { justify-content: center !important; text-align: center; }
+  body:not(.is-hero) .ws-top-opera .ws-head { position: relative; }
+  body:not(.is-hero) .ws-top-opera .ws-head > div { position: relative; }
+  body:not(.is-hero) .ws-top-opera .ws-head::before { content: ""; position: absolute; left: 50%; top: 50%; width: 760px; max-width: 100%; height: 260px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(14,10,9,0.5), rgba(14,10,9,0.28) 55%, rgba(14,10,9,0)); pointer-events: none; }
+  body:not(.is-hero) .ws-top-opera .kicker { color: #F2E2BE; }
+  body:not(.is-hero) .ws-top-opera .tabs-row { position: relative; justify-content: center !important; }
+  body:not(.is-hero) .ws-top-opera .tabs-row .loc-chip-standalone { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+}

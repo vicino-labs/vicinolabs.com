@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss136";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss137";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -203,6 +203,30 @@ export async function verifyEmailCode(type, email, token) {
 export const resendSignUpCode = (email, captchaToken) => authCall("POST", "resend", { type: "signup", email, ...captcha(captchaToken) });
 export const sendPasswordReset = (email, captchaToken) => authCall("POST", "recover", { email, ...captcha(captchaToken) });
 export const changePassword = (token, password) => authCall("PUT", "user", { password }, token);
+
+// 로그인한 사람의 계정 요청. 토큰이 낡았으면 한 번 새로 받아 다시 보낸다.
+async function userCall(method, path, body) {
+  try { return await authCall(method, path, body, getSession()?.access_token); }
+  catch (e) {
+    if (!["bad_jwt", "session_not_found", "no_authorization"].includes(e.code) || !(await refreshSession())) throw e;
+    return authCall(method, path, body, getSession()?.access_token);
+  }
+}
+const keepUser = (user) => { const s = getSession(); if (s && user?.id === s.user?.id) saveSession({ ...s, user }); return user; };
+export const reloadUser = async () => keepUser(await userCall("GET", "user"));
+export const changeUser = async (attrs) => keepUser(await userCall("PUT", `user?redirect_to=${encodeURIComponent(location.origin + location.pathname)}`, attrs));
+/** 다 끝났으면 true, 다른 주소의 코드가 더 필요하면 false. */
+export async function verifyEmailChange(address, token) {
+  const d = await authCall("POST", "verify", { type: "email_change", email: address, token });
+  if (!d.access_token) return false;
+  saveSession(toSession(d));
+  return true;
+}
+export async function linkUrl(provider) {
+  const redirect = encodeURIComponent(location.origin + location.pathname);
+  return (await userCall("GET", `user/identities/authorize?provider=${provider}&redirect_to=${redirect}&skip_http_redirect=true`)).url;
+}
+export async function unlinkIdentity(id) { await userCall("DELETE", `user/identities/${id}`); await refreshSession(); }
 
 export function startOAuth(provider) {
   const redirect = encodeURIComponent(location.origin + location.pathname);

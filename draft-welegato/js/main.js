@@ -1,23 +1,24 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss136";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss137";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss136";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss136";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss136";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss136";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss136";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss137";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss137";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss137";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss137";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss137";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss136";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss136";
-import { openProRegister } from "./features/pro_register.js?v=swiss136";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss136";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss136";
-import { openChatThread } from "./features/consults.js?v=swiss136";
-import { subscribeConversation } from "./features/realtime.js?v=swiss136";
-import { openRegionModal } from "./features/region.js?v=swiss136";
-import { openSupportSheet } from "./features/support.js?v=swiss136";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss137";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss137";
+import { openProRegister } from "./features/pro_register.js?v=swiss137";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss137";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss137";
+import { showReturnError } from "./features/account_settings.js?v=swiss137";
+import { openChatThread } from "./features/consults.js?v=swiss137";
+import { subscribeConversation } from "./features/realtime.js?v=swiss137";
+import { openRegionModal } from "./features/region.js?v=swiss137";
+import { openSupportSheet } from "./features/support.js?v=swiss137";
 
 const _navLang = (navigator.language || "").toLowerCase();
 let lang = SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de";
@@ -1752,6 +1753,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDet
 (async () => {
   loadStoredSession();
   const fromOAuth = await consumeOAuthCallback();
+  showReturnError(lang);
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const mobileTabMenu = document.getElementById("mobileTabMenu");
 function renderMobileTabMenu() {
