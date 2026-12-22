@@ -1,20 +1,21 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss71";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss132";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss90";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss76";
-import { syncLocaleToDb, fetchTotalUnreadCount, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss94";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss104";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss132";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss132";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss132";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast } from "./features/safety.js?v=swiss132";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss132";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss51";
-import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss4";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss114";
-import { openChatThread } from "./features/consults.js";
-import { subscribeConversation } from "./features/realtime.js?v=swiss56";
-import { openRegionModal } from "./features/region.js";
-import { openSupportSheet } from "./features/support.js";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss132";
+import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss132";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss132";
+import { openChatThread } from "./features/consults.js?v=swiss132";
+import { subscribeConversation } from "./features/realtime.js?v=swiss132";
+import { openRegionModal } from "./features/region.js?v=swiss132";
+import { openSupportSheet } from "./features/support.js?v=swiss132";
 
 const _navLang = (navigator.language || "").toLowerCase();
 let lang = SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de";
@@ -28,7 +29,48 @@ function toggleFav(id) {
   if (favIds.has(id)) favIds.delete(id); else favIds.add(id);
   try { localStorage.setItem("wl_draft_favs", JSON.stringify([...favIds])); } catch {}
 }
-const STORE = { pros: [], students: [], jobs: [], events: [], news: [], consults: [], chats: [], people: {} };
+const STORE = { pros: [], students: [], jobs: [], events: [], news: [], consults: [], chats: [], people: {}, unread: {} };
+
+// 안 읽은 메시지: 앱과 같은 서버 함수(get_unread_counts)로 방마다 센다.
+async function loadUnread() {
+  const ids = STORE.chats.map((c) => c.id);
+  if (!ids.length) { STORE.unread = {}; return; }
+  try {
+    const rows = await sbRpc("get_unread_counts", { conversation_ids: ids });
+    STORE.unread = Object.fromEntries((rows || []).map((r) => [r.conversation_id, Number(r.unread_count) || 0]));
+  } catch (_) { /* 못 읽으면 전 숫자를 둔다 */ }
+}
+const unreadOf = (c) => STORE.unread[c?.id] || 0;
+const unreadTotal = () => STORE.chats.reduce((n, c) => n + unreadOf(c), 0);
+// 내가 답해야 하는 상담 요청(받은 것, 기한이 남은 것)만
+const pendingConsults = () => {
+  const uid = getSession()?.user?.id;
+  return STORE.consults.filter((c) => c.recipient_id === uid && c.status === "pending" && (!c.expires_at || Date.parse(c.expires_at) > Date.now())).length;
+};
+function updateBadges() {
+  const d = COPY[lang];
+  const un = unreadTotal();
+  const pc = pendingConsults();
+  const put = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  put("cntChats", un || "");
+  put("cntConsults", pc || "");
+  put("navChatBtn", un ? `${d.tabChat} ${un}` : d.tabChat);
+  put("navConsultsBtn", pc ? `${d.tabConsults} ${pc}` : d.tabConsults);
+  put("sumUnread", un);
+}
+function markRead(cid) {
+  STORE.unread[cid] = 0;
+  updateBadges();
+  document.querySelector(`[data-split-conv="${CSS.escape(cid)}"] .conv-unread`)?.remove();
+  return sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
+}
+// 서버 시각은 UTC라서 보는 사람의 시간대로 바꿔 보여 준다.
+const hhmm = (iso) => { const t = new Date(iso || ""); return isNaN(t) ? "" : `${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`; };
+const listTime = (iso) => {
+  const t = new Date(iso || "");
+  if (isNaN(t)) return "";
+  return t.toDateString() === new Date().toDateString() ? hhmm(iso) : `${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+};
 
 const ROM_CACHE = new Map();
 function romanizeMissingNames(root) {
@@ -116,8 +158,9 @@ function syncAuthUI() {
   document.getElementById("authBtn").textContent = session ? d.myPage : d.login;
   const nc = document.getElementById("navConsultsBtn");
   const nch = document.getElementById("navChatBtn");
-  if (nc) { nc.style.display = session ? "inline-flex" : "none"; nc.textContent = STORE.consults.length ? `${d.tabConsults} ${STORE.consults.length}` : d.tabConsults; }
-  if (nch) { nch.style.display = session ? "inline-flex" : "none"; nch.textContent = STORE.chats.length ? `${d.tabChat} ${STORE.chats.length}` : d.tabChat; }
+  if (nc) { nc.style.display = session ? "inline-flex" : "none"; }
+  if (nch) { nch.style.display = session ? "inline-flex" : "none"; }
+  updateBadges();
   document.getElementById("consultTabBtn").style.display = "none";
   document.getElementById("chatTabBtn").style.display = "none";
   const wlt = document.getElementById("wsLoggedTitle");
@@ -134,6 +177,7 @@ function syncAuthUI() {
   document.getElementById("chatTabBtn").style.display = session ? "inline-flex" : "none";
   if (!session && (tab === "chat" || tab === "consults")) tab = "pros";
   applyStaticI18n(lang);
+  paintHeroCounts();
 }
 
 function gateHtml(total, limit) {
@@ -169,6 +213,7 @@ async function loadMemberData() {
   pointBalance = typeof bal === "number" ? bal : (parseInt(bal, 10) || 0);
   STORE.consults = Array.isArray(cons) ? cons : [];
   STORE.chats = Array.isArray(rows) ? rows : [];
+  await Promise.all([loadUnread(), loadBlocked()]);
 
   // Resolve counterpart names for both conversations (user_a/user_b) and consultations
   const idSet = new Set();
@@ -210,9 +255,15 @@ async function loadMemberData() {
 
   const annRows = await sbGet("announcements?order=created_at.desc&limit=5").catch(() => []);
   STORE.announcements = Array.isArray(annRows) ? annRows : [];
-  document.getElementById("cntConsults").textContent = STORE.consults.length;
-  document.getElementById("cntChats").textContent = STORE.chats.length;
+  updateBadges();
   document.getElementById("pointChip").textContent = `🪙 ${pointBalance} P`;
+}
+
+// 첫 화면 가운데 숫자: 로그인 뒤 탭과 같은 다섯 가지. 못 받은 숫자는 뺀다.
+function paintHeroCounts() {
+  const el = document.getElementById("heroCountPill");
+  const d = COPY[lang];
+  if (el && STORE.heroCounts) el.textContent = Object.entries(STORE.heroCounts).filter(([, n]) => typeof n === "number").map(([k, n]) => `${d[k]} ${n}`).join(" · ");
 }
 
 async function loadData() {
@@ -229,7 +280,8 @@ async function loadData() {
       }
       return await sbRpc("public_pros").catch(() => []);
     };
-    const [pros, hiddenCnt, totalProRpc, adminProsList, students, jobs, events, news] = await Promise.all([
+    const [reqCntRpc, pros, hiddenCnt, totalProRpc, adminProsList, students, jobs, events, news] = await Promise.all([
+      (session ? Promise.resolve(null) : sbRpc("lesson_request_count").catch(() => null)),
       loadPros(),
       sbRpc("members_only_pro_count").catch(() => 0),
       sbRpc("total_pro_count").catch(() => 0),
@@ -270,7 +322,7 @@ async function loadData() {
     document.getElementById("cntJobs").textContent = STORE.jobs.length;
     document.getElementById("cntEvents").textContent = STORE.events.length;
     document.getElementById("cntNews").textContent = STORE.news.length;
-    document.getElementById("heroCountPill").textContent = `${COPY[lang].tabPros} ${totalPros} · ${COPY[lang].tabJobs} ${STORE.jobs.length} · ${COPY[lang].tabEvents} ${STORE.events.length}`;
+    STORE.heroCounts = { tabPros: totalPros, tabStudents: session ? STORE.students.length : reqCntRpc, tabJobs: STORE.jobs.length, tabEvents: STORE.events.length, tabNews: STORE.news.length };
     if (session) await loadMemberData();
     syncAuthUI();
     updateCountryOptions();
@@ -473,7 +525,12 @@ function openProDetail(p) {
       : (lang === "ko" ? "원문 보기" : "Show original");
   });
   if (origBio || origHeadline) runAutoTr();
-  document.getElementById("detailFoot").innerHTML = "";
+  const foot = document.getElementById("detailFoot");
+  foot.innerHTML = session && p.id !== session.user?.id
+    ? `<button type="button" class="wl-safety-link" id="proSafetyBtn">${esc(safetyText(lang).report)} · ${esc(isBlocked(p.id) ? safetyText(lang).unblock : safetyText(lang).block)}</button>` : "";
+  document.getElementById("proSafetyBtn")?.addEventListener("click", () => {
+    openSafetyMenu({ userId: p.id, name, context: "profile", lang, onChange: () => { closeDetail(); render(); } });
+  });
   const cta = document.getElementById("stickyCtaBox");
   if (session) {
     cta.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="width:100%;">${esc(lang === "ko" ? "상담 요청하기 →" : lang === "en" ? "Request consultation →" : "Anfrage senden →")}</button>`;
@@ -590,6 +647,8 @@ function openProContactStudentSheet(s) {
 }
 
 function renderNoticeBar() {
+  // 공지가 없어도 휴대폰 채팅 화면(목록/대화방 전환)은 켜져야 한다.
+  document.body.classList.toggle("is-chat-tab", Boolean(getSession()) && tab === "chat");
   let bar = document.getElementById("wlNoticeBar");
   const list = STORE.announcements || [];
   if (!getSession() || !list.length) {
@@ -624,7 +683,6 @@ function renderNoticeBar() {
     });
   }
   const isChatOrConsult = tab === "chat" || tab === "consults";
-  document.body.classList.toggle("is-chat-tab", tab === "chat");
   bar.classList.toggle("is-narrow", isChatOrConsult);
   const locEl = document.getElementById("locChip");
   if (locEl) locEl.style.display = (isChatOrConsult || tab === "favs") ? "none" : "";
@@ -642,13 +700,7 @@ function renderNoticeBar() {
       searchFormEl.parentNode.insertBefore(sumBar, searchFormEl);
     }
     const uid = getSession()?.user?.id;
-    const isUnread = (c) => {
-      if (!c?.last_message_at) return false;
-      const myRead = c.user_a === uid ? c.last_read_a : c.last_read_b;
-      if (!myRead) return false;
-      return Date.parse(c.last_message_at) > Date.parse(myRead);
-    };
-    const unreadCnt = (STORE.chats || []).filter(isUnread).length;
+    const unreadCnt = unreadTotal();
     const consCnt = (STORE.consults || []).length;
     const trOn = window.__wlChatShowTr !== false;
     const goTab = tab === "chat" ? "consults" : "chat";
@@ -663,7 +715,7 @@ function renderNoticeBar() {
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0;">
         <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(lang === "ko" ? "상담 요청" : "Consults")} ${consCnt}</strong></span>
         <span style="color:#DDD3C5;">·</span>
-        <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(lang === "ko" ? "안 읽은 메시지" : "Unread")} ${unreadCnt}</strong></span>
+        <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(lang === "ko" ? "안 읽은 메시지" : "Unread")} <span id="sumUnread">${unreadCnt}</span></strong></span>
         <button type="button" id="sumTrToggle" class="press" style="display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:inherit;background:${trOn ? "#F4E7E9" : "#F3EFE8"};color:${trOn ? "#6B1D2A" : "var(--muted)"};border:1px solid ${trOn ? "#E3C7CC" : "#E5DCCE"};">文A ${esc(lang === "ko" ? (trOn ? "자동 번역 ON" : "자동 번역 OFF") : (trOn ? "Auto-translate ON" : "Auto-translate OFF"))}</button>
       </div>
       <button type="button" class="btn btn-wine press" id="sumGoBtn" style="padding:9px 18px;font-size:0.83rem;border-radius:999px;flex:0 0 auto;white-space:nowrap;">${esc(goLabel)}</button>
@@ -791,7 +843,7 @@ function render() {
       } else if (st === "accepted" && c.conversation_id) {
         actions = `<div style="margin-top:10px;"><button class="btn btn-wine press" type="button" data-open-conv="${esc(c.conversation_id)}" data-other-name="${esc(otherName)}" style="padding:7px 14px;font-size:0.8rem;">💬 ${esc(cm.open)}</button></div>`;
       }
-      return `<div class="row-card" style="cursor:default;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.03);margin-bottom:10px;"><div class="row-meta" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span style="background:var(--wine-soft);color:var(--wine);padding:3px 9px;border-radius:999px;font-weight:700;font-size:0.74rem;">${esc(stLabel)}</span>${otherName ? `<strong style="font-size:0.9rem;color:var(--ink);">${esc(otherName)}</strong>` : ""}<span class="muted" style="margin-left:auto;">${esc((c.created_at || "").slice(0, 16).replace("T", " "))}</span></div><p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);margin:10px 0 0;font-size:0.92rem;line-height:1.5;">${esc(c.message || "")}</p>${actions}</div>`;
+      return `<div class="row-card" style="cursor:default;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.03);margin-bottom:10px;"><div class="row-meta" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span style="background:var(--wine-soft);color:var(--wine);padding:3px 9px;border-radius:999px;font-weight:700;font-size:0.74rem;">${esc(stLabel)}</span>${otherName ? `<strong style="font-size:0.9rem;color:var(--ink);">${esc(otherName)}</strong>` : ""}<span class="muted" style="margin-left:auto;">${esc(`${listTime(c.created_at)}`)}</span>${incoming && otherId ? `<button type="button" class="sc-icon-btn" data-safety-id="${esc(c.id)}" data-safety-user="${esc(otherId)}" data-safety-name="${esc(otherName || (lang === "ko" ? "회원" : lang === "en" ? "Member" : "Mitglied"))}" title="${esc(safetyText(lang).menu)}" aria-label="${esc(safetyText(lang).menu)}">⋯</button>` : ""}</div><p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);margin:10px 0 0;font-size:0.92rem;line-height:1.5;">${esc(c.message || "")}</p>${actions}</div>`;
     }).join("");
     box.querySelectorAll("[data-resp-id]").forEach((btn) => btn.addEventListener("click", async () => {
       btn.disabled = true;
@@ -800,10 +852,14 @@ function render() {
         await loadMemberData();
         if (convId) {
           window.__wlActiveConvId = convId;
+          window.__wlRoomOpen = true;
           tab = "chat";
         }
         render();
       } catch (e) { alert(e.message); btn.disabled = false; }
+    }));
+    box.querySelectorAll("[data-safety-id]").forEach((btn) => btn.addEventListener("click", () => {
+      openSafetyMenu({ userId: btn.dataset.safetyUser, name: btn.dataset.safetyName, context: "consultation", contextId: btn.dataset.safetyId, lang, onChange: () => render() });
     }));
     box.querySelectorAll("[data-cancel-id]").forEach((btn) => btn.addEventListener("click", async () => {
       btn.disabled = true;
@@ -811,6 +867,7 @@ function render() {
     }));
     box.querySelectorAll("[data-open-conv]").forEach((btn) => btn.addEventListener("click", () => {
       window.__wlActiveConvId = btn.dataset.openConv;
+      window.__wlRoomOpen = true;
       tab = "chat";
       render();
     }));
@@ -859,17 +916,11 @@ function render() {
       if (!c.last_message_at) return true;
       return Date.parse(c.last_message_at) <= Date.parse(delAt);
     };
-    const isUnread = (c) => {
-      if (!c || !uid || !c.last_message_at) return false;
-      const myRead = c.user_a === uid ? c.last_read_a : c.last_read_b;
-      if (!myRead) return false;
-      return Date.parse(c.last_message_at) > Date.parse(myRead);
-    };
+    const isUnread = (c) => unreadOf(c) > 0;
     const visibleChats = (STORE.chats || [])
       .filter((c) => !isDeletedForMe(c) && (Boolean(c.last_message_at) || c.id === window.__wlActiveConvId))
       .sort((a, b) => (Date.parse(b.last_message_at || "") || 0) - (Date.parse(a.last_message_at || "") || 0));
-    const cntEl = document.getElementById("cntChats");
-    if (cntEl) cntEl.textContent = visibleChats.length;
+    updateBadges();
     document.getElementById("statusText").textContent = d.results(visibleChats.length);
     if (!visibleChats.length) { box.innerHTML = `<div class="empty">${esc(d.chatEmpty)}</div>`; return; }
 
@@ -908,7 +959,7 @@ function render() {
       if (chatFilter === "all" && isArchived(c)) return false;
       if (chatFilter === "unread" && (!isUnread(c) || isArchived(c))) return false;
       if (chatSearch) {
-        const hay = `${convName(c)} ${c.last_message_preview || ""}`.toLowerCase();
+        const hay = `${convName(c)} ${c.last_message || ""}`.toLowerCase();
         if (!hay.includes(chatSearch.toLowerCase())) return false;
       }
       return true;
@@ -940,18 +991,18 @@ function render() {
             <div style="min-width:0;flex:1;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
                 <strong style="font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(nm)}</strong>
-                <span style="font-size:0.68rem;color:var(--muted);flex:0 0 auto;">${esc((c.last_message_at || "").slice(5, 16).replace("T", " "))}</span>
+                <span style="font-size:0.68rem;color:var(--muted);flex:0 0 auto;">${esc(listTime(c.last_message_at))}</span>
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
-                <span style="font-size:0.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.last_message_preview || "")}</span>
-                ${unread ? `<span style="width:8px;height:8px;border-radius:50%;background:var(--wine);flex:0 0 8px;"></span>` : ""}
+                <span style="font-size:0.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.last_message || "")}</span>
+                ${unread ? `<span class="conv-unread">${unreadOf(c) > 99 ? "99+" : unreadOf(c)}</span>` : ""}
               </div>
             </div>
           </button>`;
         }).join("")
       : `<div style="padding:20px 14px;font-size:0.82rem;color:var(--muted);text-align:center;">${esc(lang === "ko" ? "해당 대화방이 없어요." : "No conversations.")}</div>`;
 
-    box.innerHTML = `<div class="split-chat">
+    box.innerHTML = `<div class="split-chat${window.__wlRoomOpen ? " is-mobile-room" : ""}">
       <div class="split-chat-list">
         <div class="sc-sidebar-top">
           <input id="scSearch" class="sc-search" type="search" value="${esc(chatSearch)}" placeholder="${esc(lang === "ko" ? "이름, 내용 검색…" : "Search chats…")}" />
@@ -974,9 +1025,11 @@ function render() {
             <button type="button" id="scTrToggle" class="sc-icon-btn${showTr ? " is-on" : ""}" title="${esc(lang === "ko" ? "자동 번역 켜기/끄기" : "Toggle translation")}">文A</button>
             <button type="button" id="scArchBtn" class="sc-icon-btn">${esc(isArchived(activeConv) ? lblUnarch : lblArch)}</button>
             <button type="button" id="scDelBtn" class="sc-icon-btn is-danger">${esc(lblDel)}</button>
+            <button type="button" id="scSafetyBtn" class="sc-icon-btn" title="${esc(safetyText(lang).menu)}" aria-label="${esc(safetyText(lang).menu)}">⋯</button>
           </div>
         </div>
         <div class="split-chat-body" id="scBody"><div class="empty">${esc(d.loading)}</div></div>
+        <div class="sc-blocked" id="scBlocked" hidden></div>
         <form class="split-chat-form" id="scForm">
           <button type="button" id="scClipBtn" class="sc-clip-btn press" title="${esc(lang === "ko" ? "Vicino 클라우드 파일 공유" : "Share cloud file")}" aria-label="Share file">📎</button>
           <input id="scInput" type="text" placeholder="${esc(d.chatPh)}" required />
@@ -1024,7 +1077,7 @@ function render() {
             <div class="msg-text">${esc(t || orig)}</div>
             ${t && t !== orig ? `<div class="msg-orig" style="font-size:0.74rem;opacity:0.72;margin-top:3px;">${esc(orig)}</div>` : ""}
           </div>
-          <div class="msg-meta"><span>${esc((m.created_at || "").slice(11, 16))}</span>${checkHtml}</div>
+          <div class="msg-meta"><span>${esc(hhmm(m.created_at))}</span>${checkHtml}</div>
         </div>`;
       }).join("");
       const sharesHtml = shareCards.length ? `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px;">${shareCards.join("")}</div>` : "";
@@ -1068,7 +1121,30 @@ function render() {
         window.__wlRtSub = null;
       }
     };
+    // 차단된 사이면 입력칸 대신 안내를 보인다(보내기는 서버도 막는다).
+    const syncBlock = async (cid) => {
+      const conv = visibleChats.find((c) => c.id === cid);
+      const other = convOtherId(conv, uid);
+      const show = (st) => {
+        const bar = document.getElementById("scBlocked");
+        const form = document.getElementById("scForm");
+        if (!bar || !form || window.__wlActiveConvId !== cid) return;
+        const t = safetyText(lang);
+        const on = st.iBlocked || st.blockedMe;
+        bar.hidden = !on;
+        form.style.display = on ? "none" : "";
+        bar.innerHTML = on ? `<span>${esc(st.iBlocked ? t.byMe : t.byOther)}</span>${st.iBlocked ? `<button type="button" class="sc-icon-btn">${esc(t.unblock)}</button>` : ""}` : "";
+        bar.querySelector("button")?.addEventListener("click", async () => {
+          try { await unblockUser(other); toast(t.uDone); syncBlock(cid); } catch (_) { toast(t.failed); }
+        });
+      };
+      const sf = document.getElementById("scSafetyBtn");
+      if (sf) sf.style.display = other ? "" : "none"; // 탈퇴한 회원
+      show({ iBlocked: Boolean(other) && isBlocked(other), blockedMe: false });
+      if (other) show(await checkBlockStatus(other));
+    };
     const loadSplitMsgs = async (cid) => {
+      syncBlock(cid);
       closePrevRt();
       typingOn = false;
       currentMsgs = [];
@@ -1080,7 +1156,7 @@ function render() {
       if (archBtn) archBtn.textContent = isArchived(convObj) ? lblUnarch : lblArch;
       const body = document.getElementById("scBody");
       if (!body) return;
-      sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
+      markRead(cid);
       try {
         const [rows, shareRows] = await Promise.all([
           sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.desc&limit=100`),
@@ -1109,7 +1185,7 @@ function render() {
           currentMsgs.push(msg);
           if (msg.sender_id !== uid) {
             typingOn = false;
-            sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
+            markRead(cid);
           }
           paintMsgs(true);
           if (msg.sender_id !== uid) {
@@ -1147,13 +1223,13 @@ function render() {
         if (tab !== "chat" || window.__wlActiveConvId !== cid || document.hidden) return;
         try {
           const [latestMsgs, latestConv] = await Promise.all([
-            sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.asc&limit=100`),
+            sbGet(`messages?conversation_id=eq.${encodeURIComponent(cid)}&order=created_at.desc&limit=30`),
             sbGet(`conversations?id=eq.${encodeURIComponent(cid)}&select=id,user_a,user_b,last_read_a,last_read_b`).catch(() => [])
           ]);
           let changed = false;
           const addedOther = [];
           if (Array.isArray(latestMsgs)) {
-            latestMsgs.forEach((m) => {
+            latestMsgs.reverse().forEach((m) => {
               if (m?.id && !currentMsgs.some((x) => x.id === m.id)) {
                 currentMsgs.push(m);
                 changed = true;
@@ -1166,7 +1242,7 @@ function render() {
             if (nextMs > counterpartLastReadMs) { counterpartLastReadMs = nextMs; changed = true; }
           }
           if (changed) {
-            if (addedOther.length) sbRpc("mark_conversation_read", { conversation_id: cid }).catch(() => {});
+            if (addedOther.length) markRead(cid);
             paintMsgs(addedOther.length > 0);
             if (addedOther.length) {
               const tr = await sbFn("translate-message", { ids: addedOther, lang, kind: "message" }).catch(() => null);
@@ -1185,6 +1261,7 @@ function render() {
         activeId = btn.dataset.splitConv;
         window.__wlActiveConvId = activeId;
         box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.toggle("is-active", x.dataset.splitConv === activeId));
+        window.__wlRoomOpen = true;
         box.querySelector(".split-chat")?.classList.add("is-mobile-room");
         const picked = visibleChats.find((c) => c.id === activeId);
         const st = document.getElementById("scTitle");
@@ -1192,6 +1269,8 @@ function render() {
         loadSplitMsgs(activeId);
       }));
       document.getElementById("scMobileBack")?.addEventListener("click", () => {
+        window.__wlRoomOpen = false;
+        closePrevRt();
         box.querySelector(".split-chat")?.classList.remove("is-mobile-room");
       });
     };
@@ -1235,6 +1314,7 @@ function render() {
       try {
         await sbRpc("delete_conversation_for_me", { conversation_id: cur.id });
         window.__wlActiveConvId = null;
+        window.__wlRoomOpen = false;
         await loadMemberData();
         render();
       } catch (err) { alert(err.message); }
@@ -1267,8 +1347,17 @@ function render() {
       }));
     });
 
+    document.getElementById("scSafetyBtn").addEventListener("click", () => {
+      const cur = visibleChats.find((c) => c.id === window.__wlActiveConvId);
+      const other = convOtherId(cur, uid);
+      if (!other) return;
+      openSafetyMenu({ userId: other, name: convName(cur), context: "chat", contextId: cur.id, lang, onChange: () => syncBlock(cur.id) });
+    });
+
     bindRowClicks();
-    loadSplitMsgs(activeId);
+    // 휴대폰에서는 목록만 보일 때 대화를 열지 않는다. 열면 보지도 않은 글이 읽음이 된다.
+    if (window.__wlRoomOpen || !window.matchMedia("(max-width: 820px)").matches) loadSplitMsgs(activeId);
+    else closePrevRt();
     const scInputEl = document.getElementById("scInput");
     scInputEl.addEventListener("input", () => {
       if (scInputEl.value.trim()) window.__wlRtSub?.pingTyping();
@@ -1293,6 +1382,7 @@ function render() {
     return;
   }
 
+  window.__wlRoomOpen = false; // 다른 탭으로 나가면 휴대폰에서는 다시 목록부터
   if (window.__wlChatPoll) { clearInterval(window.__wlChatPoll); window.__wlChatPoll = null; }
   if (window.__wlRtSub) {
     try { window.__wlRtSub.close(); } catch {}
@@ -1301,6 +1391,7 @@ function render() {
 
   let items = (STORE[tab] || []).slice();
   if (country !== "ALL") items = items.filter((r) => r.country === country);
+  if (tab === "pros") items = items.filter((p) => !isBlocked(p.id));
 
   renderNoticeBar();
   renderPortalStrip();
@@ -1318,7 +1409,7 @@ function render() {
       });
     }
     const totalAll = (!session && country === "ALL" && extra === "ALL" && !q) ? items.length + hiddenProCount : items.length;
-    const allPartners = STORE.pros.filter((p) => p.is_partner);
+    const allPartners = STORE.pros.filter((p) => p.is_partner && !isBlocked(p.id));
     const nonPartnerItems = items.filter((p) => !p.is_partner);
     const shown = session ? nonPartnerItems : nonPartnerItems.slice(0, PUBLIC_PRO_LIMIT);
     document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length, totalAll) : d.results(totalAll);
@@ -1340,7 +1431,7 @@ function render() {
         ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;border-radius:999px;padding:4px 10px;">${esc(lang === "ko" ? "제휴" : "Partner")}</span>`
         : (p.is_verified ? `<span class="c-badge is-gold">${goldSealIcon}<span>${esc((d.verified || "Verified").replace(/^✓\s*/, ""))}</span></span>` : "");
       const isFav = favIds.has(p.id);
-      const favBtn = `<span data-fav-id="${esc(p.id)}" role="button" aria-label="Favorite" style="position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(255,255,255,0.88);display:inline-flex;align-items:center;justify-content:center;font-size:0.95rem;color:${isFav ? "var(--wine)" : "var(--ink)"};">${isFav ? "♥" : "♡"}</span>`;
+      const favBtn = `<span class="c-fav${isFav ? " is-on" : ""}" data-fav-id="${esc(p.id)}" role="button" aria-pressed="${isFav}" aria-label="${esc(lang === "ko" ? "찜하기" : lang === "de" ? "Merken" : "Save")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 6.9 0l.5.6.5-.6a4.9 4.9 0 0 1 6.9 0 4.9 4.9 0 0 1 0 7Z"/></svg></span>`;
       const subLine = [p.country, (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · ");
       const rawHeadline = p.headline || "";
       const hasHangul = /[가-힣]/.test(rawHeadline);
@@ -1369,7 +1460,13 @@ function render() {
     box.innerHTML = bannerHtml + partnerStrip + regular.map(renderProCard).join("") + gateHtml(totalAll, PUBLIC_PRO_LIMIT);
     const bp = document.getElementById("bannerPostBtn");
     if (bp) bp.addEventListener("click", openPostRequestSheet);
-    box.querySelectorAll("[data-fav-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(el.dataset.favId); render(); }));
+    box.querySelectorAll("[data-fav-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation();
+      toggleFav(el.dataset.favId);
+      const on = favIds.has(el.dataset.favId);
+      el.classList.toggle("is-on", on);
+      el.setAttribute("aria-pressed", String(on));
+      document.getElementById("navFavCnt").textContent = String(favIds.size);
+    }));
     box.querySelectorAll("[data-pro-id]").forEach((btn) => btn.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === btn.dataset.proId); if (p) openProDetail(p); }));
     romanizeMissingNames(box);
   } else if (tab === "students") {
@@ -1439,6 +1536,7 @@ function applyLang(next) {
   lang = COPY[next] ? next : "de";
   document.documentElement.lang = lang;
   applyStaticI18n(lang);
+  paintHeroCounts();
   syncLocaleToDb(lang);
   const d = COPY[lang];
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -1460,6 +1558,12 @@ function applyLang(next) {
   render();
 }
 
+// 화면을 켜 둔 동안 1분마다 안 읽은 수만 다시 센다.
+setInterval(() => {
+  if (document.hidden || !getSession() || !STORE.chats.length) return;
+  loadUnread().then(updateBadges);
+}, 60000);
+
 async function onSignedIn() {
   syncAuthUI();
   showView("app");
@@ -1471,6 +1575,8 @@ function onLogout() {
   pointBalance = 0;
   STORE.consults = [];
   STORE.chats = [];
+  STORE.unread = {};
+  clearBlocked();
   closeDetail();
   syncAuthUI();
   loadData();

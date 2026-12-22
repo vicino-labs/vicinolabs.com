@@ -214,23 +214,7 @@ export function applyStaticI18n(lang) {
     zh: ["查找", "专业用户"],
     ru: ["ПОИСК", "PRO"],
   };
-  const pill = document.getElementById("heroCountPill");
-  if (pill) {
-    const pCnt = document.getElementById("cntPros")?.textContent || "—";
-    const jCnt = document.getElementById("cntJobs")?.textContent || "—";
-    const eCnt = document.getElementById("cntEvents")?.textContent || "—";
-    const pillMap = {
-      de: `Lehrkräfte ${pCnt} · Jobs ${jCnt} · Termine ${eCnt}`,
-      ko: `선생님 ${pCnt} · 오디션·채용 ${jCnt} · 음악 일정 ${eCnt}`,
-      en: `Teachers ${pCnt} · Jobs ${jCnt} · Events ${eCnt}`,
-      it: `Insegnanti ${pCnt} · Audizioni ${jCnt} · Eventi ${eCnt}`,
-      fr: `Professeurs ${pCnt} · Auditions ${jCnt} · Événements ${eCnt}`,
-      es: `Profesores ${pCnt} · Empleo ${jCnt} · Eventos ${eCnt}`,
-      zh: `老师 ${pCnt} · 招聘 ${jCnt} · 日程 ${eCnt}`,
-      ru: `Педагоги ${pCnt} · Вакансии ${jCnt} · События ${eCnt}`,
-    };
-    pill.textContent = pillMap[lang] || pillMap.de;
-  }
+  // 가운데 숫자(heroCountPill)는 main.js paintHeroCounts 가 그린다.
   const hk = heroKickers[lang] || heroKickers.de;
   const kl = document.querySelector(".split-learn .kicker");
   const kt = document.querySelector(".split-teach .kicker");

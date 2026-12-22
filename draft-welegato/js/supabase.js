@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss132";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -120,7 +120,14 @@ export async function sbRpc(name, params = {}) {
     const d = await r.json().catch(() => ({}));
     throw new Error(d.message || `RPC ${name} → ${r.status}`);
   }
-  return r.json();
+  // 값을 돌려주지 않는 함수(void)는 204 빈 응답이다. json()으로 읽으면 성공이 오류가 된다.
+  const txt = await r.text();
+  return txt ? JSON.parse(txt) : null;
+}
+
+export async function sbDelete(path) {
+  const r = await fetchWithRetry(`${SUPABASE_URL}/rest/v1/${path}`, () => ({ method: "DELETE", headers: authHeaders() }));
+  if (!r.ok) throw new Error(`DELETE ${path} → ${r.status}`);
 }
 
 export async function sbFn(name, body = {}) {

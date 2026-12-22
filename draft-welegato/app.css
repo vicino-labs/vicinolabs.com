@@ -916,3 +916,31 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
   body.is-chat-tab .split-chat .split-chat-list { max-height: 78dvh !important; }
   body.is-chat-tab .split-chat.is-mobile-room .split-chat-pane { height: 78dvh !important; }
 }
+
+/* 신고·차단, 안 읽은 수 (swiss132) */
+.conv-unread { flex: 0 0 auto; min-width: 19px; height: 19px; padding: 0 6px; border-radius: 999px; background: var(--wine); color: #FFFFFF; font-size: 0.68rem; font-weight: 700; line-height: 19px; text-align: center; }
+.sc-blocked { padding: 14px; border-top: 1px solid #EFE9DF; background: #FDFBF7; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.84rem; color: var(--ink-soft); }
+.sc-blocked[hidden] { display: none; }
+.wl-safety-link { border: 0; background: none; padding: 8px 0; margin: 0 auto; font: inherit; font-size: 0.78rem; color: #6B6B6B; text-decoration: underline; cursor: pointer; }
+.wl-dialog { width: min(440px, calc(100vw - 32px)); max-height: 88dvh; overflow-y: auto; border: 0; border-radius: 18px; padding: 24px; color: var(--ink); text-align: left; box-shadow: 0 24px 60px rgba(0,0,0,0.25); }
+.wl-dialog::backdrop { background: rgba(20,14,12,0.5); }
+.wl-dialog h3 { margin: 0 0 6px; font-size: 1.12rem; }
+.wl-dialog p { margin: 0 0 14px; font-size: 0.88rem; line-height: 1.55; color: var(--ink-soft); }
+.wl-dialog .wl-note { margin: 10px 0 0; font-size: 0.78rem; }
+.wl-dialog .wl-err { margin: 12px 0 0; color: #B42318; font-weight: 600; }
+.wl-dialog textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; font: inherit; font-size: 1rem; resize: vertical; }
+.wl-reasons { margin-bottom: 12px; }
+.wl-reasons label { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 0.92rem; cursor: pointer; }
+.wl-reasons input { accent-color: var(--wine); width: 18px; height: 18px; flex: 0 0 18px; margin: 0; }
+.wl-menu { display: flex; flex-direction: column; margin: 10px 0 0; }
+.wl-menu button { border: 0; border-top: 1px solid var(--line); background: none; padding: 15px 2px; font: inherit; font-size: 0.98rem; text-align: left; color: var(--ink); cursor: pointer; }
+.wl-menu button:hover { color: var(--wine); }
+.wl-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.wl-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 1200; max-width: min(460px, calc(100vw - 32px)); padding: 13px 20px; border-radius: 14px; background: #1B1513; color: #FFFFFF; font-size: 0.88rem; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+/* 찜 하트: 흰 동그라미 */
+.c-fav { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 6px rgba(0,0,0,0.18); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 160ms ease; }
+.c-fav:hover { transform: scale(1.08); }
+.c-fav svg { width: 20px; height: 20px; fill: none; stroke: #191919; stroke-width: 2.1; stroke-linejoin: round; }
+.c-fav.is-on svg { fill: var(--wine); stroke: var(--wine); }
+@media (max-width: 1180px) { .split-center-pill { display: none; } }
+.msg-row .msg-me, .msg-row .msg-other { max-width: 100% !important; }
