@@ -1,18 +1,20 @@
-// 계정 설정: 이름 · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
+// 계정 설정: 사진 · 이름 · 소개(프로는 프로 프로필에서) · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
 // 앱의 회원정보수정(account_info_edit_screen)과 같은 규칙. 이메일 변경은 웹에만 있다.
-import { APPLE_WEB, esc } from "../config.js?v=swiss140";
+import { APPLE_WEB, esc } from "../config.js?v=swiss141";
 import {
   getSession, sbGet, sbChange, reloadUser, changeUser, verifyEmailChange, linkUrl, unlinkIdentity
-} from "../supabase.js?v=swiss140";
-import { changePhone } from "./phone.js?v=swiss140";
-import { authError, passwordProblem } from "./auth.js?v=swiss140";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss140";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss140";
-import { toast } from "./safety.js?v=swiss140";
+} from "../supabase.js?v=swiss141";
+import { changePhone } from "./phone.js?v=swiss141";
+import { authError, passwordProblem } from "./auth.js?v=swiss141";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss141";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss141";
+import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss141";
+import { deleteMyAccount } from "./extras.js?v=swiss141";
+import { toast } from "./safety.js?v=swiss141";
 
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 
-export async function openAccountSettings({ lang, openDetail }) {
+export async function openAccountSettings({ lang, openDetail, isPro, onLogout }) {
   const t = ACCOUNT_TEXT[lang] || ACCOUNT_TEXT.en;
   const at = AUTH_TEXT[lang] || AUTH_TEXT.en;
   const uid = getSession()?.user?.id;
@@ -25,16 +27,19 @@ export async function openAccountSettings({ lang, openDetail }) {
 
   let me = {};
   let user = getSession().user;
-  let open = null; // 펼쳐 놓은 칸: name | email | password
+  let card = {}; // 사진·소개(user_profiles)
+  let open = null; // 펼쳐 놓은 칸: name | bio | email | password
   let step = null; // 이메일 코드 단계: { to, address, also }
 
   const alive = () => body.querySelector(".as-list") || body.querySelector(".as-wait");
   const load = async () => {
-    const [rows, u] = await Promise.all([
+    const [rows, u, cards] = await Promise.all([
       sbGet(`profiles?id=eq.${uid}&select=display_name,phone_number,phone_verified,has_password`).catch(() => null),
-      reloadUser().catch(() => null)
+      reloadUser().catch(() => null),
+      isPro ? [] : sbGet(`user_profiles?id=eq.${uid}&select=photo_path,bio`).catch(() => null)
     ]);
     if (rows?.[0]) me = rows[0];
+    if (cards?.[0]) card = cards[0];
     user = u || getSession()?.user || user;
   };
   const explain = (e) => ({
@@ -61,8 +66,12 @@ export async function openAccountSettings({ lang, openDetail }) {
     const providers = ["google", "kakao", ...(APPLE_WEB || ids.some((i) => i.provider === "apple") ? ["apple"] : [])];
     const label = { google: t.accountLinkGoogle, kakao: t.accountLinkKakao, apple: t.accountLinkApple };
     body.innerHTML = `<div class="as-list">
+      ${isPro ? "" : `<div class="as-row as-photo"><span class="as-avatar">${card.photo_path ? `<img src="${esc(card.photo_path)}" alt="" />` : esc((name || user.email || "?").charAt(0).toUpperCase())}</span>
+        <label class="btn btn-outline press as-btn">${esc(card.photo_path ? t.proPhotoChange : t.proPhotoUpload)}<input type="file" id="asPhoto" accept="image/*" hidden /></label></div>`}
       ${row("name", t.nameLabel, name, t.change)}
       ${open === "name" ? form("name", input("asName", t.nameLabel, `type="text" autocomplete="name" maxlength="80" value="${esc(name)}"`), t.saveButton) : ""}
+      ${isPro ? "" : row("bio", t.bioLabel, card.bio || t.bioHint, t.change)}
+      ${open === "bio" ? form("bio", `<div class="field"><label for="asBio">${esc(t.bioLabel)}</label><textarea id="asBio" rows="4">${esc(card.bio || "")}</textarea></div>`, t.saveButton) : ""}
       ${row("email", t.emailLabel, user.email || "", t.change)}
       ${user.new_email && open !== "email" ? `<p class="auth-hint as-note">${esc(fill(t.emailPending, { email: user.new_email }))}</p>` : ""}
       ${open === "email" ? emailForm() : ""}
@@ -75,9 +84,23 @@ export async function openAccountSettings({ lang, openDetail }) {
         const on = ids.some((i) => i.provider === p);
         return row(`link:${p}`, label[p], on ? t.accountLinkConnected : t.accountLinkNotSet, on ? t.accountLinkDisconnect : t.accountLinkConnect);
       }).join("")}
-      <div class="err-msg" id="asErr" role="alert"></div></div>`;
+      <div class="err-msg" id="asErr" role="alert"></div>
+      <button type="button" class="as-leave" id="asLeave">${esc(t.deleteAccountLink)}</button></div>`;
+    document.getElementById("asLeave").addEventListener("click", showDelete);
 
     body.querySelectorAll("[data-as]").forEach((b) => b.addEventListener("click", () => act(b.dataset.as, b, label)));
+    document.getElementById("asPhoto")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      e.target.disabled = true;
+      try {
+        const photo_path = await uploadAvatar("user", file);
+        await sbRestWrite("user_profiles", "POST", { id: uid, photo_path });
+        card.photo_path = photo_path;
+        toast(t.saved);
+      } catch (x) { console.warn("photo:", x.message); toast(t.photoUploadFailedMessage); }
+      if (alive()) paint();
+    });
     const f = body.querySelector(".as-form");
     if (!f) return;
     f.querySelector("[data-cancel]").addEventListener("click", () => { open = null; step = null; paint(); });
@@ -91,7 +114,7 @@ export async function openAccountSettings({ lang, openDetail }) {
       catch (x) { console.warn("account:", x.code || x.message); err.textContent = explain(x); }
       go.disabled = false;
     });
-    f.querySelector("input").focus();
+    f.querySelector("input, textarea").focus();
   }
 
   const done = (message) => { open = null; step = null; toast(message); if (alive()) paint(); };
@@ -102,6 +125,12 @@ export async function openAccountSettings({ lang, openDetail }) {
       if (!v) return at.nameLabel;
       await sbChange("PATCH", `profiles?id=eq.${uid}`, { display_name: v });
       me.display_name = v;
+      done(t.saved);
+    },
+    async bio() {
+      const bio = val("asBio").trim();
+      await sbRestWrite("user_profiles", "POST", { id: uid, bio });
+      card.bio = bio;
       done(t.saved);
     },
     async email() {
@@ -161,6 +190,39 @@ export async function openAccountSettings({ lang, openDetail }) {
       const err = document.getElementById("asErr");
       if (err) err.textContent = explain(e);
     }
+  }
+
+  // 회원 탈퇴: 앱과 같은 안내를 먼저 보여 주고, 확인 칸을 눌러야 단추가 열린다.
+  function showDelete() {
+    document.getElementById("dHeadTitle").textContent = t.deleteAccountTitle;
+    body.innerHTML = `<div class="as-del"><h3 class="serif as-head">${esc(t.deleteAccountHeading)}</h3>
+      <div class="as-warn"><b>${esc(t.deleteAccountAllAppsTitle)}</b><p>${esc(t.deleteAccountAllAppsBody)}</p></div>
+      <ul>${[1, 2, 3, 4, 5].map((n) => `<li>${esc(t[`deleteAccountPoint${n}`])}</li>`).join("")}</ul>
+      <label class="as-agree"><input type="checkbox" id="asDelOk" /> <span>${esc(t.deleteAccountAgree)}</span></label>
+      <div class="err-msg" id="asDelErr" role="alert"></div>
+      <div class="as-actions"><button type="button" class="btn btn-outline press" id="asDelBack">${esc(t.cancel)}</button>
+      <button type="button" class="btn btn-outline press as-danger" id="asDelGo" disabled>${esc(t.deleteAccountButton)}</button></div></div>`;
+    body.scrollTop = 0;
+    const go = document.getElementById("asDelGo");
+    const ok = document.getElementById("asDelOk");
+    ok.addEventListener("change", () => { go.disabled = !ok.checked; });
+    document.getElementById("asDelBack").addEventListener("click", () => openAccountSettings({ lang, openDetail, isPro, onLogout }));
+    go.addEventListener("click", async () => {
+      if (!confirm(`${t.deleteAccountConfirmTitle}\n\n${t.deleteAccountConfirmBody}`)) return;
+      go.disabled = true;
+      try {
+        const res = await deleteMyAccount();
+        if (!res.ok) throw Object.assign(new Error(res.data?.error || `HTTP ${res.status}`), { code: res.data?.error });
+        window.__wlDetailBack = null;
+        onLogout();
+        toast(t.deleteAccountDone);
+      } catch (e) {
+        console.warn("delete account:", e.message);
+        const err = document.getElementById("asDelErr");
+        if (err) err.textContent = /play_subscription_active/.test(`${e.code} ${e.message}`) ? t.deleteAccountPlayActive : authError(e, at);
+        go.disabled = false;
+      }
+    });
   }
 
   await load();

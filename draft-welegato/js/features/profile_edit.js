@@ -1,6 +1,6 @@
 // Profile editors (Member + Pro) & Supabase Storage avatar upload (1080px full + 480px thumb)
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss140";
-import { getSession, sbGet, sbChange } from "../supabase.js?v=swiss140";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss141";
+import { getSession, sbGet, sbChange } from "../supabase.js?v=swiss141";
 
 async function resizeJpeg(file, maxSide, quality) {
   const bmp = await createImageBitmap(file);
@@ -45,7 +45,7 @@ export async function uploadAvatar(folder, file) {
   return `${SUPABASE_URL}/storage/v1/object/public/avatars/${uid}/${name}?t=${Date.now()}`;
 }
 
-async function sbRestWrite(path, method, body) {
+export async function sbRestWrite(path, method, body) {
   const s = getSession();
   if (!s) throw new Error("Not signed in");
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -63,76 +63,6 @@ async function sbRestWrite(path, method, body) {
     throw new Error(t || `HTTP ${res.status}`);
   }
   return res.json().catch(() => null);
-}
-
-export async function openUserProfileEdit({ lang, openDetail, onDone }) {
-  const s = getSession();
-  if (!s) return;
-  const isKo = lang === "ko";
-  document.getElementById("dHeadTitle").textContent = isKo ? "일반 프로필 수정" : "Edit member profile";
-  document.getElementById("detailBody").innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);">…</div>`;
-  document.getElementById("detailFoot").innerHTML = "";
-  openDetail();
-
-  const [rows, me] = await Promise.all([
-    sbGet(`user_profiles?id=eq.${s.user.id}&select=*`).catch(() => []),
-    sbGet(`profiles?id=eq.${s.user.id}&select=display_name`).catch(() => [])
-  ]);
-  const row = (Array.isArray(rows) && rows[0]) || {};
-  // 가입할 때 적은 이름이 여기까지 따라온다.
-  const meta = s.user.user_metadata || {};
-  const signUpName = me?.[0]?.display_name || meta.name || meta.full_name || "";
-  let photoUrl = row.photo_path || "";
-
-  document.getElementById("detailBody").innerHTML = `
-    <form id="upForm" style="display:grid;gap:12px;">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <img id="upPreview" src="${esc(photoUrl)}" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--surface);border:1px solid var(--line);${photoUrl ? "" : "display:none;"}" />
-        <div id="upPh" style="width:72px;height:72px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:${photoUrl ? "none" : "flex"};align-items:center;justify-content:center;color:var(--muted);font-size:1.3rem;">♪</div>
-        <label class="btn btn-outline press" style="padding:7px 14px;font-size:0.8rem;cursor:pointer;">
-          ${isKo ? "사진 변경" : "Change photo"}
-          <input type="file" id="upPhotoFile" accept="image/*" style="display:none;" />
-        </label>
-      </div>
-      <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
-        ${isKo ? "이름" : "Name"}
-        <input id="upName" value="${esc(signUpName)}" maxlength="80" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
-      </label>
-      <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
-        ${isKo ? "간단 소개" : "Bio"}
-        <textarea id="upBio" rows="3" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;">${esc(row.bio || "")}</textarea>
-      </label>
-      <button type="submit" id="upSaveBtn" class="btn btn-wine press" style="padding:11px;font-size:0.9rem;">${isKo ? "저장" : "Save"}</button>
-    </form>
-  `;
-  document.getElementById("upPhotoFile").addEventListener("change", async (e) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    try {
-      photoUrl = await uploadAvatar("user", f);
-      const img = document.getElementById("upPreview");
-      img.src = photoUrl; img.style.display = "block";
-      document.getElementById("upPh").style.display = "none";
-    } catch (err) { alert(err.message || String(err)); }
-  });
-  document.getElementById("upForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById("upSaveBtn");
-    btn.disabled = true;
-    try {
-      // 이름은 profiles, 소개·사진은 user_profiles 에 있다(앱과 같다).
-      const newName = document.getElementById("upName").value.trim();
-      if (newName) await sbChange("PATCH", `profiles?id=eq.${s.user.id}`, { display_name: newName });
-      await sbRestWrite("user_profiles", "POST", {
-        id: s.user.id,
-        bio: document.getElementById("upBio").value.trim(),
-        photo_path: photoUrl || null
-      });
-      alert(isKo ? "✓ 저장되었습니다!" : "✓ Saved!");
-      if (onDone) onDone();
-    } catch (err) { alert(err.message || String(err)); }
-    btn.disabled = false;
-  });
 }
 
 export async function openProProfileEdit({ lang, openDetail, onDone }) {
