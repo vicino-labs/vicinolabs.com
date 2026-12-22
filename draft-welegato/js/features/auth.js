@@ -1,5 +1,5 @@
-import { TURNSTILE_SITE_KEY, esc } from "../config.js?v=swiss132";
-import { signInPassword, signUpPassword, sendPasswordReset, startOAuth } from "../supabase.js?v=swiss132";
+import { TURNSTILE_SITE_KEY, esc } from "../config.js?v=swiss133";
+import { signInPassword, signUpPassword, sendPasswordReset, startOAuth } from "../supabase.js?v=swiss133";
 
 let targetPro = null;
 let captchaToken = null;

@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss132";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss133";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -123,6 +123,27 @@ export async function sbRpc(name, params = {}) {
   // 값을 돌려주지 않는 함수(void)는 204 빈 응답이다. json()으로 읽으면 성공이 오류가 된다.
   const txt = await r.text();
   return txt ? JSON.parse(txt) : null;
+}
+
+// 바뀐 행을 돌려받는 수정·삭제. 권한이 없으면 오류 없이 0행이 오므로 여기서 잡는다.
+export async function sbChange(method, path, body) {
+  const r = await fetchWithRetry(`${SUPABASE_URL}/rest/v1/${path}`, () => ({
+    method, headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
+    body: body ? JSON.stringify(body) : undefined
+  }));
+  const rows = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(rows?.message || `${method} → ${r.status}`);
+  if (!Array.isArray(rows) || !rows.length) throw new Error("no_rows_changed");
+  return rows;
+}
+
+export async function sbStorage(method, path, body) {
+  const r = await fetchWithRetry(`${SUPABASE_URL}/storage/v1/${path}`, () => ({
+    method, headers: authHeaders({ "Content-Type": "application/json" }), body: JSON.stringify(body)
+  }));
+  const d = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(d?.message || `storage → ${r.status}`);
+  return d;
 }
 
 export async function sbDelete(path) {

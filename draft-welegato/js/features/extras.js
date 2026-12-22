@@ -1,5 +1,7 @@
 // All remaining welegato RPCs & Edge Functions (excluding Play Billing which is Android-only)
-import { sbRpc, sbGet, sbFn, getSession } from "../supabase.js?v=swiss132";
+import { SUPABASE_URL } from "../config.js?v=swiss133";
+import { safetyText } from "./safety.js?v=swiss133";
+import { sbRpc, sbGet, sbFn, sbChange, sbStorage, getSession } from "../supabase.js?v=swiss133";
 
 export const ADMIN_EMAIL = "vicinolabs@gmail.com";
 
@@ -70,6 +72,71 @@ export async function adminResolveReport(reportId, status, note = "") {
 }
 export async function adminRegionSummary() { return sbRpc("admin_region_interest_summary"); }
 
+// --- 인증 배지 심사: 앱의 verification_repository.dart 와 같은 순서 ---
+const DOCS = "verification-docs";
+async function listVerificationDocs(userId) {
+  const files = await sbStorage("POST", `object/list/${DOCS}`, { prefix: userId, limit: 100, offset: 0 });
+  return (files || []).filter((f) => f.id).map((f) => ({ name: f.name.replace(/^\d+-/, ""), path: `${userId}/${f.name}` }));
+}
+async function signDoc(path) {
+  const d = await sbStorage("POST", `object/sign/${DOCS}/${path.split("/").map(encodeURIComponent).join("/")}`, { expiresIn: 600 });
+  return `${SUPABASE_URL}/storage/v1${d.signedURL}`;
+}
+async function deleteVerificationDocs(userId) {
+  const docs = await listVerificationDocs(userId);
+  if (docs.length) await sbStorage("DELETE", `object/${DOCS}`, { prefixes: docs.map((x) => x.path) });
+}
+
+async function renderVerifications(body, esc, isKo, reload) {
+  const reqs = (await sbGet("verification_requests?status=eq.pending&order=created_at&select=*,profiles(email)")) || [];
+  if (!reqs.length) {
+    body.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);">${isKo ? "심사할 신청이 없어요." : "No pending requests."}</div>`;
+    return;
+  }
+  const pros = (await sbGet(`expert_profiles?id=in.(${reqs.map((r) => r.user_id).join(",")})&select=id,display_name,bio,category_labels`)) || [];
+  body.innerHTML = reqs.map((r) => {
+    const p = pros.find((x) => x.id === r.user_id) || {};
+    const email = r.profiles?.email || "";
+    return `<div class="adm-card" data-ver="${esc(r.id)}">
+      <strong style="font-size:0.98rem;">${esc(p.display_name || email || r.user_id)}</strong>
+      <div class="adm-sub">${esc([email, (p.category_labels || []).join(", "), (r.created_at || "").slice(0, 10)].filter(Boolean).join(" · "))}</div>
+      ${p.bio ? `<h4>${isKo ? "프로필" : "Bio"}</h4><div class="adm-text">${esc(p.bio)}</div>` : ""}
+      <h4>${isKo ? "요청 사항" : "Note to reviewer"}</h4><div class="adm-text">${esc(r.note || "—")}</div>
+      <h4>${isKo ? "첨부 서류" : "Attachments"}</h4><div data-docs>${isKo ? "불러오는 중…" : "Loading…"}</div>
+      <div class="adm-sub">${isKo ? "승인하거나 거절하면 서류는 바로 지워져요." : "Documents are deleted as soon as you approve or reject."}</div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button type="button" class="btn btn-outline press" data-ver-no style="flex:1;">${isKo ? "거절" : "Reject"}</button>
+        <button type="button" class="btn btn-wine press" data-ver-ok style="flex:1;">${isKo ? "승인" : "Approve"}</button>
+      </div>
+    </div>`;
+  }).join("");
+  reqs.forEach((r) => {
+    const card = body.querySelector(`[data-ver="${CSS.escape(r.id)}"]`);
+    const box = card.querySelector("[data-docs]");
+    listVerificationDocs(r.user_id)
+      .then(async (docs) => {
+        const urls = await Promise.all(docs.map((x) => signDoc(x.path)));
+        box.innerHTML = docs.map((x, i) => `<a class="adm-doc" href="${esc(urls[i])}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a>`).join("")
+          || (isKo ? "첨부한 서류가 없어요." : "No documents attached.");
+      })
+      .catch(() => { box.innerHTML = `<span style="color:#B42318;">${isKo ? "서류를 불러오지 못했어요. 결정하기 전에 다시 열어 보세요." : "Could not load the documents."}</span>`; });
+    const decide = async (ok) => {
+      const nm = card.querySelector("strong").textContent;
+      if (!confirm(isKo ? `${nm}님의 신청을 ${ok ? "승인" : "거절"}할까요? 첨부 서류는 지워지고 되돌릴 수 없어요.` : `${ok ? "Approve" : "Reject"} ${nm}? Documents will be deleted for good.`)) return;
+      const btns = card.querySelectorAll("button");
+      btns.forEach((b) => { b.disabled = true; });
+      const path = `verification_requests?id=eq.${encodeURIComponent(r.id)}`;
+      try { await (ok ? sbChange("PATCH", path, { status: "verified" }) : sbChange("DELETE", path)); }
+      catch (e) { alert(e.message || String(e)); btns.forEach((b) => { b.disabled = false; }); return; }
+      try { await deleteVerificationDocs(r.user_id); }
+      catch (_) { alert(isKo ? "결정은 저장됐지만 서류를 지우지 못했어요. 서류를 따로 지워야 해요." : "Saved, but the documents could not be deleted."); }
+      reload();
+    };
+    card.querySelector("[data-ver-ok]").addEventListener("click", () => decide(true));
+    card.querySelector("[data-ver-no]").addEventListener("click", () => decide(false));
+  });
+}
+
 // Full 6-tab Admin Console matching the original Flutter app
 export async function openAdminModal(openSheetFn, esc, lang = "ko") {
   const isKo = lang === "ko";
@@ -77,6 +144,7 @@ export async function openAdminModal(openSheetFn, esc, lang = "ko") {
     <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
       <button type="button" class="btn btn-wine press" data-adm-tab="pros" style="padding:6px 11px;font-size:0.78rem;">${isKo ? "프로 전체" : "Pros"}</button>
       <button type="button" class="btn btn-outline press" data-adm-tab="users" style="padding:6px 11px;font-size:0.78rem;">${isKo ? "회원 전체" : "Users"}</button>
+      <button type="button" class="btn btn-outline press" data-adm-tab="verify" style="padding:6px 11px;font-size:0.78rem;">${isKo ? "인증 심사" : "Verification"}</button>
       <button type="button" class="btn btn-outline press" data-adm-tab="reports" style="padding:6px 11px;font-size:0.78rem;">${isKo ? "신고 처리" : "Reports"}</button>
       <button type="button" class="btn btn-outline press" data-adm-tab="jobs" style="padding:6px 11px;font-size:0.78rem;">${isKo ? "채용 공고 심사" : "Jobs"}</button>
       <button type="button" class="btn btn-outline press" data-adm-tab="regions" style="padding:6px 11px;font-size:0.78rem;">${isKo ? "지역 오픈 요청" : "Regions"}</button>
@@ -84,6 +152,17 @@ export async function openAdminModal(openSheetFn, esc, lang = "ko") {
     <div id="admBody" style="max-height:62vh;overflow-y:auto;font-size:0.86rem;"></div>
   `);
   const body = document.getElementById("admBody");
+  // 탭 이름 옆에 처리할 일 수
+  const loadCounts = async () => {
+    const c = (await sbRpc("admin_pending_counts").catch(() => null)) || {};
+    [["verify", c.verifications], ["reports", c.reports], ["jobs", c.jobs]].forEach(([k, n]) => {
+      const b = document.querySelector(`[data-adm-tab="${k}"]`);
+      if (!b) return;
+      b.dataset.label = b.dataset.label || b.textContent;
+      b.textContent = n ? `${b.dataset.label} ${n}` : b.dataset.label;
+    });
+  };
+  loadCounts();
   const loadTab = async (t) => {
     document.querySelectorAll("[data-adm-tab]").forEach((b) => {
       b.className = "btn press " + (b.dataset.admTab === t ? "btn-wine" : "btn-outline");
@@ -214,18 +293,25 @@ export async function openAdminModal(openSheetFn, esc, lang = "ko") {
         }));
         document.getElementById("admUserSearch").addEventListener("input", (e) => { uq = e.target.value.trim().toLowerCase(); renderUsers(); });
         renderUsers();
+      } else if (t === "verify") {
+        await renderVerifications(body, esc, isKo, () => { loadTab("verify"); loadCounts(); });
       } else if (t === "reports") {
         const rows = (await adminListReports(true)) || [];
         body.innerHTML = rows.map((r) => `<div style="padding:10px 4px;border-bottom:1px solid #EFE9DF;">
           <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-            <strong>${esc(r.reason || "report")}</strong>
-            <button type="button" class="btn btn-outline press" data-adm-res="${esc(r.id)}" style="padding:4px 10px;font-size:0.74rem;">${isKo ? "처리 완료" : "Resolve"}</button>
+            <strong>${esc(safetyText(lang)[r.reason] || r.reason || "report")}</strong>
+            <span style="display:flex;gap:6px;flex:0 0 auto;">
+              <button type="button" class="btn btn-outline press" data-adm-res="${esc(r.id)}" data-st="dismissed" style="padding:4px 10px;font-size:0.74rem;">${isKo ? "문제 없음" : "Dismiss"}</button>
+              <button type="button" class="btn btn-wine press" data-adm-res="${esc(r.id)}" data-st="resolved" style="padding:4px 10px;font-size:0.74rem;">${isKo ? "처리 완료" : "Resolve"}</button>
+            </span>
           </div>
+          <div class="adm-sub">${esc(isKo ? `신고한 사람 ${r.reporter_name || "—"} · 신고받은 사람 ${r.reported_name || "—"}` : `By ${r.reporter_name || "—"} · Against ${r.reported_name || "—"}`)} · ${esc(({ chat: isKo ? "채팅" : "Chat", consultation: isKo ? "상담 요청" : "Consultation", profile: isKo ? "프로필" : "Profile" })[r.context] || "")} · ${esc((r.created_at || "").slice(0, 10))}</div>
           <div style="font-size:0.78rem;color:var(--ink-soft);margin-top:4px;">${esc(r.details || "")}</div>
+          ${Array.isArray(r.evidence) && r.evidence.length ? `<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:0.8rem;font-weight:600;">${isKo ? `함께 온 대화 (${r.evidence.length})` : `Messages (${r.evidence.length})`}</summary>${r.evidence.map((e) => `<div class="adm-ev"><b>${esc(e.from === "reporter" ? (r.reporter_name || "A") : (r.reported_name || "B"))}</b> ${esc(e.text || "")}</div>`).join("")}</details>` : ""}
         </div>`).join("") || `<div style="padding:20px;text-align:center;color:var(--muted);">${isKo ? "열린 신고가 없어요." : "No open reports."}</div>`;
         body.querySelectorAll("[data-adm-res]").forEach((btn) => btn.addEventListener("click", async () => {
           btn.disabled = true;
-          try { await adminResolveReport(btn.dataset.admRes, "resolved", "Resolved via web admin"); loadTab("reports"); }
+          try { await adminResolveReport(btn.dataset.admRes, btn.dataset.st, "web admin"); loadTab("reports"); loadCounts(); }
           catch (e) { alert(e.message || String(e)); btn.disabled = false; }
         }));
       } else if (t === "jobs") {

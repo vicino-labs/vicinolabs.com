@@ -944,3 +944,10 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
 .c-fav.is-on svg { fill: var(--wine); stroke: var(--wine); }
 @media (max-width: 1180px) { .split-center-pill { display: none; } }
 .msg-row .msg-me, .msg-row .msg-other { max-width: 100% !important; }
+/* 관리자: 인증 심사·신고 */
+.adm-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.adm-card h4 { margin: 14px 0 4px; font-size: 0.8rem; }
+.adm-sub { margin-top: 4px; font-size: 0.78rem; color: #6B6B6B; overflow-wrap: anywhere; }
+.adm-text { font-size: 0.86rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.adm-doc { display: block; padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 10px; color: var(--wine); font-size: 0.86rem; overflow-wrap: anywhere; }
+.adm-ev { padding: 5px 0; font-size: 0.8rem; line-height: 1.45; overflow-wrap: anywhere; }
