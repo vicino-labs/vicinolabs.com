@@ -34,7 +34,7 @@ body {
 .serif { font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif; letter-spacing: -0.025em; font-weight: 500; }
 html[lang="ko"] .serif { font-family: "Noto Serif KR", "Cormorant Garamond", serif; letter-spacing: -0.03em; }
 /* 라틴·키릴 언어의 큰 제목은 기울임체(2026-12-23 대표님, draft-landing 처럼). 한국어·중국어는 그대로. */
-html:is([lang="de"], [lang="en"], [lang="it"], [lang="fr"], [lang="es"], [lang="ru"]) :is(.split-side h1, .split-side h2, .help-sec h2, .story-h2, #wsLoggedTitle, .story-sec h2.serif) { font-style: italic; letter-spacing: -0.01em; }
+html:is([lang="de"], [lang="en"], [lang="it"], [lang="fr"], [lang="es"], [lang="ru"]) :is(.split-side h1, .split-side h2, .help-sec h2, .story-h2, #wsLoggedTitle, .pro-cta-inner h2) { font-style: italic; letter-spacing: -0.01em; }
 .kicker {
   font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--muted); display: inline-block; margin-bottom: 10px;
