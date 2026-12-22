@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss187";
-import { ui } from "../ui_text.js?v=swiss187";
-import { authHeaders } from "../supabase.js?v=swiss187";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss188";
+import { ui } from "../ui_text.js?v=swiss188";
+import { authHeaders } from "../supabase.js?v=swiss188";
 
 const QUICK = {
   ko: ["선생님은 어떻게 찾나요?", "선생님으로 등록하려면 어떻게 하나요?", "포인트는 어떻게 쓰이나요?", "아이폰에서도 쓸 수 있나요?"],
@@ -8,7 +8,7 @@ const QUICK = {
   en: ["How do I find a teacher?", "How do I register as a teacher?", "How do points work?", "Is there an iPhone app?"]
 };
 
-export async function openSupportSheet({ lang, openDetail }) {
+export async function openSupportSheet({ lang, openDetail, onTeam }) {
   const qs = QUICK[lang] || QUICK.en;
   const history = [];
 
@@ -29,8 +29,10 @@ export async function openSupportSheet({ lang, openDetail }) {
         <input id="supInput" type="text" required placeholder="${esc(ui(lang, "질문을 입력하세요"))}" />
         <button type="submit" class="sup-send press" aria-label="${esc(ui(lang, "질문 보내기"))}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
       </form>
+      <button type="button" id="supTeam" class="btn btn-wine press sup-team">${esc(ui(lang, "운영자와 채팅"))}</button>
       <div id="supChannels" class="sup-channels"></div>
     </div>`;
+  document.getElementById("supTeam").addEventListener("click", (e) => onTeam(e.currentTarget));
   openDetail();
 
   // Fetch real support channels (Kakao / WhatsApp / Email) from private_settings

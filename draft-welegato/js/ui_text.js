@@ -119,6 +119,7 @@ const UI = {
   "위레가토 이용 방법을 물어보세요. AI 상담매니저가 바로 답합니다.": ["Fragen zu welegato? Unser KI-Support antwortet sofort.", "Questions about welegato? Our AI support answers right away.", "Domande su welegato? La nostra assistenza IA risponde subito.", "Une question sur welegato ? Notre assistance IA répond tout de suite.", "¿Dudas sobre welegato? Nuestra asistencia con IA responde al momento.", "对 welegato 有疑问？AI 客服会马上回答。", "Вопросы о welegato? ИИ-поддержка ответит сразу."],
   "AI 답변은 틀릴 수 있습니다.": ["KI-Antworten können Fehler enthalten.", "AI answers can be wrong.", "Le risposte dell’IA possono contenere errori.", "Les réponses de l’IA peuvent contenir des erreurs.", "Las respuestas de la IA pueden contener errores.", "AI 的回答可能有误。", "Ответы ИИ могут содержать ошибки."],
   "질문 보내기": ["Frage senden", "Send question", "Invia la domanda", "Envoyer la question", "Enviar la pregunta", "发送问题", "Отправить вопрос"],
+  "운영자와 채팅": ["Chat mit dem Team", "Chat with the team", "Chat con il team", "Discuter avec l’équipe", "Chatear con el equipo", "和团队聊天", "Чат с командой"],
   "이메일로 문의": ["E-Mail", "Email", "E-mail", "E-mail", "Correo", "电子邮件", "Эл. почта"],
   "질문을 입력하세요": ["Ihre Frage…", "Type your question…", "Scrivi la tua domanda…", "Votre question…", "Escribe tu pregunta…", "请输入问题…", "Введите вопрос…"],
   "음악 소식 한눈에": ["Klassik-Portal", "Classical music portal", "Portale di musica classica", "Portail de musique classique", "Portal de música clásica", "古典音乐资讯", "Портал о классике"],

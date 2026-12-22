@@ -1322,3 +1322,5 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .cq-main .cq-hint { margin: 10px 0 0; }
 .cq-actions { display: flex; gap: 8px; margin-top: 10px; }
 .cq-actions .btn { min-height: 40px; padding: 8px 18px; border-radius: 999px; font-size: 0.86rem; }
+
+.sup-team { width: 100%; min-height: 44px; margin-top: 10px; border-radius: 999px; }

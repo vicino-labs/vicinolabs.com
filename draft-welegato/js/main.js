@@ -1,20 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss187";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss188";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss187";
-import { ui } from "./ui_text.js?v=swiss187";
-import { initConsent, consentText } from "./features/consent.js?v=swiss187";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss187";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss187";
-import { errText } from "./errors.js?v=swiss187";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss187";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss187";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss187";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss187";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss187";
-import { applyHelpText } from "./help_text.js?v=swiss187";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss187";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss187";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss187";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss188";
+import { ui } from "./ui_text.js?v=swiss188";
+import { initConsent, consentText } from "./features/consent.js?v=swiss188";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss188";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss188";
+import { errText } from "./errors.js?v=swiss188";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss188";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss188";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss188";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss188";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss188";
+import { applyHelpText } from "./help_text.js?v=swiss188";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss188";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss188";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss188";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss187";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss187";
-import { openProRegister } from "./features/pro_register.js?v=swiss187";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss187";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss187";
-import { showReturnError } from "./features/account_settings.js?v=swiss187";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss187";
-import { openChatThread } from "./features/consults.js?v=swiss187";
-import { subscribeConversation } from "./features/realtime.js?v=swiss187";
-import { openRegionModal } from "./features/region.js?v=swiss187";
-import { openSupportSheet } from "./features/support.js?v=swiss187";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss188";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss188";
+import { openProRegister } from "./features/pro_register.js?v=swiss188";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss188";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss188";
+import { showReturnError } from "./features/account_settings.js?v=swiss188";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss188";
+import { openChatThread } from "./features/consults.js?v=swiss188";
+import { subscribeConversation } from "./features/realtime.js?v=swiss188";
+import { openRegionModal } from "./features/region.js?v=swiss188";
+import { openSupportSheet } from "./features/support.js?v=swiss188";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -1834,7 +1834,24 @@ document.getElementById("locChip").addEventListener("click", () => {
     }
   });
 });
-document.getElementById("supportFab").addEventListener("click", () => openSupportSheet({ lang, openDetail }));
+// welegato 운영자 계정과 바로 채팅(앱 support_chat_sheet.dart 와 같은 서버 기능, 무료).
+async function openTeamChat(btn) {
+  if (!getSession()) { closeDetail(); openAuthModal(lang, onSignedIn); return; }
+  btn.disabled = true;
+  try {
+    const id = await sbRpc("start_support_conversation");
+    if (!id) throw new Error("no conversation");
+    await loadMemberData();
+    closeDetail();
+    window.__wlActiveConvId = id;
+    window.__wlRoomOpen = true;
+    if (tab !== "chat") tabBeforeChat = tab;
+    tab = "chat";
+    showView("app");
+    render();
+  } catch (e) { alert(errText(lang, e)); btn.disabled = false; }
+}
+document.getElementById("supportFab").addEventListener("click", () => openSupportSheet({ lang, openDetail, onTeam: openTeamChat }));
 document.querySelectorAll(".m-tab").forEach((t) => t.addEventListener("click", () => {
   document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", "false"));
   t.setAttribute("aria-selected", "true");
