@@ -1,11 +1,11 @@
-import { renderPasskeySection } from "./passkey.js?v=swiss139";
-import { esc, pickI18n } from "../config.js?v=swiss139";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss139";
-import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss139";
-import { openAccountSettings } from "./account_settings.js?v=swiss139";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss139";
-import { PRO_TEXT } from "./pro_text.js?v=swiss139";
-import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss139";
+import { renderPasskeySection } from "./passkey.js?v=swiss140";
+import { esc, pickI18n } from "../config.js?v=swiss140";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss140";
+import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss140";
+import { openAccountSettings } from "./account_settings.js?v=swiss140";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss140";
+import { PRO_TEXT } from "./pro_text.js?v=swiss140";
+import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss140";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail, onBack }) {
   const session = getSession();

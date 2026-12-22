@@ -36,7 +36,7 @@ export const COPY = {
     chatSend: "Senden", chatPh: "Nachricht schreiben...", chatEmpty: "Noch keine Nachrichten.",
     portalTitle: "Klassik-Briefing heute", portalJobs: "Vorsingen & Jobs", portalEvents: "Wettbewerbe & Termine", portalNews: "Klassik-News", portalAll: "Alle →",
     qcats: ["Alle", "Klavier", "Gesang", "Violine", "Violoncello", "Korrepetition", "Musiktheorie", "Übungsraum"],
-    cats: { "성악 레슨": "Gesangsunterricht", "악기 레슨": "Instrumentalunterricht", "반주·오페라 코칭": "Korrepetition & Coaching", "음악이론": "Musiktheorie", "연주자·앙상블": "Ensemble & Auftritt", "독일어 과외": "Deutschunterricht", "이탈리아어 과외": "Italienischunterricht", "영어 과외": "Englischunterricht", "연습실": "Übungsraum", "마스터클래스": "Meisterkurs" }
+    cats: { "통역·유럽 정착 도움": "Dolmetschen & Starthilfe", "성악 레슨": "Gesangsunterricht", "악기 레슨": "Instrumentalunterricht", "반주·오페라 코칭": "Korrepetition & Coaching", "음악이론": "Musiktheorie", "연주자·앙상블": "Ensemble & Auftritt", "독일어 과외": "Deutschunterricht", "이탈리아어 과외": "Italienischunterricht", "영어 과외": "Englischunterricht", "연습실": "Übungsraum", "마스터클래스": "Meisterkurs" }
   },
   ko: {
     login: "로그인", logout: "로그아웃", myPage: "내 계정",
@@ -110,7 +110,7 @@ export const COPY = {
     chatSend: "Send", chatPh: "Write a message...", chatEmpty: "No messages yet.",
     portalTitle: "Today's Classical Briefing", portalJobs: "Auditions & Jobs", portalEvents: "Events & Competitions", portalNews: "Classical News", portalAll: "All →",
     qcats: ["All", "Piano", "Voice", "Violin", "Cello", "Coaching", "Theory", "Practice Room"],
-    cats: { "성악 레슨": "Voice lessons", "악기 레슨": "Instrument lessons", "반주·오페라 코칭": "Accompaniment & Coaching", "음악이론": "Music theory", "연주자·앙상블": "Performance & Ensemble", "독일어 과외": "German lessons", "이탈리아어 과외": "Italian lessons", "영어 과외": "English lessons", "연습실": "Practice room", "마스터클래스": "Masterclass" }
+    cats: { "통역·유럽 정착 도움": "Interpretation & settling-in help", "성악 레슨": "Voice lessons", "악기 레슨": "Instrument lessons", "반주·오페라 코칭": "Accompaniment & Coaching", "음악이론": "Music theory", "연주자·앙상블": "Performance & Ensemble", "독일어 과외": "German lessons", "이탈리아어 과외": "Italian lessons", "영어 과외": "English lessons", "연습실": "Practice room", "마스터클래스": "Masterclass" }
   },
   it: {
     login: "Accedi", logout: "Esci", myPage: "Account",
@@ -147,7 +147,7 @@ export const COPY = {
     chatSend: "Invia", chatPh: "Scrivi un messaggio...", chatEmpty: "Ancora nessun messaggio.",
     portalTitle: "Briefing Classico di oggi", portalJobs: "Audizioni & Lavoro", portalEvents: "Concorsi & Eventi", portalNews: "News Classiche", portalAll: "Vedi tutto →",
     qcats: ["Tutti", "Pianoforte", "Canto", "Violino", "Violoncello", "Accompagn.", "Teoria", "Sala prove"],
-    cats: { "성악 레슨": "Lezioni di canto", "악기 레슨": "Lezioni di strumento", "반주·오페라 코칭": "Accompagnamento", "음악이론": "Teoria musicale", "연주자·앙상블": "Ensemble", "독일어 과외": "Tedesco", "이탈리아어 과외": "Italiano", "영어 과외": "Inglese", "연습실": "Sala prove" }
+    cats: { "통역·유럽 정착 도움": "Interpretariato e aiuto all'arrivo", "성악 레슨": "Lezioni di canto", "악기 레슨": "Lezioni di strumento", "반주·오페라 코칭": "Accompagnamento", "음악이론": "Teoria musicale", "연주자·앙상블": "Ensemble", "독일어 과외": "Tedesco", "이탈리아어 과외": "Italiano", "영어 과외": "Inglese", "연습실": "Sala prove" }
   },
   fr: {
     login: "Connexion", logout: "Déconnexion", myPage: "Compte",
@@ -184,7 +184,7 @@ export const COPY = {
     chatSend: "Envoyer", chatPh: "Écrire un message...", chatEmpty: "Aucun message pour le moment.",
     portalTitle: "Briefing Classique du jour", portalJobs: "Auditions & Emplois", portalEvents: "Concours & Événements", portalNews: "Actualités Classiques", portalAll: "Tout voir →",
     qcats: ["Tous", "Piano", "Chant", "Violon", "Violoncelle", "Accompagn.", "Théorie", "Studio"],
-    cats: { "성악 레슨": "Cours de chant", "악기 레슨": "Cours d'instrument", "반주·오페라 코칭": "Accompagnement", "음악이론": "Théorie musicale", "연주자·앙상블": "Ensemble", "독일어 과외": "Allemand", "이탈리아어 과외": "Italien", "영어 과외": "Anglais", "연습실": "Salle de répétition" }
+    cats: { "통역·유럽 정착 도움": "Interprétariat et installation", "성악 레슨": "Cours de chant", "악기 레슨": "Cours d'instrument", "반주·오페라 코칭": "Accompagnement", "음악이론": "Théorie musicale", "연주자·앙상블": "Ensemble", "독일어 과외": "Allemand", "이탈리아어 과외": "Italien", "영어 과외": "Anglais", "연습실": "Salle de répétition" }
   },
   es: {
     login: "Iniciar sesión", logout: "Salir", myPage: "Cuenta",
@@ -221,7 +221,7 @@ export const COPY = {
     chatSend: "Enviar", chatPh: "Escribe un mensaje...", chatEmpty: "Aún no hay mensajes.",
     portalTitle: "Resumen Clásico de hoy", portalJobs: "Audiciones y Empleo", portalEvents: "Concursos y Eventos", portalNews: "Noticias Clásicas", portalAll: "Ver todo →",
     qcats: ["Todos", "Piano", "Canto", "Violín", "Chelo", "Repertorio", "Teoría", "Sala ensayo"],
-    cats: { "성악 레슨": "Clases de canto", "악기 레슨": "Clases de instrumento", "반주·오페라 코칭": "Acompañamiento", "음악이론": "Teoría musical", "연주자·앙상블": "Ensemble", "독일어 과외": "Alemán", "이탈리아어 과외": "Italiano", "영어 과외": "Inglés", "연습실": "Sala de ensayo" }
+    cats: { "통역·유럽 정착 도움": "Interpretación y ayuda para instalarse", "성악 레슨": "Clases de canto", "악기 레슨": "Clases de instrumento", "반주·오페라 코칭": "Acompañamiento", "음악이론": "Teoría musical", "연주자·앙상블": "Ensemble", "독일어 과외": "Alemán", "이탈리아어 과외": "Italiano", "영어 과외": "Inglés", "연습실": "Sala de ensayo" }
   },
   zh: {
     login: "登录", logout: "退出", myPage: "我的账户",
@@ -258,7 +258,7 @@ export const COPY = {
     chatSend: "发送", chatPh: "输入消息...", chatEmpty: "暂无消息。",
     portalTitle: "今日古典简报", portalJobs: "试奏·招聘", portalEvents: "比赛·日程", portalNews: "欧洲·韩国古典资讯", portalAll: "查看全部 →",
     qcats: ["全部", "钢琴", "声乐", "小提琴", "大提琴", "伴奏", "乐理", "琴房"],
-    cats: { "성악 레슨": "声乐课", "악기 레슨": "乐器课", "반주·오페라 코칭": "伴奏与歌剧指导", "음악이론": "乐理", "연주자·앙상블": "演出与室内乐", "독일어 과외": "德语课", "이탈리아어 과외": "意大利语课", "영어 과외": "英语课", "연습실": "琴房" }
+    cats: { "통역·유럽 정착 도움": "翻译与欧洲生活协助", "성악 레슨": "声乐课", "악기 레슨": "乐器课", "반주·오페라 코칭": "伴奏与歌剧指导", "음악이론": "乐理", "연주자·앙상블": "演出与室内乐", "독일어 과외": "德语课", "이탈리아어 과외": "意大利语课", "영어 과외": "英语课", "연습실": "琴房" }
   },
   ru: {
     login: "Войти", logout: "Выйти", myPage: "Аккаунт",
@@ -295,6 +295,6 @@ export const COPY = {
     chatSend: "Отправить", chatPh: "Введите сообщение...", chatEmpty: "Сообщений пока нет.",
     portalTitle: "Классический дайджест дня", portalJobs: "Прослушивания и работа", portalEvents: "Конкурсы и события", portalNews: "Новости классики", portalAll: "Все →",
     qcats: ["Все", "Фортепиано", "Вокал", "Скрипка", "Виолончель", "Концертм.", "Теория", "Репетиц."],
-    cats: { "성악 레슨": "Уроки вокала", "악기 레슨": "Инструментальные уроки", "반주·오페라 코칭": "Концертмейстерство", "음악이론": "Теория музыки", "연주자·앙상블": "Ансамбль", "독일어 과외": "Немецкий язык", "이탈리아어 과외": "Итальянский язык", "영어 과외": "Английский язык", "연습실": "Репетиторий" }
+    cats: { "통역·유럽 정착 도움": "Устный перевод и помощь с переездом", "성악 레슨": "Уроки вокала", "악기 레슨": "Инструментальные уроки", "반주·오페라 코칭": "Концертмейстерство", "음악이론": "Теория музыки", "연주자·앙상블": "Ансамбль", "독일어 과외": "Немецкий язык", "이탈리아어 과외": "Итальянский язык", "영어 과외": "Английский язык", "연습실": "Репетиторий" }
   }
 };
