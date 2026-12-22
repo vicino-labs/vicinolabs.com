@@ -1248,3 +1248,12 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 }
 
 .as-head.is-first { margin-top: 4px; }
+
+/* 찾아요: 글이 적으면 한 줄에 하나, 6건부터 넓은 화면에서 두 개(공지와 같은 80% 너비) */
+.req-list { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 860px; margin: 0 auto; }
+@media (min-width: 1001px) {
+  .req-list.is-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 80%; max-width: none; }
+  .req-list.is-two > :not(.req-item) { grid-column: 1 / -1; }
+  .req-list.is-two > .req-item { display: flex; flex-direction: column; }
+  .req-list.is-two > .req-item > p { flex: 1; }
+}

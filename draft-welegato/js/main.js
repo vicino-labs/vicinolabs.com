@@ -1,18 +1,18 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss167";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss168";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss167";
-import { ui } from "./ui_text.js?v=swiss167";
-import { initConsent, consentText } from "./features/consent.js?v=swiss167";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss167";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss167";
-import { errText } from "./errors.js?v=swiss167";
-import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss167";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss167";
-import { matchesPro } from "./pro_search.js?v=swiss167";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss167";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss167";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss167";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss167";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss168";
+import { ui } from "./ui_text.js?v=swiss168";
+import { initConsent, consentText } from "./features/consent.js?v=swiss168";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss168";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss168";
+import { errText } from "./errors.js?v=swiss168";
+import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss168";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss168";
+import { matchesPro } from "./pro_search.js?v=swiss168";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss168";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss168";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss168";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss168";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 const cardPhoto = (url, fb) => {
   const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
@@ -27,16 +27,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss167";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss167";
-import { openProRegister } from "./features/pro_register.js?v=swiss167";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss167";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss167";
-import { showReturnError } from "./features/account_settings.js?v=swiss167";
-import { openChatThread } from "./features/consults.js?v=swiss167";
-import { subscribeConversation } from "./features/realtime.js?v=swiss167";
-import { openRegionModal } from "./features/region.js?v=swiss167";
-import { openSupportSheet } from "./features/support.js?v=swiss167";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss168";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss168";
+import { openProRegister } from "./features/pro_register.js?v=swiss168";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss168";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss168";
+import { showReturnError } from "./features/account_settings.js?v=swiss168";
+import { openChatThread } from "./features/consults.js?v=swiss168";
+import { subscribeConversation } from "./features/realtime.js?v=swiss168";
+import { openRegionModal } from "./features/region.js?v=swiss168";
+import { openSupportSheet } from "./features/support.js?v=swiss168";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -788,7 +788,7 @@ function renderNoticeBar() {
       openDetail();
     });
   }
-  bar.classList.toggle("is-narrow", tab === "chat" || tab === "consults");
+  bar.classList.toggle("is-narrow", tab === "chat" || tab === "consults" || tab === "students");
   bar.innerHTML = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong style="font-weight:600;color:#6B1D2A;margin-right:6px;">${esc(ui(lang, "공지"))}</strong>${esc(title)}</span><span style="flex:0 0 auto;font-size:0.78rem;color:var(--muted);">${esc(ui(lang, "전체 {n} →", { n: list.length }))}</span>`;
 }
 
@@ -1547,9 +1547,10 @@ function render() {
     romanizeMissingNames(box);
   } else if (tab === "students") {
     box.className = "req-list";
-    box.style.cssText = "display:flex;flex-direction:column;gap:14px;width:100%;max-width:860px;margin:0 auto;";
+    box.style.cssText = "";
     if (q) items = items.filter((s) => JSON.stringify(s).toLowerCase().includes(q));
     const shown = session ? items : items.slice(0, PUBLIC_PREVIEW_LIMIT);
+    box.classList.toggle("is-two", shown.length >= 6); // 글이 6건부터 한 줄에 두 개(2026-12-22 대표님)
     document.getElementById("statusText").textContent = (!session && items.length > PUBLIC_PREVIEW_LIMIT) ? d.previewNote(shown.length, items.length) : d.results(items.length);
     const topBar = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px 6px;">
       <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(ui(lang, "먼저 연락하면 20포인트가 쓰입니다. 거절되거나 48시간 안에 답이 없으면 돌려드립니다."))}</span>
@@ -1564,7 +1565,7 @@ function render() {
           : `<span style="padding:4px 10px;border-radius:999px;background:#E7F3EC;color:#1F6B43;font-size:0.75rem;font-weight:700;flex:0 0 auto;">${esc(ui(lang, "모집중"))}</span>`;
         const tags = [trCat(s.category), s.instrument_id ? (PRO_TEXT[lang] || PRO_TEXT.en).instruments[INSTRUMENT_IDS.indexOf(s.instrument_id)] : "", s.city ? cityName(s.city, lang) : ""].filter(Boolean)
           .map((t) => `<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#F5EFE5;color:var(--ink-soft);font-size:0.75rem;font-weight:500;">${esc(t)}</span>`).join("");
-        return `<div style="border:1px solid #E9E0D1;border-radius:16px;background:${isClosed ? "#F7F3EC" : "#FFFFFF"};padding:20px 22px;opacity:${isClosed ? 0.78 : 1};box-shadow:0 2px 10px rgba(0,0,0,0.025);">
+        return `<div class="req-item" style="border:1px solid #E9E0D1;border-radius:16px;background:${isClosed ? "#F7F3EC" : "#FFFFFF"};padding:20px 22px;opacity:${isClosed ? 0.78 : 1};box-shadow:0 2px 10px rgba(0,0,0,0.025);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
             <strong style="font-size:1rem;color:var(--ink);">${esc(s.display_name || "Member")}</strong>
             ${chip}
