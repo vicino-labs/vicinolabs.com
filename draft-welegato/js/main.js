@@ -1,20 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss183";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss184";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss183";
-import { ui } from "./ui_text.js?v=swiss183";
-import { initConsent, consentText } from "./features/consent.js?v=swiss183";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss183";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss183";
-import { errText } from "./errors.js?v=swiss183";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss183";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss183";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss183";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss183";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss183";
-import { applyHelpText } from "./help_text.js?v=swiss183";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss183";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss183";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss183";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss184";
+import { ui } from "./ui_text.js?v=swiss184";
+import { initConsent, consentText } from "./features/consent.js?v=swiss184";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss184";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss184";
+import { errText } from "./errors.js?v=swiss184";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss184";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss184";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss184";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss184";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss184";
+import { applyHelpText } from "./help_text.js?v=swiss184";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss184";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss184";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss184";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,16 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss183";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss183";
-import { openProRegister } from "./features/pro_register.js?v=swiss183";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss183";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss183";
-import { showReturnError } from "./features/account_settings.js?v=swiss183";
-import { openChatThread } from "./features/consults.js?v=swiss183";
-import { subscribeConversation } from "./features/realtime.js?v=swiss183";
-import { openRegionModal } from "./features/region.js?v=swiss183";
-import { openSupportSheet } from "./features/support.js?v=swiss183";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss184";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss184";
+import { openProRegister } from "./features/pro_register.js?v=swiss184";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss184";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss184";
+import { showReturnError } from "./features/account_settings.js?v=swiss184";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss184";
+import { openChatThread } from "./features/consults.js?v=swiss184";
+import { subscribeConversation } from "./features/realtime.js?v=swiss184";
+import { openRegionModal } from "./features/region.js?v=swiss184";
+import { openSupportSheet } from "./features/support.js?v=swiss184";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -195,6 +196,19 @@ function closeDetail() {
 const isPhone = () => window.matchMedia("(max-width: 820px)").matches;
 let closeMobileRoom = () => { window.__wlRoomOpen = false; };
 let tabBeforeChat = "pros";
+// 받은 상담 요청의 번역(언어별). 앱처럼 번역문을 먼저 보이고 원문은 아래에 작게 둔다.
+const consultTr = {};
+async function translateConsults(uid) {
+  const want = lang;
+  if (consultTr[want] || window.__wlChatShowTr === false) return;
+  const ids = STORE.consults.filter((c) => c.recipient_id === uid && c.message).map((c) => c.id).slice(0, 50);
+  if (!ids.length) return;
+  consultTr[want] = {};
+  const tr = await sbFn("translate-message", { ids, lang: want, kind: "consultation" }).catch(() => null);
+  if (!tr?.ok || !tr.data?.translations) return;
+  consultTr[want] = tr.data.translations;
+  if (tab === "consults" && lang === want) render();
+}
 function syncChatHistory() {
   if (!isPhone() || tab !== "chat" || !getSession()) return;
   if (!history.state?.wlChat) history.pushState({ wlChat: "list" }, "");
@@ -293,7 +307,7 @@ async function loadMemberData() {
     sbGet(`conversations?or=(user_a.eq.${uid},user_b.eq.${uid})&order=last_message_at.desc.nullslast&limit=50`).catch(() => [])
   ]);
   pointBalance = typeof bal === "number" ? bal : (parseInt(bal, 10) || 0);
-  STORE.consults = Array.isArray(cons) ? cons : [];
+  STORE.consults = visibleConsults(Array.isArray(cons) ? cons : [], uid);
   STORE.chats = Array.isArray(rows) ? rows : [];
   await Promise.all([loadUnread(), loadBlocked()]);
 
@@ -753,7 +767,7 @@ function renderSummaryBar() {
       searchFormEl.parentNode.insertBefore(sumBar, searchFormEl);
     }
     const uid = getSession()?.user?.id;
-    const fresh = (STORE.consults || []).filter((c) => c.recipient_id === uid && (c.status || "pending") === "pending").length;
+    const fresh = pendingConsults();
     const toConsults = tab === "chat";
     const goTab = toConsults ? "consults" : "chat";
     const unreadCnt = unreadTotal();
@@ -911,38 +925,23 @@ function render() {
   if (tab === "consults") {
     box.className = "chat-list";
     document.getElementById("statusText").textContent = d.results(STORE.consults.length);
-    if (!STORE.consults.length) { box.innerHTML = `<div class="empty">${esc(ui(lang, "아직 상담 요청이 없습니다."))}</div>`; return; }
     const uid = session?.user?.id;
-    const cMap = {
-      de: { acc: "Angenommen", dec: "Abgelehnt", can: "Storniert", inc: "Eingegangen", snt: "Gesendet", open: "Chat öffnen", ok: "Annehmen (Punkte)", no: "Ablehnen", cancel: "Abbrechen" },
-      ko: { acc: "수락됨", dec: "거절됨", can: "취소됨", inc: "받은 요청", snt: "보낸 요청", open: "채팅방 열기", ok: "수락 (포인트 차감)", no: "거절", cancel: "요청 취소" },
-      en: { acc: "Accepted", dec: "Declined", can: "Canceled", inc: "Incoming", snt: "Sent", open: "Open chat", ok: "Accept (uses points)", no: "Decline", cancel: "Cancel" },
-      it: { acc: "Accettato", dec: "Rifiutato", can: "Annullato", inc: "Ricevuta", snt: "Inviata", open: "Apri chat", ok: "Accetta (punti)", no: "Rifiuta", cancel: "Annulla" },
-      fr: { acc: "Accepté", dec: "Refusé", can: "Annulé", inc: "Reçue", snt: "Envoyée", open: "Ouvrir le chat", ok: "Accepter (points)", no: "Refuser", cancel: "Annuler" },
-      es: { acc: "Aceptado", dec: "Rechazado", can: "Cancelado", inc: "Recibida", snt: "Enviada", open: "Abrir chat", ok: "Aceptar (puntos)", no: "Rechazar", cancel: "Cancelar" },
-      zh: { acc: "已接受", dec: "已拒绝", can: "已取消", inc: "收到请求", snt: "已发送", open: "打开聊天", ok: "接受（扣除积分）", no: "拒绝", cancel: "取消请求" },
-      ru: { acc: "Принято", dec: "Отклонено", can: "Отменено", inc: "Входящий", snt: "Отправленный", open: "Открыть чат", ok: "Принять (баллы)", no: "Отклонить", cancel: "Отменить" }
-    };
-    const cm = cMap[lang] || cMap.de;
-    box.innerHTML = STORE.consults.map((c) => {
-      const incoming = c.recipient_id === uid;
-      const otherId = incoming ? c.requester_id : c.recipient_id;
-      const otherName = resolvePersonName(otherId, incoming ? (c.requester_name || "") : "", consOtherIsPro(c, uid));
-      const st = c.status || "pending";
-      const stLabel = st === "accepted" ? cm.acc : st === "declined" ? cm.dec : st === "canceled" ? cm.can : (incoming ? cm.inc : cm.snt);
-      let actions = "";
-      if (st === "pending" && incoming) {
-        actions = `<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          <button class="btn btn-wine press" type="button" data-resp-id="${esc(c.id)}" data-accept="true" data-other-name="${esc(otherName)}" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.ok)}</button>
-          <button class="btn btn-outline press" type="button" data-resp-id="${esc(c.id)}" data-accept="false" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.no)}</button>
-        </div>`;
-      } else if (st === "pending" && !incoming) {
-        actions = `<div style="margin-top:10px;"><button class="btn btn-outline press" type="button" data-cancel-id="${esc(c.id)}" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.cancel)}</button></div>`;
-      } else if (st === "accepted" && c.conversation_id) {
-        actions = `<div style="margin-top:10px;"><button class="btn btn-wine press" type="button" data-open-conv="${esc(c.conversation_id)}" data-other-name="${esc(otherName)}" style="padding:7px 14px;font-size:0.8rem;">${esc(cm.open)}</button></div>`;
+    box.innerHTML = consultsHtml({
+      rows: STORE.consults, uid, lang, time: listTime,
+      archivedLabel: ui(lang, "보관"), moreLabel: safetyText(lang).menu,
+      translations: window.__wlChatShowTr === false ? {} : consultTr[lang] || {},
+      person: (c) => {
+        const incoming = c.recipient_id === uid;
+        const id = incoming ? c.requester_id : c.recipient_id;
+        const asPro = consOtherIsPro(c, uid);
+        const name = resolvePersonName(id, incoming ? (c.requester_name || "") : "", asPro) || ui(lang, id ? "회원" : "탈퇴한 회원");
+        const memberPhoto = STORE.members?.[id]?.photo_path || "";
+        const pro = asPro ? (STORE.pros || []).find((p) => p.id === id || p.user_id === id) : null;
+        return { id, name, photo: asPro ? (pro?.photo_path || STORE.people?.[id]?.photo_path || memberPhoto) : memberPhoto };
       }
-      return `<div class="row-card" style="cursor:default;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.03);margin-bottom:10px;"><div class="row-meta" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span style="background:var(--wine-soft);color:var(--wine);padding:3px 9px;border-radius:999px;font-weight:700;font-size:0.74rem;">${esc(stLabel)}</span>${otherName ? `<strong style="font-size:0.9rem;color:var(--ink);">${esc(otherName)}</strong>` : ""}<span class="muted" style="margin-left:auto;">${esc(`${listTime(c.created_at)}`)}</span>${incoming && otherId ? `<button type="button" class="sc-icon-btn" data-safety-id="${esc(c.id)}" data-safety-user="${esc(otherId)}" data-safety-name="${esc(otherName || (ui(lang, "회원")))}" title="${esc(safetyText(lang).menu)}" aria-label="${esc(safetyText(lang).menu)}">⋯</button>` : ""}</div><p class="row-desc" style="-webkit-line-clamp:4;color:var(--ink);margin:10px 0 0;font-size:0.92rem;line-height:1.5;">${esc(c.message || "")}</p>${actions}</div>`;
-    }).join("");
+    });
+    bindConsultViews(box, () => render());
+    translateConsults(uid);
     box.querySelectorAll("[data-resp-id]").forEach((btn) => btn.addEventListener("click", async () => {
       btn.disabled = true;
       try {
@@ -1717,6 +1716,7 @@ function onLogout() {
   saveSession(null);
   pointBalance = 0;
   STORE.consults = [];
+  Object.keys(consultTr).forEach((k) => delete consultTr[k]);
   STORE.chats = [];
   STORE.unread = {};
   clearBlocked();

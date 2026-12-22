@@ -1301,3 +1301,24 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .seo-more > summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
 .seo-more[open] > summary::after { transform: rotate(-135deg); }
 .seo-more[open] > .seo-grid { margin-top: 18px; }
+
+/* 상담 요청 목록: 채팅 목록과 같은 흰 줄, 위에는 앱과 같은 큰 전환 버튼. */
+.cq-seg { display: flex; gap: 4px; padding: 4px; margin: 14px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #F5F5F5; }
+.cq-seg-btn { flex: 1 1 auto; min-width: 0; padding: 0 8px; min-height: 42px; white-space: nowrap; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: clamp(0.8rem, 3.6vw, 0.95rem); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.cq-seg-btn.is-active { background: var(--ink); color: #FFFFFF; }
+.cq-hint { margin: 0 0 8px; font-size: 0.78rem; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.cq-item { display: flex; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.cq-item .conv-avatar { width: 46px; height: 46px; flex-basis: 46px; background: var(--wine-soft); }
+.cq-main { flex: 1; min-width: 0; }
+.cq-head { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.cq-head strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.98rem; }
+.cq-head time { flex: 0 0 auto; font-size: 0.76rem; color: var(--muted); }
+.cq-more { flex: 0 0 36px; height: 36px; margin: -6px -8px -6px -4px; border: 0; background: transparent; color: var(--ink-soft); font-size: 1.1rem; cursor: pointer; }
+.cq-status { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.cq-status.is-pending, .cq-status.is-accepted { color: var(--wine); }
+.cq-text { margin: 6px 0 0; font-size: 0.94rem; line-height: 1.55; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.cq-orig { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.cq-learner { margin: 6px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+.cq-main .cq-hint { margin: 10px 0 0; }
+.cq-actions { display: flex; gap: 8px; margin-top: 10px; }
+.cq-actions .btn { min-height: 40px; padding: 8px 18px; border-radius: 999px; font-size: 0.86rem; }
