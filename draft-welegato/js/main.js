@@ -1,21 +1,24 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss173";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss175";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss173";
-import { ui } from "./ui_text.js?v=swiss173";
-import { initConsent, consentText } from "./features/consent.js?v=swiss173";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss173";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss173";
-import { errText } from "./errors.js?v=swiss173";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss173";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss173";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss173";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss173";
-import { applyHelpText } from "./help_text.js?v=swiss173";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss173";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss173";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss173";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss175";
+import { ui } from "./ui_text.js?v=swiss175";
+import { initConsent, consentText } from "./features/consent.js?v=swiss175";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss175";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss175";
+import { errText } from "./errors.js?v=swiss175";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss175";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss175";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss175";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss175";
+import { applyHelpText } from "./help_text.js?v=swiss175";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss175";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss175";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss175";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
-const cardPhoto = (url, fb) => {
+// 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
+const cardPhoto = (url, fb, slug) => {
+  const own = url && slug && location.hostname === "welegato.com" ? `/t/foto/${slug}/p-${innerWidth < 800 ? 480 : 800}.jpg?v=${url.replace(/\D/g, "").slice(-10)}` : "";
+  if (own) return `src="${esc(own)}" data-full="${esc(url)}" onerror="const f=this.dataset.full;if(f){delete this.dataset.full;this.src=f}else{this.onerror=null;this.src='${esc(fb)}'}"`;
   const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
   return `src="${esc(small || url || fb)}"${small ? ` data-full="${esc(url)}"` : ""} onerror="const f=this.dataset.full;if(f){delete this.dataset.full;this.src=f}else{this.onerror=null;this.src='${esc(fb)}'}"`;
 };
@@ -28,16 +31,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss173";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss173";
-import { openProRegister } from "./features/pro_register.js?v=swiss173";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss173";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss173";
-import { showReturnError } from "./features/account_settings.js?v=swiss173";
-import { openChatThread } from "./features/consults.js?v=swiss173";
-import { subscribeConversation } from "./features/realtime.js?v=swiss173";
-import { openRegionModal } from "./features/region.js?v=swiss173";
-import { openSupportSheet } from "./features/support.js?v=swiss173";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss175";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss175";
+import { openProRegister } from "./features/pro_register.js?v=swiss175";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss175";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss175";
+import { showReturnError } from "./features/account_settings.js?v=swiss175";
+import { openChatThread } from "./features/consults.js?v=swiss175";
+import { subscribeConversation } from "./features/realtime.js?v=swiss175";
+import { openRegionModal } from "./features/region.js?v=swiss175";
+import { openSupportSheet } from "./features/support.js?v=swiss175";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -954,7 +957,7 @@ function render() {
       const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
       const fb = fallbackProPhoto(p);
       return `<div class="row-card" style="display:flex;gap:16px;align-items:center;cursor:default;">
-        <img ${cardPhoto(p.photo_path, fb)} alt="${esc(name)}" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
+        <img ${cardPhoto(p.photo_path, fb, p.public_slug)} alt="${esc(name)}" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
         <div style="flex:1;min-width:0;">
           <strong style="display:block;font-size:1rem;">${esc(name)}</strong>
           <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([countryLabel(p.country, lang), ...(p.category_labels || []).slice(0, 2).map(trCat)].filter(Boolean).join(" · "))}</span>
@@ -1504,7 +1507,7 @@ function render() {
       const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
       const isLogo = /logo|studio|musikstudio|academy/i.test(p.photo_path || "") || /studio/i.test(name);
       const fb = fallbackProPhoto(p);
-      const photo = `<img ${cardPhoto(p.photo_path, fb)} alt="${esc(name)}" loading="lazy" />`;
+      const photo = `<img ${cardPhoto(p.photo_path, fb, p.public_slug)} alt="${esc(name)}" loading="lazy" />`;
       const goldSealIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 9.2 4.1 5.8 3.9 4.7 7.2 2 9.5l1.2 3.3L2 16l2.7 2.3 1.1 3.3 3.4-.2L12 23.5l2.8-2.1 3.4.2 1.1-3.3L22 16l-1.2-3.2L22 9.5l-2.7-2.3-1.1-3.3-3.4.2L12 2zm-1.1 14.3-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>`;
       const badge = p.is_partner
         ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;border-radius:999px;padding:4px 10px;">${esc(ui(lang, "제휴"))}</span>`
@@ -1526,7 +1529,7 @@ function render() {
           <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);margin-bottom:12px;">${esc(ui(lang, "welegato 제휴"))}</div>
           <div class="partner-galerie" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
             ${partners.map((p) => `<button type="button" class="press partner-gal-card" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:16px;background:#FFFFFF;padding:18px 20px;display:flex;align-items:center;gap:18px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,0.05);">
-              ${p.photo_path ? `<img class="partner-gal-img" src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span class="partner-gal-img" style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
+              ${p.photo_path ? `<img class="partner-gal-img" ${cardPhoto(p.photo_path, fallbackProPhoto(p), p.public_slug)} alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span class="partner-gal-img" style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
               <div class="partner-gal-meta" style="min-width:0;">
                 <span class="partner-gal-badge" style="display:inline-block;font-size:0.72rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;">✓ ${esc(ui(lang, "공식 제휴"))}</span>
                 <strong data-rom-id="${esc(p.id)}" style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc((lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "")}</strong>
