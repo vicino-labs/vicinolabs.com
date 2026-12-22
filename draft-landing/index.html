@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>welegato – Musiklehrer finden: Klavier, Gesang, Geige &amp; mehr</title>
+<meta name="description" content="Musiklehrkräfte für Kinder und Erwachsene in Ihrer Nähe: Klavier, Gesang, Geige und mehr. Ausbildung ansehen und kostenlos anfragen.">
+<link rel="canonical" href="https://welegato.com/">
+<link rel="alternate" hreflang="ko" href="https://welegato.com/ko/">
+<link rel="alternate" hreflang="en" href="https://welegato.com/en/">
+<link rel="alternate" hreflang="de" href="https://welegato.com/">
+<link rel="alternate" hreflang="it" href="https://welegato.com/it/">
+<link rel="alternate" hreflang="fr" href="https://welegato.com/fr/">
+<link rel="alternate" hreflang="zh" href="https://welegato.com/zh/">
+<link rel="alternate" hreflang="es" href="https://welegato.com/es/">
+<link rel="alternate" hreflang="ru" href="https://welegato.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://welegato.com/en/">
+<link rel="icon" href="https://welegato.com/favicon.png?v=5" type="image/png">
+<link rel="shortcut icon" href="https://welegato.com/favicon.ico?v=5">
+<link rel="apple-touch-icon" href="https://welegato.com/apple-touch-icon.png?v=5">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="welegato">
+<meta property="og:url" content="https://welegato.com/">
+<meta property="og:title" content="welegato – Musiklehrer finden: Klavier, Gesang, Geige &amp; mehr">
+<meta property="og:description" content="Musiklehrkräfte und Korrepetition in Ihrer Stadt oder online finden – in Europa und Korea – und kostenlos anfragen.">
+<meta property="og:image" content="https://welegato.com/og-2026-10.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="welegato – Musiklehrer finden: Klavier, Gesang, Geige &amp; mehr">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" as="image" href="/draft-landing/img/neu/learn.webp">
+<link rel="stylesheet" href="/draft-landing/fonts/fonts-v2-latin.css">
+<style>
+  /* 클래식 에디토리얼 디자인(2026-09-26) — 아이보리·와인·금색, 명조 제목,
+     공연장 사진. 사진은 Unsplash 라이선스(무료 상업 이용)로 /img/에 직접 둔다. */
+  :root {
+    --ivory:#f7f2ea; --paper:#fffcf7; --ink:#1c1714; --ink-soft:#6b5f56; --line:#e7dccb;
+    --wine:#6e1a2f; --wine-soft:#f2e3e3; --gold:#b08d57; --gold-light:#e7cf9f; --gold-soft:#efe4cf; --noir:#141110;
+    --serif:'Noto Serif KR', Georgia, serif; --latin:'Cormorant Garamond', Georgia, serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--ivory); color:var(--ink); font-family:var(--sans); word-break:keep-all; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  img { display:block; width:100%; height:100%; object-fit:cover; }
+  .i { width:1.15em; height:1.15em; fill:currentColor; flex:none; vertical-align:-.2em; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 40px; }
+  @media (max-width: 720px) { .wrap { padding:0 20px; } }
+
+  .beta { background:var(--noir); color:#d8c7a6; text-align:center; font-size:13px; padding:9px 16px; letter-spacing:.01em; }
+
+  /* 첫 화면 */
+  .hero { position:relative; min-height:min(88vh, 720px); color:#f6efe3; display:flex; flex-direction:column; background:var(--noir); }
+  .hero .bg { position:absolute; inset:0; }
+  .hero .bg picture { display:block; width:100%; height:100%; }
+  .hero .bg::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(14,10,9,.93) 0%, rgba(14,10,9,.74) 45%, rgba(14,10,9,.28) 100%), linear-gradient(0deg, rgba(14,10,9,.6), transparent 45%); }
+  header.site { position:relative; z-index:2; }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:22px; padding-bottom:22px; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:var(--latin); font-size:28px; font-weight:500; letter-spacing:.01em; }
+  /* W.L 모노그램(2026-09-26, 사용자 Canva 로고의 금색 판) — 어두운 헤더·바닥글에 쓴다. */
+  .brand .mono { width:auto; height:34px; object-fit:contain; }
+  .foot .brand .mono { height:30px; }
+  .nav .links { display:flex; gap:28px; font-size:14.5px; color:#e3d8c6; }
+  .nav .links a:hover { color:#fff; }
+  /* 한 줄로(2026-10-14) — 좁아지면 페이지 안 이동 링크부터 숨긴다(바닥 메뉴에 다 있다). */
+  .nav .links a { white-space:nowrap; }
+  @media (max-width: 1560px) { .nav .links { gap:20px; } .nav .links .in-page { display:none; } }
+  /* 자리가 있으면 다 보인다(2026-10-29, 넓은 창에서도 4개가 빠져 보였다) — 아래 body의 작은 스크립트가 재서 fit-all을 붙인다. */
+  .nav.fit-all .links .in-page { display:inline; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 24px; font-weight:600; font-size:15px; border-radius:2px; transition:background .15s, box-shadow .15s; }
+  .btn.gold { background:var(--gold); color:#1a130c; }
+  .btn.gold:hover { background:#c49e66; }
+  .btn.line { box-shadow:inset 0 0 0 1px rgba(246,239,227,.55); color:#f6efe3; }
+  .btn.line:hover { box-shadow:inset 0 0 0 1px #f6efe3; }
+  .btn.small { padding:10px 18px; font-size:14px; }
+  .hero-in { position:relative; z-index:1; margin:auto; width:100%; padding-top:48px; padding-bottom:72px; }
+  .kicker { font-family:var(--latin); font-style:italic; font-size:20px; color:var(--gold); letter-spacing:.02em; }
+  .hero h1 { font-family:var(--serif); font-weight:600; font-size:clamp(32px, 5vw, 56px); line-height:1.25; letter-spacing:-.02em; margin:14px 0 20px; max-width:720px; }
+  .hero h1 em { font-style:normal; color:var(--gold-light); }
+  .hero p { font-size:17px; line-height:1.75; color:#dfd4c3; margin:0 0 30px; max-width:560px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; }
+  .trust { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:34px; font-size:14px; color:#cdbfa8; }
+  .trust span { display:inline-flex; align-items:center; gap:8px; }
+  .trust .i { color:var(--gold); width:20px; height:20px; }
+  @media (max-width: 860px) { .nav .links { display:none; } }
+  /* 모바일 메뉴(2026-11-06 점검) — 860px 이하에서 링크가 통째로 사라지던 것. */
+  .menu-btn { display:none; width:40px; height:40px; border:0; background:none; padding:9px 8px; cursor:pointer; flex-direction:column; justify-content:space-between; }
+  .menu-btn span { display:block; height:2px; background:#f6efe3; border-radius:1px; transition:transform .2s, opacity .2s; }
+  .nav-end { display:flex; align-items:center; gap:12px; }
+  @media (max-width: 860px) {
+    .nav { position:relative; }
+    .menu-btn { display:flex; }
+    .nav.open .links { display:flex; position:absolute; top:100%; left:12px; right:12px; flex-direction:column; gap:0; padding:8px 0; background:rgba(20,17,16,.97); box-shadow:0 12px 30px rgba(0,0,0,.4); z-index:20; }
+    .nav.open .links a, .nav.open .links .in-page { display:block; padding:13px 22px; font-size:16px; }
+    .nav.open .menu-btn span:nth-child(1) { transform:translateY(9.5px) rotate(45deg); }
+    .nav.open .menu-btn span:nth-child(2) { opacity:0; }
+    .nav.open .menu-btn span:nth-child(3) { transform:translateY(-9.5px) rotate(-45deg); }
+  }
+  @media (max-width: 420px) { .nav-end .btn.small { padding:9px 12px; font-size:13px; } .brand { font-size:24px; } }
+  @media (max-width: 720px) { .hero { min-height:600px; } .hero-in { padding-top:28px; padding-bottom:52px; } .hero p { font-size:16px; } }
+
+  /* 섹션 공통 */
+  section.block { padding:88px 0; }
+  @media (max-width: 720px) { section.block { padding:60px 0; } }
+  .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 24px; margin-bottom:32px; }
+  .head .kicker { color:var(--wine); font-size:18px; }
+  .head h2 { font-family:var(--serif); font-weight:600; font-size:clamp(26px, 3.2vw, 36px); letter-spacing:-.02em; line-height:1.3; margin:6px 0 0; }
+  .more { font-size:15px; color:var(--wine); display:inline-flex; gap:6px; align-items:center; font-weight:600; }
+
+  /* 이름 소개 — 첫 화면 바로 아래 가운데 정렬 */
+  .intro { background:var(--paper); border-bottom:1px solid var(--line); }
+  .intro-in { text-align:center; padding-top:64px; padding-bottom:64px; }
+  .intro .kicker { color:var(--gold); font-size:20px; }
+  .intro h2 { font-family:var(--serif); font-weight:600; font-size:clamp(28px, 3.6vw, 40px); letter-spacing:-.02em; margin:8px 0 16px; }
+  .intro p { margin:0 auto; max-width:560px; color:var(--ink-soft); font-size:17px; line-height:1.8; }
+  @media (max-width: 720px) { .intro-in { padding-top:48px; padding-bottom:48px; } .intro p { font-size:16px; } .intro p br { display:none; } }
+
+  /* 분야 — 사진 타일 */
+  .fields { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); grid-auto-rows:210px; gap:14px; }
+  .tile { position:relative; overflow:hidden; border-radius:4px; color:#fff8ee; grid-column:span 3; }
+  .tile.big { grid-column:span 6; grid-row:span 2; }
+  .tile.wide { grid-column:span 4; }
+  .tile.half { grid-column:span 6; }
+  .tile img { transition:transform .5s ease; }
+  .tile:hover img { transform:scale(1.04); }
+  .tile::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,14,12,.85), rgba(20,14,12,.05) 62%); }
+  .tile .t { position:absolute; left:18px; bottom:16px; right:18px; z-index:1; }
+  .tile small { font-family:var(--latin); font-style:italic; font-size:16px; color:var(--gold-light); }
+  .tile b { display:block; font-family:var(--serif); font-weight:600; font-size:21px; margin-top:2px; }
+  .tile.big b { font-size:28px; }
+  .tile span { font-size:13.5px; color:#e8ddcc; }
+  @media (max-width: 960px) { .fields { grid-auto-rows:180px; } .tile, .tile.wide, .tile.half { grid-column:span 6; } .tile.big { grid-column:span 12; grid-row:span 1; } }
+  @media (max-width: 560px) { .fields { grid-auto-rows:150px; gap:10px; } .tile b { font-size:17px; } .tile span { font-size:12px; } .tile .t { left:12px; right:12px; bottom:10px; } }
+
+  /* 이용 방법 */
+  .how { background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .split .pic { height:480px; border-radius:4px; overflow:hidden; position:relative; }
+  .seal { position:absolute; left:18px; right:18px; bottom:18px; max-width:340px; background:rgba(20,14,12,.82); color:#f1e6d2; padding:14px 16px; border-radius:3px; font-size:14px; line-height:1.5; display:flex; gap:12px; align-items:center; }
+  .seal .i { width:34px; height:34px; color:var(--gold); }
+  .steps { list-style:none; padding:0; margin:8px 0 0; }
+  .steps li { display:grid; grid-template-columns:58px 1fr; gap:4px 12px; padding:22px 0; border-top:1px solid var(--line); }
+  .steps .n { grid-row:span 2; font-family:var(--latin); font-size:38px; line-height:1; color:var(--gold); }
+  .steps b { font-size:18px; }
+  .steps span { color:var(--ink-soft); font-size:15.5px; line-height:1.7; }
+  @media (max-width: 900px) { .split { grid-template-columns:1fr; gap:32px; } .split .pic { height:320px; } }
+
+  /* 이럴 때 */
+  .moments { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }
+  .moment { background:var(--paper); border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+  .moment .pic { height:220px; }
+  .moment .body { padding:20px 22px 24px; }
+  .moment b { display:block; font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.45; margin-bottom:8px; }
+  .moment p { margin:0; color:var(--ink-soft); font-size:15px; line-height:1.7; }
+  @media (max-width: 900px) { .moments { grid-template-columns:1fr; } .moment { display:grid; grid-template-columns:38% 1fr; } .moment .pic { height:auto; min-height:180px; } }
+  @media (max-width: 520px) { .moment { display:block; } .moment .pic { height:190px; } }
+
+  /* 프로 등록 */
+  .band { position:relative; color:#f6efe3; background:var(--noir); }
+  .band .bg { position:absolute; inset:0; }
+  .band .bg::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(90,18,36,.94), rgba(40,10,18,.8) 55%, rgba(20,10,10,.45)); }
+  .band .in { position:relative; padding-top:84px; padding-bottom:84px; }
+  .band .kicker { color:var(--gold-light); }
+  .band h2 { font-family:var(--serif); font-weight:600; font-size:clamp(26px, 3.2vw, 36px); line-height:1.35; margin:8px 0 16px; letter-spacing:-.02em; }
+  .band p { color:#ead9cf; line-height:1.8; margin:0 0 28px; max-width:560px; font-size:16px; }
+
+  /* 바닥글 */
+  footer { background:var(--noir); color:#a99c8a; font-size:14px; }
+  .foot { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:28px; padding-top:52px; padding-bottom:36px; }
+  .foot .brand { color:#efe4d0; font-size:24px; margin-bottom:12px; }
+  .foot p { margin:0; line-height:1.7; max-width:320px; }
+  .foot .col b { display:block; color:#efe4d0; font-weight:600; margin-bottom:12px; font-size:13px; letter-spacing:.04em; }
+  .foot .col a { display:block; margin:0 0 8px; }
+  .foot .col a:hover { color:#efe4d0; }
+  .foot-bottom { border-top:1px solid #2a2320; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding-top:18px; padding-bottom:28px; font-size:12.5px; }
+  .social { display:inline-flex; gap:14px; align-items:center; }
+  .social a { display:inline-flex; color:#cbbba0; }
+  .social a:hover { color:#efe4d0; }
+  .social .i { width:22px; height:22px; fill:currentColor; }
+  @media (max-width: 860px) { .foot { grid-template-columns:1fr 1fr; } .foot > div:first-child { grid-column:span 2; } }
+  /* 푸터 앱 소개·채널(2026-10-28) — 앱 화면 + Google Play·웹앱, 카카오톡·WhatsApp 채널 */
+  .foot-app { display:grid; grid-template-columns:auto 1fr auto; gap:40px; align-items:center; padding-top:36px; padding-bottom:40px; border-top:1px solid rgba(239,228,208,.1); }
+  .foot-phone { width:150px; height:auto; border-radius:24px; border:6px solid #2b2522; box-shadow:0 18px 40px rgba(0,0,0,.45); display:block; }
+  .foot-app-title { display:block; color:#efe4d0; font-family:var(--serif); font-weight:600; font-size:22px; margin-bottom:10px; }
+  .foot-app p { max-width:470px; line-height:1.7; margin:0 0 18px; }
+  .foot-app-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  /* 배지는 투명 여백을 잘라낸 img/badges/trim/ — 웹앱 버튼과 높이를 맞춘다 */
+  .foot-app-actions img { display:block; height:44px; width:auto; }
+  .foot-web { display:inline-flex; align-items:center; height:44px; padding:0 18px; border:1px solid rgba(239,228,208,.35); border-radius:8px; color:#efe4d0; font-size:14px; font-weight:600; }
+  .foot-web:hover, .foot-ch:hover { border-color:#efe4d0; }
+  .foot-channels b { display:block; color:#efe4d0; font-weight:600; font-size:13px; letter-spacing:.04em; margin-bottom:12px; }
+  .foot-ch { display:flex; align-items:center; gap:10px; min-width:220px; padding:11px 18px; margin-bottom:10px; border:1px solid rgba(239,228,208,.25); border-radius:999px; color:#efe4d0; font-size:14px; font-weight:600; }
+  .foot-ch .i { width:22px; height:22px; color:var(--gold-light); }
+  @media (max-width: 860px) { .foot-app { grid-template-columns:auto 1fr; gap:24px; } .foot-channels { grid-column:span 2; } .foot-phone { width:120px; } }
+  /* 상담매니저 말풍선(2026-10-28) — 앱과 같은 support-chat, 오른쪽 아래 */
+  /* 와인 바탕 + 가는 금색 테두리 — 밝은 섹션과 어두운 공연장 사진 위 모두에서 보이게(2026-10-28). 렛지처럼 동그라미(2026-11-05) */
+  .sc-fab { position:fixed; right:20px; bottom:20px; z-index:60; width:58px; height:58px; border:1px solid rgba(231,207,159,.7); border-radius:50%; background:var(--wine); color:#fff; box-shadow:0 8px 24px rgba(20,8,8,.45); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .sc-fab:hover { background:#84223a; }
+  .sc-fab svg { width:26px; height:26px; fill:currentColor; }
+  .sc-panel { position:fixed; right:20px; bottom:88px; z-index:61; width:min(380px, calc(100vw - 32px)); height:min(560px, calc(100vh - 120px)); display:flex; flex-direction:column; background:#fffcf7; color:var(--ink); border-radius:18px; box-shadow:0 18px 50px rgba(30,15,15,.3); overflow:hidden; font-size:15px; }
+  .sc-panel[hidden] { display:none; }
+  .sc-head { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid #eee3d3; }
+  .sc-close { border:0; background:none; font-size:24px; line-height:1; color:var(--ink-soft); cursor:pointer; }
+  .sc-log { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:8px; }
+  .sc-msg { max-width:88%; padding:10px 13px; border-radius:14px; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+  .sc-msg.ai { align-self:flex-start; background:#efe7da; }
+  .sc-msg.me { align-self:flex-end; background:var(--wine); color:#fff; }
+  .sc-msg a { color:var(--wine); text-decoration:underline; }
+  .sc-msg.wait { color:var(--ink-soft); }
+  .sc-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .sc-chip { border:1px solid #e1d4c0; background:#fff; border-radius:999px; padding:7px 12px; font:inherit; font-size:13px; cursor:pointer; color:var(--ink); }
+  .sc-note { padding:0 14px 4px; font-size:12px; color:var(--ink-soft); }
+  .sc-form { display:flex; gap:8px; padding:8px 12px; }
+  .sc-form input { flex:1; border:1px solid #e1d4c0; border-radius:10px; padding:10px 12px; font:inherit; font-size:15px; background:#fff; }
+  .sc-form button { border:0; background:none; color:var(--wine); font-size:20px; cursor:pointer; }
+  .sc-links { display:flex; flex-wrap:wrap; gap:6px 14px; padding:8px 14px 14px; font-size:13px; }
+  .sc-links .sc-br { flex-basis:100%; height:0; }
+  .sc-links a { display:inline-flex; align-items:center; gap:5px; color:var(--wine); }
+  .sc-links .i { width:16px; height:16px; }
+
+.cal-list{list-style:none;margin:22px 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cal-list a{display:flex;flex-direction:column;gap:3px;height:100%;padding:16px 18px;background:#fffcf7;border:1px solid #e7dccb;text-decoration:none;color:inherit}
+.cal-list a:hover{border-color:#b08d57}
+.cal-list b{font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.4}
+.cal-list span{font-size:13.5px;color:#6b5f56}.cal-list em{font-style:normal;font-size:13.5px;color:#6e1a2f;font-weight:600}
+.cal-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.cal-links a.txt{color:#6e1a2f;font-weight:600;text-decoration:none}
+@media(max-width:720px){.cal-list{grid-template-columns:1fr}}
+/* Google Play 배지(2026-10-14) — Google 공식 이미지를 우리 서버에서(방문자 정보가 Google로 가지 않게). */
+.store{margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.store a{display:inline-block;line-height:0}.store img{height:46px;width:auto}
+footer .store{margin:14px 0 0}footer .store img{height:42px}a.badge-gp{position:relative;display:inline-block;line-height:0;border-radius:10px;overflow:hidden}a.badge-gp::after{content:"";position:absolute;inset:0;border:1px solid #a6a6a6;border-radius:10px;pointer-events:none}
+  /* 언어 메뉴·지역 안내·AI 번역 소개(2026-09-26) */
+  .nav-end { display:flex; align-items:center; gap:14px; }
+  .lang { position:relative; }
+  .lang summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:14px; color:#e3d8c6; padding:9px 11px; border-radius:2px; box-shadow:inset 0 0 0 1px rgba(246,239,227,.3); }
+  .lang summary::-webkit-details-marker { display:none; }
+  .lang summary:hover { color:#fff; box-shadow:inset 0 0 0 1px rgba(246,239,227,.6); }
+  .lang .menu { position:absolute; right:0; top:calc(100% + 8px); background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:4px; box-shadow:0 14px 34px rgba(0,0,0,.28); min-width:160px; padding:6px; z-index:20; }
+  .lang .menu a { display:block; padding:9px 12px; border-radius:3px; font-size:14.5px; }
+  .lang .menu a:hover { background:var(--ivory); }
+  .lang .menu a.on { color:var(--wine); font-weight:700; }
+  @media (max-width: 420px) { .lang summary span { display:none; } .nav .btn.small { padding:9px 14px; } }
+  /* 아주 좁은 화면(360px 안팎)에서 "Commencer"처럼 긴 버튼 글자가 넘치지 않게. */
+  @media (max-width: 380px) {
+    .nav { gap:10px; }
+    .nav .brand { font-size:22px; gap:6px; }
+    .nav .brand .mono { height:26px; }
+    .nav-end { gap:8px; }
+    .lang summary { padding:8px 9px; }
+    .nav .btn.small { padding:8px 11px; font-size:13px; }
+  }
+
+  .hero p.region { display:flex; gap:8px; align-items:flex-start; margin:26px 0 0; font-size:13.5px; line-height:1.6; color:#b9ab94; max-width:560px; }
+  .hero p.region .i { color:var(--gold); width:17px; height:17px; margin-top:2px; }
+
+  .suggest { position:relative; background:var(--gold-soft); color:var(--ink); text-align:center; font-size:14px; padding:10px 48px; }
+  .suggest a { color:var(--wine); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+  .suggest button { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:0; font-size:22px; line-height:1; color:var(--ink-soft); cursor:pointer; padding:4px 8px; }
+
+  .split.tr { grid-template-columns:1.05fr .95fr; }
+  #translate .lead { color:var(--ink-soft); font-size:17px; line-height:1.8; margin:0 0 24px; max-width:520px; }
+  .checks { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .checks li { display:flex; gap:10px; align-items:center; font-size:15.5px; }
+  .checks .i { color:var(--wine); }
+  .phone { width:100%; max-width:400px; margin-left:auto; background:var(--paper); border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:0 34px 60px -34px rgba(60,28,14,.45); }
+  .phone-bar { display:flex; align-items:center; gap:12px; padding:16px 18px; border-bottom:1px solid var(--line); }
+  .phone-bar .av { width:38px; height:38px; border-radius:50%; flex:none; background:linear-gradient(135deg, #e2cda8, #8a6a45); }
+  .phone-bar b { display:block; font-size:15px; }
+  .phone-bar small { color:var(--ink-soft); font-size:12.5px; }
+  .phone-bar .on { margin-left:auto; color:var(--wine); width:22px; height:22px; }
+  .phone-body { display:flex; flex-direction:column; gap:8px; padding:24px 18px 28px; background:var(--ivory); }
+  .msg { max-width:84%; padding:11px 15px; border-radius:16px; font-size:15px; line-height:1.5; }
+  .msg.me { align-self:flex-end; background:var(--wine); color:#fff; }
+  .msg.them { align-self:flex-start; background:#ebe2d4; margin-top:12px; }
+  .msg-meta { display:flex; align-items:center; gap:5px; font-size:12.5px; color:var(--ink-soft); }
+  .msg-meta .i { width:14px; height:14px; }
+  .msg-meta u { color:var(--wine); text-decoration:none; font-weight:600; }
+  .msg-orig { font-size:12.5px; font-style:italic; color:#a3978a; }
+  @media (max-width: 900px) { .split.tr { grid-template-columns:1fr; } .phone { margin:0 auto; } }
+
+  .moments-sec { background:var(--paper); border-top:1px solid var(--line); }
+  .moments-sec .moment { background:var(--ivory); }
+  .moments[hidden] { display:none; }
+
+  .tile.quarter { grid-column:span 3; }
+  @media (max-width: 960px) { .tile.mfull { grid-column:span 12; } }
+  @media (max-width: 960px) { .tile.quarter { grid-column:span 6; } }
+  /* 한국어용 keep-all(단어 단위 줄바꿈)은 띄어쓰기 없는 중국어에선 문장부호에서만
+     줄을 바꿔 문단이 들쭉날쭉해진다 — 중국어 페이지는 글자 단위로. */
+  html:lang(zh-Hans) body { word-break: normal; line-break: strict; }
+  .foot p.foot-region { display:flex; gap:6px; align-items:center; margin-top:12px; font-size:13px; color:#8e8272; }
+  .foot-region .i { color:var(--gold); }
+  .foot-langs { margin-top:18px; display:flex; flex-wrap:wrap; gap:6px 12px; }
+  .foot .col .foot-langs a { display:inline; margin:0; }
+  .foot .col .foot-langs a.on { color:#efe4d0; }
+/* 새 디자인(2026-12-22): app.welegato.com 과 같은 흰 바탕, 와인, 금색, 얇은 선. 기존 CSS 뒤에 덧씌운다. */
+:root{--ivory:#fff;--paper:#fff;--ink:#111;--ink-soft:#555;--line:#e8e8e8;--wine-soft:#f7edf0;--gold:#9a7b48;--gold-light:#e2c894;--gold-soft:#f7f3eb;--noir:#111;--serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif}
+html:lang(ko),html:lang(zh-Hans){--serif:'Noto Serif KR',Georgia,serif}
+body{background:#fff}
+.kicker,.head .kicker,.intro .kicker{font-family:var(--sans);font-style:normal;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.head h2,.intro h2,.band h2{font-weight:500}
+.btn{border-radius:10px}.btn.gold{background:var(--wine);color:#fff}.btn.gold:hover{background:#51151f}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+/* 머리말 */
+.nhead{position:absolute;left:0;right:0;top:0;z-index:5}
+.nhead .in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1400px;margin:0 auto;padding:16px 32px}
+.nhead .brand{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:30px;letter-spacing:-.03em;color:var(--wine)}
+.nhead .end{display:flex;align-items:center;gap:10px}
+.nhead .lang summary,.nhead .login{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:rgba(17,17,17,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nhead .lang summary:hover,.nhead .login:hover{background:rgba(17,17,17,.56);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.nhead .lang .menu{border-radius:14px;background:#fff}.nhead .lang .menu a{border-radius:9px}.nhead .lang .menu a:hover{background:#f7f7f5}
+/* 사진 두 장 */
+.duo{display:grid;grid-template-columns:1fr 1fr;height:min(86svh,820px);min-height:560px;overflow:hidden}
+.duo .side{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:64px 40px 44px;text-align:center;overflow:hidden}
+.duo img{position:absolute;inset:0;object-position:center 22%}
+.duo .side::before{content:"";position:absolute;inset:0;z-index:1}
+.duo .learn::before{background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,.1) 42%,rgba(255,255,255,.86) 74%,#fff 100%)}
+.duo .teach::before{background:linear-gradient(180deg,rgba(17,17,17,.12) 0,rgba(17,17,17,.2) 42%,rgba(17,17,17,.8) 76%,#111 100%)}
+.duo .side>*:not(img){position:relative;z-index:2}
+.duo h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,52px);line-height:1.12;letter-spacing:-.01em}
+.duo p{margin:0;max-width:40ch;font-size:16px;line-height:1.6;white-space:pre-line;text-wrap:balance}
+.duo .teach{color:#fff}.duo .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}.duo .btn.ghost:hover{background:rgba(255,255,255,.14)}
+/* 제목과 검색 */
+.find{padding:64px 0 40px;text-align:center}
+.find h1{margin:0 auto 16px;max-width:820px;font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.4vw,54px);line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
+.find h1 em{font-style:normal;color:var(--wine)}
+.find .lead{margin:0 auto 30px;max-width:640px;color:var(--ink-soft);font-size:17px;line-height:1.75;text-wrap:pretty}
+.sbar{display:flex;max-width:680px;margin:0 auto;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(17,17,17,.08)}
+.sbar input{flex:1;min-width:0;border:0;background:none;padding:0 18px;font:inherit;font-size:16px;color:var(--ink)}.sbar input:focus{outline:0}.sbar:focus-within{border-color:var(--wine)}
+.sbar button{border:0;border-radius:10px;background:#c9a66b;color:#1a130c;font:inherit;font-weight:700;font-size:15px;padding:14px 26px;cursor:pointer}.sbar button:hover{background:#bd985a}
+.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin:28px 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink-soft)}
+.nums b{margin-left:5px;color:var(--wine);font-variant-numeric:tabular-nums}
+.nums a:hover{color:var(--ink)}
+.find .region{margin:22px auto 0;max-width:640px;font-size:13.5px;line-height:1.65;color:#767676}
+.find .store{justify-content:center;margin:26px 0 0}
+/* 동그란 분야 */
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:34px 18px;list-style:none;margin:0;padding:0}
+.rounds a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rounds .ph{width:124px;height:124px;margin-bottom:8px;border-radius:50%;overflow:hidden}
+.rounds img{transition:transform .5s ease}.rounds a:hover img{transform:scale(1.05)}
+.rounds b{font-size:16px}.rounds span{max-width:19ch;font-size:13.5px;line-height:1.5;color:var(--ink-soft);text-wrap:balance}
+/* 기존 구역 */
+section.block{padding:72px 0}
+.how{background:#fafaf8;border:0}.split .pic{border-radius:18px}.seal{border-radius:14px;background:rgba(17,17,17,.82)}
+.steps .n{color:var(--wine);font-weight:500}
+.phone{border-radius:26px;box-shadow:0 24px 50px -28px rgba(17,17,17,.3)}.phone-body{background:#fff}.msg.them{background:#f3f3f1}.phone-bar .av{background:linear-gradient(135deg,#ead9b8,#9a7b48)}
+.moments-sec{background:#fff;border:0}.moments-sec .moment,.moment{background:#fff;border-radius:18px}
+.cal-list a{background:#fff;border-color:var(--line);border-radius:16px;padding:18px 20px}.cal-list a:hover{border-color:var(--wine)}.cal-list b{font-family:var(--sans);font-weight:700}
+.intro{border:0;border-top:1px solid var(--line)}
+.band .bg::after{background:linear-gradient(90deg,rgba(17,17,17,.9),rgba(17,17,17,.62) 55%,rgba(17,17,17,.25))}.band .kicker{color:#e2c894}.band .btn.gold{background:#fff;color:#111}.band .btn.gold:hover{background:#f3f3f1}
+.foot .brand{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
+.foot-app{grid-template-columns:1fr auto}.foot-phone{display:none}
+.foot-web{border-radius:10px}
+.sc-fab{background:#111;border-color:#111}.sc-fab:hover{background:#333}
+.suggest{background:#f7f3eb}
+@media(max-width:900px){
+ .duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:100svh;min-height:620px;max-height:1100px}
+ .duo .side{padding:12px 20px 22px;gap:9px}.duo h2{font-size:clamp(26px,7.2vw,36px)}.duo p{font-size:14.5px;line-height:1.45}.duo .btn{padding:12px 20px;font-size:14.5px}
+ .nhead .in{padding:12px 16px}.nhead .brand{font-size:26px}.foot-app{grid-template-columns:1fr}.foot-channels{grid-column:auto}
+}
+@media(max-width:720px){
+ .find{padding:44px 0 24px}.find .lead{font-size:16px}section.block{padding:52px 0}
+ .rounds{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}.rounds .ph{width:88px;height:88px;margin-bottom:4px}.rounds b{font-size:14px;line-height:1.35}.rounds span{display:none}
+ .sbar button{padding:13px 18px}.sbar input{padding:0 12px}.nums{gap:8px 18px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rounds img,.tile img{transition:none}}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+<symbol id="i-chats-circle" viewBox="0 0 256 256"><path d="M229.93,186.58A78,78,0,0,0,168.16,74.42,78,78,0,1,0,26.07,138.58L18.58,164A14,14,0,0,0,36,181.42l25.46-7.49a78,78,0,0,0,26.39,7.63,78,78,0,0,0,106.77,40.37L220,229.42A14,14,0,0,0,237.42,212ZM62,161.5a6.05,6.05,0,0,0-1.69.24l-27.77,8.17a2,2,0,0,1-2.48-2.48l8.17-27.77a6.05,6.05,0,0,0-.47-4.53,66,66,0,1,1,27.08,27.08A6,6,0,0,0,62,161.5Zm155.71,26.16,8.17,27.77a2,2,0,0,1-2.48,2.48l-27.77-8.17a6.06,6.06,0,0,0-4.53.47,66,66,0,0,1-90-28.4,77.92,77.92,0,0,0,71-94.68,66,66,0,0,1,46.07,96A6.05,6.05,0,0,0,217.74,187.66Z"/></symbol>
+<symbol id="i-hand-heart" viewBox="0 0 256 256"><path d="M229.12,142.65a22.43,22.43,0,0,0-19.55-3.88l-4.32,1C227,119.55,238,99.51,238,80c0-25.36-20.39-46-45.46-46A45.51,45.51,0,0,0,156,52a45.51,45.51,0,0,0-36.54-18C94.39,34,74,54.64,74,80c0,11.38,3.63,22.49,11.29,34.36a29.73,29.73,0,0,0-16.56,8.43L45.52,146H16A14,14,0,0,0,2,160v40a14,14,0,0,0,14,14H120a6,6,0,0,0,1.46-.18l64-16a7.16,7.16,0,0,0,.89-.3L225.17,181l.33-.15a22.6,22.6,0,0,0,3.62-38.18ZM119.46,46a33.16,33.16,0,0,1,31,20.28,6,6,0,0,0,11.1,0,33.16,33.16,0,0,1,31-20.28C210.68,46,226,61.57,226,80c0,20.24-16.18,43-46.8,65.75l-14.87,3.42A26,26,0,0,0,140,114H99.67C90.36,101.67,86,90.81,86,80,86,61.57,101.32,46,119.46,46ZM14,200V160a2,2,0,0,1,2-2H42v44H16A2,2,0,0,1,14,200Zm206.28-30-38.2,16.27L119.26,202H54V154.49l23.21-23.22A17.88,17.88,0,0,1,89.94,126H140a14,14,0,0,1,0,28H112a6,6,0,0,0,0,12h32a6,6,0,0,0,1.34-.15l67-15.41.24-.06A10.6,10.6,0,0,1,220.28,170Z"/></symbol>
+<symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
+<symbol id="i-threads" viewBox="0 0 256 256"><path d="M186.42,123.65a63.81,63.81,0,0,0-11.13-6.72c-4-29.89-24-39.31-33.1-42.07-19.78-6-42.51,1.19-52.85,16.7a8,8,0,0,0,13.32,8.88c6.37-9.56,22-14.16,34.89-10.27,9.95,3,16.82,10.3,20.15,21a81.05,81.05,0,0,0-15.29-1.43c-13.92,0-26.95,3.59-36.67,10.1C94.3,127.57,88,139,88,152c0,20.58,15.86,35.52,37.71,35.52a48,48,0,0,0,34.35-14.81c6.44-6.7,14-18.36,15.61-37.1.38.26.74.53,1.1.8C186.88,144.05,192,154.68,192,168c0,19.36-20.34,48-64,48-26.73,0-45.48-8.65-57.34-26.44C60.93,175,56,154.26,56,128s4.93-47,14.66-61.56C82.52,48.65,101.27,40,128,40c32.93,0,54,13.25,64.53,40.52a8,8,0,1,0,14.93-5.75C194.68,41.56,167.2,24,128,24,96,24,72.19,35.29,57.34,57.56,45.83,74.83,40,98.52,40,128s5.83,53.17,17.34,70.44C72.19,220.71,96,232,128,232c30.07,0,48.9-11.48,59.4-21.1C200.3,199.08,208,183,208,168,208,149.66,200.54,134.32,186.42,123.65Zm-37.89,38a31.94,31.94,0,0,1-22.82,9.9c-10.81,0-21.71-6-21.71-19.52,0-12.63,12-26.21,38.41-26.21A63.88,63.88,0,0,1,160,128.24C160,142.32,156,153.86,148.53,161.62Z"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 1024 1024"><path d="M909 293 731 115Q722 106 710.5 101.0Q699 96 685 96Q672 96 660.5 101.0Q649 106 640 115L147 608Q138 617 133.0 628.5Q128 640 128 653Q128 653 128.0 653.0Q128 653 128 653V832Q128 859 146.5 877.5Q165 896 192 896H371Q371 896 371.0 896.0Q371 896 371 896Q384 896 395.5 891.0Q407 886 416 877L909 384Q918 375 923.0 363.5Q928 352 928 339Q928 325 923.0 313.5Q918 302 909 293ZM371 832H192V653L544 301L723 480ZM768 435 589 256 685 160 864 339Z"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 1024 1024"><path d="M896 192H128Q115 192 105.5 201.5Q96 211 96 224V768Q96 795 114.5 813.5Q133 832 160 832H864Q891 832 909.5 813.5Q928 795 928 768V224Q928 211 918.5 201.5Q909 192 896 192ZM814 256 512 533 210 256ZM864 768H160V297L490 600Q495 604 500.5 606.0Q506 608 512 608Q518 608 523.5 606.0Q529 604 534 600L864 297Z"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 1024 1024"><path d="M750 579 622 515Q619 514 615.5 513.0Q612 512 608 512Q603 512 598.5 513.5Q594 515 590 517L532 557Q511 545 495.0 529.0Q479 513 468 493L507 434Q509 430 510.5 425.5Q512 421 512 416Q512 412 511.0 408.5Q510 405 509 402L445 274Q441 266 433.0 261.0Q425 256 416 256Q416 256 416.0 256.0Q416 256 416 256Q350 256 303.0 303.0Q256 350 256 416Q256 489 284 553Q311 617 359.0 665.0Q407 713 471 740Q535 768 608 768Q674 768 721.0 721.0Q768 674 768 608Q768 608 768.0 608.0Q768 608 768 608Q768 599 763.0 591.0Q758 583 751 579H750ZM608 704Q548 704 496 681Q444 659 404.5 619.5Q365 580 343 528Q320 476 320 416Q320 416 320.0 416.0Q320 416 320 416Q320 381 342.0 355.0Q364 329 397 322L443 414L404 472Q401 476 400.0 480.5Q399 485 399 490Q399 493 399.5 496.0Q400 499 401 502Q419 543 449.5 574.0Q480 605 520 622L522 623Q524 624 527.5 624.5Q531 625 534 625Q539 625 543.5 623.5Q548 622 552 620L610 581L702 627Q696 660 669.5 682.0Q643 704 608 704Q608 704 608.0 704.0Q608 704 608 704ZM512 96Q512 96 512.0 96.0Q512 96 512 96Q426 96 350 129Q274 161 217.5 217.5Q161 274 129 350Q96 426 96 512Q96 566 109.0 616.0Q122 666 146 710L145 708L99 844Q98 848 97.0 853.5Q96 859 96 864Q96 890 115.0 909.0Q134 928 160 928Q165 928 170.5 927.0Q176 926 181 925H180L316 879Q359 902 408.5 915.0Q458 928 512 928Q598 928 674 895Q750 863 806.0 806.5Q862 750 895 674Q928 598 928 512Q928 426 895 350Q862 274 806.0 217.5Q750 161 674 129Q598 96 512 96ZM512 864Q512 864 512.0 864.0Q512 864 512 864Q463 864 418.0 851.5Q373 839 334 816L336 817Q332 815 328.0 813.5Q324 812 320 812Q317 812 314.5 812.5Q312 813 309 814H310L160 864L210 714Q211 712 211.5 709.5Q212 707 212 704Q212 700 210.5 696.0Q209 692 207 688Q185 650 172.5 605.5Q160 561 160 512Q160 439 188 375Q215 311 263.0 263.0Q311 215 375 188Q439 160 512 160Q585 160 649 188Q713 215 761.0 263.0Q809 311 836 375Q864 439 864 512Q864 585 836 649Q809 713 761.0 761.0Q713 809 649 836Q585 864 512 864Z"/></symbol>
+<symbol id="i-kakao" viewBox="0 0 1024 1024"><path d="M560 512Q560 532 546.0 546.0Q532 560 512 560Q492 560 478.0 546.0Q464 532 464 512Q464 492 478.0 478.0Q492 464 512 464Q532 464 546.0 478.0Q560 492 560 512ZM336 464Q316 464 302.0 478.0Q288 492 288 512Q288 532 302.0 546.0Q316 560 336 560Q356 560 370.0 546.0Q384 532 384 512Q384 492 370.0 478.0Q356 464 336 464ZM688 464Q668 464 654.0 478.0Q640 492 640 512Q640 532 654.0 546.0Q668 560 688 560Q708 560 722.0 546.0Q736 532 736 512Q736 492 722.0 478.0Q708 464 688 464ZM928 512Q928 512 928.0 512.0Q928 512 928 512Q928 598 895 674Q863 750 806.5 806.5Q750 863 674 895Q598 928 512 928Q458 928 408.0 915.0Q358 902 314 878L316 879L180 925Q176 926 170.5 927.0Q165 928 160 928Q134 928 115.0 909.0Q96 890 96 864Q96 859 97.0 853.5Q98 848 99 843V844L145 708Q122 665 109.0 615.5Q96 566 96 512Q96 426 129 350Q161 274 217.5 218.0Q274 162 350 129Q426 96 512 96Q598 96 674 129Q750 162 806.5 218.0Q863 274 895 350Q928 426 928 512ZM864 512Q864 439 836 375Q809 311 761.0 263.0Q713 215 649 188Q585 160 512 160Q439 160 375 188Q311 215 263.0 263.0Q215 311 188 375Q160 439 160 512Q160 561 172.5 606.0Q185 651 208 690L207 688Q209 692 210.5 696.0Q212 700 212 704Q212 707 211.5 709.5Q211 712 210 715V714L160 864L310 814Q312 813 314.5 812.5Q317 812 320 812Q324 812 328.0 813.5Q332 815 336 817Q374 839 418.5 851.5Q463 864 512 864Q585 864 649 836Q713 809 761.0 761.0Q809 713 836 649Q864 585 864 512Q864 512 864.0 512.0Q864 512 864 512Z"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,66a38,38,0,1,0,38,38A38,38,0,0,0,128,66Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,130Zm0-112a86.1,86.1,0,0,0-86,86c0,30.91,14.34,63.74,41.47,94.94a252.32,252.32,0,0,0,41.09,38,6,6,0,0,0,6.88,0,252.32,252.32,0,0,0,41.09-38c27.13-31.2,41.47-64,41.47-94.94A86.1,86.1,0,0,0,128,18Zm0,206.51C113,212.93,54,163.62,54,104a74,74,0,0,1,148,0C202,163.62,143,212.93,128,224.51Z"/></symbol>
+<symbol id="i-seal-check-fill" viewBox="0 0 256 256"><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-52.2,6.84-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-seal-check" viewBox="0 0 256 256"><path d="M224.42,104.2c-3.9-4.07-7.93-8.27-9.55-12.18-1.5-3.63-1.58-9-1.67-14.68-.14-9.38-.3-20-7.42-27.12S188,42.94,178.66,42.8c-5.68-.09-11-.17-14.68-1.67-3.91-1.62-8.11-5.65-12.18-9.55C145.16,25.22,137.64,18,128,18s-17.16,7.22-23.8,13.58c-4.07,3.9-8.27,7.93-12.18,9.55-3.63,1.5-9,1.58-14.68,1.67-9.38.14-20,.3-27.12,7.42S42.94,68,42.8,77.34c-.09,5.68-.17,11-1.67,14.68-1.62,3.91-5.65,8.11-9.55,12.18C25.22,110.84,18,118.36,18,128s7.22,17.16,13.58,23.8c3.9,4.07,7.93,8.27,9.55,12.18,1.5,3.63,1.58,9,1.67,14.68.14,9.38.3,20,7.42,27.12S68,213.06,77.34,213.2c5.68.09,11,.17,14.68,1.67,3.91,1.62,8.11,5.65,12.18,9.55C110.84,230.78,118.36,238,128,238s17.16-7.22,23.8-13.58c4.07-3.9,8.27-7.93,12.18-9.55,3.63-1.5,9-1.58,14.68-1.67,9.38-.14,20-.3,27.12-7.42s7.28-17.74,7.42-27.12c.09-5.68.17-11,1.67-14.68,1.62-3.91,5.65-8.11,9.55-12.18C230.78,145.16,238,137.64,238,128S230.78,110.84,224.42,104.2Zm-8.66,39.3c-4.67,4.86-9.5,9.9-12,15.9-2.38,5.74-2.48,12.52-2.58,19.08-.11,7.44-.23,15.14-3.9,18.82s-11.38,3.79-18.82,3.9c-6.56.1-13.34.2-19.08,2.58-6,2.48-11,7.31-15.91,12-5.25,5-10.68,10.24-15.49,10.24s-10.24-5.21-15.5-10.24c-4.86-4.67-9.9-9.5-15.9-12-5.74-2.38-12.52-2.48-19.08-2.58-7.44-.11-15.14-.23-18.82-3.9s-3.79-11.38-3.9-18.82c-.1-6.56-.2-13.34-2.58-19.08-2.48-6-7.31-11-12-15.91C35.21,138.24,30,132.81,30,128s5.21-10.24,10.24-15.5c4.67-4.86,9.5-9.9,12-15.9,2.38-5.74,2.48-12.52,2.58-19.08.11-7.44.23-15.14,3.9-18.82s11.38-3.79,18.82-3.9c6.56-.1,13.34-.2,19.08-2.58,6-2.48,11-7.31,15.91-12C117.76,35.21,123.19,30,128,30s10.24,5.21,15.5,10.24c4.86,4.67,9.9,9.5,15.9,12,5.74,2.38,12.52,2.48,19.08,2.58,7.44.11,15.14.23,18.82,3.9s3.79,11.38,3.9,18.82c.1,6.56.2,13.34,2.58,19.08,2.48,6,7.31,11,12,15.91,5,5.25,10.24,10.68,10.24,15.49S220.79,138.24,215.76,143.5ZM172.24,99.76a6,6,0,0,1,0,8.48l-56,56a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L112,151.51l51.76-51.75A6,6,0,0,1,172.24,99.76Z"/></symbol>
+<symbol id="i-sign-in" viewBox="0 0 256 256"><path d="M140.24,132.24l-40,40a6,6,0,0,1-8.48-8.48L121.51,134H24a6,6,0,0,1,0-12h97.51L91.76,92.24a6,6,0,0,1,8.48-8.48l40,40A6,6,0,0,1,140.24,132.24ZM200,34H136a6,6,0,0,0,0,12h58V210H136a6,6,0,0,0,0,12h64a6,6,0,0,0,6-6V40A6,6,0,0,0,200,34Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-translate" viewBox="96 48 896 896"><path d="M989 850 765 402Q761 394 753.0 389.0Q745 384 736 384Q727 384 719.0 389.0Q711 394 707 401V402L621 575Q567 572 519.0 554.5Q471 537 431 507L432 508Q479 458 508.0 394.0Q537 330 543 257V256H640Q653 256 662.5 246.5Q672 237 672 224Q672 211 662.5 201.5Q653 192 640 192H416V128Q416 115 406.5 105.5Q397 96 384 96Q371 96 361.5 105.5Q352 115 352 128V192H128Q115 192 105.5 201.5Q96 211 96 224Q96 237 105.5 246.5Q115 256 128 256H479Q473 317 448.0 370.5Q423 424 384 466V465Q359 440 340.0 409.0Q321 378 309 344L308 341Q305 332 296.5 326.0Q288 320 278 320Q264 320 255.0 329.0Q246 338 246 352Q246 355 246.5 357.5Q247 360 248 363Q263 405 285.5 441.5Q308 478 336 508Q293 540 240.0 558.0Q187 576 129 576Q128 576 128.0 576.0Q128 576 128 576Q115 576 105.5 585.5Q96 595 96 608Q96 621 105.5 630.5Q115 640 128 640Q128 640 128.0 640.0Q128 640 128 640Q201 640 266.5 616.5Q332 593 385 551L384 552Q427 585 478.5 607.0Q530 629 588 637H590L483 850Q482 853 481.0 856.5Q480 860 480 864Q480 877 489.5 886.5Q499 896 512 896Q521 896 529.0 891.0Q537 886 541 879V878L596 768H876L931 878Q935 886 943.0 891.0Q951 896 960 896Q960 896 960.0 896.0Q960 896 960 896Q973 896 982.5 886.5Q992 877 992 864Q992 860 991.0 856.5Q990 853 989 849V850ZM628 704 736 488 844 704Z"/></symbol>
+</svg>
+
+<div class="suggest" id="lang-suggest" hidden>
+  <a id="lang-suggest-link" href="/draft-landing/"></a>
+  <button type="button" id="lang-suggest-close" aria-label="Schließen">×</button>
+</div>
+<div style="position:relative" id="top">
+<header class="nhead"><div class="in">
+  <a class="brand" href="#top">welegato</a>
+  <div class="end"><details class="lang"><summary aria-label="Language"><svg class="i"><use href="#i-translate"/></svg><span>DE</span></summary><div class="menu"><a href="/draft-landing/ko/" data-setlang="ko" lang="ko">한국어</a><a href="/draft-landing/en/" data-setlang="en" lang="en">English</a><a href="/draft-landing/" data-setlang="de" lang="de" class="on">Deutsch</a><a href="/draft-landing/it/" data-setlang="it" lang="it">Italiano</a><a href="/draft-landing/fr/" data-setlang="fr" lang="fr">Français</a><a href="/draft-landing/zh/" data-setlang="zh" lang="zh">中文</a><a href="/draft-landing/es/" data-setlang="es" lang="es">Español</a><a href="/draft-landing/ru/" data-setlang="ru" lang="ru">Русский</a></div></details><a class="login" href="https://app.welegato.com/?lang=de&amp;open=login">Anmelden</a></div>
+</div></header>
+<div class="duo">
+  <div class="side learn"><img src="/draft-landing/img/neu/learn.webp" alt="" fetchpriority="high">
+    <h2>Lehrer &amp; Musiker</h2><p>Musiklehrkräfte, Korrepetition, Vorsingen &amp; Termine finden.
+Für Lernende und Eltern kostenlos.</p><a class="btn gold" href="https://app.welegato.com/?lang=de&amp;from=web">Lehrkräfte &amp; Termine entdecken →</a></div>
+  <div class="side teach"><img src="/draft-landing/img/neu/teach.webp" alt="">
+    <h2>Als Profi starten</h2><p>Kostenlos Profil anlegen, Abschlüsse prüfen lassen und im Web oder per App direkt mit Lernenden chatten.</p><a class="btn ghost" href="https://app.welegato.com/?lang=de&amp;open=teach">Anmelden &amp; als Lehrkraft starten →</a></div>
+</div>
+</div>
+
+<main>
+  <section class="find"><div class="wrap">
+    <h1>Gute Musiklehrer finden –<br><em>ganz ohne Kontakte</em></h1>
+    <p class="lead">Klavier, Gesang, Geige oder Musiktheorie – für Kinder, Jugendliche und Erwachsene. Kein Platz an der Musikschule? Finden Sie Lehrkräfte und Musiker in Ihrer Stadt, sehen Sie sich Ausbildung und Werdegang an und fragen Sie unverbindlich an. Auch Korrepetition für Prüfungen und Vorspiele.</p>
+    <form class="sbar" action="https://app.welegato.com/" method="get" role="search">
+      <input type="hidden" name="lang" value="de"><input type="hidden" name="from" value="web">
+      <input type="search" name="city" maxlength="60" placeholder="Name, Fach, Stadt" aria-label="Name, Fach, Stadt"><button type="submit">Suchen</button>
+    </form>
+    <ul class="nums" id="nums" hidden>
+      <li><a href="https://app.welegato.com/?lang=de&amp;from=web">Lehrkräfte<b data-n="pros"></b></a></li><li><a href="https://app.welegato.com/?lang=de&amp;from=web">Gesuche<b data-n="reqs"></b></a></li><li><a href="https://welegato.com/de/stellen/">Vorsingen &amp; Jobs<b data-n="jobs"></b></a></li><li><a href="https://welegato.com/de/musik-termine/">Termine<b data-n="events"></b></a></li><li><a href="https://welegato.com/de/klassik-der-woche/">News<b data-n="news"></b></a></li>
+    </ul>
+    <p class="region">In Deutschland, Österreich und Korea suchen Sie nach Stadt, in der Schweiz, Italien, Frankreich, Tschechien, Polen und Skandinavien nach Land. Online-Unterricht ist von überall möglich.</p>
+    <div class="store"><a class="badge-gp" href="https://play.google.com/store/apps/details?id=app.welegato.welegato&amp;hl=de" target="_blank" rel="noopener"><img src="/draft-landing/img/badges/trim/google-play-de.png" alt="Google Play" height="46" loading="lazy"></a><a href="https://welegato.com/ios/?lang=de" target="_blank" rel="noopener"><img src="/draft-landing/img/badges/app-store-de.svg" alt="App Store" height="46" loading="lazy"></a></div>
+  </div></section>
+
+  <section class="block" id="fields" style="padding-top:36px"><div class="wrap">
+    <div class="head"><div><h2>Was suchen Sie?</h2></div><a class="more" href="https://app.welegato.com/?lang=de&amp;from=web">In der App ansehen <svg class="i"><use href="#i-arrow-right"/></svg></a></div>
+    <ul class="rounds"><li><a href="https://app.welegato.com/?lang=de&amp;cat=instrument"><div class="ph"><img src="/draft-landing/img/cat-strings.webp" alt="" loading="lazy"></div><b>Instrumentalunterricht</b><span>Klavier, Streicher, Bläser</span></a></li><li><a href="https://app.welegato.com/?lang=de&amp;cat=voice"><div class="ph"><img src="/draft-landing/img/cat-voice.webp" alt="" loading="lazy"></div><b>Gesangsunterricht</b><span>Von Technik bis Diktion</span></a></li><li><a href="https://app.welegato.com/?lang=de&amp;cat=accompanist"><div class="ph"><img src="/draft-landing/img/cat-accompany.webp" alt="" loading="lazy"></div><b>Korrepetition &amp; Begleitung</b><span>Begleitung und Korrepetition für Prüfungen, Vorspiele, Konzerte</span></a></li><li><a href="https://app.welegato.com/?lang=de&amp;cat=theory"><div class="ph"><img src="/draft-landing/img/cat-theory.webp" alt="" loading="lazy"></div><b>Musiktheorie</b><span>Harmonielehre, Gehörbildung, Prüfungsvorbereitung</span></a></li><li><a href="https://app.welegato.com/?lang=de&amp;cat=ensemble"><div class="ph"><img src="/draft-landing/img/cat-ensemble.webp" alt="" loading="lazy"></div><b>Musiker &amp; Ensembles</b><span>Kammermusikpartner, Aushilfen</span></a></li><li><a href="https://app.welegato.com/?lang=de&amp;cat=german"><div class="ph"><img src="/draft-landing/img/cat-german.webp" alt="" loading="lazy"></div><b>Deutschunterricht</b><span>Deutsch für Unterricht und Prüfungen</span></a></li><li><a href="https://app.welegato.com/?lang=de&amp;cat=italian"><div class="ph"><img src="/draft-landing/img/cat-italian.webp" alt="" loading="lazy"></div><b>Italienischunterricht</b><span>Diktion für Oper und Lied, Konversation</span></a></li><li><a href="https://app.welegato.com/?lang=de&amp;cat=english"><div class="ph"><img src="/draft-landing/img/cat-english.webp" alt="" loading="lazy"></div><b>Englischunterricht</b><span>Konversation, Prüfungen und Vorsingen</span></a></li><li><a href="https://app.welegato.com/?lang=de&amp;cat=practice-room"><div class="ph"><img src="/draft-landing/img/cat-practice-room.webp" alt="" loading="lazy"></div><b>Proberaum</b><span>Räume zum Üben für Klavier, Instrument und Gesang</span></a></li></ul>
+  </div></section>
+  <section class="block how" id="how">
+    <div class="wrap split">
+      <div class="pic"><img src="/draft-landing/img/how-score.webp" alt="Noten auf einem Klavier" loading="lazy">
+        <div class="seal"><svg class="i"><use href="#i-seal-check-fill"/></svg><div><b>Goldenes Abzeichen</b><br>Nur für Musiker, deren Abschlüsse und Werdegang wir geprüft haben</div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:12px"><div><div class="kicker">In drei Schritten</div><h2>So funktioniert's</h2></div></div>
+        <ol class="steps">
+          <li><span class="n">01</span><b>Fach und Stadt wählen</b><span>Geben Sie Ihre Stadt an und sehen Sie Lehrkräfte und Musiker in Ihrer Nähe.</span></li>
+          <li><span class="n">02</span><b>Profile und Abzeichen prüfen</b><span>Sehen Sie sich Ausbildung, Werdegang und Vorstellung an. Das goldene Abzeichen bedeutet: Nachweise geprüft.</span></li>
+          <li><span class="n">03</span><b>Erst fragen, dann loslegen</b><span>Senden Sie eine Beratungsanfrage mit Unterrichtswunsch oder Termin. Nach der Zusage öffnet sich der Chat.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 번역 소개(2026-09-26) — 실제 채팅 화면처럼 생긴 예시. -->
+  <section class="block" id="translate">
+    <div class="wrap split tr">
+      <div>
+        <div class="head" style="margin-bottom:18px"><div><div class="kicker">Übersetzung</div><h2>Sprachbarriere?<br>Kein Problem.</h2></div></div>
+        <p class="lead">Schreibt Ihnen jemand auf Koreanisch, Englisch oder Italienisch, übersetzt eine KI Nachrichten und Profiltexte in Ihre Sprache – mit passendem Ton und Höflichkeitsform. Das Original sehen Sie jederzeit.</p>
+        <ul class="checks">
+          <li><svg class="i"><use href="#i-check"/></svg>Chat, Anfragen und Push-Benachrichtigungen</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Profiltexte in Ihrer Sprache</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Auf Deutsch, Englisch, Koreanisch, Italienisch, Französisch, Chinesisch, Spanisch und Russisch</li>
+        </ul>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-bar"><span class="av"></span><div><b>Minji K.</b><small>Gesang · Studentin</small></div><svg class="i on"><use href="#i-translate"/></svg></div>
+        <div class="phone-body">
+          <div class="msg me">Wann hätten Sie Zeit für eine erste Stunde?</div>
+          <div class="msg them">Am Dienstagnachmittag würde es mir gut passen!</div>
+          <div class="msg-meta"><svg class="i"><use href="#i-translate"/></svg>KI-Übersetzung · <u>Original anzeigen</u></div>
+          <div class="msg-orig">화요일 오후가 좋아요!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block moments-sec" id="moments">
+    <div class="wrap">
+      <div class="head"><div><div class="kicker">Momente</div><h2>Wann wir helfen</h2></div></div>
+      <div class="moments" data-region="dach">
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-pianist.webp" alt="Hände am Klavier" loading="lazy" style="object-position:center 78%"></div>
+          <div class="body"><b>Die Aufnahmeprüfung naht und Ihnen fehlt ein Korrepetitor</b><p>Senden Sie Prüfungstermin und Stücke und fragen Sie direkt an.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-city.webp" alt="Dächer einer europäischen Stadt" loading="lazy"></div>
+          <div class="body"><b>Umgezogen und eine neue Lehrkraft gesucht</b><p>Suchen Sie nach Ihrer neuen Stadt und sehen Sie sofort, wer dort unterrichtet.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-musikschule.webp" alt="Eine Lehrerin übt mit einem Kind am Klavier" loading="lazy"></div>
+          <div class="body"><b>Kein Platz an der Musikschule</b><p>Viele Musikschulen haben lange Wartelisten. Finden Sie private Lehrkräfte in Ihrer Stadt – für Kinder und Erwachsene.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-german.webp" alt="Zwei Menschen im Gespräch" loading="lazy"></div>
+          <div class="body"><b>Deutschzertifikat bestanden, aber das Sprechen fällt noch schwer</b><p>Üben Sie die Sprache von Unterricht und Proben – mit einer Lehrkraft, die auf Konversation setzt.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-theory.webp" alt="Eine Hand auf einer Partitur" loading="lazy"></div>
+          <div class="body"><b>Der Theorieunterricht an der Hochschule reicht nicht</b><p>Harmonielehre und Gehörbildung im Einzelunterricht – für Aufnahmeprüfung und Bachelorstudium.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-opera.webp" alt="Eine prächtige Opernbühne" loading="lazy"></div>
+          <div class="body"><b>Gesangsunterricht bei aktiven Opernsängerinnen und -sängern</b><p>Lernen Sie Technik und Rollenstudium von Sängerinnen und Sängern, die selbst auf der Bühne stehen.</p></div></div>
+      </div>
+      <div class="moments" data-region="eu" hidden>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-pianist.webp" alt="Hände am Klavier" loading="lazy" style="object-position:center 78%"></div>
+          <div class="body"><b>Die Aufnahmeprüfung naht und Ihnen fehlt ein Korrepetitor</b><p>Senden Sie Prüfungstermin und Stücke und fragen Sie direkt an.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-city.webp" alt="Dächer einer europäischen Stadt" loading="lazy"></div>
+          <div class="body"><b>In ein anderes Land gezogen und eine Lehrkraft gesucht</b><p>Machen Sie online mit Ihrer bisherigen Lehrkraft weiter oder finden Sie Lehrkräfte in Ihrem neuen Land.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-street.webp" alt="Eine Straße in einer europäischen Stadt" loading="lazy"></div>
+          <div class="body"><b>Keine passende Lehrkraft in der Nähe</b><p>Mit Online-Unterricht lernen Sie auch bei Lehrkräften aus anderen Ländern Europas.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-german.webp" alt="Zwei Menschen im Gespräch" loading="lazy"></div>
+          <div class="body"><b>Studium in Deutschland oder Österreich in Planung</b><p>Bereiten Sie Prüfungsstücke und Deutsch im Gespräch mit Lehrkräften vor, die dort leben und arbeiten.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-theory.webp" alt="Eine Hand auf einer Partitur" loading="lazy"></div>
+          <div class="body"><b>Der Theorieunterricht an der Hochschule reicht nicht</b><p>Harmonielehre und Gehörbildung im Einzelunterricht – für Aufnahmeprüfung und Bachelorstudium.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-opera.webp" alt="Eine prächtige Opernbühne" loading="lazy"></div>
+          <div class="body"><b>Gesangsunterricht bei aktiven Opernsängerinnen und -sängern</b><p>Lernen Sie Technik und Rollenstudium von Sängerinnen und Sängern, die selbst auf der Bühne stehen.</p></div></div>
+      </div>
+      <div class="moments" data-region="it" hidden>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-pianist.webp" alt="Hände am Klavier" loading="lazy" style="object-position:center 78%"></div>
+          <div class="body"><b>Die Aufnahmeprüfung naht und Ihnen fehlt ein Korrepetitor</b><p>Senden Sie Prüfungstermin und Stücke und fragen Sie direkt an.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-city.webp" alt="Dächer einer europäischen Stadt" loading="lazy"></div>
+          <div class="body"><b>In ein anderes Land gezogen und eine Lehrkraft gesucht</b><p>Machen Sie online mit Ihrer bisherigen Lehrkraft weiter oder finden Sie Lehrkräfte in Ihrem neuen Land.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-street.webp" alt="Eine Straße in einer europäischen Stadt" loading="lazy"></div>
+          <div class="body"><b>Keine passende Lehrkraft in der Nähe</b><p>Mit Online-Unterricht lernen Sie auch bei Lehrkräften aus anderen Ländern Europas.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/cat-italian.webp" alt="Ränge eines Opernhauses" loading="lazy"></div>
+          <div class="body"><b>Studium oder Arbeit in Italien</b><p>Lernen Sie Operndiktion und italienische Konversation bei Lehrkräften, die dort arbeiten.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-theory.webp" alt="Eine Hand auf einer Partitur" loading="lazy"></div>
+          <div class="body"><b>Der Theorieunterricht an der Hochschule reicht nicht</b><p>Harmonielehre und Gehörbildung im Einzelunterricht – für Aufnahmeprüfung und Bachelorstudium.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-opera.webp" alt="Eine prächtige Opernbühne" loading="lazy"></div>
+          <div class="body"><b>Gesangsunterricht bei aktiven Opernsängerinnen und -sängern</b><p>Lernen Sie Technik und Rollenstudium von Sängerinnen und Sängern, die selbst auf der Bühne stehen.</p></div></div>
+      </div>
+      <div class="moments" data-region="kr" hidden>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-city.webp" alt="Dächer einer europäischen Stadt" loading="lazy"></div>
+          <div class="body"><b>Musikstudium in Europa geplant</b><p>Nehmen Sie Unterricht für Ihre Prüfungsstücke bei Lehrkräften, die an europäischen Musikhochschulen studiert haben und dort arbeiten.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/cat-voice.webp" alt="Blick aus dem Zuschauerraum eines Konzertsaals" loading="lazy"></div>
+          <div class="body"><b>Deutsche oder italienische Diktion richtig lernen</b><p>Lernen Sie fremdsprachige Diktion bei Sängerinnen und Sängern, die in Europa auftreten.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-german.webp" alt="Zwei Menschen im Gespräch" loading="lazy"></div>
+          <div class="body"><b>Erfahrungen aus erster Hand zur Wunschhochschule</b><p>Fragen Sie Lehrkräfte, die dort studiert haben, nach Aufnahmeprüfung und Studienalltag.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/how-score.webp" alt="Noten auf einem Klavier" loading="lazy"></div>
+          <div class="body"><b>Lehrkraft mit geprüftem Werdegang gesucht</b><p>Bei Lehrkräften mit Verifizierungsabzeichen haben wir Ausbildung und Werdegang selbst geprüft.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-opera.webp" alt="Eine prächtige Opernbühne" loading="lazy"></div>
+          <div class="body"><b>Gesangsunterricht bei aktiven Opernsängerinnen und -sängern</b><p>Lernen Sie Technik und Rollenstudium von Sängerinnen und Sängern, die auf europäischen Bühnen stehen.</p></div></div>
+        <div class="moment"><div class="pic"><img src="/draft-landing/img/cat-settle.webp" alt="Wien in der Abenddämmerung" loading="lazy"></div>
+          <div class="body"><b>Studium, Auftritt oder Konzert in Europa steht bevor</b><p>Finden Sie vorab Korrepetition vor Ort sowie Dolmetschen &amp; Starthilfe.</p></div></div>
+      </div>
+      <script>
+      // 방문자 시간대로 고른다 — 한국은 kr, 이탈리아는 it, 독일·오스트리아·스위스·리히텐슈타인은
+      // 기본(dach), 그 밖의 유럽은 eu. 다른 곳·알 수 없으면 기본 그대로.
+      (function () {
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          // ?region=kr|eu|dach 로 다른 나라 구성을 미리 볼 수 있다.
+          var force = (location.search.match(/[?&]region=(kr|eu|it|dach)\b/) || [])[1];
+          var r = force ? force
+            : tz === 'Asia/Seoul' ? 'kr'
+            : /^Europe\/(Rome|San_Marino|Vatican)$/.test(tz) ? 'it'
+            : /^Europe\/(Berlin|Busingen|Vienna|Zurich|Vaduz)$/.test(tz) ? 'dach'
+            : /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Faroe)|Arctic\/)/.test(tz) ? 'eu'
+            : 'dach';
+          if (r === 'dach') return;
+          document.querySelectorAll('.moments[data-region]').forEach(function (e) {
+            e.hidden = e.getAttribute('data-region') !== r;
+          });
+        } catch (e) {}
+      })();
+      </script>
+    </div>
+  </section>
+
+  <!-- 이번 주 클래식(2026-10-14) — 최신 호 소식 네 건(빌드 때 채우고, 새 호가 나오면 스크립트가 바꾼다). -->
+  <section class="block" id="weekly">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:12px"><div><div class="kicker">Klassik der Woche</div><h2>Klassik der Woche</h2></div></div>
+      <p class="lead">Oper, Konzerte und Wettbewerbe in Europa und Korea – jede Woche aus offiziellen Mitteilungen ausgewählt und zusammengefasst.</p>
+      <ul class="cal-list" id="weekly-list"><li><a href="https://welegato.com/de/klassik-der-woche/2026-12-21/#n-0d6dfeaa"><b>Belvedere-Gesangswettbewerb pausiert 2027 und kehrt 2028 zurück</b><span>Hans Gabor Belvedere Singing Competition</span></a></li><li><a href="https://welegato.com/de/klassik-der-woche/2026-12-21/#n-da7e576a"><b>ARD-Musikwettbewerb 2027: Ausschreibung für Gesang, Violine, Flöte und Klaviertrio, Anmeldeschluss 31. März</b><span>Internationaler Musikwettbewerb der ARD</span></a></li><li><a href="https://welegato.com/de/klassik-der-woche/2026-12-21/#n-e15ebafd"><b>Mailänder Scala: neue „Les Pêcheurs de perles“ ab 22. Januar mit Peretyatko und Korchak</b><span>Teatro alla Scala</span></a></li><li><a href="https://welegato.com/de/klassik-der-woche/2026-12-21/#n-c9ff933b"><b>Concours Reine Elisabeth Gesang 2027: Rekord mit 584 Anmeldungen</b><span>Concours Reine Elisabeth</span></a></li></ul>
+      <div class="cal-links"><a class="btn gold" id="weekly-all" href="https://welegato.com/de/klassik-der-woche/2026-12-21/">Zur ganzen Ausgabe <svg class="i"><use href="#i-arrow-right"/></svg></a></div>
+      <script>
+(function(){
+  var lang="de", base="https://welegato.com/de/klassik-der-woche/", week="2026-12-21";
+  fetch("https://zowwxefjkvklmzzzznvr.supabase.co/rest/v1/rpc/public_news_items",{method:'POST',headers:{apikey:"sb_publishable_GWm8fIiIeGt33SiRdQbXAg_aUiwMUQz",'Content-Type':'application/json'},body:JSON.stringify({p_lang:lang})})
+    .then(function(r){return r.json();}).then(function(rows){
+      if(!Array.isArray(rows)||!rows.length||rows[0].issue_week===week)return;
+      var w=rows[0].issue_week, ul=document.getElementById('weekly-list');
+      if(!ul)return;
+      function pick(m){var ls=[lang,'en','de','ko'];for(var i=0;i<ls.length;i++){if(m&&m[ls[i]])return m[ls[i]];}return '';}
+      ul.innerHTML='';
+      rows.filter(function(r){return r.issue_week===w;}).slice(0,4).forEach(function(r){
+        var li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
+        a.href=base+w+'/#n-'+r.id.slice(0,8);b.textContent=pick(r.title_i18n);s.textContent=r.source_name;
+        a.appendChild(b);a.appendChild(s);li.appendChild(a);ul.appendChild(li);
+      });
+      document.getElementById('weekly-all').href=base+w+'/';
+    }).catch(function(){});
+})();
+</script>
+    </div>
+  </section>
+
+  <!-- 음악 일정(2026-10-08) — 접수 마감이 가까운 일정과 일정 페이지 링크(빌드 때 채움). -->
+  <section class="block" id="calendar">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:12px"><div><div class="kicker">Termine</div><h2>Wettbewerbe und Aufnahmeprüfungen – keine Frist verpassen</h2></div></div>
+      <p class="lead">Anmeldeschlüsse von Wettbewerben und Bewerbungsfristen der Musikhochschulen, geprüft auf den offiziellen Seiten. In der App erinnern wir Sie 7 Tage und 1 Tag vorher.</p>
+      <ul class="cal-list"><li><a href="https://welegato.com/de/musik-termine/"><b>Gerda Lissner International Vocal Competition 2027</b><span>New York, USA</span><em>bis 29.12.2026</em></a></li><li><a href="https://welegato.com/de/musik-termine/"><b>Seoul International Music Competition 2027 · Piano (22nd)</b><span>서울, Südkorea</span><em>bis 3.1.2027</em></a></li><li><a href="https://welegato.com/de/musik-termine/"><b>2027학년도 대입 정시모집 원서접수</b><span>Südkorea</span><em>bis 7.1.2027</em></a></li><li><a href="https://welegato.com/de/musik-termine/"><b>9th International Otto Edelmann Singing Competition – Vienna</b><span>Wien, Österreich</span><em>bis 8.1.2027</em></a></li></ul>
+      <div class="cal-links"><a class="btn gold" href="https://welegato.com/de/musik-termine/">Alle Termine <svg class="i"><use href="#i-arrow-right"/></svg></a><a class="txt" href="https://welegato.com/de/musik-termine/wettbewerbe/">Wettbewerbe →</a><a class="txt" href="https://welegato.com/de/musik-termine/aufnahmepruefungen/">Aufnahmeprüfungen →</a></div>
+    </div>
+  </section>
+
+  <!-- 이름 소개(2026-09-26) — we + legato. -->
+  <section class="intro" id="about">
+    <div class="wrap intro-in">
+      <div class="kicker">we + legato</div>
+      <h2>Spielen wir legato?</h2>
+      <p>Wie beim Legato, wo die Töne ohne Unterbrechung ineinanderfließen,<br>verbinden wir Schüler, Eltern und Musikstudierende mit Lehrkräften und Musikern.</p>
+    </div>
+  </section>
+
+  <section class="band" id="pros">
+    <div class="bg"><img src="/draft-landing/img/band-hall.webp" alt="" loading="lazy"></div>
+    <div class="wrap in">
+      <div class="kicker">Für Musiker</div>
+      <h2>Sie unterrichten?<br>Registrieren Sie sich als Profi</h2>
+      <p>Ob noch im Studium oder schon im Beruf – die Registrierung ist kostenlos. Sind Ausbildung und Werdegang geprüft, erhalten Sie das goldene Abzeichen und erscheinen ganz oben in der Suche.</p>
+      <a class="btn gold" href="https://app.welegato.com/?lang=de&amp;open=teach">Als Profi registrieren <svg class="i"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top">welegato</a>
+      <p>Wir verbinden Schüler, Eltern und Musikstudierende mit Lehrkräften und Musikern in Europa. Entwickelt und betrieben von Vicino Labs.</p>
+      <p class="foot-region"><svg class="i"><use href="#i-map-pin"/></svg>Europa &amp; Korea · Online-Unterricht von überall</p>
+    </div>
+    <div class="col"><b>Service</b><a href="https://welegato.com/de/klassik-der-woche/">Klassik der Woche</a><a href="https://welegato.com/de/aktuelles/">Aktuelles</a><a href="https://welegato.com/de/musik-termine/">Musik-Termine</a><a href="https://welegato.com/de/stellen/">Stellenangebote</a><a href="#fields">Fächer</a><a href="#how">So geht's</a><a href="#translate">KI-Übersetzung</a><a href="#pros">Für Profis</a><a href="https://welegato.com/de/musikunterricht/">Musikunterricht nach Stadt &amp; Fach</a></div>
+    <div class="col"><b>Rechtliches</b><a href="https://welegato.com/legal/#de">Datenschutz</a><a href="https://welegato.com/legal/terms/#de">Nutzungsbedingungen</a><a href="https://welegato.com/legal/impressum/">Impressum</a><a href="https://welegato.com/kuendigen/">Verträge hier kündigen</a></div>
+    <div class="col"><b>Kontakt</b><a href="https://welegato.com/kontakt/?lang=de">Kontaktformular</a><a href="mailto:contact@welegato.com">contact@welegato.com</a><div class="foot-langs"><a href="/draft-landing/ko/" data-setlang="ko" lang="ko">한국어</a><a href="/draft-landing/en/" data-setlang="en" lang="en">English</a><a href="/draft-landing/" data-setlang="de" lang="de" class="on">Deutsch</a><a href="/draft-landing/it/" data-setlang="it" lang="it">Italiano</a><a href="/draft-landing/fr/" data-setlang="fr" lang="fr">Français</a><a href="/draft-landing/zh/" data-setlang="zh" lang="zh">中文</a><a href="/draft-landing/es/" data-setlang="es" lang="es">Español</a><a href="/draft-landing/ru/" data-setlang="ru" lang="ru">Русский</a></div></div>
+  </div>
+  <div class="wrap foot-app"><img class="foot-phone" src="/draft-landing/img/app-screens/home-de.webp" alt="" width="150" height="325" loading="lazy"><div><b class="foot-app-title">Noch einfacher in der App</b><p>Als App für Android und iPhone sowie als Web-App verfügbar.</p><div class="foot-app-actions"><a class="badge-gp" href="https://play.google.com/store/apps/details?id=app.welegato.welegato&amp;hl=de" target="_blank" rel="noopener"><img src="/draft-landing/img/badges/trim/google-play-de.png" alt="Google Play" height="46" loading="lazy"></a><a href="https://welegato.com/ios/?lang=de" target="_blank" rel="noopener"><img src="/draft-landing/img/badges/app-store-de.svg" alt="App Store" height="46" loading="lazy"></a><a class="foot-web" href="https://app.welegato.com/?lang=de">Web-App öffnen</a></div></div><div class="foot-channels"><b>Fragen &amp; Neuigkeiten</b><a class="foot-ch" href="https://wa.me/15553926953" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg>Per WhatsApp fragen</a><a class="foot-ch" href="https://pf.kakao.com/_xhuxhWX" target="_blank" rel="noopener"><svg class="i"><use href="#i-kakao"/></svg>KakaoTalk-Kanal</a></div></div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Vicino Labs</span>
+    <span class="social"><a href="https://www.instagram.com/we.legato/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#i-instagram"/></svg></a><a href="https://www.threads.net/@we.legato" target="_blank" rel="noopener" aria-label="Threads"><svg class="i"><use href="#i-threads"/></svg></a></span>
+    <span>Dortmund, Germany</span>
+  </div>
+</footer>
+
+<button class="sc-fab" type="button" aria-label="Hilfe" aria-expanded="false"><svg viewBox="0 0 256 256"><path d="M128.0 24.0Q128.0 24.0 128.0 24.0Q128.0 24.0 128.0 24.0Q106.5 24.0 87.5 32.25Q68.5 40.25 54.375 54.375Q40.25 68.5 32.25 87.5Q24.0 106.5 24.0 128.0Q24.0 141.5 27.25 154.0Q30.5 166.5 36.5 177.5L36.25 177.0L24.75 211.0Q24.5 212.0 24.25 213.375Q24.0 214.75 24.0 216.0Q24.0 222.5 28.75 227.25Q33.5 232.0 40.0 232.0Q41.25 232.0 42.625 231.75Q44.0 231.5 45.25 231.25H45.0L79.0 219.75Q89.75 225.5 102.125 228.75Q114.5 232.0 128.0 232.0Q149.5 232.0 168.5 223.75Q187.5 215.75 201.5 201.625Q215.5 187.5 223.75 168.5Q232.0 149.5 232.0 128.0Q232.0 106.5 223.75 87.5Q215.5 68.5 201.5 54.375Q187.5 40.25 168.5 32.25Q149.5 24.0 128.0 24.0ZM128.0 216.0Q128.0 216.0 128.0 216.0Q128.0 216.0 128.0 216.0Q115.75 216.0 104.5 212.875Q93.25 209.75 83.5 204.0L84.0 204.25Q83.0 203.75 82.0 203.375Q81.0 203.0 80.0 203.0Q79.25 203.0 78.625 203.125Q78.0 203.25 77.25 203.5H77.5L40.0 216.0L52.5 178.5Q52.75 178.0 52.875 177.375Q53.0 176.75 53.0 176.0Q53.0 175.0 52.625 174.0Q52.25 173.0 51.75 172.0Q46.25 162.5 43.125 151.375Q40.0 140.25 40.0 128.0Q40.0 109.75 47.0 93.75Q53.75 77.75 65.75 65.75Q77.75 53.75 93.75 47.0Q109.75 40.0 128.0 40.0Q146.25 40.0 162.25 47.0Q178.25 53.75 190.25 65.75Q202.25 77.75 209.0 93.75Q216.0 109.75 216.0 128.0Q216.0 146.25 209.0 162.25Q202.25 178.25 190.25 190.25Q178.25 202.25 162.25 209.0Q146.25 216.0 128.0 216.0Z" transform="translate(256 0) scale(-1 1)"/></svg></button>
+<div class="sc-panel" role="dialog" aria-label="welegato-Hilfe" hidden>
+  <div class="sc-head"><b>welegato-Hilfe</b><button type="button" class="sc-close" aria-label="×">×</button></div>
+  <div class="sc-log"><div class="sc-msg ai">Fragen Sie alles zu welegato – die KI antwortet sofort. Bei Fragen zu Ihrem Konto oder zu Zahlungen nutzen Sie bitte unten das „Kontaktformular“.</div><div class="sc-chips"><button type="button" class="sc-chip">Wie finde ich eine Lehrkraft?</button><button type="button" class="sc-chip">Wie registriere ich mich als Lehrkraft?</button><button type="button" class="sc-chip">Wie funktionieren Punkte?</button><button type="button" class="sc-chip">Funktioniert es auf dem iPhone?</button></div></div>
+  <div class="sc-note">KI-Antworten können Fehler enthalten.</div>
+  <form class="sc-form"><input type="text" maxlength="1000" placeholder="Ihre Frage" aria-label="Ihre Frage"><button type="submit" aria-label="Ihre Frage">➤</button></form>
+  <div class="sc-links"><a href="https://wa.me/15553926953" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg>Per WhatsApp fragen</a><a href="https://pf.kakao.com/_xhuxhWX" target="_blank" rel="noopener"><svg class="i"><use href="#i-kakao"/></svg>KakaoTalk-Kanal</a><span class="sc-br"></span><a href="https://welegato.com/kontakt/?lang=de"><svg class="i"><use href="#i-pencil"/></svg>Kontaktformular</a><a href="mailto:contact@welegato.com"><svg class="i"><use href="#i-envelope"/></svg>E-Mail</a></div>
+</div>
+<script>
+(function(){
+  var C = {"url": "https://zowwxefjkvklmzzzznvr.supabase.co/functions/v1/support-chat", "key": "sb_publishable_GWm8fIiIeGt33SiRdQbXAg_aUiwMUQz", "lang": "de", "error": "Gerade konnte keine Antwort geladen werden. Bitte versuchen Sie es gleich noch einmal."};
+  var fab = document.querySelector('.sc-fab'), panel = document.querySelector('.sc-panel');
+  var log = panel.querySelector('.sc-log'), form = panel.querySelector('.sc-form'), input = form.querySelector('input');
+  var history = [], busy = false;
+  function toggle(open){ panel.hidden = !open; fab.setAttribute('aria-expanded', open); if (open) input.focus(); }
+  fab.onclick = function(){ toggle(panel.hidden); };
+  panel.querySelector('.sc-close').onclick = function(){ toggle(false); };
+  function add(text, who){
+    var d = document.createElement('div'); d.className = 'sc-msg ' + who;
+    text.split(/(https?:\/\/[^\s)]+|[\w.+-]+@welegato\.com)/).forEach(function(p, i){
+      if (i % 2) { var t = p.replace(/[.,;:!?]+$/, ''), a = document.createElement('a');
+        a.href = t.indexOf('@') > 0 ? 'mailto:' + t : t; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t;
+        d.appendChild(a); if (t.length < p.length) d.appendChild(document.createTextNode(p.slice(t.length))); }
+      else d.appendChild(document.createTextNode(p));
+    });
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function send(q){
+    q = (q || '').trim(); if (!q || busy) return;
+    var chips = log.querySelector('.sc-chips'); if (chips) chips.remove();
+    busy = true; add(q, 'me'); history.push({role: 'user', text: q}); input.value = '';
+    var wait = add('…', 'ai wait');
+    fetch(C.url, {method: 'POST', headers: {'Content-Type': 'application/json', 'apikey': C.key, 'Authorization': 'Bearer ' + C.key},
+      body: JSON.stringify({lang: C.lang, source: 'web', messages: history.slice(-8)})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ wait.remove(); var a = d && d.answer; if (a) { history.push({role: 'model', text: a}); add(a, 'ai'); } else { history.pop(); add(C.error, 'ai'); } })
+      .catch(function(){ wait.remove(); history.pop(); add(C.error, 'ai'); })
+      .then(function(){ busy = false; });
+  }
+  form.onsubmit = function(e){ e.preventDefault(); send(input.value); };
+  log.querySelectorAll('.sc-chip').forEach(function(b){ b.onclick = function(){ send(b.textContent); }; });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) toggle(false); });
+})();
+</script>
+<script>
+(function(){
+  var U="https://zowwxefjkvklmzzzznvr.supabase.co",K="sb_publishable_GWm8fIiIeGt33SiRdQbXAg_aUiwMUQz",H={apikey:K,'Content-Type':'application/json'};
+  function rpc(f){return fetch(U+'/rest/v1/rpc/'+f,{method:'POST',headers:H,body:'{}'}).then(function(r){return r.ok?r.json():null})}
+  function cnt(q){return fetch(U+'/rest/v1/'+q+'&select=id&limit=1',{headers:{apikey:K,Prefer:'count=exact'}}).then(function(r){var c=r.headers.get('content-range');return r.ok&&c?+c.split('/')[1]:null})}
+  var g={pros:rpc('total_pro_count'),reqs:rpc('lesson_request_count'),jobs:cnt('job_posts?status=eq.approved'),events:cnt('music_events?hidden=eq.false'),news:cnt('news_items?status=eq.published')};
+  Object.keys(g).forEach(function(k){g[k].then(function(n){var b=document.querySelector('[data-n='+k+']');
+    if(n>0){b.textContent=n;document.getElementById('nums').hidden=false}else b.closest('li').hidden=true}).catch(function(){document.querySelector('[data-n='+k+']').closest('li').hidden=true})});
+})();
+</script><script>
+  (function () {
+    var page = 'de';
+    var suggest = {"ko": "이 페이지를 한국어로 보기", "en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "it": "Visualizza questa pagina in italiano", "fr": "Voir cette page en français", "zh": "查看中文版页面", "es": "Ver esta página en español", "ru": "Открыть страницу на русском"};
+    var paths = {"ko": "/draft-landing/ko/", "en": "/draft-landing/en/", "de": "/draft-landing/", "it": "/draft-landing/it/", "fr": "/draft-landing/fr/", "zh": "/draft-landing/zh/", "es": "/draft-landing/es/", "ru": "/draft-landing/ru/"};
+    function remember(l) { try { localStorage.setItem('welegato-lang', l); } catch (e) {} }
+    document.querySelectorAll('a[data-setlang]').forEach(function (a) {
+      a.addEventListener('click', function () { remember(a.getAttribute('data-setlang')); });
+    });
+    // 언어를 고른 적이 없고 브라우저 언어가 이 페이지와 다르면 권하는 띠.
+    var saved = null;
+    try { saved = localStorage.getItem('welegato-lang'); } catch (e) {}
+    if (saved) return;
+    var prefs = navigator.languages || [navigator.language || ''];
+    var want = null;
+    for (var i = 0; i < prefs.length; i++) {
+      var code = (prefs[i] || '').slice(0, 2).toLowerCase();
+      if (suggest[code]) { want = code; break; }
+    }
+    if (!want || want === page) return;
+    var bar = document.getElementById('lang-suggest');
+    var link = document.getElementById('lang-suggest-link');
+    link.textContent = suggest[want] + ' →';
+    link.href = paths[want];
+    link.setAttribute('lang', want);
+    link.addEventListener('click', function () { remember(want); });
+    document.getElementById('lang-suggest-close').addEventListener('click', function () {
+      remember(page);
+      bar.hidden = true;
+    });
+    bar.hidden = false;
+  })();
+</script>
+</body>
+</html>
