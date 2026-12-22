@@ -1234,3 +1234,15 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .ws-top-opera #quickCats > button[aria-pressed="true"] { background: #111111 !important; color: #FFFFFF !important; border-color: #111111 !important; }
 /* 나라·조건 표시는 필터가 접혀 있는 휴대폰에서만. PC 는 검색줄에 그대로 보인다. */
 @media (min-width: 901px) { #activeFilters { display: none !important; } }
+
+/* 태블릿 세로(아이패드 미니·에어·프로 11): 왼쪽 줄을 하나로 맞추고 카드는 세 줄로. 가로와 13인치는 PC 배치. */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .nav-inner { padding-left: 28px !important; padding-right: 28px !important; }
+  body:not(.is-chat-tab) .workspace { padding-left: 28px !important; padding-right: 28px !important; }
+  body:not(.is-hero):not(.is-chat-tab) .ws-top-opera { padding-left: 28px !important; padding-right: 28px !important; }
+  body:not(.is-hero) .ws-top-opera .tabs-row .mode-tabs { padding-left: 0 !important; }
+  #results.grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+  .partner-galerie { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .partner-gal-card { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; padding: 14px !important; }
+  .partner-gal-img { width: 100% !important; height: 112px !important; flex: none !important; }
+}
