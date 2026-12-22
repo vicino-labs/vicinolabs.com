@@ -1,7 +1,7 @@
 // Profile editors (Member + Pro) & Supabase Storage avatar upload (1080px full + 480px thumb)
-import { ui } from "../ui_text.js?v=swiss163";
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss163";
-import { getSession, sbGet, sbChange, sbFn } from "../supabase.js?v=swiss163";
+import { ui } from "../ui_text.js?v=swiss164";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss164";
+import { getSession, sbGet, sbChange, sbFn } from "../supabase.js?v=swiss164";
 
 async function resizeJpeg(file, maxSide, quality) {
   const bmp = await createImageBitmap(file);

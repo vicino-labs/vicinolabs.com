@@ -1,18 +1,18 @@
-// 계정 설정: 사진 · 이름 · 소개(프로는 프로 프로필에서) · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
+// 계정 설정: 사진 · 이름 · 소개(프로는 프로 프로필과 일반 프로필 둘 다) · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
 // 앱의 회원정보수정(account_info_edit_screen)과 같은 규칙. 이메일 변경은 웹에만 있다.
-import { APPLE_WEB, esc } from "../config.js?v=swiss163";
+import { APPLE_WEB, esc } from "../config.js?v=swiss164";
 import {
   getSession, sbGet, sbChange, reloadUser, changeUser, verifyEmailChange, linkUrl, unlinkIdentity
-} from "../supabase.js?v=swiss163";
-import { changePhone } from "./phone.js?v=swiss163";
-import { authError, passwordProblem } from "./auth.js?v=swiss163";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss163";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss163";
-import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss163";
-import { consentText } from "./consent.js?v=swiss163";
-import { pushText, pushSupported, pushOn, enablePush, disablePush } from "./push.js?v=swiss163";
-import { deleteMyAccount } from "./extras.js?v=swiss163";
-import { toast } from "./safety.js?v=swiss163";
+} from "../supabase.js?v=swiss164";
+import { changePhone } from "./phone.js?v=swiss164";
+import { authError, passwordProblem } from "./auth.js?v=swiss164";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss164";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss164";
+import { uploadAvatar, sbRestWrite, openProProfileEdit } from "./profile_edit.js?v=swiss164";
+import { consentText } from "./consent.js?v=swiss164";
+import { pushText, pushSupported, pushOn, enablePush, disablePush } from "./push.js?v=swiss164";
+import { deleteMyAccount } from "./extras.js?v=swiss164";
+import { toast } from "./safety.js?v=swiss164";
 
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 
@@ -30,18 +30,21 @@ export async function openAccountSettings({ lang, openDetail, isPro, onLogout })
   let me = {};
   let user = getSession().user;
   let card = {}; // 사진·소개(user_profiles)
+  let pro = {}; // 프로 사용자 프로필(expert_profiles)
   let open = null; // 펼쳐 놓은 칸: name | bio | email | password
   let step = null; // 이메일 코드 단계: { to, address, also }
 
   const alive = () => body.querySelector(".as-list") || body.querySelector(".as-wait");
   const load = async () => {
-    const [rows, u, cards] = await Promise.all([
+    const [rows, u, cards, pros] = await Promise.all([
       sbGet(`profiles?id=eq.${uid}&select=display_name,phone_number,phone_verified,has_password`).catch(() => null),
       reloadUser().catch(() => null),
-      isPro ? [] : sbGet(`user_profiles?id=eq.${uid}&select=photo_path,bio`).catch(() => null)
+      sbGet(`user_profiles?id=eq.${uid}&select=photo_path,bio`).catch(() => null),
+      isPro ? sbGet(`expert_profiles?id=eq.${uid}&select=display_name,photo_path`).catch(() => null) : []
     ]);
     if (rows?.[0]) me = rows[0];
     if (cards?.[0]) card = cards[0];
+    if (pros?.[0]) pro = pros[0];
     user = u || getSession()?.user || user;
   };
   const explain = (e) => ({
@@ -67,12 +70,17 @@ export async function openAccountSettings({ lang, openDetail, isPro, onLogout })
     const ids = user.identities || [];
     const providers = ["google", "kakao", ...(APPLE_WEB || ids.some((i) => i.provider === "apple") ? ["apple"] : [])];
     const label = { google: t.accountLinkGoogle, kakao: t.accountLinkKakao, apple: t.accountLinkApple };
+    const avatar = (photo, who) => `<span class="as-avatar">${photo ? `<img src="${esc(photo)}" alt="" />` : esc((who || user.email || "?").charAt(0).toUpperCase())}</span>`;
     body.innerHTML = `<div class="as-list">
-      ${isPro ? "" : `<div class="as-row as-photo"><span class="as-avatar">${card.photo_path ? `<img src="${esc(card.photo_path)}" alt="" />` : esc((name || user.email || "?").charAt(0).toUpperCase())}</span>
-        <label class="btn btn-outline press as-btn">${esc(card.photo_path ? t.proPhotoChange : t.proPhotoUpload)}<input type="file" id="asPhoto" accept="image/*" hidden /></label></div>`}
+      ${isPro ? `<div class="as-row as-photo">${avatar(pro.photo_path, pro.display_name || name)}
+        <div class="as-text"><span class="as-value">${esc(t.proProfile)}</span><span class="as-label">${esc(t.proProfileBody)}</span></div>
+        <button type="button" class="btn btn-outline press as-btn" data-as="pro">${esc(t.change)}</button></div>
+        <h4 class="serif as-head">${esc(t.generalProfile)}</h4><p class="auth-hint">${esc(t.generalProfileBody)}</p>` : ""}
+      <div class="as-row as-photo">${avatar(card.photo_path, name)}
+        <label class="btn btn-outline press as-btn">${esc(card.photo_path ? t.proPhotoChange : t.proPhotoUpload)}<input type="file" id="asPhoto" accept="image/*" hidden /></label></div>
       ${row("name", t.nameLabel, name, t.change)}
       ${open === "name" ? form("name", input("asName", t.nameLabel, `type="text" autocomplete="name" maxlength="80" value="${esc(name)}"`), t.saveButton) : ""}
-      ${isPro ? "" : row("bio", t.bioLabel, card.bio || t.bioHint, t.change)}
+      ${row("bio", t.bioLabel, card.bio || t.bioHint, t.change)}
       ${open === "bio" ? form("bio", `<div class="field"><label for="asBio">${esc(t.bioLabel)}</label><textarea id="asBio" rows="4">${esc(card.bio || "")}</textarea></div>`, t.saveButton) : ""}
       ${row("email", t.emailLabel, user.email || "", t.change)}
       ${user.new_email && open !== "email" ? `<p class="auth-hint as-note">${esc(fill(t.emailPending, { email: user.new_email }))}</p>` : ""}
@@ -171,6 +179,14 @@ export async function openAccountSettings({ lang, openDetail, isPro, onLogout })
   async function act(id, button, label) {
     if (id === "phone") {
       if (await changePhone(lang, t.phoneVerificationScreenTitle)) { await load(); done(t.phoneDone); }
+      return;
+    }
+    if (id === "pro") {
+      // 뒤로 가거나 저장하면 계정설정으로 돌아오고, 거기서 한 번 더 뒤로 가면 원래 화면이다.
+      const before = window.__wlDetailBack;
+      const back = () => { openAccountSettings({ lang, openDetail, isPro, onLogout }); window.__wlDetailBack = before; };
+      window.__wlDetailBack = back;
+      openProProfileEdit({ lang, openDetail, onDone: back });
       return;
     }
     if (id === "push") {
