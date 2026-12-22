@@ -1,6 +1,6 @@
 // Profile editors (Member + Pro) & Supabase Storage avatar upload (1080px full + 480px thumb)
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss135";
-import { getSession, sbGet } from "../supabase.js?v=swiss135";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss136";
+import { getSession, sbGet, sbChange } from "../supabase.js?v=swiss136";
 
 async function resizeJpeg(file, maxSide, quality) {
   const bmp = await createImageBitmap(file);
@@ -18,7 +18,7 @@ async function resizeJpeg(file, maxSide, quality) {
   return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
 }
 
-async function uploadAvatar(folder, file) {
+export async function uploadAvatar(folder, file) {
   const s = getSession();
   if (!s) throw new Error("Not signed in");
   const uid = s.user.id;
@@ -74,8 +74,14 @@ export async function openUserProfileEdit({ lang, openDetail, onDone }) {
   document.getElementById("detailFoot").innerHTML = "";
   openDetail();
 
-  const rows = await sbGet(`user_profiles?id=eq.${s.user.id}&select=*`).catch(() => []);
+  const [rows, me] = await Promise.all([
+    sbGet(`user_profiles?id=eq.${s.user.id}&select=*`).catch(() => []),
+    sbGet(`profiles?id=eq.${s.user.id}&select=display_name`).catch(() => [])
+  ]);
   const row = (Array.isArray(rows) && rows[0]) || {};
+  // 가입할 때 적은 이름이 여기까지 따라온다.
+  const meta = s.user.user_metadata || {};
+  const signUpName = me?.[0]?.display_name || meta.name || meta.full_name || "";
   let photoUrl = row.photo_path || "";
 
   document.getElementById("detailBody").innerHTML = `
@@ -90,7 +96,7 @@ export async function openUserProfileEdit({ lang, openDetail, onDone }) {
       </div>
       <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
         ${isKo ? "이름" : "Name"}
-        <input id="upName" value="${esc(row.display_name || "")}" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
+        <input id="upName" value="${esc(signUpName)}" maxlength="80" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
       </label>
       <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
         ${isKo ? "간단 소개" : "Bio"}
@@ -114,9 +120,11 @@ export async function openUserProfileEdit({ lang, openDetail, onDone }) {
     const btn = document.getElementById("upSaveBtn");
     btn.disabled = true;
     try {
+      // 이름은 profiles, 소개·사진은 user_profiles 에 있다(앱과 같다).
+      const newName = document.getElementById("upName").value.trim();
+      if (newName) await sbChange("PATCH", `profiles?id=eq.${s.user.id}`, { display_name: newName });
       await sbRestWrite("user_profiles", "POST", {
         id: s.user.id,
-        display_name: document.getElementById("upName").value.trim(),
         bio: document.getElementById("upBio").value.trim(),
         photo_path: photoUrl || null
       });
@@ -174,10 +182,10 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         <input id="ppYt" value="${esc(row.youtube_url || "")}" placeholder="https://youtu.be/..." style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
       </label>
       <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.84rem;cursor:pointer;padding:6px 2px;">
-        <input type="checkbox" id="ppListed" checked style="margin-top:2px;" />
+        <input type="checkbox" id="ppListed"${row.listed_in_search === false ? "" : " checked"} style="margin-top:2px;" />
         <span>
           ${isKo ? "선생님 검색 결과에 공개" : "Show in public search"}
-          ${row.listed_in_search === false ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${isKo ? "현재 비공개 상태 · 체크 해제하고 저장하면 비공개 유지" : "Currently hidden · uncheck to keep hidden"}</div>` : ""}
+          ${row.listed_in_search === false ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${isKo ? "현재 비공개 상태예요. 체크하고 저장하면 공개돼요." : "Currently hidden. Check and save to show it."}</div>` : ""}
         </span>
       </label>
       <button type="submit" id="ppSaveBtn" class="btn btn-wine press" style="padding:11px;font-size:0.9rem;">${isKo ? "저장" : "Save"}</button>
@@ -203,7 +211,7 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         display_name_latin: document.getElementById("ppLatin").value.trim(),
         headline: document.getElementById("ppHead").value.trim(),
         bio: document.getElementById("ppBio").value.trim(),
-        youtube_url: document.getElementById("ppYt").value.trim(),
+        youtube_url: document.getElementById("ppYt").value.trim() || null, // 빈 글자는 서버가 거절한다
         listed_in_search: document.getElementById("ppListed").checked,
         photo_path: photoUrl || null
       });

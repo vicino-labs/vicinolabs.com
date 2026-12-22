@@ -1,5 +1,6 @@
-import { esc } from "../config.js?v=swiss135";
-import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss135";
+import { ensurePhoneVerified } from "./phone.js?v=swiss136";
+import { esc } from "../config.js?v=swiss136";
+import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss136";
 
 export async function openChatThread({ convId, title = "💬 Chat", lang, loadingText, chatPh, chatSend, chatEmpty, openDetail }) {
   const session = getSession();
@@ -42,7 +43,7 @@ export async function openChatThread({ convId, title = "💬 Chat", lang, loadin
   document.getElementById("sendMsgForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const txt = document.getElementById("msgInput").value.trim();
-    if (!txt) return;
+    if (!txt || !await ensurePhoneVerified(lang, "message")) return;
     await sbPost("messages", { conversation_id: convId, sender_id: session.user.id, content: txt });
     document.getElementById("msgInput").value = "";
     await refresh();

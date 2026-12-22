@@ -1,17 +1,21 @@
 // 로그인 · 가입 · 메일 코드 확인 · 비밀번호 재설정 · 역할 선택. 순서와 규칙은 앱과 같다
 // (signup_screen, email_code_verification_screen, reset_password_screen, role_choice_screen).
-import { passkeyReady, passkeyText, passkeyError, signInWithPasskey } from "./passkey.js?v=swiss135";
-import { TURNSTILE_SITE_KEY, APPLE_WEB, esc } from "../config.js?v=swiss135";
+import { passkeyReady, passkeyText, passkeyError, signInWithPasskey } from "./passkey.js?v=swiss136";
+import { TURNSTILE_SITE_KEY, APPLE_WEB, esc } from "../config.js?v=swiss136";
 import {
   signInPassword, signUpPassword, sendPasswordReset, startOAuth, verifyEmailCode, resendSignUpCode, changePassword,
   saveSession, getSession, sbGet, sbRpc, sbFn, sbChange
-} from "../supabase.js?v=swiss135";
-import { toast } from "./safety.js?v=swiss135";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss135";
+} from "../supabase.js?v=swiss136";
+import { toast } from "./safety.js?v=swiss136";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss136";
 
 const DISPOSABLE = new Set(["10minutemail.com", "10minutemail.net", "20minutemail.com", "33mail.com", "dispostable.com", "emailondeck.com", "fakeinbox.com", "getairmail.com", "getnada.com", "guerrillamail.com", "guerrillamail.net", "guerrillamail.org", "guerrillamailblock.com", "harakirimail.com", "inboxbear.com", "maildrop.cc", "mailinator.com", "mailinator.net", "mailnesia.com", "mailsac.com", "mintemail.com", "moakt.com", "mohmal.com", "mytemp.email", "sharklasers.com", "spamgourmet.com", "temp-mail.org", "tempail.com", "tempinbox.com", "tempmail.com", "tempmail.net", "tempmailo.com", "tempr.email", "throwawaymail.com", "trashmail.com", "yopmail.com", "yopmail.fr", "yopmail.net"]);
 const COMMON = ["password", "passwort", "qwerty", "qwertz", "asdf", "welegato", "iloveyou", "letmein", "admin"];
 const REF_KEY = "wl_pending_referral";
+// 「프로로 시작하기」로 들어온 사람은 로그인·가입(구글로 다녀와도)이 끝나면 등록 화면으로 잇는다.
+const TEACH_KEY = "wl_teach_intent";
+const teachIntent = { get: () => { try { return sessionStorage.getItem(TEACH_KEY) === "1"; } catch { return false; } }, set: (on) => { try { if (on) sessionStorage.setItem(TEACH_KEY, "1"); else sessionStorage.removeItem(TEACH_KEY); } catch {} } };
+const openRegister = () => { teachIntent.set(false); window.dispatchEvent(new Event("wl:pro-register")); };
 const APPLE_LOGO = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84s2.01.84 3.39.81c1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.17 1.15.09 2.33-.58 3.04-1.44z"/></svg>`;
 
 let targetPro = null;
@@ -100,7 +104,7 @@ function view(t, lang) {
       fields: field("authName", t.nameLabel, `type="text" autocomplete="name" required maxlength="80"`) + mail
         + newPwFields(t, t.passwordLabel, t.confirmPasswordLabel)
         + field("authRef", t.signupReferralLabel, `type="text" autocomplete="off" maxlength="6" value="${esc(store.get(REF_KEY) || "")}"`)
-        + `<label class="auth-check"><input type="checkbox" id="authTerms" /><span>${esc(t.termsAgreementLabel)}</span></label>
+        + `<label class="auth-check"><input type="checkbox" id="authTerms" /><span>${esc(t.termsAgreementLabel).replace(/[(（][^()（）]*[)）]$/, (m) => `<span style="white-space:nowrap;">${m}</span>`)}</span></label>
           <div class="auth-legal"><a href="https://welegato.com/legal/terms/" target="_blank" rel="noopener">${esc(t.termsOfServiceTitle)}</a><a href="https://welegato.com/legal/" target="_blank" rel="noopener">${esc(t.privacyPolicyTitle)}</a></div>` + captchaBox,
       foot: `<span>${esc(t.haveAccountPrompt)}</span><button type="button" class="auth-link is-strong" data-go="login">${esc(t.loginLink)}</button>`
     }),
@@ -284,7 +288,11 @@ async function loadRole() {
 }
 
 function renderRole(modal, t, lang, onSuccess) {
-  const needsName = !(roleInfo.display_name || "").trim();
+  // 가입할 때 적었거나 소셜 계정에 있는 이름은 다시 묻지 않고 그대로 쓴다.
+  const meta = getSession()?.user?.user_metadata || {};
+  const known = String(meta.name || meta.full_name || "").trim().slice(0, 80);
+  const noName = !(roleInfo.display_name || "").trim();
+  const needsName = noName && !known;
   const row = (id, title, body, on) => `<label class="auth-check"><input type="checkbox" id="${id}"${on ? " checked" : ""} /><span><b>${esc(title)}</b>${body ? `<small>${esc(body)}</small>` : ""}</span></label>`;
   modal.innerHTML = `
     <div class="auth-head"><h3 class="serif">${esc(t.roleChoiceTitle)}</h3></div>
@@ -308,14 +316,14 @@ function renderRole(modal, t, lang, onSuccess) {
   sync();
   modal.querySelectorAll("[data-role]").forEach((b) => b.addEventListener("click", async () => {
     const err = $("authErr");
-    const name = needsName ? $("roleName").value.trim() : "";
+    const name = needsName ? $("roleName").value.trim() : known;
     if (needsName && !name) { err.textContent = t.roleChoiceNameRequired; $("roleName").focus(); return; }
     const teach = b.dataset.role === "teach";
     const cards = modal.querySelectorAll("[data-role]");
     cards.forEach((c) => { c.disabled = true; });
     try {
       const uid = getSession().user.id;
-      if (needsName) await sbChange("PATCH", `profiles?id=eq.${uid}`, { display_name: name });
+      if (noName) await sbChange("PATCH", `profiles?id=eq.${uid}`, { display_name: name });
       const [service, marketing] = parts.map((p) => p.checked);
       if (service !== (roleInfo.email_consultation_alerts !== false)) await sbRpc("set_email_consultation_alerts", { p_on: service });
       if (marketing !== (roleInfo.marketing_email_consent === true)) await sbRpc("set_marketing_email_consent", { p_on: marketing, p_source: "role_choice" });
@@ -327,8 +335,8 @@ function renderRole(modal, t, lang, onSuccess) {
       return;
     }
     closeAuthModal();
-    // 새 웹에는 선생님 처음 등록 화면이 아직 없다. 만들어지면 여기서 연다.
-    if (teach) location.href = `https://app.welegato.com/?lang=${lang}`;
+    teachIntent.set(false);
+    if (teach) openRegister();
   }));
 }
 
@@ -340,7 +348,8 @@ export async function afterSignIn(lang, onSuccess, { askRole = false } = {}) {
   if (!store.get(key)) sbFn("welcome-email", { locale: lang }).then((r) => { if (r.ok) store.set(key, "1"); }).catch(() => {});
   const ref = store.get(REF_KEY);
   if (ref) sbRpc("claim_referral", { p_code: ref }).then(() => store.set(REF_KEY, null)).catch((e) => { if (!(e instanceof TypeError)) store.set(REF_KEY, null); });
-  if (askRole && await loadRole()) { mode = "role"; renderAuthModal(lang, onSuccess); showModal(); }
+  if (askRole && await loadRole()) { mode = "role"; renderAuthModal(lang, onSuccess); showModal(); return; }
+  if (teachIntent.get() && !document.getElementById("authModal").classList.contains("is-open")) openRegister();
 }
 
 function showModal() {
@@ -348,7 +357,8 @@ function showModal() {
   m.classList.add("is-open"); m.setAttribute("aria-hidden", "false");
 }
 
-export function openAuthModal(lang, onSuccess, initialMode = "login", pro = null) {
+export function openAuthModal(lang, onSuccess, initialMode = "login", pro = null, teach = false) {
+  teachIntent.set(teach);
   mode = initialMode;
   targetPro = pro || null;
   renderAuthModal(lang, onSuccess);

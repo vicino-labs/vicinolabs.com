@@ -1,8 +1,9 @@
-import { renderPasskeySection } from "./passkey.js?v=swiss135";
-import { esc, pickI18n } from "../config.js?v=swiss135";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss135";
-import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss135";
-import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss135";
+import { renderPasskeySection } from "./passkey.js?v=swiss136";
+import { esc, pickI18n } from "../config.js?v=swiss136";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss136";
+import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss136";
+import { PRO_TEXT } from "./pro_text.js?v=swiss136";
+import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss136";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail, onBack }) {
   const session = getSession();
@@ -136,12 +137,15 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
   document.getElementById("mpLogoutBtn").addEventListener("click", onLogout);
 
   try {
-    const [refCode, myReqs, expertRows] = await Promise.all([
+    const [refCode, myReqs, expertRows, meRows] = await Promise.all([
       sbRpc("get_my_referral_code").catch(() => null),
       sbGet(`lesson_requests?user_id=eq.${uid}&order=created_at.desc&limit=20`).catch(() => []),
-      sbGet(`expert_profiles?id=eq.${uid}&select=id,display_name,is_verified,is_partner,listed_in_search`).catch(() => [])
+      sbGet(`expert_profiles?id=eq.${uid}&select=id,display_name,is_verified,is_partner,listed_in_search`).catch(() => []),
+      sbGet(`profiles?id=eq.${uid}&select=display_name`).catch(() => [])
     ]);
     const myPro = Array.isArray(expertRows) && expertRows[0] ? expertRows[0] : null;
+    const meta = session.user.user_metadata || {};
+    const myName = myPro?.display_name || meRows?.[0]?.display_name || meta.name || meta.full_name || "";
     let favCount = 0;
     try { favCount = JSON.parse(localStorage.getItem("wl_draft_favs") || "[]").length; } catch {}
 
@@ -158,11 +162,11 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     document.getElementById("detailBody").innerHTML = `
       <div style="display:flex;align-items:center;gap:14px;background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:6px;">
         <div style="width:48px;height:48px;border-radius:50%;background:var(--wine-soft);color:var(--wine);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.15rem;">
-          ${esc((myPro?.display_name || session.user.email || "?").charAt(0).toUpperCase())}
+          ${esc((myName || session.user.email || "?").charAt(0).toUpperCase())}
         </div>
         <div style="flex:1;min-width:0;">
-          <strong style="display:block;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(myPro?.display_name || session.user.email || "")}</strong>
-          <div style="font-size:0.78rem;color:var(--muted);">${esc(session.user.email || "")}</div>
+          <strong style="display:block;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(myName || session.user.email || "")}</strong>
+          ${myName ? `<div style="font-size:0.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;">${esc(session.user.email || "")}</div>` : ""}
         </div>
         ${myPro ? `<span class="tag" style="background:var(--wine);color:#FFF8EE;font-weight:700;">PRO</span>` : `<span class="tag" style="background:var(--ivory);color:var(--ink-soft);border:1px solid var(--line);font-size:0.72rem;">${esc(isKo ? "일반 회원" : "Member")}</span>`}
       </div>
@@ -185,11 +189,11 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
         ${menuRow(isKo ? "내가 올린 찾아요 글" : isEn ? "My lesson requests" : "Meine Anfragen", `${(myReqs || []).length}`, null, "mpMyReqsBtn")}
       </div>
 
-      ${sec(isKo ? "결제 · 구독" : isEn ? "Billing" : "Zahlung")}
+      ${myPro ? `${sec(isKo ? "결제 · 구독" : isEn ? "Billing" : "Zahlung")}
       <div style="display:grid;gap:6px;">
         ${menuRow(isKo ? "포인트 충전 · 내역 (Stripe)" : isEn ? "Points & History (Stripe)" : "Punkte (Stripe)", `${pointBalance} P`, null, "mpOpenWallet")}
         ${menuRow(isKo ? "Pro+ 구독 관리" : isEn ? "Pro+ subscription" : "Pro+ Abo", "", null, "mpOpenSub")}
-      </div>
+      </div>` : ""}
 
       ${isAdminSession() ? `<button type="button" id="mpAdminBtn" class="btn btn-wine press" style="width:100%;margin-bottom:14px;padding:11px 14px;font-size:0.86rem;">🛡 ${esc(isKo ? "관리자 콘솔 (프로 인증 · 회원 · 신고)" : "Admin Console")}</button>` : ""}
       ${sec(isKo ? "설정 · 안내" : isEn ? "Settings & Info" : "Einstellungen")}
@@ -197,7 +201,8 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
         ${menuRow(isKo ? "일반 프로필 수정" : "Edit member profile", "", null, "mpEditUserBtn")}
         ${myPro ? menuRow(isKo ? "프로 프로필 수정 (사진·소개·공개)" : "Edit pro profile", myPro.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : (isKo ? "공개" : "Public"), null, "mpEditProBtn") : ""}
         ${menuRow(isKo ? "내 프로필 상태" : isEn ? "My profile status" : "Profilstatus", myPro ? (myPro.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : (isKo ? "공개" : "Public")) : (isKo ? "일반" : "Member"), null, "mpProfileStatusBtn")}
-        <button type="button" id="mpCancelProBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;">${esc(isKo ? "프로 등록 취소" : "Cancel pro registration")}</button>
+        ${myPro ? "" : menuRow((PRO_TEXT[lang] || PRO_TEXT.en).submitApplicationButton, "", null, "mpProRegBtn")}
+        ${myPro ? `<button type="button" id="mpCancelProBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;">${esc(isKo ? "프로 등록 취소" : "Cancel pro registration")}</button>` : ""}
         <button type="button" id="mpDelAcctBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;color:#B42318;border-color:#F0C7C5;">${esc(isKo ? "회원 탈퇴 (계정 삭제)" : "Delete account")}</button>
       </div>
       <div id="mpPasskeys"></div>`;
@@ -209,6 +214,7 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     if (euBtn) euBtn.addEventListener("click", () => { window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); openUserProfileEdit({ lang, openDetail, onDone: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }); });
     const epBtn = document.getElementById("mpEditProBtn");
     if (epBtn) epBtn.addEventListener("click", () => { window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }); openProProfileEdit({ lang, openDetail, onDone: () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout }) }); });
+    document.getElementById("mpProRegBtn")?.addEventListener("click", () => window.dispatchEvent(new Event("wl:pro-register")));
     const reqsBtn = document.getElementById("mpMyReqsBtn");
     if (reqsBtn) reqsBtn.addEventListener("click", () => {
       window.__wlDetailBack = () => openMyPageSheet({ lang, pointBalance, openDetail, onLogout });
@@ -244,9 +250,10 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
       document.getElementById("detailBody").innerHTML = `<div style="border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);display:grid;gap:8px;font-size:0.88rem;">
         <div><strong>${esc(isKo ? "계정" : "Account")}</strong>: ${esc(session.user.email || "")}</div>
         <div><strong>${esc(isKo ? "프로 등록" : "Pro")}</strong>: ${myPro ? (isKo ? "등록됨" : "Active") : (isKo ? "미등록" : "Not registered")}</div>
-        <div><strong>${esc(isKo ? "인증 배지" : "Verified")}</strong>: ${myPro?.is_verified ? "✓ " + (isKo ? "인증됨" : "Verified") : (isKo ? "미인증" : "Unverified")}</div>
-        <div><strong>${esc(isKo ? "검색 노출" : "Visibility")}</strong>: ${myPro?.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : (isKo ? "공개" : "Public")}</div>
-      </div>`;
+        ${myPro ? `<div><strong>${esc(isKo ? "인증 배지" : "Verified")}</strong>: ${myPro?.is_verified ? "✓ " + (isKo ? "인증됨" : "Verified") : (isKo ? "미인증" : "Unverified")}</div>
+        <div><strong>${esc(isKo ? "검색 노출" : "Visibility")}</strong>: ${myPro?.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : (isKo ? "공개" : "Public")}</div>` : ""}
+      </div>${myPro ? "" : `<button type="button" id="mpStatProReg" class="btn btn-wine press" style="width:100%;margin-top:14px;padding:12px;">${esc((PRO_TEXT[lang] || PRO_TEXT.en).submitApplicationButton)}</button>`}`;
+      document.getElementById("mpStatProReg")?.addEventListener("click", () => window.dispatchEvent(new Event("wl:pro-register")));
     });
     const admBtn = document.getElementById("mpAdminBtn");
     if (admBtn) admBtn.addEventListener("click", () => {

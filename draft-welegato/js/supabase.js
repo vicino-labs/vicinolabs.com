@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss135";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss136";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -106,7 +106,11 @@ export async function sbPost(path, body) {
     headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
     body: JSON.stringify(body)
   }));
-  if (!r.ok) throw new Error(`POST ${path} → ${r.status}`);
+  if (!r.ok) {
+    const e = new Error(`POST ${path} → ${r.status}`);
+    e.detail = (await r.json().catch(() => null))?.message || "";
+    throw e;
+  }
   return r.json();
 }
 

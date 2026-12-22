@@ -1,21 +1,23 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss135";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss136";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss135";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss135";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss135";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast } from "./features/safety.js?v=swiss135";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss135";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss136";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss136";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss136";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss136";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss136";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss135";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss135";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss135";
-import { openChatThread } from "./features/consults.js?v=swiss135";
-import { subscribeConversation } from "./features/realtime.js?v=swiss135";
-import { openRegionModal } from "./features/region.js?v=swiss135";
-import { openSupportSheet } from "./features/support.js?v=swiss135";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss136";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss136";
+import { openProRegister } from "./features/pro_register.js?v=swiss136";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss136";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss136";
+import { openChatThread } from "./features/consults.js?v=swiss136";
+import { subscribeConversation } from "./features/realtime.js?v=swiss136";
+import { openRegionModal } from "./features/region.js?v=swiss136";
+import { openSupportSheet } from "./features/support.js?v=swiss136";
 
 const _navLang = (navigator.language || "").toLowerCase();
 let lang = SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de";
@@ -146,6 +148,34 @@ function closeDetail() {
   }
   const s = document.getElementById("detailSheet");
   s.classList.remove("is-open"); s.setAttribute("aria-hidden", "true");
+}
+
+// --- 휴대폰 채팅: 화면 전체를 쓰고, 뒤로 가기로 한 단계씩 나간다 ---
+const isPhone = () => window.matchMedia("(max-width: 820px)").matches;
+let closeMobileRoom = () => { window.__wlRoomOpen = false; };
+let tabBeforeChat = "pros";
+function syncChatHistory() {
+  if (!isPhone() || tab !== "chat" || !getSession()) return;
+  if (!history.state?.wlChat) history.pushState({ wlChat: "list" }, "");
+  if (window.__wlRoomOpen && history.state.wlChat !== "room") history.pushState({ wlChat: "room" }, "");
+}
+window.addEventListener("popstate", (e) => {
+  if (tab !== "chat" || !isPhone()) return;
+  if (window.__wlRoomOpen) { closeMobileRoom(); return; }
+  if (!e.state?.wlChat) jumpTab(tabBeforeChat);
+});
+// 자판이 올라오면 보이는 높이가 줄어든다. 입력칸이 자판 뒤로 숨지 않게 그 높이에 맞춘다.
+if (window.visualViewport) {
+  const fitChat = () => {
+    if (!document.body.classList.contains("is-chat-tab")) return;
+    const st = document.documentElement.style;
+    st.setProperty("--chat-h", `${Math.round(visualViewport.height)}px`);
+    st.setProperty("--chat-top", `${Math.round(visualViewport.offsetTop)}px`);
+    const b = document.getElementById("scBody");
+    if (b && document.activeElement?.id === "scInput") b.scrollTop = b.scrollHeight;
+  };
+  visualViewport.addEventListener("resize", fitChat);
+  visualViewport.addEventListener("scroll", fitChat);
 }
 
 function syncAuthUI() {
@@ -550,7 +580,7 @@ function openProDetail(p) {
       document.getElementById("consultReqForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const msg = document.getElementById("consultMsg").value.trim();
-        if (!msg) return;
+        if (!msg || !await ensurePhoneVerified(lang, "consultation")) return;
         try {
           await sbRpc("request_consultation", { recipient: p.id, message: msg, as_pro: false });
           await loadMemberData();
@@ -597,6 +627,7 @@ function openPostRequestSheet() {
     const errEl = document.getElementById("lrErr");
     errEl.textContent = "";
     const city = document.getElementById("lrCity").value.trim();
+    if (!await ensurePhoneVerified(lang, "lesson")) return;
     try {
       await sbPost("lesson_requests", {
         user_id: getSession().user.id,
@@ -613,9 +644,7 @@ function openPostRequestSheet() {
       document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === "students" ? "true" : "false"));
       render();
     } catch (err) {
-      errEl.textContent = err.message.includes("phone_not_verified")
-        ? (lang === "ko" ? "글 올리기는 휴대폰 인증 후 가능합니다. (app.welegato.com에서 1회 인증)" : "Phone verification required first.")
-        : err.message;
+      errEl.textContent = err.detail || err.message;
     }
   });
 }
@@ -636,6 +665,7 @@ function openProContactStudentSheet(s) {
   openDetail();
   document.getElementById("proToStudentForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!await ensurePhoneVerified(lang, "consultation")) return;
     try {
       await sbRpc("request_consultation", { recipient: s.user_id, message: document.getElementById("ptsMsg").value.trim(), as_pro: true });
       await loadMemberData();
@@ -646,44 +676,9 @@ function openProContactStudentSheet(s) {
   });
 }
 
-function renderNoticeBar() {
-  // 공지가 없어도 휴대폰 채팅 화면(목록/대화방 전환)은 켜져야 한다.
-  document.body.classList.toggle("is-chat-tab", Boolean(getSession()) && tab === "chat");
-  let bar = document.getElementById("wlNoticeBar");
-  const list = STORE.announcements || [];
-  if (!getSession() || !list.length) {
-    if (bar) bar.remove();
-    return;
-  }
-  const latest = list[0];
-  const title = typeof latest.title === "object" && latest.title
-    ? pickI18n(latest.title, lang, "")
-    : pickI18n(latest.title_i18n, lang, latest.title || "");
-  if (!title) { if (bar) bar.remove(); return; }
-  if (!bar) {
-    bar = document.createElement("button");
-    bar.id = "wlNoticeBar";
-    bar.type = "button";
-    bar.className = "press";
-    bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 14px;padding:10px 16px;border:1px solid #E9E0D1;border-radius:12px;background:#FCF9F4;color:var(--ink);font-family:inherit;font-size:0.84rem;text-align:left;cursor:pointer;";
-    const anchor = document.getElementById("activeFilters") || document.getElementById("results");
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
-    bar.addEventListener("click", () => {
-      document.getElementById("dHeadTitle").textContent = lang === "ko" ? "공지사항" : lang === "en" ? "Announcements" : "Ankündigungen";
-      document.getElementById("detailBody").innerHTML = (STORE.announcements || []).map((a) => {
-        const t = typeof a.title === "object" && a.title ? pickI18n(a.title, lang, "") : pickI18n(a.title_i18n, lang, a.title || "");
-        const b = typeof a.body === "object" && a.body ? pickI18n(a.body, lang, "") : pickI18n(a.body_i18n, lang, a.body || "");
-        return `<div style="border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--paper);margin-bottom:8px;">
-          <strong style="display:block;font-size:0.92rem;margin-bottom:4px;">${esc(t)}</strong>
-          <div style="font-size:0.84rem;color:var(--ink-soft);line-height:1.5;white-space:pre-line;">${esc(b)}</div>
-        </div>`;
-      }).join("");
-      document.getElementById("detailFoot").innerHTML = "";
-      openDetail();
-    });
-  }
-  const isChatOrConsult = tab === "chat" || tab === "consults";
-  bar.classList.toggle("is-narrow", isChatOrConsult);
+// 채팅·상담 위 요약 칸. 공지가 없을 때도 나와야 한다.
+function renderSummaryBar() {
+  const isChatOrConsult = Boolean(getSession()) && (tab === "chat" || tab === "consults");
   const locEl = document.getElementById("locChip");
   if (locEl) locEl.style.display = (isChatOrConsult || tab === "favs") ? "none" : "";
 
@@ -734,6 +729,46 @@ function renderNoticeBar() {
     if (searchFormEl && tab !== "favs") searchFormEl.style.display = "";
     if (quickCatsEl) quickCatsEl.style.display = tab === "pros" ? "flex" : "none";
   }
+}
+
+function renderNoticeBar() {
+  renderSummaryBar();
+  // 공지가 없어도 휴대폰 채팅 화면(목록/대화방 전환)은 켜져야 한다.
+  document.body.classList.toggle("is-chat-tab", Boolean(getSession()) && tab === "chat");
+  let bar = document.getElementById("wlNoticeBar");
+  const list = STORE.announcements || [];
+  if (!getSession() || !list.length) {
+    if (bar) bar.remove();
+    return;
+  }
+  const latest = list[0];
+  const title = typeof latest.title === "object" && latest.title
+    ? pickI18n(latest.title, lang, "")
+    : pickI18n(latest.title_i18n, lang, latest.title || "");
+  if (!title) { if (bar) bar.remove(); return; }
+  if (!bar) {
+    bar = document.createElement("button");
+    bar.id = "wlNoticeBar";
+    bar.type = "button";
+    bar.className = "press";
+    bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 14px;padding:10px 16px;border:1px solid #E9E0D1;border-radius:12px;background:#FCF9F4;color:var(--ink);font-family:inherit;font-size:0.84rem;text-align:left;cursor:pointer;";
+    const anchor = document.getElementById("activeFilters") || document.getElementById("results");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
+    bar.addEventListener("click", () => {
+      document.getElementById("dHeadTitle").textContent = lang === "ko" ? "공지사항" : lang === "en" ? "Announcements" : "Ankündigungen";
+      document.getElementById("detailBody").innerHTML = (STORE.announcements || []).map((a) => {
+        const t = typeof a.title === "object" && a.title ? pickI18n(a.title, lang, "") : pickI18n(a.title_i18n, lang, a.title || "");
+        const b = typeof a.body === "object" && a.body ? pickI18n(a.body, lang, "") : pickI18n(a.body_i18n, lang, a.body || "");
+        return `<div style="border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--paper);margin-bottom:8px;">
+          <strong style="display:block;font-size:0.92rem;margin-bottom:4px;">${esc(t)}</strong>
+          <div style="font-size:0.84rem;color:var(--ink-soft);line-height:1.5;white-space:pre-line;">${esc(b)}</div>
+        </div>`;
+      }).join("");
+      document.getElementById("detailFoot").innerHTML = "";
+      openDetail();
+    });
+  }
+  bar.classList.toggle("is-narrow", tab === "chat" || tab === "consults");
   bar.innerHTML = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📢 <strong style="font-weight:600;color:#6B1D2A;margin-right:6px;">${esc(lang === "ko" ? "공지" : "Notice")}</strong>${esc(title)}</span><span style="flex:0 0 auto;font-size:0.78rem;color:var(--muted);">${esc(lang === "ko" ? `전체 ${list.length} →` : `All ${list.length} →`)}</span>`;
 }
 
@@ -853,7 +888,7 @@ function render() {
         if (convId) {
           window.__wlActiveConvId = convId;
           window.__wlRoomOpen = true;
-          tab = "chat";
+          tabBeforeChat = "consults"; tab = "chat";
         }
         render();
       } catch (e) { alert(e.message); btn.disabled = false; }
@@ -868,7 +903,7 @@ function render() {
     box.querySelectorAll("[data-open-conv]").forEach((btn) => btn.addEventListener("click", () => {
       window.__wlActiveConvId = btn.dataset.openConv;
       window.__wlRoomOpen = true;
-      tab = "chat";
+      tabBeforeChat = "consults"; tab = "chat";
       render();
     }));
     return;
@@ -1023,8 +1058,8 @@ function render() {
           </div>
           <div class="sc-head-actions">
             <button type="button" id="scTrToggle" class="sc-icon-btn${showTr ? " is-on" : ""}" title="${esc(lang === "ko" ? "자동 번역 켜기/끄기" : "Toggle translation")}">文A</button>
-            <button type="button" id="scArchBtn" class="sc-icon-btn">${esc(isArchived(activeConv) ? lblUnarch : lblArch)}</button>
-            <button type="button" id="scDelBtn" class="sc-icon-btn is-danger">${esc(lblDel)}</button>
+            <button type="button" id="scArchBtn" class="sc-icon-btn sc-wide-only">${esc(isArchived(activeConv) ? lblUnarch : lblArch)}</button>
+            <button type="button" id="scDelBtn" class="sc-icon-btn is-danger sc-wide-only">${esc(lblDel)}</button>
             <button type="button" id="scSafetyBtn" class="sc-icon-btn" title="${esc(safetyText(lang).menu)}" aria-label="${esc(safetyText(lang).menu)}">⋯</button>
           </div>
         </div>
@@ -1263,17 +1298,23 @@ function render() {
         box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.toggle("is-active", x.dataset.splitConv === activeId));
         window.__wlRoomOpen = true;
         box.querySelector(".split-chat")?.classList.add("is-mobile-room");
+        syncChatHistory();
         const picked = visibleChats.find((c) => c.id === activeId);
         const st = document.getElementById("scTitle");
         if (st) st.textContent = convName(picked);
         loadSplitMsgs(activeId);
       }));
-      document.getElementById("scMobileBack")?.addEventListener("click", () => {
-        window.__wlRoomOpen = false;
-        closePrevRt();
-        box.querySelector(".split-chat")?.classList.remove("is-mobile-room");
-      });
     };
+    // 휴대폰: 화면의 ← 와 휴대폰 자체의 뒤로 가기가 같은 순서로 움직인다(대화방 → 목록 → 원래 화면).
+    closeMobileRoom = () => {
+      window.__wlRoomOpen = false;
+      closePrevRt();
+      document.getElementById("scInput")?.blur();
+      box.querySelector(".split-chat")?.classList.remove("is-mobile-room");
+      box.querySelectorAll("[data-split-conv]").forEach((x) => x.classList.remove("is-active"));
+    };
+    document.getElementById("scMobileBack").addEventListener("click", () => history.back());
+    syncChatHistory();
     const rerenderSidebar = () => {
       const container = document.getElementById("scRows");
       if (!container) return;
@@ -1315,6 +1356,7 @@ function render() {
         await sbRpc("delete_conversation_for_me", { conversation_id: cur.id });
         window.__wlActiveConvId = null;
         window.__wlRoomOpen = false;
+        if (isPhone() && history.state?.wlChat === "room") history.back();
         await loadMemberData();
         render();
       } catch (err) { alert(err.message); }
@@ -1350,8 +1392,14 @@ function render() {
     document.getElementById("scSafetyBtn").addEventListener("click", () => {
       const cur = visibleChats.find((c) => c.id === window.__wlActiveConvId);
       const other = convOtherId(cur, uid);
-      if (!other) return;
-      openSafetyMenu({ userId: other, name: convName(cur), context: "chat", contextId: cur.id, lang, onChange: () => syncBlock(cur.id) });
+      const safety = () => openSafetyMenu({ userId: other, name: convName(cur), context: "chat", contextId: cur.id, lang, onChange: () => syncBlock(cur.id) });
+      if (!isPhone()) { if (other) safety(); return; }
+      // 휴대폰은 머리줄이 좁아 보관·삭제도 이 메뉴에 넣는다.
+      const m = dialog(`<h3>${esc(convName(cur))}</h3><div class="wl-menu"><button type="button" data-m="scArchBtn">${esc(isArchived(cur) ? lblUnarch : lblArch)}</button><button type="button" data-m="scDelBtn">${esc(lblDel)}</button>${other ? `<button type="button" data-m="safety">${esc(safetyText(lang).report)} · ${esc(isBlocked(other) ? safetyText(lang).unblock : safetyText(lang).block)}</button>` : ""}</div>`);
+      m.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => {
+        m.close();
+        if (b.dataset.m === "safety") safety(); else document.getElementById(b.dataset.m).click();
+      }));
     });
 
     bindRowClicks();
@@ -1367,7 +1415,7 @@ function render() {
     document.getElementById("scForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const txt = scInputEl.value.trim();
-      if (!txt) return;
+      if (!txt || !await ensurePhoneVerified(lang, "message")) return;
       scInputEl.value = "";
       window.__wlRtSub?.stopTyping();
       try {
@@ -1603,19 +1651,20 @@ document.getElementById("brandLink").addEventListener("click", (e) => {
 });
 document.getElementById("goLearnBtn").addEventListener("click", () => showView("app"));
 document.getElementById("goTeachBtn").addEventListener("click", () => {
-  if (getSession()) showView("app");
-  else openAuthModal(lang, onSignedIn, "login");
+  if (getSession()) startProRegister();
+  else openAuthModal(lang, onSignedIn, "login", null, true);
 });
 document.getElementById("authBtn").addEventListener("click", () => {
   if (getSession()) openMyPageSheet({ lang, pointBalance, openDetail, onLogout });
   else openAuthModal(lang, onSignedIn, "login");
 });
 const jumpTab = (nextTab) => {
+  if (nextTab === "chat" && tab !== "chat") tabBeforeChat = tab;
   tab = nextTab;
   document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === nextTab ? "true" : "false"));
   updateCountryOptions();
   render();
-  document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
+  if (!(nextTab === "chat" && isPhone())) document.getElementById("appView").scrollIntoView({ behavior: "smooth" });
 };
 document.getElementById("navFavBtn").addEventListener("click", () => jumpTab("favs"));
 const ldBtn = document.getElementById("langDdBtn");
@@ -1644,7 +1693,12 @@ const syncNavScroll = () => { if (topNav) topNav.classList.toggle("is-scrolled",
 window.addEventListener("scroll", syncNavScroll, { passive: true });
 syncNavScroll();
 const pbb = document.getElementById("proBannerBtn");
-if (pbb) pbb.addEventListener("click", () => openAuthModal(lang, onSignedIn, "signup"));
+if (pbb) pbb.addEventListener("click", () => openAuthModal(lang, onSignedIn, "signup", null, true));
+function startProRegister() {
+  window.__wlDetailBack = null;
+  openProRegister({ lang, openDetail, closeDetail, onDone: () => { showView("app"); loadData(); } });
+}
+window.addEventListener("wl:pro-register", startProRegister);
 document.getElementById("navConsultsBtn").addEventListener("click", () => jumpTab("consults"));
 document.getElementById("navChatBtn").addEventListener("click", () => jumpTab("chat"));
 document.querySelectorAll(".qcat").forEach((b) => b.addEventListener("click", () => {

@@ -898,24 +898,46 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
   .conv-row .conv-time, .conv-row span[style*="0.7"] { margin-right: 2px; }
 }
 .sc-mobile-back { display: none; border: 1px solid #E5DCCE; background: #FFFFFF; color: #6B1D2A; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; font-weight: 700; cursor: pointer; align-items: center; justify-content: center; flex: 0 0 32px; padding: 0; }
+/* 휴대폰 채팅: 사진과 탭 없이 메뉴·요약·목록만, 대화방은 화면 전체 (swiss136) */
 @media (max-width: 820px) {
-  body.is-chat-tab .support-fab { display: none !important; }
-  body.is-chat-tab .ws-top-opera { padding-top: 64px !important; padding-bottom: 10px !important; }
-  body.is-chat-tab .ws-top-opera .ws-head { display: none !important; }
-  body.is-chat-tab #wlNoticeBar { display: none !important; }
-  body.is-chat-tab .chat-summary-bar { margin-top: 8px !important; margin-bottom: 8px !important; padding: 9px 12px !important; }
-  body.is-chat-tab .split-chat { border-radius: 14px !important; }
+  body.is-chat-tab .support-fab, body.is-chat-tab .story-wrap, body.is-chat-tab .dark-footer, body.is-chat-tab .status-bar, body.is-chat-tab .ws-head, body.is-chat-tab .tabs-row, body.is-chat-tab .pro-cta-banner { display: none !important; }
+  body.is-chat-tab .nav { background: #FFFFFF !important; }
+  body.is-chat-tab .nav .brand { color: var(--wine) !important; text-shadow: none !important; }
+  body.is-chat-tab .nav .btn { background: #FFFFFF !important; color: var(--ink) !important; border-color: var(--line) !important; text-shadow: none !important; }
+  body.is-chat-tab .ws-top-opera { margin-top: 0 !important; padding: 4px 12px 10px !important; min-height: 0; border: 0; }
+  body.is-chat-tab .ws-top-opera::before, body.is-chat-tab .ws-top-opera::after { display: none; }
+  body.is-chat-tab .chat-summary-bar { margin: 0 !important; box-shadow: none; }
+  body.is-chat-tab .workspace { position: static; padding: 0 0 env(safe-area-inset-bottom) !important; }
+  body.is-chat-tab #wlNoticeBar { width: calc(100% - 24px) !important; margin: 0 12px 10px !important; }
+  body.is-chat-tab .split-chat { display: block !important; margin: 0 !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; box-shadow: none !important; background: #FFFFFF; min-height: 0; }
+  body.is-chat-tab .split-chat .split-chat-list { display: block !important; max-height: none !important; overflow: visible !important; border: 0 !important; background: #FFFFFF; }
+  body.is-chat-tab .sc-sidebar-top { padding: 12px 16px; background: #FFFFFF; }
+  body.is-chat-tab .split-chat-list .conv-row { padding: 14px 16px; background: #FFFFFF; }
+  body.is-chat-tab .split-chat-list .conv-row.is-active { background: #FFFFFF; border-left: 0; }
   body.is-chat-tab .split-chat .split-chat-pane { display: none !important; }
-  body.is-chat-tab .split-chat .split-chat-list { display: block !important; max-height: 70dvh !important; border-bottom: 0 !important; }
+  body.is-chat-tab:has(.is-mobile-room) { overflow: hidden; }
   body.is-chat-tab .split-chat.is-mobile-room .split-chat-list { display: none !important; }
-  body.is-chat-tab .split-chat.is-mobile-room .split-chat-pane { display: flex !important; height: 74dvh !important; }
-  body.is-chat-tab .sc-mobile-back { display: inline-flex !important; }
+  body.is-chat-tab .split-chat.is-mobile-room .split-chat-pane { position: fixed; left: 0; right: 0; top: var(--chat-top, 0px); z-index: 60; display: flex !important; width: auto; max-width: none; height: var(--chat-h, 100dvh) !important; background: #FFFFFF; }
+  body.is-chat-tab .sc-mobile-back { display: inline-flex !important; width: 44px; height: 44px; flex-basis: 44px; margin-left: -8px; border: 0; background: none; font-size: 1.3rem; }
+  body.is-chat-tab .split-chat-head { flex-wrap: nowrap; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) 12px 6px; background: #FFFFFF; }
+  body.is-chat-tab .split-chat-head > div:first-child { flex: 1; }
+  body.is-chat-tab .sc-head-actions { flex: 0 0 auto; flex-wrap: nowrap; }
+  body.is-chat-tab .sc-head-actions .sc-icon-btn { min-width: 40px; height: 40px; }
+  body.is-chat-tab .sc-wide-only { display: none !important; }
+  body.is-chat-tab .split-chat-body { min-height: 0; overscroll-behavior: contain; background: #FFFFFF; }
+  body.is-chat-tab .split-chat-form { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #FFFFFF; }
+  /* 목록 화면 머리말: 사진은 두 사람이 다 보이는 높이까지만, 그 아래는 깨끗한 흰 바탕 */
+  body:not(.is-hero):not(.is-chat-tab) .ws-top-opera { padding-top: 0 !important; }
+  body:not(.is-hero) .ws-top-opera::before, body:not(.is-hero) .ws-top-opera::after { bottom: auto; height: min(51vw, 300px); }
+  body:not(.is-hero) .ws-top-opera::after { background: linear-gradient(180deg, rgba(14,10,9,0.42) 0%, rgba(14,10,9,0.06) 38%, rgba(14,10,9,0.62) 100%); }
+  body:not(.is-hero) .ws-top-opera .ws-head { height: min(51vw, 300px); display: flex; align-items: flex-end; margin-bottom: 8px !important; padding-bottom: 12px; }
+  body:not(.is-hero) .ws-top-opera .mode-tabs { background: none !important; box-shadow: none !important; border-color: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body:not(.is-hero) .ws-top-opera .m-tab { color: var(--ink-soft); text-shadow: none; }
+  body:not(.is-hero) .ws-top-opera .m-tab[aria-selected="true"] { color: var(--wine); border-bottom-color: var(--wine); }
+  body:not(.is-hero) .ws-top-opera .m-tab .cnt, body:not(.is-hero) .ws-top-opera .m-tab[aria-selected="true"] .cnt { color: var(--wine) !important; text-shadow: none; }
 }
-@media (max-width: 820px) {
-  body.is-chat-tab .chat-summary-bar { display: none !important; }
-  body.is-chat-tab .split-chat .split-chat-list { max-height: 78dvh !important; }
-  body.is-chat-tab .split-chat.is-mobile-room .split-chat-pane { height: 78dvh !important; }
-}
+/* 16px 보다 작은 입력칸은 아이폰이 화면을 확대해 버린다. */
+@media (max-width: 820px) { input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; } }
 
 /* 신고·차단, 안 읽은 수 (swiss132) */
 .conv-unread { flex: 0 0 auto; min-width: 19px; height: 19px; padding: 0 6px; border-radius: 999px; background: var(--wine); color: #FFFFFF; font-size: 0.68rem; font-weight: 700; line-height: 19px; text-align: center; }
@@ -1008,3 +1030,43 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
 .role-card:hover { border-color: var(--wine); }
 .role-card b { display: block; margin-bottom: 5px; font-size: 1.18rem; font-weight: 500; color: var(--wine); }
 .role-card span { font-size: 0.84rem; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+/* 휴대폰 인증 · 선생님 첫 등록 */
+.ph-wrap { z-index: 96; }
+.ph-row { display: grid; grid-template-columns: minmax(0, 132px) minmax(0, 1fr); gap: 8px; }
+.ph-row select { padding-left: 10px; padding-right: 4px; }
+.ph-row select, .ph-row input { width: 100%; min-width: 0; min-height: 46px; }
+.ph-note { margin: 14px 0 0; }
+.ph-note a { color: inherit; }
+.field[hidden], .auth-foot[hidden], .pr-sec[hidden], .pr-err[hidden] { display: none; }
+.grecaptcha-badge { visibility: hidden; }
+.pr-form { max-width: 620px; margin: 0 auto; }
+.pr-sec { padding: 20px 0; border-top: 1px solid var(--line); }
+.pr-sec h4 { margin: 0 0 6px; font-size: 1.22rem; font-weight: 500; color: var(--wine); word-break: keep-all; }
+.pr-sec .field { margin: 0; }
+.pr-sec .field input { min-height: 46px; }
+.pr-sec .field textarea { resize: vertical; line-height: 1.6; }
+.pr-sec .auth-link { color: var(--wine); }
+.pr-err { margin: 8px 0 0; font-size: 0.82rem; font-weight: 600; color: #A1202A; }
+.pr-free { margin: 0 0 20px; padding: 12px 16px; background: var(--gold-soft); font-size: 0.84rem; line-height: 1.55; }
+.pr-free summary { cursor: pointer; font-weight: 600; }
+.pr-free ul { margin: 8px 0 0; padding-left: 18px; }
+.pr-photo { display: flex; align-items: center; gap: 16px; }
+.pr-photo #prPhotoBox { flex: 0 0 88px; height: 110px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.pr-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pr-photo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pr-photo label:focus-within { outline: 2px solid var(--wine); outline-offset: 2px; }
+.pr-form .pe-kinds label { position: relative; }
+.pr-more { border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; background: #FFFFFF; color: var(--ink); font: inherit; font-size: 0.84rem; }
+.pr-gap { margin-top: 12px; }
+.pr-places { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pr-places:empty { display: none; }
+.pr-place { min-height: 38px; padding: 6px 14px; border: 1px solid var(--wine); border-radius: 999px; background: var(--wine-soft); color: var(--wine); font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+.pr-hit { display: block; width: 100%; padding: 12px; border: 1px solid var(--line); border-top: 0; background: #FFFFFF; color: var(--ink); font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; }
+.pr-hit:hover, .pr-hit:focus-visible { background: var(--wine-soft); }
+.pr-hit small { color: #6B6B6B; }
+.pr-duty { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.65; color: var(--ink-soft); white-space: pre-line; word-break: keep-all; }
+.pr-foot { width: 100%; max-width: 620px; margin: 0 auto; }
+.pr-foot .err-msg:empty { display: none; }
+.pr-done { padding: 34px 8px; text-align: center; }
+.pr-done h3 { margin: 0 0 12px; font-size: 1.7rem; font-weight: 500; color: var(--wine); }
+.pr-done p { max-width: 440px; margin: 0 auto; line-height: 1.65; white-space: pre-line; word-break: keep-all; }
