@@ -1110,3 +1110,5 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
 .as-agree input { width: 18px; height: 18px; flex: none; }
 .as-danger { color: #B42318; border-color: #F0C7C5; }
 .as-danger:disabled { opacity: 0.45; }
+#detailBody .btn { min-width: 0; white-space: normal; text-align: center; }
+#detailBody [data-wl-tab] { flex: 1 1 auto !important; line-height: 1.25; }

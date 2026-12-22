@@ -1,4 +1,5 @@
-import { esc } from "../config.js?v=swiss142";
+import { ui } from "../ui_text.js?v=swiss143";
+import { esc } from "../config.js?v=swiss143";
 
 const REGIONS = {
   DE: { label: { ko: "독일", de: "Deutschland", en: "Germany" }, cities: ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Stuttgart", "Düsseldorf"] },
@@ -14,28 +15,26 @@ export function openRegionModal({ lang, currentCountry, onSelect }) {
   let picked = currentCountry !== "ALL" && REGIONS[currentCountry] ? currentCountry : "";
 
   function draw() {
-    const isKo = lang === "ko";
-    const isEn = lang === "en";
     const cityBlock = picked && REGIONS[picked] ? `
       <div style="margin-top:12px;">
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">${esc(isKo ? "주요 도시" : isEn ? "Major cities" : "Städte")}</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">${esc(ui(lang, "주요 도시"))}</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn btn-outline press" data-pick-city="" style="padding:6px 12px;font-size:0.82rem;">${esc(REGIONS[picked].label[lang] || picked)} ${esc(isKo ? "전체" : isEn ? "All" : "Alle")}</button>
+          <button type="button" class="btn btn-outline press" data-pick-city="" style="padding:6px 12px;font-size:0.82rem;">${esc(REGIONS[picked].label[lang] || picked)} ${esc(ui(lang, "전체"))}</button>
           ${REGIONS[picked].cities.map((c) => `<button type="button" class="btn btn-outline press" data-pick-city="${esc(c)}" style="padding:6px 12px;font-size:0.82rem;">${esc(c)}</button>`).join("")}
         </div>
       </div>` : "";
 
     modal.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;font-size:1.1rem;font-weight:750;">${esc(isKo ? "지역을 선택하세요" : isEn ? "Choose your region" : "Region wählen")}</h3>
+        <h3 style="margin:0;font-size:1.1rem;font-weight:750;">${esc(ui(lang, "지역을 선택하세요"))}</h3>
         <button class="icon-btn press" type="button" id="closeReg" aria-label="Close">×</button>
       </div>
       <form id="regSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
-        <input id="regQuery" type="text" placeholder="${esc(isKo ? "우편번호 또는 도시 입력" : isEn ? "City or postal code" : "Stadt oder PLZ eingeben")}" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;outline:none;" />
-        <button type="submit" class="btn btn-wine press" style="padding:8px 14px;font-size:0.84rem;">${esc(isKo ? "적용" : "Apply")}</button>
+        <input id="regQuery" type="text" placeholder="${esc(ui(lang, "우편번호 또는 도시 입력"))}" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;outline:none;" />
+        <button type="submit" class="btn btn-wine press" style="padding:8px 14px;font-size:0.84rem;">${esc(ui(lang, "적용"))}</button>
       </form>
-      <button type="button" id="regAllBtn" class="btn btn-outline press" style="width:100%;margin-bottom:14px;font-size:0.84rem;">🌐 ${esc(isKo ? "전체 지역 보기" : isEn ? "All regions" : "Alle Regionen")}</button>
-      <div style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">${esc(isKo ? "지역별 도시" : isEn ? "Countries" : "Länder")}</div>
+      <button type="button" id="regAllBtn" class="btn btn-outline press" style="width:100%;margin-bottom:14px;font-size:0.84rem;">🌐 ${esc(ui(lang, "전체 지역 보기"))}</button>
+      <div style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">${esc(ui(lang, "지역별 도시"))}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         ${Object.entries(REGIONS).map(([code, r]) => {
           const active = picked === code;

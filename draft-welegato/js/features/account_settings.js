@@ -1,16 +1,16 @@
 // 계정 설정: 사진 · 이름 · 소개(프로는 프로 프로필에서) · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
 // 앱의 회원정보수정(account_info_edit_screen)과 같은 규칙. 이메일 변경은 웹에만 있다.
-import { APPLE_WEB, esc } from "../config.js?v=swiss142";
+import { APPLE_WEB, esc } from "../config.js?v=swiss143";
 import {
   getSession, sbGet, sbChange, reloadUser, changeUser, verifyEmailChange, linkUrl, unlinkIdentity
-} from "../supabase.js?v=swiss142";
-import { changePhone } from "./phone.js?v=swiss142";
-import { authError, passwordProblem } from "./auth.js?v=swiss142";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss142";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss142";
-import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss142";
-import { deleteMyAccount } from "./extras.js?v=swiss142";
-import { toast } from "./safety.js?v=swiss142";
+} from "../supabase.js?v=swiss143";
+import { changePhone } from "./phone.js?v=swiss143";
+import { authError, passwordProblem } from "./auth.js?v=swiss143";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss143";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss143";
+import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss143";
+import { deleteMyAccount } from "./extras.js?v=swiss143";
+import { toast } from "./safety.js?v=swiss143";
 
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 

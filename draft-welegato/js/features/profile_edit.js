@@ -1,6 +1,7 @@
 // Profile editors (Member + Pro) & Supabase Storage avatar upload (1080px full + 480px thumb)
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss142";
-import { getSession, sbGet, sbChange } from "../supabase.js?v=swiss142";
+import { ui } from "../ui_text.js?v=swiss143";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss143";
+import { getSession, sbGet, sbChange } from "../supabase.js?v=swiss143";
 
 async function resizeJpeg(file, maxSide, quality) {
   const bmp = await createImageBitmap(file);
@@ -68,8 +69,7 @@ export async function sbRestWrite(path, method, body) {
 export async function openProProfileEdit({ lang, openDetail, onDone }) {
   const s = getSession();
   if (!s) return;
-  const isKo = lang === "ko";
-  document.getElementById("dHeadTitle").textContent = isKo ? "프로 프로필 수정" : "Edit pro profile";
+  document.getElementById("dHeadTitle").textContent = ui(lang, "프로 프로필 수정");
   document.getElementById("detailBody").innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);">…</div>`;
   document.getElementById("detailFoot").innerHTML = "";
   openDetail();
@@ -85,26 +85,25 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         <div id="ppPh" style="width:78px;height:78px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:${photoUrl ? "none" : "flex"};align-items:center;justify-content:center;color:var(--muted);font-size:1.4rem;">♪</div>
         <div style="display:grid;gap:4px;">
           <label class="btn btn-outline press" style="padding:7px 14px;font-size:0.8rem;cursor:pointer;">
-            ${isKo ? "프로 사진 변경" : "Change pro photo"}
+            ${ui(lang, "프로 사진 변경")}
             <input type="file" id="ppPhotoFile" accept="image/*" style="display:none;" />
           </label>
-          <span style="font-size:0.72rem;color:var(--muted);">${isKo ? "1080px / 480px 자동 최적화 업로드" : "Auto-resized to 1080px / 480px"}</span>
         </div>
       </div>
       <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
-        ${isKo ? "활동 이름" : "Display name"}
+        ${ui(lang, "활동 이름")}
         <input id="ppName" value="${esc(row.display_name || "")}" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
       </label>
       <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
-        ${isKo ? "영문(로마자) 이름" : "Latin name"}
+        ${ui(lang, "영문 이름 (선택)")}
         <input id="ppLatin" value="${esc(row.display_name_latin || "")}" placeholder="e.g. Gildong Hong" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
       </label>
       <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
-        ${isKo ? "한 줄 소개" : "Headline"}
+        ${ui(lang, "한 줄 소개")}
         <input id="ppHead" value="${esc(row.headline || "")}" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
       </label>
       <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
-        ${isKo ? "자기소개 · 경력" : "Bio"}
+        ${ui(lang, "자기소개 · 경력")}
         <textarea id="ppBio" rows="4" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;">${esc(row.bio || "")}</textarea>
       </label>
       <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
@@ -114,11 +113,11 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
       <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.84rem;cursor:pointer;padding:6px 2px;">
         <input type="checkbox" id="ppListed"${row.listed_in_search === false ? "" : " checked"} style="margin-top:2px;" />
         <span>
-          ${isKo ? "선생님 검색 결과에 공개" : "Show in public search"}
-          ${row.listed_in_search === false ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${isKo ? "현재 비공개 상태예요. 체크하고 저장하면 공개돼요." : "Currently hidden. Check and save to show it."}</div>` : ""}
+          ${ui(lang, "선생님 검색 결과에 공개")}
+          ${row.listed_in_search === false ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${ui(lang, "현재 비공개 상태예요. 체크하고 저장하면 공개돼요.")}</div>` : ""}
         </span>
       </label>
-      <button type="submit" id="ppSaveBtn" class="btn btn-wine press" style="padding:11px;font-size:0.9rem;">${isKo ? "저장" : "Save"}</button>
+      <button type="submit" id="ppSaveBtn" class="btn btn-wine press" style="padding:11px;font-size:0.9rem;">${ui(lang, "저장")}</button>
     </form>
   `;
   document.getElementById("ppPhotoFile").addEventListener("change", async (e) => {
@@ -145,7 +144,7 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         listed_in_search: document.getElementById("ppListed").checked,
         photo_path: photoUrl || null
       });
-      alert(isKo ? "✓ 저장되었습니다!" : "✓ Saved!");
+      alert(ui(lang, "✓ 저장되었습니다!"));
       if (onDone) onDone();
     } catch (err) { alert(err.message || String(err)); }
     btn.disabled = false;
