@@ -1,18 +1,18 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss148";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss149";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss148";
-import { ui } from "./ui_text.js?v=swiss148";
-import { initConsent, consentText } from "./features/consent.js?v=swiss148";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss148";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss148";
-import { errText } from "./errors.js?v=swiss148";
-import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss148";
-import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss148";
-import { matchesPro } from "./pro_search.js?v=swiss148";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss148";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss148";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss148";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss148";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss149";
+import { ui } from "./ui_text.js?v=swiss149";
+import { initConsent, consentText } from "./features/consent.js?v=swiss149";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss149";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss149";
+import { errText } from "./errors.js?v=swiss149";
+import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss149";
+import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss149";
+import { matchesPro } from "./pro_search.js?v=swiss149";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss149";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss149";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss149";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss149";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 const cardPhoto = (url, fb) => {
   const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
@@ -20,18 +20,23 @@ const cardPhoto = (url, fb) => {
 };
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
-  return m[lbl] || lbl;
+  const i = PRO_TEXT.ko.categories.indexOf(lbl);
+  return m[lbl] || (i < 0 ? lbl : (PRO_TEXT[lang] || PRO_TEXT.en).categories[i]);
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss148";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss148";
-import { openProRegister } from "./features/pro_register.js?v=swiss148";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss148";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss148";
-import { showReturnError } from "./features/account_settings.js?v=swiss148";
-import { openChatThread } from "./features/consults.js?v=swiss148";
-import { subscribeConversation } from "./features/realtime.js?v=swiss148";
-import { openRegionModal } from "./features/region.js?v=swiss148";
-import { openSupportSheet } from "./features/support.js?v=swiss148";
+// 언어 이름도 보는 사람의 언어로: ko → 독일어 화면에서는 "Koreanisch".
+const langName = (code) => {
+  try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
+};
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss149";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss149";
+import { openProRegister } from "./features/pro_register.js?v=swiss149";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss149";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss149";
+import { showReturnError } from "./features/account_settings.js?v=swiss149";
+import { openChatThread } from "./features/consults.js?v=swiss149";
+import { subscribeConversation } from "./features/realtime.js?v=swiss149";
+import { openRegionModal } from "./features/region.js?v=swiss149";
+import { openSupportSheet } from "./features/support.js?v=swiss149";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -468,7 +473,7 @@ function openProDetail(p) {
         ${p.headline ? `<div id="proHeadline" style="font-size:1.02rem;font-weight:650;color:var(--ink);margin-bottom:6px;">${esc(p.headline)}</div>` : ""}
         <div class="pro-facts">
           <div>📍 ${esc(loc || (ui(lang, "유럽 · 한국")))}</div>
-          <div>🎵 ${esc(cats.slice(0, 2).join(", ") || (ui(lang, "클래식 음악")))}</div>
+          <div>🎵 ${esc(cats.slice(0, 2).map(trCat).join(", ") || (ui(lang, "클래식 음악")))}</div>
           <div>🌐 ${esc(ui(lang, "8개 언어 자동 번역"))}</div>
           <div>✓ ${esc(p.is_verified ? verifiedLabel : (ui(lang, "공개 프로필")))}</div>
         </div>
@@ -478,9 +483,8 @@ function openProDetail(p) {
             teacher_place: ui(lang, "선생님 레슨실"),
             online: ui(lang, "온라인 레슨")
           };
-          const langLabels = { ko: "한국어", de: "Deutsch", en: "English", it: "Italiano", fr: "Français", es: "Español", zh: "中文", ru: "Русский", ja: "日本語" };
           const places = Array.isArray(p.lesson_places) ? p.lesson_places.map((c) => placeLabels[c]).filter(Boolean) : [];
-          const langs = Array.isArray(p.lesson_languages) ? p.lesson_languages.map((c) => langLabels[c] || c).filter(Boolean) : [];
+          const langs = Array.isArray(p.lesson_languages) ? p.lesson_languages.map(langName).filter(Boolean) : [];
           const chipStyle = "display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:0.78rem;color:var(--ink);font-weight:500;";
           let html = "";
           if (places.length) html += `<div style="margin-top:12px;"><div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;">${esc(ui(lang, "레슨 장소"))}</div><div style="display:flex;flex-wrap:wrap;gap:6px;">${places.map((x) => `<span style="${chipStyle}">${esc(x)}</span>`).join("")}</div></div>`;
@@ -927,7 +931,7 @@ function render() {
         <img ${cardPhoto(p.photo_path, fb)} alt="${esc(name)}" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
         <div style="flex:1;min-width:0;">
           <strong style="display:block;font-size:1rem;">${esc(name)}</strong>
-          <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([p.country, ...(p.category_labels || []).slice(0, 2)].filter(Boolean).join(" · "))}</span>
+          <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([p.country, ...(p.category_labels || []).slice(0, 2).map(trCat)].filter(Boolean).join(" · "))}</span>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline press" data-unfav-id="${esc(p.id)}" style="padding:6px 12px;font-size:0.78rem;">${esc(ui(lang, "삭제"))}</button>
             <button type="button" class="btn btn-wine press" data-pro-id="${esc(p.id)}" style="padding:6px 14px;font-size:0.78rem;">${esc(ui(lang, "프로필 · 문의"))}</button>
@@ -1869,6 +1873,7 @@ function openFromPush(d) {
 }
 navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.welegatoPush) openFromPush(e.data.welegatoPush); });
 
+try { sessionStorage.removeItem("wl_retry"); } catch {}
 applyLang(lang);
 initConsent(() => lang);
   const linkedSearch = searchText(inLink, lang);

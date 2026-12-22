@@ -7,7 +7,7 @@
   <meta name="description" content="Musiklehrkräfte, Korrepetition, Vorsingen und Termine in Europa und Südkorea. Für Lernende und Eltern kostenlos." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="app.css?v=swiss148" />
+  <link rel="stylesheet" href="app.css?v=swiss149" />
 </head>
 <body>
 
@@ -361,7 +361,14 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss148"></script>
+  <script>
+    // 파일 하나라도 받다가 끊기면 화면이 멈춘 채 남는다. 그때 한 번만 다시 연다.
+    function wlRetry() {
+      try { if (sessionStorage.getItem("wl_retry")) return; sessionStorage.setItem("wl_retry", "1"); } catch (e) { return; }
+      setTimeout(function () { location.reload(); }, 1200);
+    }
+  </script>
+  <script type="module" src="js/main.js?v=swiss149" onerror="wlRetry()"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>

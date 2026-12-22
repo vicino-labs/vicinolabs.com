@@ -460,12 +460,12 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
 /* Modals & Slide-over */
 .backdrop {
   position: fixed; inset: 0; z-index: 90;
-  background: rgba(17,17,17,0.45); backdrop-filter: blur(4px);
+  background: transparent;
   display: flex; align-items: center; justify-content: center; padding: 18px;
   /* 닫힌 창은 아예 숨긴다. 투명하게만 두면 아이폰 사파리가 상태줄을 회색으로 물들인다. */
   opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 200ms var(--ease-spring), visibility 0s 200ms;
 }
-.backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 200ms var(--ease-spring), visibility 0s; }
+.backdrop.is-open { background: rgba(17,17,17,0.45); backdrop-filter: blur(4px); opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 200ms var(--ease-spring), visibility 0s; }
 .backdrop.is-side { justify-content: flex-end; align-items: stretch; padding: 0; }
 .modal {
   width: min(440px, 100%); max-height: 92vh; overflow-y: auto;
@@ -1156,5 +1156,5 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
   #sumTrToggle { padding-left: 14px !important; padding-right: 14px !important; }
   [data-safety-id] { min-width: 36px; }
   .sc-filter-btn, [data-pick-country], [data-pick-city] { min-height: 36px; }
-  #appView { scroll-margin-top: 66px; } /* 고정 메뉴에 제목이 가리지 않게 */
+  #appView { scroll-margin-top: 56px; } /* 고정 메뉴에 제목이 가리지 않게 */
 }
