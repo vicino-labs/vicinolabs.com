@@ -1,9 +1,9 @@
 // 브라우저 알림(새 채팅·상담 요청). 앱의 웹판과 같은 Firebase 설정과 device_tokens 표를 쓴다.
 // 첫 화면에서 묻지 않는다. 로그인한 뒤 우리 안내에서 「켜기」를 눌렀을 때만 브라우저가 묻는다.
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss161";
-import { getSession, sbGet } from "../supabase.js?v=swiss161";
-import { consentAnswered } from "./consent.js?v=swiss161";
-import { toast } from "./safety.js?v=swiss161";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss162";
+import { getSession, sbGet } from "../supabase.js?v=swiss162";
+import { consentAnswered } from "./consent.js?v=swiss162";
+import { toast } from "./safety.js?v=swiss162";
 
 const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
 const CONFIG = {
@@ -27,6 +27,8 @@ const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch {} }
 };
+// 예전 웹앱에서 알림을 꺼 둔 사람은 새 홈페이지에서도 꺼진 채로 둔다.
+if (store.get("flutter.push_opt_out") === "true") { store.set(OFF, "1"); store.set("flutter.push_opt_out", null); }
 export const pushText = (lang) => TEXT[lang] || TEXT.en;
 // 아이폰 사파리는 홈 화면에 추가한 때만 알림이 된다. 안 되는 브라우저에는 아무것도 보이지 않는다.
 export const pushSupported = () => "Notification" in window && "serviceWorker" in navigator && "PushManager" in window;
@@ -53,6 +55,10 @@ async function register(lang) {
   const r = await tokens("POST", "?on_conflict=token", session, { user_id: uid, token, platform: "web", locale: lang, updated_at: new Date().toISOString() });
   if (!r.ok) throw new Error(`device_tokens ${r.status}`);
   store.set(TOKEN, token);
+  // 예전 웹앱(Flutter)이 남긴 알림 등록을 지운다. 두면 같은 알림이 두 번 온다.
+  for (const old of await navigator.serviceWorker.getRegistrations()) {
+    if (old.scope.endsWith("/firebase-cloud-messaging-push-scope")) await old.unregister();
+  }
   if (!listening) {
     listening = true;
     m.onMessage(messaging, (msg) => {

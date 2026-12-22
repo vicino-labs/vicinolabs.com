@@ -1,12 +1,12 @@
 // 선생님·연주자 처음 등록. 앱의 expert_application_screen 과 같은 규칙, 모양은 새 웹에 맞춤.
 // 전공은 묻지 않는다: 앱도 고르게만 하고 저장하지 않는다. 악기는 필요한 분야에서만 보인다.
-import { esc } from "../config.js?v=swiss161";
-import { getSession, sbGet, sbPost, sbRpc } from "../supabase.js?v=swiss161";
-import { getMyReferralStatus } from "./extras.js?v=swiss161";
-import { uploadAvatar } from "./profile_edit.js?v=swiss161";
-import { ensurePhoneVerified } from "./phone.js?v=swiss161";
-import { hasContactInfo } from "./contact_info.js?v=swiss161";
-import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./pro_text.js?v=swiss161";
+import { esc } from "../config.js?v=swiss162";
+import { getSession, sbGet, sbPost, sbRpc } from "../supabase.js?v=swiss162";
+import { getMyReferralStatus } from "./extras.js?v=swiss162";
+import { uploadAvatar } from "./profile_edit.js?v=swiss162";
+import { ensurePhoneVerified } from "./phone.js?v=swiss162";
+import { hasContactInfo } from "./contact_info.js?v=swiss162";
+import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./pro_text.js?v=swiss162";
 
 const MAIN = ["DE", "AT", "CH", "KR", "IT", "FR"];
 const MORE = ["NL", "BE", "LU", "GB", "IE", "ES", "PT", "CZ", "PL", "SK", "HU", "SI", "HR", "GR", "RO", "BG", "LI", "XN"];
@@ -220,7 +220,8 @@ export async function openProRegister({ lang, openDetail, closeDetail, onDone })
     }
     draft = null;
     body.innerHTML = `<div class="pr-done"><h3 class="serif">${esc(t.proRegisteredDialogTitle)}</h3><p>${esc(t.proRegisteredDialogBody)}</p></div>`;
-    foot.innerHTML = `<button type="button" class="btn btn-outline press" id="prLater" style="flex:1;">${esc(t.proRegisteredDialogLater)}</button><a class="btn btn-wine press" style="flex:1;" href="https://app.welegato.com/?lang=${esc(lang)}" target="_blank" rel="noopener">${esc(t.proRegisteredDialogApply)}</a>`;
+    // 배지 신청은 아직 앱에서만 된다.
+    foot.innerHTML = `<button type="button" class="btn btn-outline press" id="prLater" style="flex:1;">${esc(t.proRegisteredDialogLater)}</button><a class="btn btn-wine press" style="flex:1;" href="${/iPhone|iPad|Macintosh/.test(navigator.userAgent) ? "https://apps.apple.com/app/id6832262905" : "https://play.google.com/store/apps/details?id=app.welegato.welegato"}" target="_blank" rel="noopener">${esc(t.proRegisteredDialogApply)}</a>`;
     $("prLater").addEventListener("click", closeDetail);
     onDone?.();
   });
