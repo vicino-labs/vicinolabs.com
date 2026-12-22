@@ -1,9 +1,9 @@
 // 브라우저 알림(새 채팅·상담 요청). 앱의 웹판과 같은 Firebase 설정과 device_tokens 표를 쓴다.
 // 첫 화면에서 묻지 않는다. 로그인한 뒤 우리 안내에서 「켜기」를 눌렀을 때만 브라우저가 묻는다.
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss153";
-import { getSession, sbGet } from "../supabase.js?v=swiss153";
-import { consentAnswered } from "./consent.js?v=swiss153";
-import { toast } from "./safety.js?v=swiss153";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss154";
+import { getSession, sbGet } from "../supabase.js?v=swiss154";
+import { consentAnswered } from "./consent.js?v=swiss154";
+import { toast } from "./safety.js?v=swiss154";
 
 const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
 const CONFIG = {
@@ -14,7 +14,7 @@ const CONFIG = {
 const VAPID = "BAiYwMcVCwKExdYa0kc5H-q5hTm42GYzIW49Okb4UjHueFxiOzxShHXRPUVRFnFi7Ci4YtLomHHJsLEXEsWukHc";
 const OFF = "wl_push_off", ASKED = "wl_push_asked", TOKEN = "wl_push_token";
 const TEXT = {
-  ko: {"ask": "채팅 알림을 받으시겠어요?", "on": "켜기", "denied": "알림 권한이 꺼져 있어요. 휴대폰(또는 브라우저) 설정에서 welegato 알림을 허용해 주세요.", "title": "상담 요청·메시지 알림", "later": "나중에", "turnOn": "켜기", "turnOff": "끄기", "isOn": "켜짐", "isOff": "꺼짐", "doneOn": "알림을 켰어요", "doneOff": "알림을 껐어요"},
+  ko: {"ask": "채팅 알림을 받으시겠어요?", "on": "켜기", "denied": "알림 권한이 꺼져 있습니다. 휴대폰(또는 브라우저) 설정에서 welegato 알림을 허용해 주세요.", "title": "상담 요청·메시지 알림", "later": "나중에", "turnOn": "켜기", "turnOff": "끄기", "isOn": "켜짐", "isOff": "꺼짐", "doneOn": "알림을 켰습니다", "doneOff": "알림을 껐습니다"},
   de: {"ask": "Möchten Sie Chat-Benachrichtigungen aktivieren?", "on": "Aktivieren", "denied": "Benachrichtigungen sind blockiert. Erlauben Sie sie für welegato in den Einstellungen Ihres Handys (oder Browsers).", "title": "Beratungsanfragen und Nachrichten", "later": "Später", "turnOn": "Einschalten", "turnOff": "Ausschalten", "isOn": "Eingeschaltet", "isOff": "Ausgeschaltet", "doneOn": "Benachrichtigungen eingeschaltet", "doneOff": "Benachrichtigungen ausgeschaltet"},
   en: {"ask": "Would you like to enable chat notifications?", "on": "Enable", "denied": "Notifications are blocked. Allow notifications for welegato in your phone (or browser) settings.", "title": "Consultation and message alerts", "later": "Later", "turnOn": "Turn on", "turnOff": "Turn off", "isOn": "On", "isOff": "Off", "doneOn": "Notifications are on", "doneOff": "Notifications are off"},
   it: {"ask": "Vuoi attivare le notifiche della chat?", "on": "Attiva", "denied": "Le notifiche sono bloccate. Consentile per welegato nelle impostazioni del telefono (o del browser).", "title": "Richieste di consulenza e messaggi", "later": "Più tardi", "turnOn": "Attiva", "turnOff": "Disattiva", "isOn": "Attive", "isOff": "Disattivate", "doneOn": "Notifiche attivate", "doneOff": "Notifiche disattivate"},

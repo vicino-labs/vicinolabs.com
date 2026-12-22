@@ -1,18 +1,18 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss153";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss154";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss153";
-import { ui } from "./ui_text.js?v=swiss153";
-import { initConsent, consentText } from "./features/consent.js?v=swiss153";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss153";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss153";
-import { errText } from "./errors.js?v=swiss153";
-import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss153";
-import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss153";
-import { matchesPro } from "./pro_search.js?v=swiss153";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss153";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss153";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss153";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss153";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss154";
+import { ui } from "./ui_text.js?v=swiss154";
+import { initConsent, consentText } from "./features/consent.js?v=swiss154";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss154";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss154";
+import { errText } from "./errors.js?v=swiss154";
+import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss154";
+import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss154";
+import { matchesPro } from "./pro_search.js?v=swiss154";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss154";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss154";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss154";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss154";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 const cardPhoto = (url, fb) => {
   const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
@@ -27,16 +27,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss153";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss153";
-import { openProRegister } from "./features/pro_register.js?v=swiss153";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss153";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss153";
-import { showReturnError } from "./features/account_settings.js?v=swiss153";
-import { openChatThread } from "./features/consults.js?v=swiss153";
-import { subscribeConversation } from "./features/realtime.js?v=swiss153";
-import { openRegionModal } from "./features/region.js?v=swiss153";
-import { openSupportSheet } from "./features/support.js?v=swiss153";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss154";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss154";
+import { openProRegister } from "./features/pro_register.js?v=swiss154";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss154";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss154";
+import { showReturnError } from "./features/account_settings.js?v=swiss154";
+import { openChatThread } from "./features/consults.js?v=swiss154";
+import { subscribeConversation } from "./features/realtime.js?v=swiss154";
+import { openRegionModal } from "./features/region.js?v=swiss154";
+import { openSupportSheet } from "./features/support.js?v=swiss154";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -450,14 +450,14 @@ function openProDetail(p) {
   const ytId = ytEmbedId(p.youtube_url);
   const ytEmbedHtml = ytId
     ? `${youtubeHtml(ytId)}
-      <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">${esc(ui(lang, "외부 이탈 방지를 위해 welegato 안에서만 재생돼요."))}</div>`
+      <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">${esc(ui(lang, "외부 이탈 방지를 위해 welegato 안에서만 재생됩니다."))}</div>`
     : "";
   const verifiedLabel = p.verified_method === "documents"
     ? (ui(lang, "서류 심사 인증"))
     : (ui(lang, "관리자 직접 확인"));
   const verifiedDetail = p.verified_method === "documents"
-    ? (ui(lang, "학위증·경력 증명 서류를 제출해 심사를 통과한 프로필이에요."))
-    : (ui(lang, "welegato 관리자가 직접 경력과 활동을 확인해 인증한 프로필이에요."));
+    ? (ui(lang, "학위증·경력 증명 서류를 제출해 심사를 통과한 프로필입니다."))
+    : (ui(lang, "welegato 관리자가 직접 경력과 활동을 확인해 인증한 프로필입니다."));
   document.getElementById("detailBody").innerHTML = `
     <div class="pro-2col">
       <div>
@@ -591,7 +591,7 @@ function openProDetail(p) {
         try {
           await sbRpc("request_consultation", { recipient: p.id, message: msg, as_pro: false });
           await loadMemberData();
-          cta.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(ui(lang, "상담 요청을 보냈어요!"))}</div>`;
+          cta.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(ui(lang, "상담 요청을 보냈습니다!"))}</div>`;
         } catch (err) { alert(errText(lang, err)); }
       });
     });
@@ -606,7 +606,7 @@ function openPostRequestSheet() {
   if (!getSession()) { openAuthModal(lang, onSignedIn); return; }
   document.getElementById("dHeadTitle").textContent = ui(lang, "찾아요 글 올리기");
   document.getElementById("detailBody").innerHTML = `
-    <p style="font-size:0.86rem;color:var(--ink-soft);margin:0 0 14px;">${esc(ui(lang, "어떤 선생님·반주자·레슨을 찾는지 올리면 선생님·연주자가 먼저 연락해요."))}</p>
+    <p style="font-size:0.86rem;color:var(--ink-soft);margin:0 0 14px;">${esc(ui(lang, "어떤 선생님·반주자·레슨을 찾는지 올리면 선생님·연주자가 먼저 연락합니다."))}</p>
     <form id="newLessonReqForm">
       <div class="field">
         <label>${esc(ui(lang, "분야"))}</label>
@@ -618,7 +618,7 @@ function openPostRequestSheet() {
         ${INSTRUMENT_IDS.map((id, i) => `<option value="${id}">${esc((PRO_TEXT[lang] || PRO_TEXT.en).instruments[i])}</option>`).join("")}</select></div>
       <div class="field"><label>${esc(ui(lang, "도시 (예: Düsseldorf, Seoul)"))}</label><input id="lrCity" type="text" placeholder="Düsseldorf" /></div>
       <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;margin-bottom:12px;"><input id="lrOnline" type="checkbox" /> ${esc(ui(lang, "온라인 레슨 가능"))}</label>
-      <div class="field"><label>${esc(ui(lang, "찾는 내용"))}</label><textarea id="lrMsg" rows="4" maxlength="500" required placeholder="${esc(ui(lang, "원하는 악기, 수준, 희망 일정/지역을 적어 주세요."))}"></textarea><p class="auth-hint">${esc(ui(lang, "전화번호·이메일·링크는 적지 마세요. 연락은 앱 안에서 주고받아요."))}</p></div>
+      <div class="field"><label>${esc(ui(lang, "찾는 내용"))}</label><textarea id="lrMsg" rows="4" maxlength="500" required placeholder="${esc(ui(lang, "원하는 악기, 수준, 희망 일정/지역을 적어 주세요."))}"></textarea><p class="auth-hint">${esc(ui(lang, "전화번호·이메일·링크는 적지 마세요. 연락은 앱 안에서 주고받습니다."))}</p></div>
       <div class="err-msg" id="lrErr"></div>
       <button class="btn btn-wine press" type="submit" style="width:100%;padding:12px;">${esc(ui(lang, "글 올리기"))}</button>
     </form>`;
@@ -658,7 +658,7 @@ function openProContactStudentSheet(s) {
   document.getElementById("dHeadTitle").textContent = s.display_name || (ui(lang, "연락하기"));
   document.getElementById("detailBody").innerHTML = `
     <div style="background:var(--gold-soft);border:1px solid rgba(176,141,87,0.4);border-radius:12px;padding:10px 12px;font-size:0.82rem;color:#6B4F1F;margin-bottom:12px;">
-      ${esc(ui(lang, "먼저 연락하면 20포인트가 쓰여요. 거절되거나 48시간 안에 답이 없으면 돌려드려요."))}
+      ${esc(ui(lang, "먼저 연락하면 20포인트가 쓰입니다. 거절되거나 48시간 안에 답이 없으면 돌려드립니다."))}
     </div>
     <form id="proToStudentForm">
       <div class="field"><label>${esc(ui(lang, "제안 메시지"))}</label><textarea id="ptsMsg" rows="4" required placeholder="${esc(ui(lang, "경력, 가능 시간, 수업 방식 등을 간단히 적어 주세요."))}"></textarea></div>
@@ -673,7 +673,7 @@ function openProContactStudentSheet(s) {
     try {
       await sbRpc("request_consultation", { recipient: s.user_id, message: document.getElementById("ptsMsg").value.trim(), as_pro: true });
       await loadMemberData();
-      document.getElementById("detailBody").innerHTML = `<div class="empty" style="color:var(--green);font-weight:700;">✓ ${esc(ui(lang, "연락을 보냈어요! 상담 요청 탭에서 확인하세요."))}</div>`;
+      document.getElementById("detailBody").innerHTML = `<div class="empty" style="color:var(--green);font-weight:700;">✓ ${esc(ui(lang, "연락을 보냈습니다! 상담 요청 탭에서 확인하세요."))}</div>`;
     } catch (err) {
       document.getElementById("ptsErr").textContent = errText(lang, err);
     }
@@ -719,7 +719,7 @@ function renderSummaryBar() {
       </div>
       <button type="button" class="btn btn-wine press" id="sumGoBtn" style="padding:9px 18px;font-size:0.83rem;border-radius:999px;flex:0 0 auto;white-space:nowrap;">${esc(goLabel)}</button>
     </div>
-    <div style="font-size:0.74rem;color:var(--muted);padding-top:6px;border-top:1px solid #F0EAE0;">${esc(ui(lang, "위레가토는 레슨비를 중개하지 않아요. 직거래 송금·선입금·개인정보 요구 시 사기에 유의해 주세요."))}</div>`;
+    <div style="font-size:0.74rem;color:var(--muted);padding-top:6px;border-top:1px solid #F0EAE0;">${esc(ui(lang, "위레가토는 레슨비를 중개하지 않습니다. 직거래 송금·선입금·개인정보 요구 시 사기에 유의해 주세요."))}</div>`;
     document.getElementById("sumTrToggle")?.addEventListener("click", () => {
       window.__wlChatShowTr = !(window.__wlChatShowTr !== false);
       render();
@@ -847,7 +847,7 @@ function render() {
   if (kh) kh.textContent = ui(lang, "이용 방법");
   const kp = document.getElementById("kickerPortal");
   if (kp) kp.textContent = ui(lang, "음악 소식 한눈에");
-  [["ftApps", "앱으로 더 편하게"], ["ftAppsSub", "안드로이드 앱, 아이폰 앱, 웹앱으로 이용할 수 있어요."], ["ftAsk", "물어보기 · 소식"]]
+  [["ftApps", "앱으로 더 편하게"], ["ftAppsSub", "안드로이드 앱, 아이폰 앱, 웹앱으로 이용할 수 있습니다."], ["ftAsk", "물어보기 · 소식"]]
     .forEach(([id, ko]) => { const el = document.getElementById(id); if (el) el.textContent = ui(lang, ko); });
   if (kt) kt.textContent = ui(lang, "8개 언어 · AI 자동 번역");
   const stEl = document.getElementById("cntStudents");
@@ -855,7 +855,7 @@ function render() {
   if (tab === "consults") {
     box.className = "chat-list";
     document.getElementById("statusText").textContent = d.results(STORE.consults.length);
-    if (!STORE.consults.length) { box.innerHTML = `<div class="empty">${esc(ui(lang, "아직 상담 요청이 없어요."))}</div>`; return; }
+    if (!STORE.consults.length) { box.innerHTML = `<div class="empty">${esc(ui(lang, "아직 상담 요청이 없습니다."))}</div>`; return; }
     const uid = session?.user?.id;
     const cMap = {
       de: { acc: "Angenommen", dec: "Abgelehnt", can: "Storniert", inc: "Eingegangen", snt: "Gesendet", open: "Chat öffnen", ok: "Annehmen (Punkte)", no: "Ablehnen", cancel: "Abbrechen" },
@@ -921,7 +921,7 @@ function render() {
     const favList = STORE.pros.filter((p) => favIds.has(p.id));
     document.getElementById("statusText").textContent = ui(lang, "찜한 프로필 {n}건", { n: favList.length });
     if (!favList.length) {
-      box.innerHTML = `<div class="empty">${esc(ui(lang, "아직 찜한 선생님이 없어요. 카드 오른쪽 위 ♡를 눌러 저장해 보세요."))}</div>`;
+      box.innerHTML = `<div class="empty">${esc(ui(lang, "아직 찜한 선생님이 없습니다. 카드 오른쪽 위 ♡를 눌러 저장해 보세요."))}</div>`;
       return;
     }
     box.innerHTML = favList.map((p) => {
@@ -1042,7 +1042,7 @@ function render() {
             </div>
           </button>`;
         }).join("")
-      : `<div style="padding:20px 14px;font-size:0.82rem;color:var(--muted);text-align:center;">${esc(ui(lang, "해당 대화방이 없어요."))}</div>`;
+      : `<div style="padding:20px 14px;font-size:0.82rem;color:var(--muted);text-align:center;">${esc(ui(lang, "해당 대화방이 없습니다."))}</div>`;
 
     box.innerHTML = `<div class="split-chat${window.__wlRoomOpen ? " is-mobile-room" : ""}">
       <div class="split-chat-list">
@@ -1135,7 +1135,7 @@ function render() {
         b.disabled = false;
         const files = r?.ok && Array.isArray(r.data?.files) ? r.data.files : [];
         if (files[0]?.url) { if (win) { win.opener = null; win.location.replace(files[0].url); } else location.assign(files[0].url); }
-        else { win?.close(); alert(r?.data?.error || (ui(lang, "열 수 없는 파일이에요."))); }
+        else { win?.close(); alert(r?.data?.error || (ui(lang, "열 수 없는 파일입니다."))); }
       }));
       body.querySelectorAll("[data-revoke-share]").forEach((b) => b.addEventListener("click", async () => {
         if (!confirm(ui(lang, "이 파일 공유를 취소할까요?"))) return;
@@ -1359,7 +1359,7 @@ function render() {
     document.getElementById("scDelBtn").addEventListener("click", async () => {
       const cur = visibleChats.find((c) => c.id === window.__wlActiveConvId);
       if (!cur) return;
-      if (!confirm(ui(lang, "내 목록에서만 이 대화방을 삭제할까요? (상대방에게는 남아 있어요)"))) return;
+      if (!confirm(ui(lang, "내 목록에서만 이 대화방을 삭제할까요? (상대방에게는 남아 있습니다)"))) return;
       try {
         await sbRpc("delete_conversation_for_me", { conversation_id: cur.id });
         window.__wlActiveConvId = null;
@@ -1378,7 +1378,7 @@ function render() {
       const r = await sbFn("chat-share", { action: "list" }).catch(() => null);
       const items = r?.ok && Array.isArray(r.data?.items) ? r.data.items : [];
       if (!items.length) {
-        document.getElementById("detailBody").innerHTML = `<div class="empty">${esc(ui(lang, "공유 가능한 클라우드 파일이 없어요."))}</div>`;
+        document.getElementById("detailBody").innerHTML = `<div class="empty">${esc(ui(lang, "공유 가능한 클라우드 파일이 없습니다."))}</div>`;
         return;
       }
       document.getElementById("detailBody").innerHTML = items.map((it) => `
@@ -1467,7 +1467,7 @@ function render() {
     const bannerHtml = `<div class="want-banner" style="grid-column:1 / -1;background:#FCF9F4;border:1px solid #E9E0D1;border-radius:14px;padding:15px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:0;">
       <div class="want-banner-text">
         <strong class="serif" style="display:block;font-size:1.18rem;font-weight:600;color:var(--ink);letter-spacing:-0.02em;">${esc(ui(lang, "원하는 선생님이 없나요?"))}</strong>
-        <span class="want-banner-sub" style="display:block;margin-top:2px;font-size:0.84rem;color:var(--ink-soft);">${esc(ui(lang, "검색 비공개 선생님까지 포함해, 등록된 선생님·연주자가 찾아요 글을 보고 먼저 연락해요."))}</span>
+        <span class="want-banner-sub" style="display:block;margin-top:2px;font-size:0.84rem;color:var(--ink-soft);">${esc(ui(lang, "검색 비공개 선생님까지 포함해, 등록된 선생님·연주자가 찾아요 글을 보고 먼저 연락합니다."))}</span>
       </div>
       <button type="button" class="btn btn-wine press" id="bannerPostBtn" style="padding:10px 18px;font-size:0.85rem;border-radius:10px;">${esc(ui(lang, "찾아요 글 올리기 →"))}</button>
     </div>`;
@@ -1526,10 +1526,10 @@ function render() {
     const shown = session ? items : items.slice(0, PUBLIC_PREVIEW_LIMIT);
     document.getElementById("statusText").textContent = (!session && items.length > PUBLIC_PREVIEW_LIMIT) ? d.previewNote(shown.length, items.length) : d.results(items.length);
     const topBar = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px 6px;">
-      <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(ui(lang, "먼저 연락하면 20포인트가 쓰여요. 거절되거나 48시간 안에 답이 없으면 돌려드려요."))}</span>
+      <span style="font-size:0.84rem;color:var(--ink-soft);">${esc(ui(lang, "먼저 연락하면 20포인트가 쓰입니다. 거절되거나 48시간 안에 답이 없으면 돌려드립니다."))}</span>
       <button type="button" class="btn btn-wine press" id="postReqTopBtn" style="padding:8px 16px;font-size:0.84rem;border-radius:999px;">+ ${esc(ui(lang, "찾아요 글 올리기"))}</button>
     </div>`;
-    if (!items.length) { box.innerHTML = topBar + `<div class="empty">${esc(lang === "ko" ? "등록된 레슨 요청이 없거나 로그인 후 열람할 수 있어요." : d.empty)}</div>`; }
+    if (!items.length) { box.innerHTML = topBar + `<div class="empty">${esc(lang === "ko" ? "등록된 레슨 요청이 없거나 로그인 후 열람할 수 있습니다." : d.empty)}</div>`; }
     else {
       box.innerHTML = topBar + shown.map((s) => {
         const isClosed = s.status === "closed";
@@ -1882,7 +1882,7 @@ initConsent(() => lang);
   else showView("hero");
   if (getSession()) { afterSignIn(lang, onSignedIn, { askRole: fromOAuth }); startPush(() => lang); }
   await loadData();
-  if (inLink.checkout) toast(ui(lang, { success: "결제가 완료됐어요. 포인트는 잠시 후 반영돼요.", subscribed: "Pro+ 구독이 시작됐어요. 포인트는 잠시 후 반영돼요." }[inLink.checkout] || "결제를 취소했어요."));
+  if (inLink.checkout) toast(ui(lang, { success: "결제가 완료됐습니다. 포인트는 잠시 후 반영됩니다.", subscribed: "Pro+ 구독이 시작됐습니다. 포인트는 잠시 후 반영됩니다." }[inLink.checkout] || "결제를 취소했습니다."));
   if (inLink.pro || inLink.open) openLinked({ pro: inLink.pro, open: inLink.open });
   else if (getSession()) openKept();
   const pushed = new URLSearchParams(location.search).get("push");

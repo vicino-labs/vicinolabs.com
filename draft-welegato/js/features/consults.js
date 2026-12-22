@@ -1,6 +1,6 @@
-import { ensurePhoneVerified } from "./phone.js?v=swiss153";
-import { esc } from "../config.js?v=swiss153";
-import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss153";
+import { ensurePhoneVerified } from "./phone.js?v=swiss154";
+import { esc } from "../config.js?v=swiss154";
+import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss154";
 
 export async function openChatThread({ convId, title = "💬 Chat", lang, loadingText, chatPh, chatSend, chatEmpty, openDetail }) {
   const session = getSession();

@@ -1,9 +1,9 @@
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss153";
-import { ui } from "../ui_text.js?v=swiss153";
-import { authHeaders } from "../supabase.js?v=swiss153";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss154";
+import { ui } from "../ui_text.js?v=swiss154";
+import { authHeaders } from "../supabase.js?v=swiss154";
 
 const QUICK = {
-  ko: ["선생님은 어떻게 찾나요?", "선생님으로 등록하려면요?", "포인트는 어떻게 쓰이나요?", "아이폰에서도 쓸 수 있나요?"],
+  ko: ["선생님은 어떻게 찾나요?", "선생님으로 등록하려면 어떻게 하나요?", "포인트는 어떻게 쓰이나요?", "아이폰에서도 쓸 수 있나요?"],
   de: ["Wie finde ich eine Lehrkraft?", "Wie registriere ich mich als Lehrkraft?", "Wofür sind Punkte?", "Gibt es eine iPhone-App?"],
   en: ["How do I find a teacher?", "How do I register as a teacher?", "How do points work?", "Is there an iPhone app?"]
 };
@@ -15,7 +15,7 @@ export async function openSupportSheet({ lang, openDetail }) {
   document.getElementById("dHeadTitle").textContent = ui(lang, "위레가토 상담매니저 (AI)");
   document.getElementById("detailBody").innerHTML = `
     <div style="background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:0.86rem;color:var(--ink);margin-bottom:14px;">
-      ${esc(ui(lang, "위레가토 이용 방법을 물어보세요. AI 상담매니저가 바로 답해요."))}
+      ${esc(ui(lang, "위레가토 이용 방법을 물어보세요. AI 상담매니저가 바로 답합니다."))}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
       ${qs.map((q) => `<button type="button" class="btn btn-outline press" data-q="${esc(q)}" style="font-size:0.8rem;padding:7px 12px;">${esc(q)}</button>`).join("")}

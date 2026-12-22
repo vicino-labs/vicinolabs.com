@@ -1,13 +1,13 @@
-import { ui } from "../ui_text.js?v=swiss153";
-import { errText } from "../errors.js?v=swiss153";
-import { renderPasskeySection } from "./passkey.js?v=swiss153";
-import { esc, pickI18n } from "../config.js?v=swiss153";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss153";
-import { isAdminSession, openAdminModal, cancelProRegistration, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss153";
-import { openAccountSettings } from "./account_settings.js?v=swiss153";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss153";
-import { PRO_TEXT } from "./pro_text.js?v=swiss153";
-import { openProProfileEdit } from "./profile_edit.js?v=swiss153";
+import { ui } from "../ui_text.js?v=swiss154";
+import { errText } from "../errors.js?v=swiss154";
+import { renderPasskeySection } from "./passkey.js?v=swiss154";
+import { esc, pickI18n } from "../config.js?v=swiss154";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss154";
+import { isAdminSession, openAdminModal, cancelProRegistration, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss154";
+import { openAccountSettings } from "./account_settings.js?v=swiss154";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss154";
+import { PRO_TEXT } from "./pro_text.js?v=swiss154";
+import { openProProfileEdit } from "./profile_edit.js?v=swiss154";
 
 // 결제 동의와 포인트 내역 이름은 앱(app_*.arb)과 같은 문장이다.
 const WAIVER = { pkg: "결제 즉시 포인트를 지급받는 데 동의하며, 이로써 14일 청약철회권이 소멸됨을 확인합니다.", sub: "구독이 즉시 시작되는 데 동의하며, 14일 이내에 철회하면 이미 제공된 부분(지급된 포인트 포함)을 뺀 금액만 돌려받는다는 것을 확인합니다." };
@@ -110,8 +110,8 @@ export async function openWalletSheet({ lang, pointBalance, openDetail, closeDet
       const res = await sbFn("create-checkout", { ...payload, withdrawal_waiver: true, locale: lang });
       if (!res.ok) {
         const msg = res.status === 403 ? (ui(lang, "유럽 밖 계정은 앱스토어 인앱 결제만 가능합니다."))
-          : res.status === 409 ? (ui(lang, "이미 Pro+를 구독하고 있어요."))
-          : ui(lang, "지금은 열 수 없어요. 잠시 뒤 다시 해 주세요.");
+          : res.status === 409 ? (ui(lang, "이미 Pro+를 구독하고 있습니다."))
+          : ui(lang, "지금은 열 수 없습니다. 잠시 뒤 다시 해 주세요.");
         alert(msg);
         return;
       }
@@ -125,7 +125,7 @@ export async function openWalletSheet({ lang, pointBalance, openDetail, closeDet
     if (bp) bp.addEventListener("click", async () => {
       const res = await sbFn("billing-portal");
       if (res.data?.url) location.assign(res.data.url);
-      else alert(ui(lang, "지금은 열 수 없어요. 잠시 뒤 다시 해 주세요."));
+      else alert(ui(lang, "지금은 열 수 없습니다. 잠시 뒤 다시 해 주세요."));
     });
   } catch (e) {
     document.getElementById("detailBody").textContent = e.message;
@@ -241,10 +241,10 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
             <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${esc(r.city || "")}</div>
             ${r.status && r.status !== "open" ? `<button type="button" class="btn btn-outline press" data-reopen-id="${esc(r.id)}" style="margin-top:8px;padding:4px 10px;font-size:0.76rem;">${esc(ui(lang, "다시 열기"))}</button>` : ""}
           </div>`).join("")
-        : `<div style="padding:20px;text-align:center;color:var(--muted);">${esc(ui(lang, "아직 올린 글이 없어요."))}</div>`;
+        : `<div style="padding:20px;text-align:center;color:var(--muted);">${esc(ui(lang, "아직 올린 글이 없습니다."))}</div>`;
       document.querySelectorAll("[data-reopen-id]").forEach((b) => b.addEventListener("click", async () => {
         b.disabled = true;
-        try { await reopenLessonRequest(b.dataset.reopenId); alert(ui(lang, "다시 열었어요!")); } catch (e) { alert(errText(lang, e)); b.disabled = false; }
+        try { await reopenLessonRequest(b.dataset.reopenId); alert(ui(lang, "다시 열었습니다!")); } catch (e) { alert(errText(lang, e)); b.disabled = false; }
       }));
     });
     const favBtn = document.getElementById("mpFavInfo");
@@ -278,14 +278,14 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
     });
     const cpBtn = document.getElementById("mpCancelProBtn");
     if (cpBtn) cpBtn.addEventListener("click", async () => {
-      if (!confirm(`${ui(lang, "프로 사용자 등록을 취소할까요?")}\n\n${ui(lang, "프로 사용자 프로필이 지워지고 일반 회원으로 돌아가요. 받은 대기 중 상담 요청은 거절되고, 보낸 제안은 취소돼 포인트를 돌려받아요. 심사 중인 인증 요청도 취소돼요. 남은 포인트는 계정에 그대로 남아요.")}`)) return;
+      if (!confirm(`${ui(lang, "프로 사용자 등록을 취소할까요?")}\n\n${ui(lang, "프로 사용자 프로필이 지워지고 일반 회원으로 돌아갑니다. 받은 대기 중 상담 요청은 거절되고, 보낸 제안은 취소돼 포인트를 돌려받습니다. 심사 중인 인증 요청도 취소됩니다. 남은 포인트는 계정에 그대로 남습니다.")}`)) return;
       try {
         await cancelProRegistration();
-        alert(ui(lang, "프로 사용자 등록을 취소했어요. 일반 회원으로 돌아왔어요."));
+        alert(ui(lang, "프로 사용자 등록을 취소했습니다. 일반 회원으로 돌아왔습니다."));
         openMyPageSheet({ lang, pointBalance, openDetail, onLogout });
       } catch (e) {
         const m = String(e.message || e);
-        alert(ui(lang, /badge/.test(m) ? "인증 배지가 있으면 문의로 취소해 드려요." : /subscription/.test(m) ? "진행 중인 Pro+ 구독을 먼저 해지해 주세요." : "취소하지 못했어요. 잠시 뒤 다시 해 주세요."));
+        alert(ui(lang, /badge/.test(m) ? "인증 배지가 있으면 문의로 취소해 드립니다." : /subscription/.test(m) ? "진행 중인 Pro+ 구독을 먼저 해지해 주세요." : "취소하지 못했습니다. 잠시 뒤 다시 해 주세요."));
       }
     });
     getMyReferralStatus().catch(() => null);
@@ -299,10 +299,10 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
       if (!code) return;
       try {
         await sbRpc("claim_referral", { p_code: code });
-        alert(ui(lang, "✓ 초대 코드가 적용됐어요!"));
+        alert(ui(lang, "✓ 초대 코드가 적용됐습니다!"));
       } catch (err) {
         const m = String(err.message || err);
-        alert(ui(lang, /own_code/.test(m) ? "내 추천 코드는 입력할 수 없어요." : /already_claimed/.test(m) ? "이미 추천 코드를 입력했어요." : /too_late/.test(m) ? "추천 코드는 가입 후 14일 안에만 입력할 수 있어요." : /invalid_code/.test(m) ? "추천 코드를 찾지 못했어요." : "지금은 열 수 없어요. 잠시 뒤 다시 해 주세요."));
+        alert(ui(lang, /own_code/.test(m) ? "내 추천 코드는 입력할 수 없습니다." : /already_claimed/.test(m) ? "이미 추천 코드를 입력했습니다." : /too_late/.test(m) ? "추천 코드는 가입 후 14일 안에만 입력할 수 있습니다." : /invalid_code/.test(m) ? "추천 코드를 찾지 못했습니다." : "지금은 열 수 없습니다. 잠시 뒤 다시 해 주세요."));
       }
     });
   } catch (e) {

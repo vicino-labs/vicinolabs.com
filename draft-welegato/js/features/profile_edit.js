@@ -1,7 +1,7 @@
 // Profile editors (Member + Pro) & Supabase Storage avatar upload (1080px full + 480px thumb)
-import { ui } from "../ui_text.js?v=swiss153";
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss153";
-import { getSession, sbGet, sbChange, sbFn } from "../supabase.js?v=swiss153";
+import { ui } from "../ui_text.js?v=swiss154";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss154";
+import { getSession, sbGet, sbChange, sbFn } from "../supabase.js?v=swiss154";
 
 async function resizeJpeg(file, maxSide, quality) {
   const bmp = await createImageBitmap(file);
@@ -114,7 +114,7 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         <input type="checkbox" id="ppListed"${row.listed_in_search === false ? "" : " checked"} style="margin-top:2px;" />
         <span>
           ${ui(lang, "선생님 검색 결과에 공개")}
-          ${row.listed_in_search === false ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${ui(lang, "현재 비공개 상태예요. 체크하고 저장하면 공개돼요.")}</div>` : ""}
+          ${row.listed_in_search === false ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${ui(lang, "현재 비공개 상태입니다. 체크하고 저장하면 공개됩니다.")}</div>` : ""}
         </span>
       </label>
       <button type="submit" id="ppSaveBtn" class="btn btn-wine press" style="padding:11px;font-size:0.9rem;">${ui(lang, "저장")}</button>

@@ -1,29 +1,29 @@
 // 패스키(WebAuthn) — 앱의 web/passkey.js, auth_gateway.dart 와 같은 서버 주소를 쓴다.
 // 패스키는 welegato.com 에 묶여 있어(RP ID, 절대 바꾸지 않음) 다른 주소에서는 브라우저가 막는다.
-import { SUPABASE_URL, SUPABASE_KEY, PASSKEY_HOST } from "../config.js?v=swiss153";
-import { getSession, refreshSession, saveSession } from "../supabase.js?v=swiss153";
-import { toast } from "./safety.js?v=swiss153";
+import { SUPABASE_URL, SUPABASE_KEY, PASSKEY_HOST } from "../config.js?v=swiss154";
+import { getSession, refreshSession, saveSession } from "../supabase.js?v=swiss154";
+import { toast } from "./safety.js?v=swiss154";
 
 // 문구: 앱 ARB(passkey…)와 같음. Failed 만 웹에서 더했다.
 const T = {
  "ko": {
   "LoginButton": "패스키로 로그인",
   "SectionTitle": "패스키",
-  "SectionBody": "지문·얼굴 인식·화면 잠금으로 비밀번호 없이 로그인해요. 이 기기에서 한 번 만들어 두면, 다음부터 로그인 화면에서 \"패스키로 로그인\"만 누르면 돼요.",
+  "SectionBody": "지문·얼굴 인식·화면 잠금으로 비밀번호 없이 로그인합니다. 이 기기에서 한 번 만들어 두면, 다음부터 로그인 화면에서 \"패스키로 로그인\"만 누르면 됩니다.",
   "CreateButton": "이 기기에 패스키 만들기",
-  "Created": "패스키를 만들었어요. 다음부터 패스키로 로그인할 수 있어요.",
+  "Created": "패스키를 만들었습니다. 다음부터 패스키로 로그인할 수 있습니다.",
   "DefaultName": "패스키",
   "CreatedOn": "{date}에 만듦",
   "LastUsed": "마지막 사용 {date}",
   "DeleteTitle": "이 패스키를 삭제할까요?",
-  "DeleteBody": "삭제하면 이 패스키로는 더 이상 로그인할 수 없어요. 기기(비밀번호 관리자)에 남은 패스키도 함께 지워 주세요.",
+  "DeleteBody": "삭제하면 이 패스키로는 더 이상 로그인할 수 없습니다. 기기(비밀번호 관리자)에 남은 패스키도 함께 지워 주세요.",
   "DeleteAction": "삭제",
-  "Deleted": "패스키를 삭제했어요.",
-  "ErrorNotFound": "이 패스키로 등록된 계정을 찾을 수 없어요. 먼저 다른 방법으로 로그인한 뒤 계정 설정에서 패스키를 만들어 주세요.",
-  "ErrorExists": "이 기기에는 이미 이 계정의 패스키가 있어요.",
-  "ErrorTooMany": "패스키는 계정당 10개까지 만들 수 있어요. 안 쓰는 패스키를 지워 주세요.",
-  "ErrorExpired": "시간이 지났어요. 다시 시도해 주세요.",
-  "Failed": "패스키를 쓰지 못했어요. 다시 시도해 주세요."
+  "Deleted": "패스키를 삭제했습니다.",
+  "ErrorNotFound": "이 패스키로 등록된 계정을 찾을 수 없습니다. 먼저 다른 방법으로 로그인한 뒤 계정 설정에서 패스키를 만들어 주세요.",
+  "ErrorExists": "이 기기에는 이미 이 계정의 패스키가 있습니다.",
+  "ErrorTooMany": "패스키는 계정당 10개까지 만들 수 있습니다. 안 쓰는 패스키를 지워 주세요.",
+  "ErrorExpired": "시간이 지났습니다. 다시 시도해 주세요.",
+  "Failed": "패스키를 쓰지 못했습니다. 다시 시도해 주세요."
  },
  "de": {
   "LoginButton": "Mit Passkey anmelden",
