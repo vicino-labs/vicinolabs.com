@@ -1,7 +1,7 @@
 // 신고·차단: 앱의 widgets/safety_actions.dart 와 같은 동작.
 // 문구는 앱 번역(app_*.arb)에서 그대로 가져왔다. 바꿀 때는 앱과 함께 바꾼다.
-import { esc } from "../config.js?v=swiss149";
-import { getSession, sbGet, sbPost, sbDelete, sbRpc } from "../supabase.js?v=swiss149";
+import { esc } from "../config.js?v=swiss150";
+import { getSession, sbGet, sbPost, sbDelete, sbRpc } from "../supabase.js?v=swiss150";
 
 const T = {
   ko: {"menu": "더보기", "report": "신고하기", "block": "차단하기", "unblock": "차단 해제", "title": "신고하기", "sub": "{name}님을 신고하는 이유를 골라 주세요.", "spam": "스팸·광고", "harassment": "욕설·괴롭힘", "inappropriate": "부적절한 내용", "fraud": "사기·돈 요구", "illegal": "불법 서비스 (무자격 법률 상담·중개 등)", "impersonation": "사칭·거짓 경력", "other": "기타", "hint": "무슨 일이 있었는지 적어 주세요 (선택)", "evChat": "신고하면 검토를 위해 이 대화의 최근 메시지(최대 30개)가 운영팀에 함께 전달돼요.", "evCons": "신고하면 검토를 위해 상담 요청 메시지가 운영팀에 함께 전달돼요.", "send": "신고 보내기", "sent": "신고가 접수됐어요. 검토한 뒤 필요한 조치를 할게요.", "failed": "신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.", "limit": "오늘은 더 신고할 수 없어요. 급한 일은 contact@welegato.com으로 알려 주세요.", "bTitle": "{name}님을 차단할까요?", "bBody": "차단하면 서로 메시지와 상담 요청을 보낼 수 없고, 검색에서도 보이지 않아요. 상대에게는 알리지 않으며, 같은 메뉴에서 언제든 해제할 수 있어요.", "bDone": "차단했어요", "uDone": "차단을 해제했어요", "byMe": "차단한 사용자예요. 메시지를 보내려면 차단을 해제해 주세요.", "byOther": "지금은 이 사용자에게 메시지를 보낼 수 없어요.", "cancel": "취소"},

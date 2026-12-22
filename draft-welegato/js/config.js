@@ -39,3 +39,7 @@ export function prioritizeAndShuffle(arr, preferredCountry = PREFERRED_COUNTRY) 
   };
   return [...shuffle(local), ...shuffle(rest)];
 }
+
+// 저장된 한글 도시 이름을 다른 언어 화면에서는 로마자로 보인다(찾을 때는 저장된 이름 그대로).
+const LATIN_CITY = { "서울": "Seoul", "부산": "Busan", "인천": "Incheon", "대구": "Daegu", "대전": "Daejeon", "광주": "Gwangju", "울산": "Ulsan", "세종": "Sejong", "수원": "Suwon", "통영": "Tongyeong", "제주": "Jeju", "성남": "Seongnam", "고양": "Goyang", "전주": "Jeonju", "창원": "Changwon", "평창": "Pyeongchang", "춘천": "Chuncheon", "청주": "Cheongju" };
+export const cityName = (c, lang) => (lang === "ko" || !c ? c : LATIN_CITY[String(c).trim()] || c);

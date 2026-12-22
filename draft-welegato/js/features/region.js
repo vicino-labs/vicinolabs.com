@@ -1,5 +1,5 @@
-import { ui } from "../ui_text.js?v=swiss149";
-import { esc } from "../config.js?v=swiss149";
+import { ui } from "../ui_text.js?v=swiss150";
+import { esc, cityName } from "../config.js?v=swiss150";
 
 const REGIONS = {
   DE: { label: { ko: "독일", de: "Deutschland", en: "Germany" }, cities: ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Stuttgart", "Düsseldorf"] },
@@ -16,9 +16,6 @@ function countryName(r, code, lang) {
   try { return new Intl.DisplayNames([lang], { type: "region" }).of(code); } catch { return r.label.en; }
 }
 
-// 찾을 때는 저장된 한글 이름을 쓰고, 보일 때만 로마자로.
-const LATIN = { "서울": "Seoul", "부산": "Busan", "인천": "Incheon", "대구": "Daegu", "대전": "Daejeon", "광주": "Gwangju" };
-
 export function openRegionModal({ lang, currentCountry, onSelect }) {
   const modal = document.getElementById("authModalContent");
   let picked = currentCountry !== "ALL" && REGIONS[currentCountry] ? currentCountry : "";
@@ -29,7 +26,7 @@ export function openRegionModal({ lang, currentCountry, onSelect }) {
         <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">${esc(ui(lang, "주요 도시"))}</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button type="button" class="btn btn-outline press" data-pick-city="" style="padding:6px 12px;font-size:0.82rem;">${esc(countryName(REGIONS[picked], picked, lang))} ${esc(ui(lang, "전체"))}</button>
-          ${REGIONS[picked].cities.map((c) => `<button type="button" class="btn btn-outline press" data-pick-city="${esc(c)}" style="padding:6px 12px;font-size:0.82rem;">${esc(lang === "ko" ? c : LATIN[c] || c)}</button>`).join("")}
+          ${REGIONS[picked].cities.map((c) => `<button type="button" class="btn btn-outline press" data-pick-city="${esc(c)}" style="padding:6px 12px;font-size:0.82rem;">${esc(cityName(c, lang))}</button>`).join("")}
         </div>
       </div>` : "";
 

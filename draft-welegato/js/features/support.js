@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss149";
-import { ui } from "../ui_text.js?v=swiss149";
-import { authHeaders } from "../supabase.js?v=swiss149";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss150";
+import { ui } from "../ui_text.js?v=swiss150";
+import { authHeaders } from "../supabase.js?v=swiss150";
 
 const QUICK = {
   ko: ["선생님은 어떻게 찾나요?", "선생님으로 등록하려면요?", "포인트는 어떻게 쓰이나요?", "아이폰에서도 쓸 수 있나요?"],
