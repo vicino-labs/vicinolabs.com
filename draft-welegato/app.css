@@ -976,3 +976,35 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
 .pe-kinds span { display: block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.84rem; cursor: pointer; }
 .pe-kinds input:checked + span { border-color: var(--wine); background: #F4E7E9; color: var(--wine); font-weight: 700; }
 .pe-kinds input:focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+/* 패스키, 애플 로그인 */
+.btn-apple { background: #000000; color: #FFFFFF; border-color: #000000; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pk-box { display: grid; gap: 10px; margin-top: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.pk-box p { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); }
+.pk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.86rem; }
+.pk-row small { display: block; color: #6B6B6B; }
+/* 로그인·가입·코드 확인·역할 선택 */
+.auth-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.auth-head h3 { margin: 0; font-size: 1.6rem; line-height: 1.25; color: var(--wine); word-break: keep-all; }
+.auth-lead { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.55; overflow-wrap: anywhere; word-break: keep-all; }
+.auth-hint { margin: 0 0 12px; font-size: 0.76rem; line-height: 1.5; color: #6B6B6B; word-break: keep-all; }
+.auth-social { display: grid; gap: 8px; margin-bottom: 8px; }
+.auth-captcha { display: flex; justify-content: center; min-height: 66px; margin: 10px 0 6px; }
+.auth-wide { width: 100%; padding: 12px; }
+#passkeyBtn { margin-top: 8px; }
+.auth-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 0.82rem; color: #6B6B6B; }
+.auth-link { border: 0; background: none; padding: 6px 0; font: inherit; font-size: 0.84rem; color: var(--ink-soft); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.auth-link.is-strong { color: var(--wine); font-weight: 700; text-decoration: none; }
+#authResend { display: block; margin: 0 auto; }
+.field input.auth-code { font-size: 1.5rem; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; }
+.auth-check { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; font-size: 0.84rem; line-height: 1.45; cursor: pointer; word-break: keep-all; }
+.auth-check input { flex: 0 0 18px; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--wine); }
+.auth-check b, .auth-check small { display: block; }
+.auth-check small { font-size: 0.76rem; color: #6B6B6B; }
+.auth-legal { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-left: 28px; font-size: 0.8rem; }
+.auth-legal a { color: var(--wine); }
+.role-consent { border: 1px solid var(--line); padding: 8px 14px; margin: 4px 0 6px; }
+.role-consent .auth-check + .auth-check { border-top: 1px solid var(--line); }
+.role-card { display: block; width: 100%; margin-bottom: 10px; padding: 18px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.role-card:hover { border-color: var(--wine); }
+.role-card b { display: block; margin-bottom: 5px; font-size: 1.18rem; font-weight: 500; color: var(--wine); }
+.role-card span { font-size: 0.84rem; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }

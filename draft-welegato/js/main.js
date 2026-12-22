@@ -1,21 +1,21 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss134";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss135";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss134";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss134";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss134";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast } from "./features/safety.js?v=swiss134";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss134";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss135";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss135";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss135";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast } from "./features/safety.js?v=swiss135";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss135";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss134";
-import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss134";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss134";
-import { openChatThread } from "./features/consults.js?v=swiss134";
-import { subscribeConversation } from "./features/realtime.js?v=swiss134";
-import { openRegionModal } from "./features/region.js?v=swiss134";
-import { openSupportSheet } from "./features/support.js?v=swiss134";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss135";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss135";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss135";
+import { openChatThread } from "./features/consults.js?v=swiss135";
+import { subscribeConversation } from "./features/realtime.js?v=swiss135";
+import { openRegionModal } from "./features/region.js?v=swiss135";
+import { openSupportSheet } from "./features/support.js?v=swiss135";
 
 const _navLang = (navigator.language || "").toLowerCase();
 let lang = SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de";
@@ -1567,6 +1567,7 @@ setInterval(() => {
 async function onSignedIn() {
   syncAuthUI();
   showView("app");
+  afterSignIn(lang, onSignedIn);
   await loadData();
 }
 
@@ -1689,7 +1690,7 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   render();
 });
 document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); render(); });
-document.getElementById("authModal").addEventListener("click", (e) => { if (e.target.id === "authModal") closeAuthModal(); });
+document.getElementById("authModal").addEventListener("click", (e) => { if (e.target.id === "authModal" && !document.querySelector("#authModalContent [data-role], #authCode, #authPw2")) closeAuthModal(); });
 document.getElementById("closeDetail").addEventListener("click", closeDetail);
 document.getElementById("detailSheet").addEventListener("click", (e) => { if (e.target.id === "detailSheet") closeDetail(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDetail(); closeAuthModal(); } });
@@ -1783,5 +1784,6 @@ window.addEventListener("wl:open-chat", (e) => {
 applyLang(lang);
   if (fromOAuth || getSession()) showView("app");
   else showView("hero");
+  if (getSession()) afterSignIn(lang, onSignedIn, { askRole: fromOAuth });
   await loadData();
 })();

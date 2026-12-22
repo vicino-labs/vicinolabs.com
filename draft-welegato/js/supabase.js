@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss134";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss135";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -161,45 +161,44 @@ export async function sbFn(name, body = {}) {
   return { ok: r.ok, status: r.status, data };
 }
 
-export async function signInPassword(email, password, captchaToken) {
-  const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-    method: "POST",
-    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password, gotrue_meta_security: { captcha_token: captchaToken } })
+// 로그인 서버 호출. 오류는 앱처럼 error_code 로 구분한다(문구는 auth.js).
+async function authCall(method, path, body, token) {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, {
+    method,
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify(body)
   });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error_description || data.msg || "Login failed");
-  saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, user: data.user });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const e = new Error(d.msg || d.error_description || `auth ${r.status}`);
+    e.code = d.error_code || (r.status === 429 ? "over_request_rate_limit" : "");
+    throw e;
+  }
+  return d;
+}
+const captcha = (t) => ({ gotrue_meta_security: { captcha_token: t } });
+const toSession = (d) => ({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user });
+
+export async function signInPassword(email, password, captchaToken) {
+  saveSession(toSession(await authCall("POST", "token?grant_type=password", { email, password, ...captcha(captchaToken) })));
   return getSession();
 }
 
-export async function signUpPassword(email, password, fullName, captchaToken) {
-  const r = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
-    method: "POST",
-    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email, password,
-      data: { full_name: fullName || "" },
-      gotrue_meta_security: { captcha_token: captchaToken }
-    })
-  });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error_description || data.msg || "Signup failed");
-  if (data.access_token) saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, user: data.user });
-  return data;
+// 이름은 앱과 같은 항목(name)에 넣어야 프로필에 들어간다.
+export async function signUpPassword(email, password, name, captchaToken) {
+  const d = await authCall("POST", "signup", { email, password, data: { name }, ...captcha(captchaToken) });
+  if (d.access_token) saveSession(toSession(d));
+  return d;
 }
 
-export async function sendPasswordReset(email, captchaToken) {
-  const r = await fetch(`${SUPABASE_URL}/auth/v1/recover`, {
-    method: "POST",
-    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ email, gotrue_meta_security: { captcha_token: captchaToken } })
-  });
-  if (!r.ok) {
-    const d = await r.json().catch(() => ({}));
-    throw new Error(d.error_description || d.msg || "Reset failed");
-  }
+// type: signup | recovery. 성공하면 세션을 돌려준다(저장은 부르는 쪽에서).
+export async function verifyEmailCode(type, email, token) {
+  return toSession(await authCall("POST", "verify", { type, email, token }));
 }
+
+export const resendSignUpCode = (email, captchaToken) => authCall("POST", "resend", { type: "signup", email, ...captcha(captchaToken) });
+export const sendPasswordReset = (email, captchaToken) => authCall("POST", "recover", { email, ...captcha(captchaToken) });
+export const changePassword = (token, password) => authCall("PUT", "user", { password }, token);
 
 export function startOAuth(provider) {
   const redirect = encodeURIComponent(location.origin + location.pathname);

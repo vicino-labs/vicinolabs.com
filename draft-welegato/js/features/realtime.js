@@ -1,19 +1,19 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "../config.js?v=swiss134";
-import { getSession, refreshSession } from "../supabase.js?v=swiss134";
+import { SUPABASE_URL, SUPABASE_KEY } from "../config.js?v=swiss135";
+import { getSession, refreshSession } from "../supabase.js?v=swiss135";
 
 let clientPromise = null;
 let lastToken = null;
 
-async function loadSupabaseCreateClient() {
-  try {
-    const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-    if (mod?.createClient) return mod.createClient;
-  } catch {}
-  try {
-    const mod = await import("https://esm.sh/@supabase/supabase-js@2");
-    if (mod?.createClient) return mod.createClient;
-  } catch {}
-  return null;
+// 우리 폴더의 공식 파일(버전 고정). 외부 서버에서 받지 않는다.
+function loadSupabaseCreateClient() {
+  if (window.supabase?.createClient) return Promise.resolve(window.supabase.createClient);
+  return new Promise((done) => {
+    const s = document.createElement("script");
+    s.src = new URL("../../vendor/supabase-2.121.0.js", import.meta.url).href;
+    s.onload = () => done(window.supabase?.createClient || null);
+    s.onerror = () => { s.remove(); done(null); };
+    document.head.appendChild(s);
+  });
 }
 
 export async function getRealtimeClient() {

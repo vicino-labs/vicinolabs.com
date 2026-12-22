@@ -1,7 +1,8 @@
-import { esc, pickI18n } from "../config.js?v=swiss134";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss134";
-import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss134";
-import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss134";
+import { renderPasskeySection } from "./passkey.js?v=swiss135";
+import { esc, pickI18n } from "../config.js?v=swiss135";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss135";
+import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss135";
+import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss135";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail, onBack }) {
   const session = getSession();
@@ -198,7 +199,9 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
         ${menuRow(isKo ? "내 프로필 상태" : isEn ? "My profile status" : "Profilstatus", myPro ? (myPro.listed_in_search === false ? (isKo ? "비공개" : "Hidden") : (isKo ? "공개" : "Public")) : (isKo ? "일반" : "Member"), null, "mpProfileStatusBtn")}
         <button type="button" id="mpCancelProBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;">${esc(isKo ? "프로 등록 취소" : "Cancel pro registration")}</button>
         <button type="button" id="mpDelAcctBtn" class="btn btn-outline press" style="width:100%;justify-content:flex-start;padding:11px 13px;font-size:0.84rem;border-radius:12px;color:#B42318;border-color:#F0C7C5;">${esc(isKo ? "회원 탈퇴 (계정 삭제)" : "Delete account")}</button>
-      </div>`;
+      </div>
+      <div id="mpPasskeys"></div>`;
+    renderPasskeySection(document.getElementById("mpPasskeys"), lang, esc);
 
     const cBtn = document.getElementById("copyRefBtn");
     if (cBtn) cBtn.addEventListener("click", () => { navigator.clipboard?.writeText(refCode); cBtn.textContent = "✓"; });

@@ -1,5 +1,5 @@
-import { esc } from "../config.js?v=swiss134";
-import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss134";
+import { esc } from "../config.js?v=swiss135";
+import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss135";
 
 export async function openChatThread({ convId, title = "💬 Chat", lang, loadingText, chatPh, chatSend, chatEmpty, openDetail }) {
   const session = getSession();
