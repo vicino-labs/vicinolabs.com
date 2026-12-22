@@ -1247,6 +1247,4 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
   .partner-gal-img { width: 100% !important; height: 112px !important; flex: none !important; }
 }
 
-/* 계정설정: 프로 프로필 줄은 사진, 글, 버튼 순서로. */
-.as-photo .as-text { flex: 1; min-width: 0; }
-.as-photo .as-text + .as-btn { margin-left: auto; }
+.as-head.is-first { margin-top: 4px; }

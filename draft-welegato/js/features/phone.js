@@ -1,10 +1,10 @@
 // 휴대폰 인증. 앱의 phone_gate / phone_verification_screen 과 같은 규칙:
 // 선생님 등록 · 상담 요청 · 메시지 · 찾아요 글 앞에서만 묻는다(서버도 같은 자리를 막는다).
 // 문자는 Firebase 가 보내고, 번호 저장은 서버(verify-phone)가 토큰을 확인한 뒤에만 한다.
-import { esc } from "../config.js?v=swiss164";
-import { getSession, sbGet, sbFn } from "../supabase.js?v=swiss164";
-import { toast } from "./safety.js?v=swiss164";
-import { PRO_TEXT, PHONE_CODES } from "./pro_text.js?v=swiss164";
+import { esc } from "../config.js?v=swiss165";
+import { getSession, sbGet, sbFn } from "../supabase.js?v=swiss165";
+import { toast } from "./safety.js?v=swiss165";
+import { PRO_TEXT, PHONE_CODES } from "./pro_text.js?v=swiss165";
 
 const API = "https://identitytoolkit.googleapis.com/v1";
 const KEY = "AIzaSyDSEi0BznCcb1eQmriTHDUUzLuacYXlAvA"; // 공개용 웹 키(앱의 웹판과 같음)
