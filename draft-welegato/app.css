@@ -1229,3 +1229,8 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 /* 보조 버튼과 닫기 버튼도 각진 상자 대신 둥글게. */
 .btn-outline { border-radius: 10px; }
 .sheet-head .btn { border-radius: 999px; }
+
+/* 고른 분야는 검정(고른 탭과 같은 규칙). */
+.ws-top-opera #quickCats > button[aria-pressed="true"] { background: #111111 !important; color: #FFFFFF !important; border-color: #111111 !important; }
+/* 나라·조건 표시는 필터가 접혀 있는 휴대폰에서만. PC 는 검색줄에 그대로 보인다. */
+@media (min-width: 901px) { #activeFilters { display: none !important; } }
