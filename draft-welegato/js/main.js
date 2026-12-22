@@ -1,20 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss186";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss187";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss186";
-import { ui } from "./ui_text.js?v=swiss186";
-import { initConsent, consentText } from "./features/consent.js?v=swiss186";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss186";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss186";
-import { errText } from "./errors.js?v=swiss186";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss186";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss186";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss186";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss186";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss186";
-import { applyHelpText } from "./help_text.js?v=swiss186";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss186";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss186";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss186";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss187";
+import { ui } from "./ui_text.js?v=swiss187";
+import { initConsent, consentText } from "./features/consent.js?v=swiss187";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss187";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss187";
+import { errText } from "./errors.js?v=swiss187";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss187";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss187";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss187";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss187";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss187";
+import { applyHelpText } from "./help_text.js?v=swiss187";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss187";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss187";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss187";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss186";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss186";
-import { openProRegister } from "./features/pro_register.js?v=swiss186";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss186";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss186";
-import { showReturnError } from "./features/account_settings.js?v=swiss186";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss186";
-import { openChatThread } from "./features/consults.js?v=swiss186";
-import { subscribeConversation } from "./features/realtime.js?v=swiss186";
-import { openRegionModal } from "./features/region.js?v=swiss186";
-import { openSupportSheet } from "./features/support.js?v=swiss186";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss187";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss187";
+import { openProRegister } from "./features/pro_register.js?v=swiss187";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss187";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss187";
+import { showReturnError } from "./features/account_settings.js?v=swiss187";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss187";
+import { openChatThread } from "./features/consults.js?v=swiss187";
+import { subscribeConversation } from "./features/realtime.js?v=swiss187";
+import { openRegionModal } from "./features/region.js?v=swiss187";
+import { openSupportSheet } from "./features/support.js?v=swiss187";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -797,6 +797,14 @@ function renderSummaryBar() {
   }
 }
 
+// 공지 본문의 https 주소와 이메일을 누를 수 있게(앱 LinkifiedText 와 같게).
+const linkText = (text) => String(text).split(/(https?:\/\/[^\s<>"]+|[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,})/).map((part, i) => {
+  if (i % 2 === 0) return esc(part);
+  const tail = part.match(/[.,;:!?)\]」』>]+$/)?.[0] || "";
+  const url = tail ? part.slice(0, -tail.length) : part;
+  const web = url.startsWith("http");
+  return `<a href="${esc(web ? url : `mailto:${url}`)}"${web ? ' target="_blank" rel="noopener"' : ""} style="color:var(--wine);text-decoration:underline;">${esc(url)}</a>${esc(tail)}`;
+}).join("");
 function renderNoticeBar() {
   renderSummaryBar();
   // 공지가 없어도 휴대폰 채팅 화면(목록/대화방 전환)은 켜져야 한다.
@@ -828,7 +836,7 @@ function renderNoticeBar() {
         const b = typeof a.body === "object" && a.body ? pickI18n(a.body, lang, "") : pickI18n(a.body_i18n, lang, a.body || "");
         return `<div style="border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--paper);margin-bottom:8px;">
           <strong style="display:block;font-size:0.92rem;margin-bottom:4px;">${esc(t)}</strong>
-          <div style="font-size:0.84rem;color:var(--ink-soft);line-height:1.5;white-space:pre-line;">${esc(b)}</div>
+          <div style="font-size:0.84rem;color:var(--ink-soft);line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;">${linkText(b)}</div>
         </div>`;
       }).join("");
       document.getElementById("detailFoot").innerHTML = "";
