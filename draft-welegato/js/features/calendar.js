@@ -1,8 +1,8 @@
-import { countryLabel } from "./pro_text.js?v=swiss165";
-import { cityName } from "../config.js?v=swiss165";
-import { webUrl } from "../links.js?v=swiss165";
-import { getSession } from "../supabase.js?v=swiss165";
-import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss165";
+import { countryLabel } from "./pro_text.js?v=swiss166";
+import { cityName } from "../config.js?v=swiss166";
+import { webUrl } from "../links.js?v=swiss166";
+import { getSession } from "../supabase.js?v=swiss166";
+import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss166";
 // Music Calendar 2-column view (matches original app's MusicCalendarScreen)
 const calState = {
   year: new Date().getFullYear(),
