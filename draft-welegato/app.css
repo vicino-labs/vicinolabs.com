@@ -1171,10 +1171,10 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
   .split-learn .split-overlay { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 34%, rgba(255,255,255,0.76) 54%, rgba(255,255,255,0.92) 78%, #FFFFFF 100%); }
   .split-teach .split-overlay { background: linear-gradient(180deg, rgba(17,17,17,0.04) 0%, rgba(17,17,17,0.12) 34%, rgba(17,17,17,0.72) 54%, rgba(17,17,17,0.92) 80%, #111111 100%); }
 }
-/* 휴대폰 탭 줄: 옆으로 밀지 않고 아래 줄로 내려 다 보이게. */
+/* 휴대폰 탭 줄: 한 줄로 두고 옆으로 민다. 고른 탭은 늘 보이는 자리로 옮긴다. */
 @media (max-width: 820px) {
-  .ws-top-opera .tabs-row .mode-tabs { display: flex !important; flex-wrap: wrap !important; justify-content: flex-start; overflow: visible !important; gap: 2px 18px !important; -webkit-mask-image: none; mask-image: none; }
-  .ws-top-opera .tabs-row .m-tab { flex: 0 0 auto; min-height: 38px; font-size: 0.82rem !important; }
+  .ws-top-opera .tabs-row .mode-tabs { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto !important; scrollbar-width: none; gap: 18px !important; }
+  .ws-top-opera .tabs-row .m-tab { flex: 0 0 auto; min-height: 44px; font-size: 0.9rem !important; }
 }
 
 /* 상담창: 앱과 같은 모양(둥근 버튼, 한 줄 입력칸). 좁은 화면에서도 보내기 버튼이 밀려나지 않게 min-width: 0. */
@@ -1225,3 +1225,7 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
   body[data-tab="events"] .ws-top-opera .search-pill { display: none !important; }
   body[data-tab="students"] .filter-btn { display: grid; }
 }
+
+/* 보조 버튼과 닫기 버튼도 각진 상자 대신 둥글게. */
+.btn-outline { border-radius: 10px; }
+.sheet-head .btn { border-radius: 999px; }

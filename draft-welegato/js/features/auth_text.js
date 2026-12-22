@@ -37,7 +37,7 @@ export const AUTH_TEXT = {
   "emailVerificationScreenTitle": "이메일 인증",
   "emailVerificationBody": "{email}(으)로 인증 코드를 보냈습니다. 메일함에서 코드를 확인해 아래에 입력해주세요.",
   "emailVerificationSpamHint": "메일이 안 보이면 스팸함도 확인해 주세요.",
-  "emailVerificationChangeAddress": "이메일 주소 바꾸기",
+  "emailVerificationChangeAddress": "이메일 주소 변경",
   "passwordRuleHint": "8자 이상, 영문자와 숫자를 함께 써 주세요",
   "passwordRuleError": "비밀번호는 8자 이상, 영문자와 숫자를 함께 써야 합니다.",
   "passwordTooCommon": "너무 쉬운 비밀번호입니다. 다른 비밀번호를 써 주세요.",

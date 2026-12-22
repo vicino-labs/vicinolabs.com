@@ -1,13 +1,24 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss157";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss158";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
 let refreshPromise = null;
 
+// 예전 웹앱(Flutter)에서 로그인해 둔 사람은 다시 로그인하지 않게 그 로그인을 한 번 넘겨받는다.
+const OLD_KEY = "sb-zowwxefjkvklmzzzznvr-auth-token";
+function adoptOldSession() {
+  const raw = localStorage.getItem(OLD_KEY);
+  if (!raw) return;
+  localStorage.removeItem(OLD_KEY); // 남겨 두면 로그아웃해도 다시 들어온다
+  const old = JSON.parse(raw);
+  if (old?.access_token && old.refresh_token && old.user?.id) saveSession(old);
+}
+
 export function loadStoredSession() {
   try {
     const raw = localStorage.getItem(SESSION_KEY);
     if (raw) currentSession = JSON.parse(raw);
+    else adoptOldSession();
   } catch { currentSession = null; }
   return currentSession;
 }
