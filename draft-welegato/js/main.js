@@ -1,18 +1,18 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss147";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss148";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss147";
-import { ui } from "./ui_text.js?v=swiss147";
-import { initConsent, consentText } from "./features/consent.js?v=swiss147";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss147";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss147";
-import { errText } from "./errors.js?v=swiss147";
-import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss147";
-import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss147";
-import { matchesPro } from "./pro_search.js?v=swiss147";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss147";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss147";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss147";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss147";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss148";
+import { ui } from "./ui_text.js?v=swiss148";
+import { initConsent, consentText } from "./features/consent.js?v=swiss148";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss148";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss148";
+import { errText } from "./errors.js?v=swiss148";
+import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss148";
+import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss148";
+import { matchesPro } from "./pro_search.js?v=swiss148";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss148";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss148";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss148";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss148";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 const cardPhoto = (url, fb) => {
   const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
@@ -22,16 +22,16 @@ const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss147";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss147";
-import { openProRegister } from "./features/pro_register.js?v=swiss147";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss147";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss147";
-import { showReturnError } from "./features/account_settings.js?v=swiss147";
-import { openChatThread } from "./features/consults.js?v=swiss147";
-import { subscribeConversation } from "./features/realtime.js?v=swiss147";
-import { openRegionModal } from "./features/region.js?v=swiss147";
-import { openSupportSheet } from "./features/support.js?v=swiss147";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss148";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss148";
+import { openProRegister } from "./features/pro_register.js?v=swiss148";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss148";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss148";
+import { showReturnError } from "./features/account_settings.js?v=swiss148";
+import { openChatThread } from "./features/consults.js?v=swiss148";
+import { subscribeConversation } from "./features/realtime.js?v=swiss148";
+import { openRegionModal } from "./features/region.js?v=swiss148";
+import { openSupportSheet } from "./features/support.js?v=swiss148";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -1490,7 +1490,7 @@ function render() {
     const regular = shown;
     const partnerStrip = partners.length
       ? `<div style="grid-column:1 / -1;border-bottom:1px solid var(--line);padding:2px 0 18px;margin-top:-12px;margin-bottom:4px;">
-          <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);margin-bottom:12px;">${esc(ui(lang, "welegato 제휴 (고정)"))}</div>
+          <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);margin-bottom:12px;">${esc(ui(lang, "welegato 제휴"))}</div>
           <div class="partner-galerie" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
             ${partners.map((p) => `<button type="button" class="press partner-gal-card" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:16px;background:#FFFFFF;padding:18px 20px;display:flex;align-items:center;gap:18px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,0.05);">
               ${p.photo_path ? `<img class="partner-gal-img" src="${esc(p.photo_path)}" alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span class="partner-gal-img" style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}

@@ -1,6 +1,6 @@
-import { webUrl } from "../links.js?v=swiss147";
-import { getSession } from "../supabase.js?v=swiss147";
-import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss147";
+import { webUrl } from "../links.js?v=swiss148";
+import { getSession } from "../supabase.js?v=swiss148";
+import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss148";
 // Music Calendar 2-column view (matches original app's MusicCalendarScreen)
 const calState = {
   year: new Date().getFullYear(),
@@ -74,11 +74,12 @@ export function renderMusicCalendar(box, events, opts) {
 
   const y = calState.year;
   const m = calState.month;
-  const firstDow = new Date(y, m, 1).getDay();
+  const weekStart = lang === "ko" ? 0 : 1; // 한국은 일요일, 유럽은 월요일부터
+  const firstDow = (new Date(y, m, 1).getDay() - weekStart + 7) % 7;
   const daysInMonth = new Date(y, m + 1, 0).getDate();
   const monthPrefix = `${y}-${String(m + 1).padStart(2, "0")}`;
   const monthLabel = new Date(y, m, 1).toLocaleDateString(loc, { year: "numeric", month: "long" });
-  const wdays = [...Array(7)].map((_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(loc, { weekday: lang === "de" || lang === "ru" ? "short" : "narrow" }));
+  const wdays = [...Array(7)].map((_, i) => new Date(2023, 0, 1 + weekStart + i).toLocaleDateString(loc, { weekday: lang === "de" || lang === "ru" ? "short" : "narrow" }));
 
   // 내 일정: 나라를 고르거나 관심 일정만 볼 때는 뺀다(앱과 같음).
   const showPersonal = signedIn && !calState.savedOnly && calState.country === "ALL" && (calState.kind === "ALL" || calState.kind === "personal");
