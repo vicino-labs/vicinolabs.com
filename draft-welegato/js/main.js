@@ -1,35 +1,44 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss146";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss147";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss146";
-import { ui } from "./ui_text.js?v=swiss146";
-import { initConsent, consentText } from "./features/consent.js?v=swiss146";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss146";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss146";
-import { matchesPro } from "./pro_search.js?v=swiss146";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss146";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss146";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss146";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss146";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss147";
+import { ui } from "./ui_text.js?v=swiss147";
+import { initConsent, consentText } from "./features/consent.js?v=swiss147";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss147";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss147";
+import { errText } from "./errors.js?v=swiss147";
+import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss147";
+import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss147";
+import { matchesPro } from "./pro_search.js?v=swiss147";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss147";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss147";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss147";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss147";
+// 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
+const cardPhoto = (url, fb) => {
+  const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
+  return `src="${esc(small || url || fb)}"${small ? ` data-full="${esc(url)}"` : ""} onerror="const f=this.dataset.full;if(f){delete this.dataset.full;this.src=f}else{this.onerror=null;this.src='${esc(fb)}'}"`;
+};
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss146";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss146";
-import { openProRegister } from "./features/pro_register.js?v=swiss146";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss146";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss146";
-import { showReturnError } from "./features/account_settings.js?v=swiss146";
-import { openChatThread } from "./features/consults.js?v=swiss146";
-import { subscribeConversation } from "./features/realtime.js?v=swiss146";
-import { openRegionModal } from "./features/region.js?v=swiss146";
-import { openSupportSheet } from "./features/support.js?v=swiss146";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss147";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss147";
+import { openProRegister } from "./features/pro_register.js?v=swiss147";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss147";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss147";
+import { showReturnError } from "./features/account_settings.js?v=swiss147";
+import { openChatThread } from "./features/consults.js?v=swiss147";
+import { subscribeConversation } from "./features/realtime.js?v=swiss147";
+import { openRegionModal } from "./features/region.js?v=swiss147";
+import { openSupportSheet } from "./features/support.js?v=swiss147";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
 let _savedLang = null;
 try { _savedLang = localStorage.getItem("wl_lang"); } catch {}
-let lang = SUPPORTED_LANGS.includes(_savedLang) ? _savedLang : (SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de");
+const inLink = readLink(SUPPORTED_LANGS);
+let lang = inLink.lang ? inLink.lang : SUPPORTED_LANGS.includes(_savedLang) ? _savedLang : (SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de");
 let view = "hero"; // "hero" | "app" (separate views — no scrolling from hero into marketplace!)
 let tab = "pros";
 let hiddenProCount = 0;
@@ -340,7 +349,7 @@ async function loadData() {
             p_accompaniment_type: null,
             p_open_only: false
           }).catch(() => sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => []))
-        : sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => [])),
+        : []),
       sbGet("job_posts?status=eq.approved&order=created_at.desc&limit=200&select=id,org_name,title,country,city,description,apply_url,deadline,starts_on,title_i18n,description_i18n").catch(() => []),
       sbGet("music_events?hidden=eq.false&order=created_at.desc&limit=200&select=id,kind,name,name_i18n,organizer,country,city,apply_until,starts_on,details_i18n,url").catch(() => []),
       sbGet("news_items?status=eq.published&order=published_at.desc&limit=200&select=id,kind,country,city,title_i18n,summary_i18n,source_name,source_url,source_date").catch(() => [])
@@ -579,7 +588,7 @@ function openProDetail(p) {
           await sbRpc("request_consultation", { recipient: p.id, message: msg, as_pro: false });
           await loadMemberData();
           cta.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(ui(lang, "상담 요청을 보냈어요!"))}</div>`;
-        } catch (err) { alert(err.message); }
+        } catch (err) { alert(errText(lang, err)); }
       });
     });
   } else {
@@ -598,24 +607,21 @@ function openPostRequestSheet() {
       <div class="field">
         <label>${esc(ui(lang, "분야"))}</label>
         <select id="lrCat">
-          <option value="vocal">${esc(ui(lang, "성악 레슨"))}</option>
-          <option value="instrument">${esc(ui(lang, "악기 레슨"))}</option>
-          <option value="accompaniment">${esc(ui(lang, "반주·오페라 코칭"))}</option>
-          <option value="theory">${esc(ui(lang, "음악이론"))}</option>
-          <option value="performance">${esc(ui(lang, "연주자·앙상블"))}</option>
-          <option value="german">${esc(ui(lang, "독일어 과외"))}</option>
-          <option value="italian">${esc(ui(lang, "이탈리아어"))}</option>
-          <option value="practice_room">${esc(ui(lang, "연습실"))}</option>
+          ${PRO_TEXT.ko.categories.map((c, i) => `<option value="${esc(c)}">${esc((PRO_TEXT[lang] || PRO_TEXT.en).categories[i])}</option>`).join("")}
         </select>
       </div>
+      <div class="field" id="lrInstBox" style="display:none;"><label>${esc(ui(lang, "악기"))}</label><select id="lrInst"><option value="">${esc(ui(lang, "고르지 않음"))}</option>
+        ${INSTRUMENT_IDS.map((id, i) => `<option value="${id}">${esc((PRO_TEXT[lang] || PRO_TEXT.en).instruments[i])}</option>`).join("")}</select></div>
       <div class="field"><label>${esc(ui(lang, "도시 (예: Düsseldorf, Seoul)"))}</label><input id="lrCity" type="text" placeholder="Düsseldorf" /></div>
       <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;margin-bottom:12px;"><input id="lrOnline" type="checkbox" /> ${esc(ui(lang, "온라인 레슨 가능"))}</label>
-      <div class="field"><label>${esc(ui(lang, "찾는 내용"))}</label><textarea id="lrMsg" rows="4" required placeholder="${esc(ui(lang, "원하는 악기, 수준, 희망 일정/지역을 적어 주세요."))}"></textarea></div>
+      <div class="field"><label>${esc(ui(lang, "찾는 내용"))}</label><textarea id="lrMsg" rows="4" maxlength="500" required placeholder="${esc(ui(lang, "원하는 악기, 수준, 희망 일정/지역을 적어 주세요."))}"></textarea><p class="auth-hint">${esc(ui(lang, "전화번호·이메일·링크는 적지 마세요. 연락은 앱 안에서 주고받아요."))}</p></div>
       <div class="err-msg" id="lrErr"></div>
       <button class="btn btn-wine press" type="submit" style="width:100%;padding:12px;">${esc(ui(lang, "글 올리기"))}</button>
     </form>`;
   document.getElementById("detailFoot").innerHTML = "";
   openDetail();
+  const lrCat = document.getElementById("lrCat"), lrInstBox = document.getElementById("lrInstBox");
+  lrCat.addEventListener("change", () => { lrInstBox.style.display = lrCat.value === "악기 레슨" ? "" : "none"; });
   document.getElementById("newLessonReqForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const errEl = document.getElementById("lrErr");
@@ -625,9 +631,9 @@ function openPostRequestSheet() {
     try {
       await sbPost("lesson_requests", {
         user_id: getSession().user.id,
-        category: document.getElementById("lrCat").value,
+        category: lrCat.value,
+        instrument_id: (lrCat.value === "악기 레슨" && document.getElementById("lrInst").value) || null,
         city: city || null,
-        country: city ? (PREFERRED_COUNTRY || "DE") : null,
         online_ok: document.getElementById("lrOnline").checked,
         message: document.getElementById("lrMsg").value.trim(),
         status: "open"
@@ -638,7 +644,7 @@ function openPostRequestSheet() {
       document.querySelectorAll(".m-tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === "students" ? "true" : "false"));
       render();
     } catch (err) {
-      errEl.textContent = err.detail || err.message;
+      errEl.textContent = errText(lang, err);
     }
   });
 }
@@ -665,7 +671,7 @@ function openProContactStudentSheet(s) {
       await loadMemberData();
       document.getElementById("detailBody").innerHTML = `<div class="empty" style="color:var(--green);font-weight:700;">✓ ${esc(ui(lang, "연락을 보냈어요! 상담 요청 탭에서 확인하세요."))}</div>`;
     } catch (err) {
-      document.getElementById("ptsErr").textContent = err.message;
+      document.getElementById("ptsErr").textContent = errText(lang, err);
     }
   });
 }
@@ -888,14 +894,14 @@ function render() {
           tabBeforeChat = "consults"; tab = "chat";
         }
         render();
-      } catch (e) { alert(e.message); btn.disabled = false; }
+      } catch (e) { alert(errText(lang, e)); btn.disabled = false; }
     }));
     box.querySelectorAll("[data-safety-id]").forEach((btn) => btn.addEventListener("click", () => {
       openSafetyMenu({ userId: btn.dataset.safetyUser, name: btn.dataset.safetyName, context: "consultation", contextId: btn.dataset.safetyId, lang, onChange: () => render() });
     }));
     box.querySelectorAll("[data-cancel-id]").forEach((btn) => btn.addEventListener("click", async () => {
       btn.disabled = true;
-      try { await sbRpc("cancel_consultation", { consultation_id: btn.dataset.cancelId }); await loadMemberData(); render(); } catch (e) { alert(e.message); btn.disabled = false; }
+      try { await sbRpc("cancel_consultation", { consultation_id: btn.dataset.cancelId }); await loadMemberData(); render(); } catch (e) { alert(errText(lang, e)); btn.disabled = false; }
     }));
     box.querySelectorAll("[data-open-conv]").forEach((btn) => btn.addEventListener("click", () => {
       window.__wlActiveConvId = btn.dataset.openConv;
@@ -918,7 +924,7 @@ function render() {
       const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
       const fb = fallbackProPhoto(p);
       return `<div class="row-card" style="display:flex;gap:16px;align-items:center;cursor:default;">
-        <img src="${esc(p.photo_path || fb)}" alt="${esc(name)}" onerror="this.onerror=null;this.src='${esc(fb)}'" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
+        <img ${cardPhoto(p.photo_path, fb)} alt="${esc(name)}" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
         <div style="flex:1;min-width:0;">
           <strong style="display:block;font-size:1rem;">${esc(name)}</strong>
           <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([p.country, ...(p.category_labels || []).slice(0, 2)].filter(Boolean).join(" · "))}</span>
@@ -1120,11 +1126,12 @@ function render() {
       if (!body) return;
       body.querySelectorAll("[data-open-share]").forEach((b) => b.addEventListener("click", async () => {
         b.disabled = true;
+        const win = window.open("", "_blank"); // 누른 순간에 열어야 아이폰이 막지 않는다
         const r = await sbFn("chat-share", { action: "open", shareId: b.dataset.openShare }).catch(() => null);
         b.disabled = false;
         const files = r?.ok && Array.isArray(r.data?.files) ? r.data.files : [];
-        if (files[0]?.url) window.open(files[0].url, "_blank", "noopener");
-        else alert(r?.data?.error || (ui(lang, "열 수 없는 파일이에요.")));
+        if (files[0]?.url) { if (win) { win.opener = null; win.location.replace(files[0].url); } else location.assign(files[0].url); }
+        else { win?.close(); alert(r?.data?.error || (ui(lang, "열 수 없는 파일이에요."))); }
       }));
       body.querySelectorAll("[data-revoke-share]").forEach((b) => b.addEventListener("click", async () => {
         if (!confirm(ui(lang, "이 파일 공유를 취소할까요?"))) return;
@@ -1343,7 +1350,7 @@ function render() {
         await sbRpc("set_conversation_archived", { conversation_id: cur.id, archived: next });
         await loadMemberData();
         render();
-      } catch (err) { alert(err.message); }
+      } catch (err) { alert(errText(lang, err)); }
     });
     document.getElementById("scDelBtn").addEventListener("click", async () => {
       const cur = visibleChats.find((c) => c.id === window.__wlActiveConvId);
@@ -1356,7 +1363,7 @@ function render() {
         if (isPhone() && history.state?.wlChat === "room") history.back();
         await loadMemberData();
         render();
-      } catch (err) { alert(err.message); }
+      } catch (err) { alert(errText(lang, err)); }
     });
     document.getElementById("scClipBtn").addEventListener("click", async () => {
       const cid = window.__wlActiveConvId;
@@ -1422,7 +1429,7 @@ function render() {
           currentMsgs.push(inserted);
           paintMsgs(true);
         }
-      } catch (err) { alert(err.message); }
+      } catch (err) { alert(errText(lang, err)); }
     });
     return;
   }
@@ -1464,7 +1471,7 @@ function render() {
       const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
       const isLogo = /logo|studio|musikstudio|academy/i.test(p.photo_path || "") || /studio/i.test(name);
       const fb = fallbackProPhoto(p);
-      const photo = `<img src="${esc(p.photo_path || fb)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(fb)}'" />`;
+      const photo = `<img ${cardPhoto(p.photo_path, fb)} alt="${esc(name)}" loading="lazy" />`;
       const goldSealIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 9.2 4.1 5.8 3.9 4.7 7.2 2 9.5l1.2 3.3L2 16l2.7 2.3 1.1 3.3 3.4-.2L12 23.5l2.8-2.1 3.4.2 1.1-3.3L22 16l-1.2-3.2L22 9.5l-2.7-2.3-1.1-3.3-3.4.2L12 2zm-1.1 14.3-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>`;
       const badge = p.is_partner
         ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;border-radius:999px;padding:4px 10px;">${esc(ui(lang, "제휴"))}</span>`
@@ -1525,7 +1532,7 @@ function render() {
         const chip = isClosed
           ? `<span style="padding:4px 10px;border-radius:999px;background:#F7DFE1;color:#A1202A;font-size:0.75rem;font-weight:700;flex:0 0 auto;">${esc(ui(lang, "마감"))}</span>`
           : `<span style="padding:4px 10px;border-radius:999px;background:#E7F3EC;color:#1F6B43;font-size:0.75rem;font-weight:700;flex:0 0 auto;">${esc(ui(lang, "모집중"))}</span>`;
-        const tags = [s.category, s.city ? `📍 ${s.city}` : ""].filter(Boolean)
+        const tags = [trCat(s.category), s.instrument_id ? (PRO_TEXT[lang] || PRO_TEXT.en).instruments[INSTRUMENT_IDS.indexOf(s.instrument_id)] : "", s.city ? `📍 ${s.city}` : ""].filter(Boolean)
           .map((t) => `<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#F5EFE5;color:var(--ink-soft);font-size:0.75rem;font-weight:500;">${esc(t)}</span>`).join("");
         return `<div style="border:1px solid #E9E0D1;border-radius:16px;background:${isClosed ? "#F7F3EC" : "#FFFFFF"};padding:20px 22px;opacity:${isClosed ? 0.78 : 1};box-shadow:0 2px 10px rgba(0,0,0,0.025);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
@@ -1555,7 +1562,7 @@ function render() {
     const shown = session ? items : items.slice(0, PUBLIC_PREVIEW_LIMIT);
     document.getElementById("statusText").textContent = (!session && items.length > PUBLIC_PREVIEW_LIMIT) ? d.previewNote(shown.length, items.length) : d.results(items.length);
     if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-    box.innerHTML = shown.map((j) => `<a class="row-card press" href="${esc(j.apply_url || '#')}" target="_blank" rel="noopener"><div class="row-meta"><span>${esc(j.org_name || "")}</span><span class="muted">${esc([j.city, j.country].filter(Boolean).join(" · "))}</span></div><h3 class="row-title">${esc(pickI18n(j.title_i18n, lang, j.title))}</h3><p class="row-desc">${esc(pickI18n(j.description_i18n, lang, j.description))}</p><div class="row-foot"><span>${esc(j.deadline ? `${d.deadline}: ${j.deadline}` : (j.starts_on ? `${d.starts}: ${j.starts_on}` : ""))}</span><span style="color:var(--wine);font-weight:700;">${esc(d.apply)}</span></div></a>`).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
+    box.innerHTML = shown.map((j) => `<a class="row-card press" href="${esc(webUrl(j.apply_url) || '#')}" target="_blank" rel="noopener"><div class="row-meta"><span>${esc(j.org_name || "")}</span><span class="muted">${esc([j.city, j.country].filter(Boolean).join(" · "))}</span></div><h3 class="row-title">${esc(pickI18n(j.title_i18n, lang, j.title))}</h3><p class="row-desc">${esc(pickI18n(j.description_i18n, lang, j.description))}</p><div class="row-foot"><span>${esc(j.deadline ? `${d.deadline}: ${j.deadline}` : (j.starts_on ? `${d.starts}: ${j.starts_on}` : ""))}</span><span style="color:var(--wine);font-weight:700;">${esc(d.apply)}</span></div></a>`).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
   } else if (tab === "events") {
     if (q) items = items.filter((e) => [e.name, e.organizer, e.city, e.country, pickI18n(e.name_i18n, lang)].join(" ").toLowerCase().includes(q));
     document.getElementById("statusText").textContent = d.results(items.length);
@@ -1566,7 +1573,7 @@ function render() {
     const shown = session ? items : items.slice(0, PUBLIC_PREVIEW_LIMIT);
     document.getElementById("statusText").textContent = (!session && items.length > PUBLIC_PREVIEW_LIMIT) ? d.previewNote(shown.length, items.length) : d.results(items.length);
     if (!items.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
-    box.innerHTML = shown.map((n) => `<a class="row-card press" href="${esc(n.source_url || '#')}" target="_blank" rel="noopener"><div class="row-meta"><span>${esc(n.source_name || n.kind || "news")}</span><span class="muted">${esc([n.city, n.country].filter(Boolean).join(" · "))}</span></div><h3 class="row-title">${esc(pickI18n(n.title_i18n, lang, ""))}</h3><p class="row-desc">${esc(pickI18n(n.summary_i18n, lang, ""))}</p><div class="row-foot"><span>${esc(n.source_date || "")}</span><span style="color:var(--wine);font-weight:700;">${esc(d.open)}</span></div></a>`).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
+    box.innerHTML = shown.map((n) => `<a class="row-card press" href="${esc(webUrl(n.source_url) || '#')}" target="_blank" rel="noopener"><div class="row-meta"><span>${esc(n.source_name || n.kind || "news")}</span><span class="muted">${esc([n.city, n.country].filter(Boolean).join(" · "))}</span></div><h3 class="row-title">${esc(pickI18n(n.title_i18n, lang, ""))}</h3><p class="row-desc">${esc(pickI18n(n.summary_i18n, lang, ""))}</p><div class="row-foot"><span>${esc(n.source_date || "")}</span><span style="color:var(--wine);font-weight:700;">${esc(d.open)}</span></div></a>`).join("") + gateHtml(items.length, PUBLIC_PREVIEW_LIMIT);
   }
   box.querySelectorAll("[data-open-auth]").forEach((b) => b.addEventListener("click", () => openAuthModal(lang, onSignedIn)));
 }
@@ -1616,7 +1623,23 @@ async function onSignedIn() {
   afterSignIn(lang, onSignedIn);
   startPush(() => lang);
   await loadData();
+  openKept();
 }
+
+// 주소로 부탁받은 화면을 연다. 로그인해야 하면 로그인부터.
+function openLinked(want) {
+  if (!want) return;
+  if (!getSession()) {
+    if (want.pro && STORE.pros.some((p) => p.id === want.pro)) return openProDetail(STORE.pros.find((p) => p.id === want.pro));
+    keepForLogin(want);
+    openAuthModal(lang, onSignedIn);
+    return;
+  }
+  if (want.pro) { const p = STORE.pros.find((x) => x.id === want.pro); if (p) openProDetail(p); }
+  else if (want.open === "consultations") jumpTab("consults");
+  else if (want.open) openWalletSheet({ lang, pointBalance, openDetail, closeDetail, tab: want.open === "pro-plus" ? "sub" : "pkg" });
+}
+function openKept() { openLinked(takeKept()); }
 
 function onLogout() {
   removePushToken(); // 로그인 정보를 지우기 전에
@@ -1848,10 +1871,15 @@ navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.welega
 
 applyLang(lang);
 initConsent(() => lang);
-  if (fromOAuth || getSession()) showView("app");
+  const linkedSearch = searchText(inLink, lang);
+  if (linkedSearch) document.getElementById("qInput").value = linkedSearch;
+  if (fromOAuth || getSession() || linkedSearch || inLink.from || inLink.pro || inLink.open) showView("app");
   else showView("hero");
   if (getSession()) { afterSignIn(lang, onSignedIn, { askRole: fromOAuth }); startPush(() => lang); }
   await loadData();
+  if (inLink.checkout) toast(ui(lang, { success: "결제가 완료됐어요. 포인트는 잠시 후 반영돼요.", subscribed: "Pro+ 구독이 시작됐어요. 포인트는 잠시 후 반영돼요." }[inLink.checkout] || "결제를 취소했어요."));
+  if (inLink.pro || inLink.open) openLinked({ pro: inLink.pro, open: inLink.open });
+  else if (getSession()) openKept();
   const pushed = new URLSearchParams(location.search).get("push");
   if (pushed) {
     history.replaceState(null, "", location.pathname);

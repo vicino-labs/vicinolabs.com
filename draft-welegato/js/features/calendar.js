@@ -1,5 +1,6 @@
-import { getSession } from "../supabase.js?v=swiss146";
-import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss146";
+import { webUrl } from "../links.js?v=swiss147";
+import { getSession } from "../supabase.js?v=swiss147";
+import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss147";
 // Music Calendar 2-column view (matches original app's MusicCalendarScreen)
 const calState = {
   year: new Date().getFullYear(),
@@ -153,7 +154,7 @@ export function renderMusicCalendar(box, events, opts) {
       start ? `${t.musicEventDates} ${start}` : ""
     ].filter(Boolean).join("  ·  ");
     const tag = e.url ? "a" : "div";
-    const href = e.url ? `href="${esc(e.url)}" target="_blank" rel="noopener"` : "";
+    const href = e.url ? `href="${esc(webUrl(e.url))}" target="_blank" rel="noopener"` : "";
     const on = my.saves.has(e.id);
     return `<div class="cal-item"><${tag} ${href} class="press" style="display:block;border:1px solid #E9E0D1;border-radius:14px;background:${muted ? "#F7F3EC" : "#FFFFFF"};padding:15px 18px;text-decoration:none;color:var(--ink);opacity:${muted ? 0.8 : 1};box-shadow:0 2px 8px rgba(0,0,0,0.02);">
       <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">${esc(meta)}</div>

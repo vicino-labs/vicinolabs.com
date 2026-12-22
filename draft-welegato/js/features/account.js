@@ -1,18 +1,19 @@
-import { ui } from "../ui_text.js?v=swiss146";
-import { renderPasskeySection } from "./passkey.js?v=swiss146";
-import { esc, pickI18n } from "../config.js?v=swiss146";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss146";
-import { isAdminSession, openAdminModal, cancelProRegistration, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss146";
-import { openAccountSettings } from "./account_settings.js?v=swiss146";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss146";
-import { PRO_TEXT } from "./pro_text.js?v=swiss146";
-import { openProProfileEdit } from "./profile_edit.js?v=swiss146";
+import { ui } from "../ui_text.js?v=swiss147";
+import { errText } from "../errors.js?v=swiss147";
+import { renderPasskeySection } from "./passkey.js?v=swiss147";
+import { esc, pickI18n } from "../config.js?v=swiss147";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss147";
+import { isAdminSession, openAdminModal, cancelProRegistration, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss147";
+import { openAccountSettings } from "./account_settings.js?v=swiss147";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss147";
+import { PRO_TEXT } from "./pro_text.js?v=swiss147";
+import { openProProfileEdit } from "./profile_edit.js?v=swiss147";
 
 // 결제 동의와 포인트 내역 이름은 앱(app_*.arb)과 같은 문장이다.
 const WAIVER = { pkg: "결제 즉시 포인트를 지급받는 데 동의하며, 이로써 14일 청약철회권이 소멸됨을 확인합니다.", sub: "구독이 즉시 시작되는 데 동의하며, 14일 이내에 철회하면 이미 제공된 부분(지급된 포인트 포함)을 뺀 금액만 돌려받는다는 것을 확인합니다." };
 const REASONS = { launch_grant: "출시 혜택", referral_bonus: "추천 보상", promo_expired: "무료 포인트 기간 만료", beta_grant: "베타 무료 포인트", consultation_sent: "상담 제안", consultation_accepted: "상담 수락", consultation_refund: "포인트 환불", purchase: "충전", admin_adjust: "관리자 조정", purchase_refund: "결제 취소 차감", subscription_grant: "Pro+ 월간 포인트", subscription_bonus: "Pro+ 충전 보너스", subscription_refund: "구독 환불 차감" };
 
-export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail, onBack }) {
+export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail, onBack, tab }) {
   const session = getSession();
   if (!session) return;
   const uid = session.user.id;
@@ -114,15 +115,16 @@ export async function openWalletSheet({ lang, pointBalance, openDetail, closeDet
         alert(msg);
         return;
       }
-      if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
+      if (res.data?.url) location.assign(res.data.url);
     }
 
     document.querySelectorAll("[data-buy-pkg]").forEach((b) => b.addEventListener("click", () => checkout({ package_id: b.dataset.buyPkg })));
     document.querySelectorAll("[data-buy-plan]").forEach((b) => b.addEventListener("click", () => checkout({ plan_id: b.dataset.buyPlan })));
+    if (tab && tab !== "pkg") document.querySelector(`[data-wl-tab="${tab}"]`)?.click();
     const bp = document.getElementById("billingPortalBtn");
     if (bp) bp.addEventListener("click", async () => {
       const res = await sbFn("billing-portal");
-      if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
+      if (res.data?.url) location.assign(res.data.url);
       else alert(ui(lang, "지금은 열 수 없어요. 잠시 뒤 다시 해 주세요."));
     });
   } catch (e) {
@@ -242,7 +244,7 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
         : `<div style="padding:20px;text-align:center;color:var(--muted);">${esc(ui(lang, "아직 올린 글이 없어요."))}</div>`;
       document.querySelectorAll("[data-reopen-id]").forEach((b) => b.addEventListener("click", async () => {
         b.disabled = true;
-        try { await reopenLessonRequest(b.dataset.reopenId); alert(ui(lang, "다시 열었어요!")); } catch (e) { alert(e.message); b.disabled = false; }
+        try { await reopenLessonRequest(b.dataset.reopenId); alert(ui(lang, "다시 열었어요!")); } catch (e) { alert(errText(lang, e)); b.disabled = false; }
       }));
     });
     const favBtn = document.getElementById("mpFavInfo");
