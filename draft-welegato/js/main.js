@@ -1,20 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss179";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss180";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss179";
-import { ui } from "./ui_text.js?v=swiss179";
-import { initConsent, consentText } from "./features/consent.js?v=swiss179";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss179";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss179";
-import { errText } from "./errors.js?v=swiss179";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss179";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss179";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss179";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss179";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss179";
-import { applyHelpText } from "./help_text.js?v=swiss179";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss179";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss179";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss179";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss180";
+import { ui } from "./ui_text.js?v=swiss180";
+import { initConsent, consentText } from "./features/consent.js?v=swiss180";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss180";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss180";
+import { errText } from "./errors.js?v=swiss180";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss180";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss180";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss180";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss180";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss180";
+import { applyHelpText } from "./help_text.js?v=swiss180";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss180";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss180";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss180";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,16 +32,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss179";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss179";
-import { openProRegister } from "./features/pro_register.js?v=swiss179";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss179";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss179";
-import { showReturnError } from "./features/account_settings.js?v=swiss179";
-import { openChatThread } from "./features/consults.js?v=swiss179";
-import { subscribeConversation } from "./features/realtime.js?v=swiss179";
-import { openRegionModal } from "./features/region.js?v=swiss179";
-import { openSupportSheet } from "./features/support.js?v=swiss179";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss180";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss180";
+import { openProRegister } from "./features/pro_register.js?v=swiss180";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss180";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss180";
+import { showReturnError } from "./features/account_settings.js?v=swiss180";
+import { openChatThread } from "./features/consults.js?v=swiss180";
+import { subscribeConversation } from "./features/realtime.js?v=swiss180";
+import { openRegionModal } from "./features/region.js?v=swiss180";
+import { openSupportSheet } from "./features/support.js?v=swiss180";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -597,7 +597,7 @@ function openProDetail(p) {
     openSafetyMenu({ userId: p.id, name, context: "profile", lang, onChange: () => { closeDetail(); render(); } });
   });
   const cta = document.getElementById("stickyCtaBox");
-  cta.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="width:100%;">${esc(ui(lang, "상담 요청하기 →"))}</button>`;
+  cta.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="width:100%;">${esc(ui(lang, "상담 신청하기 →"))}</button>`;
   document.getElementById("startChatBtn").addEventListener("click", (e) => {
     if (!getSession()) { closeDetail(); askLoginToConsult(p); return; }
     e.currentTarget.disabled = true;
@@ -623,8 +623,8 @@ async function startConsult(p, name, box) {
   }
   if (!box.isConnected) return;
   box.innerHTML = `<form id="consultReqForm" style="display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;">
-    <textarea id="consultMsg" rows="4" required aria-label="${esc(ui(lang, "상담 요청 보내기"))}" placeholder="${esc(ui(lang, "첫 인사·원하는 수업/일정 등을 간단히 적어 주세요"))}" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:1rem;outline:none;"></textarea>
-    <button class="btn btn-wine press" type="submit" style="width:100%;">${esc(ui(lang, "상담 요청 보내기"))}</button>
+    <textarea id="consultMsg" rows="4" required aria-label="${esc(ui(lang, "상담 신청하기"))}" placeholder="${esc(ui(lang, "첫 인사·원하는 수업/일정 등을 간단히 적어 주세요"))}" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:1rem;outline:none;"></textarea>
+    <button class="btn btn-wine press" type="submit" style="width:100%;">${esc(ui(lang, "상담 신청하기"))}</button>
   </form>`;
   const form = box.querySelector("form"), msgEl = box.querySelector("textarea"), send = box.querySelector("button");
   form.addEventListener("submit", async (e) => {
@@ -635,7 +635,7 @@ async function startConsult(p, name, box) {
     try {
       await sbRpc("request_consultation", { recipient: p.id, message: msg, as_pro: false });
       await loadMemberData();
-      box.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(ui(lang, "상담 요청을 보냈습니다!"))}</div>`;
+      box.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(ui(lang, "상담을 신청했습니다!"))}</div>`;
     } catch (err) { alert(errText(lang, err)); send.disabled = false; }
   });
 }
@@ -644,7 +644,7 @@ async function startConsult(p, name, box) {
 function openConsultSheet(p) {
   const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
   const fb = fallbackProPhoto(p);
-  document.getElementById("dHeadTitle").textContent = ui(lang, "상담 요청하기 →").replace(/\s*→$/, "");
+  document.getElementById("dHeadTitle").textContent = ui(lang, "상담 신청하기 →").replace(/\s*→$/, "");
   document.getElementById("detailBody").innerHTML = `
     <button type="button" class="cs-pro press" id="csPro"><img ${cardPhoto(p.photo_path, fb, p.public_profile && p.public_slug)} alt="" />
       <span><strong>${esc(name)}</strong><small>${esc([subjectLine(p, lang), [countryLabel(p.country, lang), cityName(p.postal_code, lang)].filter(Boolean).join(" ")].filter(Boolean).join(" · "))}</small></span></button>

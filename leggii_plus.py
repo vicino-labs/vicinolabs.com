@@ -412,8 +412,8 @@ BUY_BODY = """
   <p class="who"><span data-t="logged"></span>: <b id="whome"></b></p>
   <div class="row"><button type="button" class="btn ghost" data-out data-t="logout"></button></div>
   <p class="fine" style="margin-top:14px">
-    <a href="https://app.welegato.com/" target="_blank" rel="noopener" data-t="acc_settings"></a> ·
-    <a href="https://app.welegato.com/" target="_blank" rel="noopener" data-t="acc_pw"></a> ·
+    <a href="https://welegato.com/" target="_blank" rel="noopener" data-t="acc_settings"></a> ·
+    <a href="https://welegato.com/" target="_blank" rel="noopener" data-t="acc_pw"></a> ·
     <a href="https://welegato.com/konto-loeschen/" target="_blank" rel="noopener" data-t="acc_delete"></a></p>
 </div>
 

@@ -72,7 +72,7 @@ export const AUTH_TEXT = {
   "webKakao": "카카오로 계속하기",
   "webApple": "Apple로 계속하기",
   "webContact": "{name}님께 문의하기",
-  "webContactHint": "로그인하면 바로 상담 요청을 보낼 수 있습니다.",
+  "webContactHint": "로그인하면 바로 상담을 신청할 수 있습니다.",
   "webGetCode": "코드 받기"
  },
  "de": {
