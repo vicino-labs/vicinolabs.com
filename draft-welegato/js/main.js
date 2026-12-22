@@ -1,20 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss176";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss177";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss176";
-import { ui } from "./ui_text.js?v=swiss176";
-import { initConsent, consentText } from "./features/consent.js?v=swiss176";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss176";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss176";
-import { errText } from "./errors.js?v=swiss176";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss176";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss176";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss176";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss176";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss176";
-import { applyHelpText } from "./help_text.js?v=swiss176";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss176";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss176";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss176";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss177";
+import { ui } from "./ui_text.js?v=swiss177";
+import { initConsent, consentText } from "./features/consent.js?v=swiss177";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss177";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss177";
+import { errText } from "./errors.js?v=swiss177";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss177";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss177";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss177";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss177";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss177";
+import { applyHelpText } from "./help_text.js?v=swiss177";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss177";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss177";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss177";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,16 +32,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss176";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss176";
-import { openProRegister } from "./features/pro_register.js?v=swiss176";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss176";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss176";
-import { showReturnError } from "./features/account_settings.js?v=swiss176";
-import { openChatThread } from "./features/consults.js?v=swiss176";
-import { subscribeConversation } from "./features/realtime.js?v=swiss176";
-import { openRegionModal } from "./features/region.js?v=swiss176";
-import { openSupportSheet } from "./features/support.js?v=swiss176";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss177";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss177";
+import { openProRegister } from "./features/pro_register.js?v=swiss177";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss177";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss177";
+import { showReturnError } from "./features/account_settings.js?v=swiss177";
+import { openChatThread } from "./features/consults.js?v=swiss177";
+import { subscribeConversation } from "./features/realtime.js?v=swiss177";
+import { openRegionModal } from "./features/region.js?v=swiss177";
+import { openSupportSheet } from "./features/support.js?v=swiss177";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -996,7 +996,7 @@ function render() {
       </div>`;
     }).join("");
     box.querySelectorAll("[data-unfav-id]").forEach((b) => b.addEventListener("click", () => { toggleFav(b.dataset.unfavId); render(); }));
-    box.querySelectorAll("[data-pro-id]").forEach((b) => b.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === b.dataset.proId); if (p) (want.open === "consult" && p.id !== getSession().user?.id ? openConsultSheet : openProDetail)(p); }));
+    box.querySelectorAll("[data-pro-id]").forEach((b) => b.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === b.dataset.proId); if (p) openProDetail(p); }));
     return;
   }
 
@@ -1576,7 +1576,7 @@ function render() {
       el.setAttribute("aria-pressed", String(on));
       document.getElementById("navFavCnt").textContent = String(favIds.size);
     }));
-    box.querySelectorAll("[data-pro-id]").forEach((btn) => btn.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === btn.dataset.proId); if (p) (want.open === "consult" && p.id !== getSession().user?.id ? openConsultSheet : openProDetail)(p); }));
+    box.querySelectorAll("[data-pro-id]").forEach((btn) => btn.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === btn.dataset.proId); if (p) openProDetail(p); }));
     romanizeMissingNames(box);
   } else if (tab === "students") {
     box.className = "req-list";
