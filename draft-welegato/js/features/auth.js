@@ -1,14 +1,14 @@
 // 로그인 · 가입 · 메일 코드 확인 · 비밀번호 재설정 · 역할 선택. 순서와 규칙은 앱과 같다
 // (signup_screen, email_code_verification_screen, reset_password_screen, role_choice_screen).
-import { passkeyReady, passkeyText, passkeyError, signInWithPasskey } from "./passkey.js?v=swiss150";
-import { TURNSTILE_SITE_KEY, APPLE_WEB, esc } from "../config.js?v=swiss150";
+import { passkeyReady, passkeyText, passkeyError, signInWithPasskey } from "./passkey.js?v=swiss151";
+import { TURNSTILE_SITE_KEY, APPLE_WEB, esc } from "../config.js?v=swiss151";
 import {
   signInPassword, signUpPassword, sendPasswordReset, startOAuth, verifyEmailCode, resendSignUpCode, changePassword,
   saveSession, getSession, sbGet, sbRpc, sbFn, sbChange
-} from "../supabase.js?v=swiss150";
-import { trackSignup, consentText } from "./consent.js?v=swiss150";
-import { toast } from "./safety.js?v=swiss150";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss150";
+} from "../supabase.js?v=swiss151";
+import { trackSignup, consentText } from "./consent.js?v=swiss151";
+import { toast } from "./safety.js?v=swiss151";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss151";
 
 const DISPOSABLE = new Set(["10minutemail.com", "10minutemail.net", "20minutemail.com", "33mail.com", "dispostable.com", "emailondeck.com", "fakeinbox.com", "getairmail.com", "getnada.com", "guerrillamail.com", "guerrillamail.net", "guerrillamail.org", "guerrillamailblock.com", "harakirimail.com", "inboxbear.com", "maildrop.cc", "mailinator.com", "mailinator.net", "mailnesia.com", "mailsac.com", "mintemail.com", "moakt.com", "mohmal.com", "mytemp.email", "sharklasers.com", "spamgourmet.com", "temp-mail.org", "tempail.com", "tempinbox.com", "tempmail.com", "tempmail.net", "tempmailo.com", "tempr.email", "throwawaymail.com", "trashmail.com", "yopmail.com", "yopmail.fr", "yopmail.net"]);
 const COMMON = ["password", "passwort", "qwerty", "qwertz", "asdf", "welegato", "iloveyou", "letmein", "admin"];
@@ -76,6 +76,7 @@ function ensureTurnstile() {
   turnstileWidgetId = window.turnstile.render("#turnstileBox", {
     sitekey: TURNSTILE_SITE_KEY,
     theme: "light",
+    language: document.documentElement.lang || "auto",
     callback: (tk) => {
       captchaToken = tk;
       // 보안 확인을 하라는 말만 지운다. 비밀번호 오류 등은 그대로 둔다.
