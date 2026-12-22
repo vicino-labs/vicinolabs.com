@@ -65,6 +65,8 @@ const UI = {
   "경력, 가능 시간, 수업 방식 등을 간단히 적어 주세요.": ["Erfahrung, freie Zeiten und Ihre Art zu unterrichten", "Your experience, availability and teaching style", "Esperienza, disponibilità e metodo di insegnamento", "Expérience, disponibilités et façon d’enseigner", "Experiencia, disponibilidad y forma de enseñar", "请简单写下经历、可授课时间和教学方式", "Опыт, свободное время и подход к занятиям"],
   "연락 보내기 (20P)": ["Senden (20 Punkte)", "Send (20 points)", "Invia (20 punti)", "Envoyer (20 points)", "Enviar (20 puntos)", "发送（20 积分）", "Отправить (20 баллов)"],
   "연락을 보냈습니다! 상담 요청 탭에서 확인하세요.": ["Gesendet! Sie finden es unter „Anfragen“.", "Sent! You’ll find it under Requests.", "Inviato! Lo trovi nelle richieste.", "Envoyé ! Vous le trouverez dans les demandes.", "¡Enviado! Lo encontrarás en las solicitudes.", "已发送！可在咨询中查看。", "Отправлено! Смотрите в разделе запросов."],
+  "받은 요청·보낸 요청 보기": ["Erhaltene und gesendete Anfragen", "Received and sent requests", "Richieste ricevute e inviate", "Demandes reçues et envoyées", "Solicitudes recibidas y enviadas", "收到和发出的请求", "Входящие и отправленные запросы"],
+  "새 요청 {n}건": ["{n} neu", "{n} new", "{n} nuove", "{n} nouvelle(s)", "{n} nuevas", "{n} 条新的", "Новых: {n}"],
   "상담 요청 보기 ({n}) →": ["Anfragen ansehen ({n}) →", "View requests ({n}) →", "Vedi le richieste ({n}) →", "Voir les demandes ({n}) →", "Ver solicitudes ({n}) →", "查看咨询 ({n}) →", "Смотреть запросы ({n}) →"],
   "채팅 보기 →": ["Zu den Chats →", "Open chats →", "Vai alle chat →", "Voir les discussions →", "Ver chats →", "查看聊天 →", "Открыть чаты →"],
   "상담 요청": ["Anfragen", "Requests", "Richieste", "Demandes", "Solicitudes", "咨询", "Запросы"],

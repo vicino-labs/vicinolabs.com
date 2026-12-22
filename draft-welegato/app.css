@@ -1189,3 +1189,15 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .sup-send { flex: 0 0 46px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--wine); color: #FFFFFF; display: grid; place-items: center; cursor: pointer; }
 .sup-channels { display: flex; gap: 8px; margin-top: 10px; }
 .sup-channels .btn { flex: 1 1 0; min-width: 0; min-height: 40px; border-radius: 999px; padding: 6px 8px; font-size: 0.8rem; }
+
+/* 채팅·상담 맨 위 한 줄: 앱의 「상담 요청」 줄과 같은 모양. */
+.chat-summary-bar { padding: 4px 16px 10px !important; }
+.sum-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.sum-ic { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; background: var(--wine-soft); color: var(--wine); display: grid; place-items: center; }
+.sum-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sum-tx strong { font-size: 0.95rem; }
+.sum-tx span { font-size: 0.84rem; color: var(--ink-soft); }
+.sum-tx .is-new { color: var(--wine); font-weight: 600; }
+.sum-go { font-size: 1.5rem; line-height: 1; color: var(--ink-soft); }
+.sum-note { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.74rem; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.sc-filter-btn.is-active { background: var(--ink); border-color: var(--ink); }

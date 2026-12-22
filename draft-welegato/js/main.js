@@ -1,18 +1,18 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss155";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss156";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss155";
-import { ui } from "./ui_text.js?v=swiss155";
-import { initConsent, consentText } from "./features/consent.js?v=swiss155";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss155";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss155";
-import { errText } from "./errors.js?v=swiss155";
-import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss155";
-import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss155";
-import { matchesPro } from "./pro_search.js?v=swiss155";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss155";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss155";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss155";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss155";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss156";
+import { ui } from "./ui_text.js?v=swiss156";
+import { initConsent, consentText } from "./features/consent.js?v=swiss156";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss156";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss156";
+import { errText } from "./errors.js?v=swiss156";
+import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss156";
+import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss156";
+import { matchesPro } from "./pro_search.js?v=swiss156";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss156";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss156";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss156";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss156";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 const cardPhoto = (url, fb) => {
   const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
@@ -27,16 +27,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss155";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss155";
-import { openProRegister } from "./features/pro_register.js?v=swiss155";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss155";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss155";
-import { showReturnError } from "./features/account_settings.js?v=swiss155";
-import { openChatThread } from "./features/consults.js?v=swiss155";
-import { subscribeConversation } from "./features/realtime.js?v=swiss155";
-import { openRegionModal } from "./features/region.js?v=swiss155";
-import { openSupportSheet } from "./features/support.js?v=swiss155";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss156";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss156";
+import { openProRegister } from "./features/pro_register.js?v=swiss156";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss156";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss156";
+import { showReturnError } from "./features/account_settings.js?v=swiss156";
+import { openChatThread } from "./features/consults.js?v=swiss156";
+import { subscribeConversation } from "./features/realtime.js?v=swiss156";
+import { openRegionModal } from "./features/region.js?v=swiss156";
+import { openSupportSheet } from "./features/support.js?v=swiss156";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -94,7 +94,7 @@ const hhmm = (iso) => { const t = new Date(iso || ""); return isNaN(t) ? "" : `$
 const listTime = (iso) => {
   const t = new Date(iso || "");
   if (isNaN(t)) return "";
-  return t.toDateString() === new Date().toDateString() ? hhmm(iso) : `${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  return t.toDateString() === new Date().toDateString() ? hhmm(iso) : t.toLocaleDateString(lang, { month: "short", day: "numeric" });
 };
 
 const ROM_CACHE = new Map();
@@ -134,8 +134,18 @@ function convOtherId(c, uid) {
   if (a || b) return a === uid ? (b || "") : (a || "");
   return c.pro_user === uid ? (c.student_user || c.member_user || "") : (c.pro_user || "");
 }
-function resolvePersonName(otherId, fallback = "") {
+// 상대가 이 상담에서 프로로 나섰는지(앱 counterpartActsAsPro 와 같은 규칙).
+const consOtherIsPro = (c, uid) => (c.requester_id === uid ? !c.requester_is_pro : Boolean(c.requester_is_pro));
+// 대화방: 방에 적힌 프로 쪽 → 상담 기록 → 모르면 프로 정보.
+function convOtherIsPro(c, uid) {
+  if (c?.pro_user) return c.pro_user !== uid;
+  const cons = (STORE.consults || []).filter((x) => x.conversation_id === c?.id).pop();
+  return cons ? consOtherIsPro(cons, uid) : true;
+}
+// 학생으로 연락한 사람은 프로 등록이 있어도 회원 이름만 보인다(asPro = false).
+function resolvePersonName(otherId, fallback = "", asPro = true) {
   if (!otherId) return fallback;
+  if (!asPro) return STORE.members?.[otherId]?.display_name || fallback;
   const pro = (STORE.pros || []).find((p) => p.id === otherId || p.user_id === otherId);
   const proName = pickPersonName(pro);
   if (proName) return proName;
@@ -286,6 +296,7 @@ async function loadMemberData() {
       sbGet(`expert_profiles?id=in.(${ids.map(encodeURIComponent).join(",")})&select=id,display_name,display_name_latin,photo_path,category_labels`).catch(() => [])
     ]);
     const people = { ...(STORE.people || {}) };
+    STORE.members = Object.fromEntries((Array.isArray(memberRows) ? memberRows : []).filter((m) => m?.id).map((m) => [m.id, m]));
     if (Array.isArray(memberRows)) {
       memberRows.forEach((r) => { if (r?.id) people[r.id] = { ...(people[r.id] || {}), ...r }; });
     }
@@ -699,31 +710,25 @@ function renderSummaryBar() {
       searchFormEl.parentNode.insertBefore(sumBar, searchFormEl);
     }
     const uid = getSession()?.user?.id;
+    const fresh = (STORE.consults || []).filter((c) => c.recipient_id === uid && (c.status || "pending") === "pending").length;
+    const toConsults = tab === "chat";
+    const goTab = toConsults ? "consults" : "chat";
     const unreadCnt = unreadTotal();
-    const consCnt = (STORE.consults || []).length;
-    const trOn = window.__wlChatShowTr !== false;
-    const goTab = tab === "chat" ? "consults" : "chat";
-    const goLabel = tab === "chat"
-      ? (ui(lang, "상담 요청 보기 ({n}) →", { n: consCnt }))
-      : (ui(lang, "채팅 보기 →"));
-    sumBar.style.display = "flex";
-    sumBar.style.flexDirection = "column";
-    sumBar.style.alignItems = "stretch";
-    sumBar.style.gap = "8px";
-    sumBar.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0;">
-        <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(ui(lang, "상담 요청"))} ${consCnt}</strong></span>
-        <span style="color:#DDD3C5;">·</span>
-        <span style="font-size:0.88rem;color:var(--ink);"><strong>${esc(ui(lang, "안 읽은 메시지"))} <span id="sumUnread">${unreadCnt}</span></strong></span>
-        <button type="button" id="sumTrToggle" class="press" style="display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:inherit;background:${trOn ? "#F4E7E9" : "#F3EFE8"};color:${trOn ? "#6B1D2A" : "var(--muted)"};border:1px solid ${trOn ? "#E3C7CC" : "#E5DCCE"};">文A ${esc(ui(lang, "자동 번역 {s}", { s: trOn ? "ON" : "OFF" }))}</button>
-      </div>
-      <button type="button" class="btn btn-wine press" id="sumGoBtn" style="padding:9px 18px;font-size:0.83rem;border-radius:999px;flex:0 0 auto;white-space:nowrap;">${esc(goLabel)}</button>
-    </div>
-    <div style="font-size:0.74rem;color:var(--muted);padding-top:6px;border-top:1px solid #F0EAE0;">${esc(ui(lang, "위레가토는 레슨비를 중개하지 않습니다. 직거래 송금·선입금·개인정보 요구 시 사기에 유의해 주세요."))}</div>`;
-    document.getElementById("sumTrToggle")?.addEventListener("click", () => {
-      window.__wlChatShowTr = !(window.__wlChatShowTr !== false);
-      render();
-    });
+    const count = toConsults ? fresh : unreadCnt;
+    const sub = toConsults
+      ? (fresh ? ui(lang, "새 요청 {n}건", { n: fresh }) : ui(lang, "받은 요청·보낸 요청 보기"))
+      : `${ui(lang, "안 읽은 메시지")} ${unreadCnt}`;
+    const icon = toConsults
+      ? '<path d="M4 4h11v8H8l-4 3z"/><path d="M9 15.5V16h7l4 3V8h-2"/>'
+      : '<path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/>';
+    sumBar.style.display = "block";
+    sumBar.innerHTML = `<button type="button" id="sumGoBtn" class="sum-row press">
+      <span class="sum-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">${icon}</svg></span>
+      <span class="sum-tx"><strong>${esc(toConsults ? ui(lang, "상담 요청") : COPY[lang].chat)}</strong><span class="${count ? "is-new" : ""}">${esc(sub)}</span></span>
+      ${count ? `<span class="conv-unread">${count}</span>` : ""}
+      <span class="sum-go" aria-hidden="true">›</span>
+    </button>
+    <p class="sum-note">${esc(ui(lang, "위레가토는 레슨비를 중개하지 않습니다. 직거래 송금·선입금·개인정보 요구 시 사기에 유의해 주세요."))}</p>`;
     document.getElementById("sumGoBtn")?.addEventListener("click", () => {
       tab = goTab;
       render();
@@ -871,7 +876,7 @@ function render() {
     box.innerHTML = STORE.consults.map((c) => {
       const incoming = c.recipient_id === uid;
       const otherId = incoming ? c.requester_id : c.recipient_id;
-      const otherName = resolvePersonName(otherId, c.requester_name || "");
+      const otherName = resolvePersonName(otherId, incoming ? (c.requester_name || "") : "", consOtherIsPro(c, uid));
       const st = c.status || "pending";
       const stLabel = st === "accepted" ? cm.acc : st === "declined" ? cm.dec : st === "canceled" ? cm.can : (incoming ? cm.inc : cm.snt);
       let actions = "";
@@ -974,13 +979,14 @@ function render() {
     const convName = (c) => {
       if (!c) return "Chat";
       const otherId = convOtherId(c, uid);
-      const resolved = resolvePersonName(otherId, "");
+      const asPro = convOtherIsPro(c, uid);
+      const resolved = resolvePersonName(otherId, "", asPro);
       if (resolved) return resolved;
       if (!otherId) return ui(lang, "탈퇴한 회원");
       const cons = (STORE.consults || []).find((x) => x.conversation_id === c.id);
       if (cons) {
         const cOther = cons.requester_id === uid ? cons.recipient_id : cons.requester_id;
-        const cName = resolvePersonName(cOther, cons.requester_name || "");
+        const cName = resolvePersonName(cOther, cons.requester_id === uid ? "" : (cons.requester_name || ""), asPro);
         if (cName) return cName;
       }
       return ui(lang, "회원");
@@ -988,8 +994,10 @@ function render() {
     const convPhoto = (c) => {
       if (!c) return "";
       const otherId = convOtherId(c, uid);
+      const memberPhoto = STORE.members?.[otherId]?.photo_path || "";
+      if (!convOtherIsPro(c, uid)) return memberPhoto;
       const pro = (STORE.pros || []).find((p) => p.id === otherId || p.user_id === otherId);
-      return pro?.photo_path || STORE.people?.[otherId]?.photo_path || "";
+      return pro?.photo_path || STORE.people?.[otherId]?.photo_path || memberPhoto;
     };
     const avatarHtml = (c, nm) => {
       const ph = convPhoto(c);
