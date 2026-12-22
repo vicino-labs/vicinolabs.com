@@ -1293,3 +1293,11 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .cs-pro strong { display: block; font-size: 1.08rem; }
 .cs-pro small, .pro-facts small { display: block; font-size: 0.84rem; color: var(--muted); }
 .pe-kinds input:disabled + span { opacity: 0.55; cursor: default; }
+
+/* 「도시 · 악기별 바로 찾기」는 한 줄로 접어 둔다. 링크는 그대로 있어 검색엔진이 따라간다. */
+.seo-more > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; padding: 6px 0; }
+.seo-more > summary::-webkit-details-marker { display: none; }
+.seo-more > summary h2 { margin: 0 !important; }
+.seo-more > summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
+.seo-more[open] > summary::after { transform: rotate(-135deg); }
+.seo-more[open] > .seo-grid { margin-top: 18px; }
