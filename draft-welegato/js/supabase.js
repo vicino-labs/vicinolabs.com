@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss180";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss181";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -31,9 +31,8 @@ export function saveSession(session) {
   } catch {}
 }
 
-// 로그인하고 돌아올 주소. Supabase 허용 목록에 app.welegato.com 만 있어 그리로 받고,
-// 그 주소가 값을 그대로 welegato.com 으로 넘긴다(welegato-landing/_src/forward.html).
-const BACK_URL = location.hostname === "welegato.com" ? "https://app.welegato.com/" : location.origin + location.pathname;
+// 로그인하고 돌아올 주소. 2026-12-22 대표님이 Supabase 허용 목록에 https://welegato.com/** 를 넣으셨다.
+const BACK_URL = location.hostname === "welegato.com" ? "https://welegato.com/" : location.origin + location.pathname;
 
 export function getSession() {
   return currentSession;
