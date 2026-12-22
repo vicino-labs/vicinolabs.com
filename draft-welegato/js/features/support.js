@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss154";
-import { ui } from "../ui_text.js?v=swiss154";
-import { authHeaders } from "../supabase.js?v=swiss154";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss155";
+import { ui } from "../ui_text.js?v=swiss155";
+import { authHeaders } from "../supabase.js?v=swiss155";
 
 const QUICK = {
   ko: ["선생님은 어떻게 찾나요?", "선생님으로 등록하려면 어떻게 하나요?", "포인트는 어떻게 쓰이나요?", "아이폰에서도 쓸 수 있나요?"],
@@ -14,21 +14,22 @@ export async function openSupportSheet({ lang, openDetail }) {
 
   document.getElementById("dHeadTitle").textContent = ui(lang, "위레가토 상담매니저 (AI)");
   document.getElementById("detailBody").innerHTML = `
-    <div style="background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:0.86rem;color:var(--ink);margin-bottom:14px;">
+    <div class="sup-intro">
       ${esc(ui(lang, "위레가토 이용 방법을 물어보세요. AI 상담매니저가 바로 답합니다."))}
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
-      ${qs.map((q) => `<button type="button" class="btn btn-outline press" data-q="${esc(q)}" style="font-size:0.8rem;padding:7px 12px;">${esc(q)}</button>`).join("")}
+    <div class="sup-quick">
+      ${qs.map((q) => `<button type="button" class="btn btn-outline press" data-q="${esc(q)}">${esc(q)}</button>`).join("")}
     </div>
     <div id="supLog" class="msg-log"></div>`;
 
   document.getElementById("detailFoot").innerHTML = `
-    <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-      <form id="supForm" style="display:flex;gap:8px;width:100%;">
-        <input id="supInput" type="text" required placeholder="${esc(ui(lang, "질문을 입력하세요"))}" style="flex:1;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-family:inherit;outline:none;" />
-        <button type="submit" class="btn btn-wine press" style="padding:8px 16px;">→</button>
+    <div class="sup-foot">
+      <p class="sup-note">${esc(ui(lang, "AI 답변은 틀릴 수 있습니다."))}</p>
+      <form id="supForm" class="sup-form">
+        <input id="supInput" type="text" required placeholder="${esc(ui(lang, "질문을 입력하세요"))}" />
+        <button type="submit" class="sup-send press" aria-label="${esc(ui(lang, "질문 보내기"))}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
       </form>
-      <div id="supChannels" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      <div id="supChannels" class="sup-channels"></div>
     </div>`;
   openDetail();
 
@@ -39,9 +40,9 @@ export async function openSupportSheet({ lang, openDetail }) {
       const box = document.getElementById("supChannels");
       if (!box) return;
       const items = [];
-      if (ch.kakao) items.push(`<a class="btn btn-outline press" href="${esc(ch.kakao)}" target="_blank" rel="noopener" style="flex:1;font-size:0.76rem;padding:6px 10px;">💬 Kakao</a>`);
-      if (ch.whatsapp) items.push(`<a class="btn btn-outline press" href="${esc(ch.whatsapp)}" target="_blank" rel="noopener" style="flex:1;font-size:0.76rem;padding:6px 10px;">WhatsApp</a>`);
-      if (ch.email) items.push(`<a class="btn btn-outline press" href="mailto:${esc(ch.email)}" style="flex:1;font-size:0.76rem;padding:6px 10px;">✉️ ${esc(ch.email)}</a>`);
+      if (ch.kakao) items.push(`<a class="btn btn-outline press" href="${esc(ch.kakao)}" target="_blank" rel="noopener">${lang === "ko" ? "카카오톡" : "KakaoTalk"}</a>`);
+      if (ch.whatsapp) items.push(`<a class="btn btn-outline press" href="${esc(ch.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`);
+      if (ch.email) items.push(`<a class="btn btn-outline press" href="mailto:${esc(ch.email)}">${esc(ui(lang, "이메일로 문의"))}</a>`);
       box.innerHTML = items.join("");
     })
     .catch(() => {});
