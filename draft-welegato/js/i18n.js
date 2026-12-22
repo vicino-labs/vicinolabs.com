@@ -10,7 +10,7 @@ export const COPY = {
     teachSub: "Kostenlos Profil anlegen, Abschlüsse prüfen lassen und im Web oder per App direkt mit Lernenden chatten.",
     teachBtn: "Anmelden & als Lehrkraft starten →",
     wsTitle: "", wsHeading: "Lehrkräfte & Musiker finden", kickerDir: "Klassik-Verzeichnis",
-    tabPros: "Lehrkräfte", tabStudents: "Schüler gesucht", tabJobs: "Vorsingen & Jobs", tabEvents: "Termine", tabNews: "News", tabConsults: "Anfragen", tabChat: "Chats",
+    tabPros: "Lehrkräfte", tabStudents: "Gesuche", tabJobs: "Vorsingen & Jobs", tabEvents: "Termine", tabNews: "News", tabConsults: "Anfragen", tabChat: "Chats",
     lblSearch: "Suche", lblCountry: "Land", lblFilter: "Filter", searchPh: "Name, Fach, Stadt...",
     allCountries: "Alle Länder", optAll: "Alle", optVerified: "Nur Geprüfte", reset: "Zurücksetzen",
     verified: "✓ Geprüft", loading: "Lade Live-Daten…",
@@ -25,7 +25,7 @@ export const COPY = {
     apply: "Zur Ausschreibung ↗", deadline: "Frist", starts: "Beginn", open: "Details ↗",
     sHowTitle: "Vom ersten Stöbern bis zur Stunde",
     sHowLead: "Ohne Anmeldung frei umschauen, nach Anmeldung alle Profile, Anfragen, Stripe-Punkte und Chats nutzen.",
-    st1t: "Region & Fach", st1b: "Deine Sprache und dein Land werden automatisch bevorzugt — jederzeit änderbar.",
+    st1t: "Region & Fach", st1b: "Ihre Sprache und Ihr Land werden automatisch bevorzugt — jederzeit änderbar.",
     st2t: "Geprüfte Nachweise", st2b: "Profile mit goldenem Zeichen wurden anhand eingereichter Unterlagen geprüft.",
     st3t: "Volles Web-Erlebnis", st3b: "Dasselbe Konto wie in der App — Google, Kakao, Anfragen, Punkte & Chat direkt hier.",
     trTitle: "Sprachbarriere? Kein Problem.",
@@ -35,7 +35,7 @@ export const COPY = {
     locLabel: (c) => `📍 Region: ${c}`,
     chatSend: "Senden", chatPh: "Nachricht schreiben...", chatEmpty: "Noch keine Nachrichten.",
     portalTitle: "Klassik-Briefing heute", portalJobs: "Vorsingen & Jobs", portalEvents: "Wettbewerbe & Termine", portalNews: "Klassik-News", portalAll: "Alle →",
-    qcats: ["Alle", "Klavier", "Gesang", "Violine", "Cello", "Korrepetition", "Theorie", "Übungsraum"],
+    qcats: ["Alle", "Klavier", "Gesang", "Violine", "Violoncello", "Korrepetition", "Musiktheorie", "Übungsraum"],
     cats: { "성악 레슨": "Gesangsunterricht", "악기 레슨": "Instrumentalunterricht", "반주·오페라 코칭": "Korrepetition & Coaching", "음악이론": "Musiktheorie", "연주자·앙상블": "Ensemble & Auftritt", "독일어 과외": "Deutschunterricht", "이탈리아어 과외": "Italienischunterricht", "영어 과외": "Englischunterricht", "연습실": "Übungsraum", "마스터클래스": "Meisterkurs" }
   },
   ko: {

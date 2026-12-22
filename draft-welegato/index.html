@@ -7,7 +7,7 @@
   <meta name="description" content="welegato Web: 50:50 Einstieg für Lernende und Lehrkräfte, Google/Kakao/Turnstile Login, Live-Suche, Anfragen, Chat und Stripe." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="app.css?v=swiss137" />
+  <link rel="stylesheet" href="app.css?v=swiss138" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -91,7 +91,7 @@
             <span data-i18n="tabPros">Lehrkräfte</span> <span class="cnt" id="cntPros">—</span>
           </button>
           <button class="m-tab press" type="button" role="tab" aria-selected="false" data-tab="students">
-            <span data-i18n="tabStudents">Schüler gesucht</span> <span class="cnt" id="cntStudents">—</span>
+            <span data-i18n="tabStudents">Gesuche</span> <span class="cnt" id="cntStudents">—</span>
           </button>
           <button class="m-tab press" type="button" role="tab" aria-selected="false" data-tab="jobs">
             <span data-i18n="tabJobs">Vorsingen &amp; Jobs</span> <span class="cnt" id="cntJobs">—</span>
@@ -161,7 +161,7 @@
       <section class="story-band" id="portalStrip">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
           <div>
-            <span class="kicker">Classical Music Portal</span>
+            <span class="kicker" id="kickerPortal">Klassik-Portal</span>
             <h2 class="serif story-h2" style="margin:4px 0 0;">오늘의 클래식 브리핑</h2>
           </div>
           <span style="font-size:0.82rem;color:var(--muted);">오디션·채용 · 콩쿨·일정 · 뉴스 — 매주 업데이트</span>
@@ -319,15 +319,15 @@
         </div>
         <div class="df-mid">
           <div>
-            <strong style="display:block;font-size:1.1rem;color:#FFFFFF;margin-bottom:4px;">앱으로 더 편하게</strong>
-            <span style="display:block;font-size:0.84rem;color:rgba(232,223,211,0.72);margin-bottom:12px;">안드로이드 앱, 아이폰 앱, 웹앱으로 이용할 수 있어요.</span>
+            <strong style="display:block;font-size:1.1rem;color:#FFFFFF;margin-bottom:4px;" id="ftApps">앱으로 더 편하게</strong>
+            <span style="display:block;font-size:0.84rem;color:rgba(232,223,211,0.72);margin-bottom:12px;" id="ftAppsSub">안드로이드 앱, 아이폰 앱, 웹앱으로 이용할 수 있어요.</span>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <a class="df-btn" href="https://play.google.com/store/apps/dev?id=5212253462262192597" target="_blank" rel="noopener">Google Play</a>
               <a class="df-btn" href="https://apps.apple.com/de/developer/jeong-hwan-lee/id6832262907" target="_blank" rel="noopener">App Store</a>
             </div>
           </div>
           <div style="display:grid;gap:10px;">
-            <span style="font-size:0.82rem;font-weight:700;color:#FFFFFF;letter-spacing:0.04em;">물어보기 · 소식</span>
+            <span style="font-size:0.82rem;font-weight:700;color:#FFFFFF;letter-spacing:0.04em;" id="ftAsk">물어보기 · 소식</span>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <a class="df-btn" href="https://pf.kakao.com/_xhuxhWX" target="_blank" rel="noopener">KakaoTalk</a>
               <a class="df-btn" href="https://wa.me/15553926953" target="_blank" rel="noopener">WhatsApp</a>
@@ -361,7 +361,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=swiss137"></script>
+  <script type="module" src="js/main.js?v=swiss138"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support">💬</button>
 </body>
 </html>

@@ -11,11 +11,11 @@ export const STATIC_I18N = {
       ["Kann ich in einer anderen Sprache schreiben?", "Ja. Profiltexte und Chat-Nachrichten werden automatisch zwischen 8 Sprachen (DE, KO, EN, IT, FR, ES, ZH, RU) übersetzt — inklusive Originaltext."],
       ["Was passiert, wenn eine Anfrage abgelehnt oder nicht beantwortet wird?", "Punkte für Erstkontakte werden bei Ablehnung oder nach 48 Stunden ohne Antwort automatisch erstattet."],
       ["Wie werden Honorar und Bezahlung vereinbart?", "Direkt im Chat nach Annahme der Anfrage. welegato erhebt keine Provision auf Unterrichtshonorare."],
-      ["Gibt es auch Online-Unterricht außerhalb Europas?", "Ja. Mit dem Filter „Online“ findest du Lehrkräfte aus Deutschland, Österreich, Korea und weiteren Ländern für Online-Unterricht."]
+      ["Gibt es auch Online-Unterricht außerhalb Europas?", "Ja. Mit dem Filter „Online“ finden Sie Lehrkräfte aus Deutschland, Österreich, Korea und weiteren Ländern für Online-Unterricht."]
     ],
     seoTitle: "Nach Stadt & Instrument finden",
     momentsTitle: "Wann welegato hilft",
-    proBannerTitle: "Unterrichtest du Musik?<br />Registriere dich als Pro",
+    proBannerTitle: "Sie unterrichten Musik?<br />Registrieren Sie sich als Profi",
     proBannerDesc: "Ob im Studium oder bereits auf der Bühne — die Registrierung ist kostenlos. Verifizierte Profile erhalten ein goldenes Siegel und erscheinen weiter oben.",
     proBannerBtn: "Als Pro registrieren →",
     footerDesc: "We + Legato — verbunden durch Musik. welegato bringt Musiklernende und Lehrkräfte in Europa und Korea zusammen. Entwickelt von Vicino Labs.",
@@ -272,7 +272,7 @@ export function applyStaticI18n(lang) {
       ["Umgezogen und eine neue Lehrkraft gesucht", "Suchen Sie nach Ihrer neuen Stadt und sehen Sie sofort, wer dort unterrichtet."],
       ["Kein Platz an der Musikschule", "Viele Musikschulen haben lange Wartelisten. Finden Sie private Lehrkräfte in Ihrer Stadt."],
       ["Deutschzertifikat bestanden, aber das Sprechen fällt noch schwer", "Üben Sie die Sprache von Unterricht und Proben mit einer Lehrkraft vor Ort."],
-      ["Der Theorieunterricht an der Hochschule reicht nicht", "Harmonielehre und Gehörbildung im Einzelunterricht für Aufnahmeprüfung und Studium."],
+      ["Der Musiktheorie-Unterricht an der Hochschule reicht nicht", "Harmonielehre und Gehörbildung im Einzelunterricht für Aufnahmeprüfung und Studium."],
       ["Gesangsunterricht bei aktiven Opernsängerinnen und -sängern", "Lernen Sie Technik und Rollenstudium von Sängerinnen und Sängern auf der Bühne."]
     ];
     const koDeMoments = [

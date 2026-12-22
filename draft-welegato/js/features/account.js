@@ -1,11 +1,11 @@
-import { renderPasskeySection } from "./passkey.js?v=swiss137";
-import { esc, pickI18n } from "../config.js?v=swiss137";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss137";
-import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss137";
-import { openAccountSettings } from "./account_settings.js?v=swiss137";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss137";
-import { PRO_TEXT } from "./pro_text.js?v=swiss137";
-import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss137";
+import { renderPasskeySection } from "./passkey.js?v=swiss138";
+import { esc, pickI18n } from "../config.js?v=swiss138";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss138";
+import { isAdminSession, openAdminModal, cancelProRegistration, deleteMyAccount, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss138";
+import { openAccountSettings } from "./account_settings.js?v=swiss138";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss138";
+import { PRO_TEXT } from "./pro_text.js?v=swiss138";
+import { openUserProfileEdit, openProProfileEdit } from "./profile_edit.js?v=swiss138";
 
 export async function openWalletSheet({ lang, pointBalance, openDetail, closeDetail, onBack }) {
   const session = getSession();
@@ -189,7 +189,7 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
       ${sec(isKo ? "활동" : isEn ? "Activity" : "Aktivität")}
       <div style="display:grid;gap:6px;">
         ${menuRow(isKo ? "즐겨찾기(찜)" : isEn ? "Favorites" : "Favoriten", `${favCount}`, null, "mpFavInfo")}
-        ${menuRow(isKo ? "내가 올린 찾아요 글" : isEn ? "My lesson requests" : "Meine Anfragen", `${(myReqs || []).length}`, null, "mpMyReqsBtn")}
+        ${menuRow(isKo ? "내가 올린 찾아요 글" : isEn ? "My lesson requests" : "Meine Gesuche", `${(myReqs || []).length}`, null, "mpMyReqsBtn")}
       </div>
 
       ${myPro ? `${sec(isKo ? "결제 · 구독" : isEn ? "Billing" : "Zahlung")}
