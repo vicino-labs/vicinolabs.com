@@ -1,26 +1,26 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss144";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss145";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss144";
-import { ui } from "./ui_text.js?v=swiss144";
-import { matchesPro } from "./pro_search.js?v=swiss144";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss144";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss144";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss144";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss144";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss145";
+import { ui } from "./ui_text.js?v=swiss145";
+import { matchesPro } from "./pro_search.js?v=swiss145";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss145";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss145";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss145";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss145";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss144";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss144";
-import { openProRegister } from "./features/pro_register.js?v=swiss144";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss144";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss144";
-import { showReturnError } from "./features/account_settings.js?v=swiss144";
-import { openChatThread } from "./features/consults.js?v=swiss144";
-import { subscribeConversation } from "./features/realtime.js?v=swiss144";
-import { openRegionModal } from "./features/region.js?v=swiss144";
-import { openSupportSheet } from "./features/support.js?v=swiss144";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss145";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss145";
+import { openProRegister } from "./features/pro_register.js?v=swiss145";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss145";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss145";
+import { showReturnError } from "./features/account_settings.js?v=swiss145";
+import { openChatThread } from "./features/consults.js?v=swiss145";
+import { subscribeConversation } from "./features/realtime.js?v=swiss145";
+import { openRegionModal } from "./features/region.js?v=swiss145";
+import { openSupportSheet } from "./features/support.js?v=swiss145";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -97,7 +97,7 @@ function romanizeMissingNames(root) {
     ROM_CACHE.set(key, "");
     sbFn("translate-bio", { kind: "expert", field: "name", id, lang })
       .then((res) => {
-        const t = (res?.translation || res?.text || "").trim();
+        const t = (res?.data?.translation || "").trim();
         if (!t) return;
         ROM_CACHE.set(key, t);
         document.querySelectorAll(`[data-rom-id="${id}"]`).forEach((node) => { node.textContent = t; });
