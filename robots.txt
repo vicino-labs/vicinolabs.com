@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /backup-2026-12-19/
 Disallow: /draft-*/
-Disallow: /pausa/
 Disallow: /caffevicino/
 
 Sitemap: https://vicinolabs.com/sitemap.xml
