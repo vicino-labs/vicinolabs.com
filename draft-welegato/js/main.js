@@ -1,20 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss177";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss178";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss177";
-import { ui } from "./ui_text.js?v=swiss177";
-import { initConsent, consentText } from "./features/consent.js?v=swiss177";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss177";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss177";
-import { errText } from "./errors.js?v=swiss177";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss177";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss177";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss177";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss177";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss177";
-import { applyHelpText } from "./help_text.js?v=swiss177";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss177";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss177";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss177";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss178";
+import { ui } from "./ui_text.js?v=swiss178";
+import { initConsent, consentText } from "./features/consent.js?v=swiss178";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss178";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss178";
+import { errText } from "./errors.js?v=swiss178";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss178";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss178";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss178";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss178";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss178";
+import { applyHelpText } from "./help_text.js?v=swiss178";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss178";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss178";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss178";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,16 +32,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss177";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss177";
-import { openProRegister } from "./features/pro_register.js?v=swiss177";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss177";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss177";
-import { showReturnError } from "./features/account_settings.js?v=swiss177";
-import { openChatThread } from "./features/consults.js?v=swiss177";
-import { subscribeConversation } from "./features/realtime.js?v=swiss177";
-import { openRegionModal } from "./features/region.js?v=swiss177";
-import { openSupportSheet } from "./features/support.js?v=swiss177";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss178";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss178";
+import { openProRegister } from "./features/pro_register.js?v=swiss178";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss178";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss178";
+import { showReturnError } from "./features/account_settings.js?v=swiss178";
+import { openChatThread } from "./features/consults.js?v=swiss178";
+import { subscribeConversation } from "./features/realtime.js?v=swiss178";
+import { openRegionModal } from "./features/region.js?v=swiss178";
+import { openSupportSheet } from "./features/support.js?v=swiss178";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -552,6 +552,9 @@ function openProDetail(p) {
   const verBtn = document.getElementById("verInfoBtn");
   const verBox = document.getElementById("verInfoBox");
   if (verBtn && verBox) verBtn.addEventListener("click", () => { verBox.style.display = verBox.style.display === "none" ? "block" : "none"; });
+  // 이 창의 칸을 미리 잡아 둔다. 번역이 늦게 와도 그사이 연 다른 사람의 창에 쓰지 않게.
+  const bioEl = document.getElementById("proBio");
+  const hdEl = document.getElementById("proHeadline");
   const trBtn = document.getElementById("trBioBtn");
   const origBio = p.bio || "";
   const origHeadline = p.headline || "";
@@ -567,8 +570,6 @@ function openProDetail(p) {
     ]);
     if (bRes?.ok && bRes.data?.translation && bRes.data.translation !== origBio) trBio = bRes.data.translation;
     if (hRes?.ok && hRes.data?.translation && hRes.data.translation !== origHeadline) trHeadline = hRes.data.translation;
-    const bioEl = document.getElementById("proBio");
-    const hdEl = document.getElementById("proHeadline");
     if (trBio && bioEl) bioEl.textContent = trBio;
     if (trHeadline && hdEl) hdEl.textContent = trHeadline;
     if (trBtn) {
@@ -582,8 +583,6 @@ function openProDetail(p) {
   };
   if (trBtn) trBtn.addEventListener("click", () => {
     showingOrig = !showingOrig;
-    const bioEl = document.getElementById("proBio");
-    const hdEl = document.getElementById("proHeadline");
     if (bioEl) bioEl.textContent = showingOrig ? origBio : (trBio || origBio);
     if (hdEl) hdEl.textContent = showingOrig ? origHeadline : (trHeadline || origHeadline);
     trBtn.textContent = showingOrig
