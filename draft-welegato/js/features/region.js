@@ -1,5 +1,5 @@
-import { ui } from "../ui_text.js?v=swiss181";
-import { esc, cityName } from "../config.js?v=swiss181";
+import { ui } from "../ui_text.js?v=swiss182";
+import { esc, cityName } from "../config.js?v=swiss182";
 
 const REGIONS = {
   DE: { label: { ko: "독일", de: "Deutschland", en: "Germany" }, cities: ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Stuttgart", "Düsseldorf"] },
