@@ -1,21 +1,21 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss133";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss134";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss133";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss133";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss133";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast } from "./features/safety.js?v=swiss133";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss133";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss134";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss134";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss134";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast } from "./features/safety.js?v=swiss134";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss134";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss133";
-import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss133";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss133";
-import { openChatThread } from "./features/consults.js?v=swiss133";
-import { subscribeConversation } from "./features/realtime.js?v=swiss133";
-import { openRegionModal } from "./features/region.js?v=swiss133";
-import { openSupportSheet } from "./features/support.js?v=swiss133";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss134";
+import { openAuthModal, closeAuthModal } from "./features/auth.js?v=swiss134";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss134";
+import { openChatThread } from "./features/consults.js?v=swiss134";
+import { subscribeConversation } from "./features/realtime.js?v=swiss134";
+import { openRegionModal } from "./features/region.js?v=swiss134";
+import { openSupportSheet } from "./features/support.js?v=swiss134";
 
 const _navLang = (navigator.language || "").toLowerCase();
 let lang = SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de";
@@ -1520,7 +1520,7 @@ function render() {
   } else if (tab === "events") {
     if (q) items = items.filter((e) => [e.name, e.organizer, e.city, e.country, pickI18n(e.name_i18n, lang)].join(" ").toLowerCase().includes(q));
     document.getElementById("statusText").textContent = d.results(items.length);
-    renderMusicCalendar(box, items, { lang, esc, pickI18n });
+    renderMusicCalendar(box, items, { lang, esc, pickI18n, openAuth: () => openAuthModal(lang, onSignedIn) });
   } else {
     box.className = "grid-list";
     if (q) items = items.filter((n) => [n.city, n.country, n.source_name, pickI18n(n.title_i18n, lang)].join(" ").toLowerCase().includes(q));
