@@ -1,18 +1,20 @@
 // 선생님·연주자 처음 등록. 앱의 expert_application_screen 과 같은 규칙, 모양은 새 웹에 맞춤.
 // 전공은 묻지 않는다: 앱도 고르게만 하고 저장하지 않는다. 악기는 필요한 분야에서만 보인다.
-import { esc } from "../config.js?v=swiss172";
-import { getSession, sbGet, sbPost, sbRpc } from "../supabase.js?v=swiss172";
-import { getMyReferralStatus } from "./extras.js?v=swiss172";
-import { uploadAvatar } from "./profile_edit.js?v=swiss172";
-import { ensurePhoneVerified } from "./phone.js?v=swiss172";
-import { hasContactInfo } from "./contact_info.js?v=swiss172";
-import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./pro_text.js?v=swiss172";
+import { esc } from "../config.js?v=swiss173";
+import { getSession, sbGet, sbPost, sbRpc } from "../supabase.js?v=swiss173";
+import { getMyReferralStatus } from "./extras.js?v=swiss173";
+import { uploadAvatar } from "./profile_edit.js?v=swiss173";
+import { ensurePhoneVerified } from "./phone.js?v=swiss173";
+import { hasContactInfo } from "./contact_info.js?v=swiss173";
+import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./pro_text.js?v=swiss173";
 
 const MAIN = ["DE", "AT", "CH", "KR", "IT", "FR"];
 const MORE = ["NL", "BE", "LU", "GB", "IE", "ES", "PT", "CZ", "PL", "SK", "HU", "SI", "HR", "GR", "RO", "BG", "LI", "XN"];
 const WITH_CITY = ["DE", "AT", "KR"];
 const MAX_PLACES = 5;
 const NEEDS_INSTRUMENT = [1, 3, 4]; // 악기 레슨 · 반주 · 연주자
+// 「악기 레슨」만 고르고 악기를 안 고른 분이 많아(38명 중 16명, 2026-12-22) 피아노·바이올린 검색에 안 나왔다. 그래서 꼭 고르게 한다.
+const OTHER_INS = { ko: ["목록에 없는 악기", "가르치는 악기를 골라 주세요. 그래야 악기 이름으로 찾는 학생에게 보입니다."], de: ["Nicht in der Liste", "Bitte wählen Sie Ihr Instrument. Nur so finden Lernende Sie bei der Suche danach."], en: ["Not in the list", "Please choose the instruments you teach, so students searching for them can find you."], it: ["Non in elenco", "Scegli gli strumenti che insegni: così chi li cerca può trovarti."], fr: ["Pas dans la liste", "Choisissez les instruments que vous enseignez pour que les élèves puissent vous trouver."], es: ["No está en la lista", "Elige los instrumentos que enseñas para que los alumnos puedan encontrarte."], zh: ["列表中没有", "请选择您教授的乐器，这样按乐器搜索的学生才能找到您。"], ru: ["Нет в списке", "Выберите инструменты, которые вы преподаёте, чтобы ученики могли вас найти."] };
 const OFFER_ENDS = Date.UTC(2026, 11, 31, 23);
 
 let draft = null; // 창을 닫았다 다시 열어도 쓰던 내용이 남는다.
@@ -87,7 +89,7 @@ export async function openProRegister({ lang, openDetail, closeDetail, onDone })
     ${sec("prNameSec", t.displayNameLabel, `<div class="field"><input id="prName" type="text" maxlength="80" autocomplete="name" aria-label="${esc(t.displayNameLabel)}" placeholder="${esc(t.displayNameHint)}" value="${esc(s.name)}" /></div>`, t.proNameHelpRegister)}
     ${sec("prPlaceSec", t.expertCityLabel, `<div class="pe-kinds" id="prCountries"></div><div id="prCity"></div>`, t.proCountryHelp)}
     ${sec("prCatSec", t.categoriesToOfferLabel, `<div class="pe-kinds">${cats.map(([i, l]) => chip("checkbox", "prCat", i, l, s.cats.includes(i))).join("")}</div>`)}
-    ${sec("prInsSec", t.instrumentSectionTitle, `<div class="pe-kinds">${t.instruments.map((l, i) => chip("checkbox", "prIns", INSTRUMENT_IDS[i], l, s.ins.includes(INSTRUMENT_IDS[i]))).join("")}</div>`, t.instrumentSectionBody)}
+    ${sec("prInsSec", t.instrumentSectionTitle, `<div class="pe-kinds">${t.instruments.map((l, i) => chip("checkbox", "prIns", INSTRUMENT_IDS[i], l, s.ins.includes(INSTRUMENT_IDS[i]))).join("")}${chip("checkbox", "prInsOther", "1", (OTHER_INS[L] || OTHER_INS.en)[0], s.insOther)}</div>`, t.instrumentSectionBody)}
     ${sec("prBioSec", t.educationCareerLabel, `<div class="field"><textarea id="prBio" rows="7" aria-label="${esc(t.educationCareerLabel)}" placeholder="${esc(t.educationCareerHint)}">${esc(s.bio)}</textarea></div>`)}
     ${sec("prVisSec", t.visibilityQuestion, vis.map(([v, a, b]) => `<label class="auth-check"><input type="radio" name="prVis" value="${v}"${s.vis === v ? " checked" : ""} /><span><b>${esc(a)}</b><small>${esc(b)}</small></span></label>`).join(""))}
     ${ref?.can_claim ? sec("prRefSec", t.signupReferralLabel, `<div class="field"><input id="prRef" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="${esc(t.signupReferralLabel)}" value="${esc(s.ref)}" /></div>`, t.referralEntryBody) : ""}
@@ -161,7 +163,9 @@ export async function openProRegister({ lang, openDetail, closeDetail, onDone })
     s.cats = [...body.querySelectorAll('[name="prCat"]:checked')].map((x) => Number(x.value));
     s.ins = [...body.querySelectorAll('[name="prIns"]:checked')].map((x) => x.value);
     s.vis = body.querySelector('[name="prVis"]:checked')?.value || "members";
+    s.insOther = Boolean(body.querySelector('[name="prInsOther"]:checked'));
     paintIns();
+    if (!s.cats.includes(1) || s.ins.length || s.insOther) setErr("prInsSec");
     if (s.cats.length) setErr("prCatSec");
     if (s.bio.trim()) setErr("prBioSec");
     if (s.ok) setErr("prOkSec");
@@ -184,6 +188,7 @@ export async function openProRegister({ lang, openDetail, closeDetail, onDone })
       ["prNameSec", hasContactInfo(s.name) && t.contactInfoNotAllowed],
       ["prPlaceSec", !s.country && t.proCityRequired],
       ["prCatSec", !s.cats.length && t.categoriesToOfferLabel],
+      ["prInsSec", s.cats.includes(1) && !s.ins.length && !s.insOther && (OTHER_INS[L] || OTHER_INS.en)[1]],
       ["prBioSec", !s.bio.trim() ? t.educationCareerHint : hasContactInfo(s.bio) && t.contactInfoNotAllowed],
       ["prOkSec", !s.ok && t.proResponsibilityRequired]
     ];
