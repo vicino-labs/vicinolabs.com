@@ -1,13 +1,14 @@
 // 로그인 · 가입 · 메일 코드 확인 · 비밀번호 재설정 · 역할 선택. 순서와 규칙은 앱과 같다
 // (signup_screen, email_code_verification_screen, reset_password_screen, role_choice_screen).
-import { passkeyReady, passkeyText, passkeyError, signInWithPasskey } from "./passkey.js?v=swiss145";
-import { TURNSTILE_SITE_KEY, APPLE_WEB, esc } from "../config.js?v=swiss145";
+import { passkeyReady, passkeyText, passkeyError, signInWithPasskey } from "./passkey.js?v=swiss146";
+import { TURNSTILE_SITE_KEY, APPLE_WEB, esc } from "../config.js?v=swiss146";
 import {
   signInPassword, signUpPassword, sendPasswordReset, startOAuth, verifyEmailCode, resendSignUpCode, changePassword,
   saveSession, getSession, sbGet, sbRpc, sbFn, sbChange
-} from "../supabase.js?v=swiss145";
-import { toast } from "./safety.js?v=swiss145";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss145";
+} from "../supabase.js?v=swiss146";
+import { trackSignup, consentText } from "./consent.js?v=swiss146";
+import { toast } from "./safety.js?v=swiss146";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss146";
 
 const DISPOSABLE = new Set(["10minutemail.com", "10minutemail.net", "20minutemail.com", "33mail.com", "dispostable.com", "emailondeck.com", "fakeinbox.com", "getairmail.com", "getnada.com", "guerrillamail.com", "guerrillamail.net", "guerrillamail.org", "guerrillamailblock.com", "harakirimail.com", "inboxbear.com", "maildrop.cc", "mailinator.com", "mailinator.net", "mailnesia.com", "mailsac.com", "mintemail.com", "moakt.com", "mohmal.com", "mytemp.email", "sharklasers.com", "spamgourmet.com", "temp-mail.org", "tempail.com", "tempinbox.com", "tempmail.com", "tempmail.net", "tempmailo.com", "tempr.email", "throwawaymail.com", "trashmail.com", "yopmail.com", "yopmail.fr", "yopmail.net"]);
 const COMMON = ["password", "passwort", "qwerty", "qwertz", "asdf", "welegato", "iloveyou", "letmein", "admin"];
@@ -58,7 +59,16 @@ export function authError(e, t) {
   })[e.code] || t.authErrorGeneric;
 }
 
+let turnstileAsked = false;
 function ensureTurnstile() {
+  // 로그인 창을 열 때만 불러온다(첫 화면에서는 Cloudflare 에 접속하지 않는다).
+  if (!turnstileAsked) {
+    turnstileAsked = true;
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.onerror = () => { turnstileAsked = false; s.remove(); };
+    document.head.appendChild(s);
+  }
   const el = document.getElementById("turnstileBox");
   if (!el) return;
   if (!window.turnstile) { setTimeout(ensureTurnstile, 250); return; }
@@ -97,7 +107,7 @@ function view(t, lang) {
       title: t.loginTitle, submit: t.loginButton, before: social,
       fields: mail + field("authPw", t.passwordLabel, `type="password" autocomplete="current-password" required`) + captchaBox,
       after: passkeyReady() ? `<button class="btn btn-outline press auth-wide" type="button" id="passkeyBtn">${esc(passkeyText(lang).LoginButton)}</button>` : "",
-      foot: `<button type="button" class="auth-link is-strong" data-go="signup">${esc(t.signupLink)}</button><button type="button" class="auth-link" data-go="reset">${esc(t.forgotPasswordLink)}</button>`
+      foot: `<button type="button" class="auth-link is-strong" data-go="signup">${esc(t.signupLink)}</button><button type="button" class="auth-link" data-go="reset">${esc(t.forgotPasswordLink)}</button><button type="button" class="auth-link auth-cookie" data-cookie-settings>${esc(consentText(lang).settings)}</button>`
     }),
     signup: () => ({
       title: t.signupTitle, submit: t.signupButton, before: social,
@@ -247,6 +257,7 @@ export function renderAuthModal(lang, onSuccess) {
       const code = $("authCode").value.replace(/\s/g, "");
       if (!code) { $("authCode").focus(); return; }
       saveSession(await verifyEmailCode("signup", email, code));
+      trackSignup();
       await signedIn();
     },
     resetCode: async () => {

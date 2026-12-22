@@ -1,26 +1,29 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss145";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss146";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss145";
-import { ui } from "./ui_text.js?v=swiss145";
-import { matchesPro } from "./pro_search.js?v=swiss145";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss145";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss145";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss145";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss145";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss146";
+import { ui } from "./ui_text.js?v=swiss146";
+import { initConsent, consentText } from "./features/consent.js?v=swiss146";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss146";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss146";
+import { matchesPro } from "./pro_search.js?v=swiss146";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss146";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss146";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss146";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss146";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss145";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss145";
-import { openProRegister } from "./features/pro_register.js?v=swiss145";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss145";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss145";
-import { showReturnError } from "./features/account_settings.js?v=swiss145";
-import { openChatThread } from "./features/consults.js?v=swiss145";
-import { subscribeConversation } from "./features/realtime.js?v=swiss145";
-import { openRegionModal } from "./features/region.js?v=swiss145";
-import { openSupportSheet } from "./features/support.js?v=swiss145";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss146";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss146";
+import { openProRegister } from "./features/pro_register.js?v=swiss146";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss146";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss146";
+import { showReturnError } from "./features/account_settings.js?v=swiss146";
+import { openChatThread } from "./features/consults.js?v=swiss146";
+import { subscribeConversation } from "./features/realtime.js?v=swiss146";
+import { openRegionModal } from "./features/region.js?v=swiss146";
+import { openSupportSheet } from "./features/support.js?v=swiss146";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -146,6 +149,7 @@ function openDetail() {
   s.classList.add("is-open"); s.setAttribute("aria-hidden", "false");
 }
 function closeDetail() {
+  stopYoutube();
   if (typeof window.__wlDetailBack === "function") {
     const fn = window.__wlDetailBack;
     window.__wlDetailBack = null;
@@ -431,10 +435,7 @@ function openProDetail(p) {
   const loc = [p.country, p.postal_code].filter(Boolean).join(" · ");
   const ytId = ytEmbedId(p.youtube_url);
   const ytEmbedHtml = ytId
-    ? `<div id="ytWrap" style="position:relative;margin-top:16px;aspect-ratio:16/9;background:#120E0C;border-radius:12px;overflow:hidden;cursor:pointer;" data-yt-id="${esc(ytId)}">
-        <img src="https://i.ytimg.com/vi/${esc(ytId)}/hqdefault.jpg" alt="Performance preview" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.86);" />
-        <button type="button" id="ytPlayBtn" aria-label="Play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:0;background:rgba(107,29,42,0.92);color:#FFFFFF;font-size:1.35rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,0.42);">▶</button>
-      </div>
+    ? `${youtubeHtml(ytId)}
       <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">${esc(ui(lang, "외부 이탈 방지를 위해 welegato 안에서만 재생돼요."))}</div>`
     : "";
   const verifiedLabel = p.verified_method === "documents"
@@ -505,20 +506,7 @@ function openProDetail(p) {
       document.body.appendChild(ov);
     });
   }
-  const ytWrap = document.getElementById("ytWrap");
-  if (ytWrap) {
-    ytWrap.addEventListener("click", () => {
-      const id = ytWrap.getAttribute("data-yt-id");
-      if (!id || ytWrap.dataset.playing) return;
-      ytWrap.dataset.playing = "1";
-      ytWrap.style.cursor = "default";
-      ytWrap.innerHTML = `
-        <iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0" title="Performance video" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0;"></iframe>
-        <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:52px;background:transparent;z-index:2;"></div>
-        <div aria-hidden="true" style="position:absolute;bottom:0;right:0;width:142px;height:44px;background:transparent;z-index:2;"></div>
-        <div aria-hidden="true" style="position:absolute;bottom:0;left:0;width:58px;height:44px;background:transparent;z-index:2;"></div>`;
-    });
-  }
+  mountYoutube();
   const verBtn = document.getElementById("verInfoBtn");
   const verBox = document.getElementById("verInfoBox");
   if (verBtn && verBox) verBtn.addEventListener("click", () => { verBox.style.display = verBox.style.display === "none" ? "block" : "none"; });
@@ -1591,6 +1579,8 @@ function chooseLang(next) {
 function applyLang(next) {
   lang = COPY[next] ? next : "de";
   document.documentElement.lang = lang;
+  window.dispatchEvent(new Event("wl:lang"));
+  document.getElementById("ftCookies").textContent = consentText(lang).settings;
   applyStaticI18n(lang);
   paintHeroCounts();
   syncLocaleToDb(lang);
@@ -1624,10 +1614,13 @@ async function onSignedIn() {
   syncAuthUI();
   showView("app");
   afterSignIn(lang, onSignedIn);
+  startPush(() => lang);
   await loadData();
 }
 
 function onLogout() {
+  removePushToken(); // 로그인 정보를 지우기 전에
+  closePushBar();
   saveSession(null);
   pointBalance = 0;
   STORE.consults = [];
@@ -1844,9 +1837,24 @@ window.addEventListener("wl:open-chat", (e) => {
   }
 });
 
+// 알림을 눌러 들어온 때: 열려 있던 창에는 서비스워커가 보내고, 새 창은 ?push= 로 온다.
+function openFromPush(d) {
+  if (!d || typeof d !== "object" || !getSession()) return;
+  if (d.conversation_id) { window.__wlActiveConvId = d.conversation_id; jumpTab("chat"); return; }
+  const to = d.consultation_id ? "consults" : { jobs: "jobs", news: "news", music_event: "events", lesson_request: "students" }[d.type];
+  if (to) jumpTab(to);
+}
+navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.welegatoPush) openFromPush(e.data.welegatoPush); });
+
 applyLang(lang);
+initConsent(() => lang);
   if (fromOAuth || getSession()) showView("app");
   else showView("hero");
-  if (getSession()) afterSignIn(lang, onSignedIn, { askRole: fromOAuth });
+  if (getSession()) { afterSignIn(lang, onSignedIn, { askRole: fromOAuth }); startPush(() => lang); }
   await loadData();
+  const pushed = new URLSearchParams(location.search).get("push");
+  if (pushed) {
+    history.replaceState(null, "", location.pathname);
+    try { openFromPush(JSON.parse(pushed)); } catch {}
+  }
 })();

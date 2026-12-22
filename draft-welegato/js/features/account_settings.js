@@ -1,16 +1,18 @@
 // 계정 설정: 사진 · 이름 · 소개(프로는 프로 프로필에서) · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
 // 앱의 회원정보수정(account_info_edit_screen)과 같은 규칙. 이메일 변경은 웹에만 있다.
-import { APPLE_WEB, esc } from "../config.js?v=swiss145";
+import { APPLE_WEB, esc } from "../config.js?v=swiss146";
 import {
   getSession, sbGet, sbChange, reloadUser, changeUser, verifyEmailChange, linkUrl, unlinkIdentity
-} from "../supabase.js?v=swiss145";
-import { changePhone } from "./phone.js?v=swiss145";
-import { authError, passwordProblem } from "./auth.js?v=swiss145";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss145";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss145";
-import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss145";
-import { deleteMyAccount } from "./extras.js?v=swiss145";
-import { toast } from "./safety.js?v=swiss145";
+} from "../supabase.js?v=swiss146";
+import { changePhone } from "./phone.js?v=swiss146";
+import { authError, passwordProblem } from "./auth.js?v=swiss146";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss146";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss146";
+import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss146";
+import { consentText } from "./consent.js?v=swiss146";
+import { pushText, pushSupported, pushOn, enablePush, disablePush } from "./push.js?v=swiss146";
+import { deleteMyAccount } from "./extras.js?v=swiss146";
+import { toast } from "./safety.js?v=swiss146";
 
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 
@@ -84,7 +86,9 @@ export async function openAccountSettings({ lang, openDetail, isPro, onLogout })
         const on = ids.some((i) => i.provider === p);
         return row(`link:${p}`, label[p], on ? t.accountLinkConnected : t.accountLinkNotSet, on ? t.accountLinkDisconnect : t.accountLinkConnect);
       }).join("")}
+      ${pushSupported() ? row("push", pushText(lang).title, pushOn() ? pushText(lang).isOn : pushText(lang).isOff, pushOn() ? pushText(lang).turnOff : pushText(lang).turnOn) : ""}
       <div class="err-msg" id="asErr" role="alert"></div>
+      <button type="button" class="as-leave" data-cookie-settings>${esc(consentText(lang).settings)}</button>
       <button type="button" class="as-leave" id="asLeave">${esc(t.deleteAccountLink)}</button></div>`;
     document.getElementById("asLeave").addEventListener("click", showDelete);
 
@@ -167,6 +171,12 @@ export async function openAccountSettings({ lang, openDetail, isPro, onLogout })
   async function act(id, button, label) {
     if (id === "phone") {
       if (await changePhone(lang, t.phoneVerificationScreenTitle)) { await load(); done(t.phoneDone); }
+      return;
+    }
+    if (id === "push") {
+      button.disabled = true;
+      await (pushOn() ? disablePush(lang) : enablePush(lang));
+      if (alive()) paint();
       return;
     }
     if (!id.startsWith("link:")) {

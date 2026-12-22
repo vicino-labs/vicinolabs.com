@@ -1,7 +1,7 @@
 // Profile editors (Member + Pro) & Supabase Storage avatar upload (1080px full + 480px thumb)
-import { ui } from "../ui_text.js?v=swiss145";
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss145";
-import { getSession, sbGet, sbChange } from "../supabase.js?v=swiss145";
+import { ui } from "../ui_text.js?v=swiss146";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss146";
+import { getSession, sbGet, sbChange, sbFn } from "../supabase.js?v=swiss146";
 
 async function resizeJpeg(file, maxSide, quality) {
   const bmp = await createImageBitmap(file);
@@ -144,6 +144,9 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         listed_in_search: document.getElementById("ppListed").checked,
         photo_path: photoUrl || null
       });
+      // 영상 미리보기를 우리 저장소에 복사해 둔다(앱과 같음).
+      const yt = document.getElementById("ppYt").value.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)?.[1];
+      if (yt) sbFn("youtube-thumb", { video_id: yt }).catch(() => {});
       alert(ui(lang, "✓ 저장되었습니다!"));
       if (onDone) onDone();
     } catch (err) { alert(err.message || String(err)); }
