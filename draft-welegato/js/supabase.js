@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss169";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss171";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -30,6 +30,10 @@ export function saveSession(session) {
     else localStorage.removeItem(SESSION_KEY);
   } catch {}
 }
+
+// 로그인하고 돌아올 주소. Supabase 허용 목록에 app.welegato.com 만 있어 그리로 받고,
+// 그 주소가 값을 그대로 welegato.com 으로 넘긴다(welegato-landing/_src/forward.html).
+const BACK_URL = location.hostname === "welegato.com" ? "https://app.welegato.com/" : location.origin + location.pathname;
 
 export function getSession() {
   return currentSession;
@@ -225,7 +229,7 @@ async function userCall(method, path, body) {
 }
 const keepUser = (user) => { const s = getSession(); if (s && user?.id === s.user?.id) saveSession({ ...s, user }); return user; };
 export const reloadUser = async () => keepUser(await userCall("GET", "user"));
-export const changeUser = async (attrs) => keepUser(await userCall("PUT", `user?redirect_to=${encodeURIComponent(location.origin + location.pathname)}`, attrs));
+export const changeUser = async (attrs) => keepUser(await userCall("PUT", `user?redirect_to=${encodeURIComponent(BACK_URL)}`, attrs));
 /** 다 끝났으면 true, 다른 주소의 코드가 더 필요하면 false. */
 export async function verifyEmailChange(address, token) {
   const d = await authCall("POST", "verify", { type: "email_change", email: address, token });
@@ -234,12 +238,12 @@ export async function verifyEmailChange(address, token) {
   return true;
 }
 export async function linkUrl(provider) {
-  const redirect = encodeURIComponent(location.origin + location.pathname);
+  const redirect = encodeURIComponent(BACK_URL);
   return (await userCall("GET", `user/identities/authorize?provider=${provider}&redirect_to=${redirect}&skip_http_redirect=true`)).url;
 }
 export async function unlinkIdentity(id) { await userCall("DELETE", `user/identities/${id}`); await refreshSession(); }
 
 export function startOAuth(provider) {
-  const redirect = encodeURIComponent(location.origin + location.pathname);
+  const redirect = encodeURIComponent(BACK_URL);
   location.href = `${SUPABASE_URL}/auth/v1/authorize?provider=${provider}&redirect_to=${redirect}`;
 }

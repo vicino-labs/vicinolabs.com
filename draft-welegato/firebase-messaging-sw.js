@@ -24,7 +24,7 @@ messaging.onBackgroundMessage((payload) => {
   self.registration.showNotification(notification.title || 'welegato', {
     body: notification.body,
     // 상대 경로로 둔다(웹앱이 /app/ 아래에 있던 때부터의 규칙 — 서브도메인에서도 맞다).
-    icon: 'assets/icon-192.png',
+    icon: 'icons/Icon-192.png',
     data: payload.data,
     // 같은 대화방 알림은 한 칸에서 최신 메시지로 바뀐다(2026-10-07).
     tag: (payload.data && (payload.data.conversation_id || payload.data.consultation_id)) || undefined,

@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png?v=10" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="app.css?v=swiss169" />
+  <link rel="stylesheet" href="app.css?v=swiss171" />
 </head>
 <body class="is-hero">
 
@@ -76,6 +76,27 @@
           <button class="btn btn-gold press" type="button" id="goTeachBtn" data-i18n="teachBtn" style="padding:13px 26px;font-size:0.95rem;">Anmelden &amp; als Lehrkraft starten →</button>
         </div>
       </div>
+    </section>
+    <section class="help-sec" id="helpSection">
+      <h2 class="serif"></h2>
+      <p class="help-lead"></p>
+      <ul class="help-fields">
+        <li><a class="help-field" href="?cat=instrument" data-cat="instrument"><img src="assets/fields/strings.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=voice" data-cat="voice"><img src="assets/fields/voice.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=accompanist" data-cat="accompanist"><img src="assets/fields/accompany.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=theory" data-cat="theory"><img src="assets/fields/theory.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=ensemble" data-cat="ensemble"><img src="assets/fields/ensemble.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=german" data-cat="german"><img src="assets/fields/german.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=italian" data-cat="italian"><img src="assets/fields/italian.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=english" data-cat="english"><img src="assets/fields/english.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=practice-room" data-cat="practice-room"><img src="assets/fields/practice-room.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+        <li><a class="help-field" href="?cat=interpretation" data-cat="interpretation"><img src="assets/fields/settle.webp" alt="" width="150" height="150" loading="lazy" /><b></b><span></span></a></li>
+      </ul>
+      <div class="help-apps">
+        <a href="https://play.google.com/store/apps/details?id=app.welegato.welegato" target="_blank" rel="noopener"><img class="help-play" src="assets/badges/google-play-de.png" alt="Google Play" height="48" loading="lazy" /></a>
+        <a href="https://welegato.com/ios/" target="_blank" rel="noopener"><img class="help-ios" src="assets/badges/app-store-de.svg" alt="App Store" height="48" loading="lazy" /></a>
+      </div>
+      <p class="help-region"></p>
     </section>
   </main>
 
@@ -329,8 +350,8 @@
             <strong style="display:block;font-size:1.1rem;color:#FFFFFF;margin-bottom:4px;" id="ftApps">앱으로 더 편하게</strong>
             <span style="display:block;font-size:0.84rem;color:rgba(232,223,211,0.72);margin-bottom:12px;" id="ftAppsSub">안드로이드 앱, 아이폰 앱, 웹앱으로 이용할 수 있습니다.</span>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="df-btn" href="https://play.google.com/store/apps/dev?id=5212253462262192597" target="_blank" rel="noopener">Google Play</a>
-              <a class="df-btn" href="https://apps.apple.com/de/developer/jeong-hwan-lee/id6832262907" target="_blank" rel="noopener">App Store</a>
+              <a class="df-btn" href="https://play.google.com/store/apps/details?id=app.welegato.welegato" target="_blank" rel="noopener">Google Play</a>
+              <a class="df-btn" href="https://welegato.com/ios/" target="_blank" rel="noopener">App Store</a>
             </div>
           </div>
           <div style="display:grid;gap:10px;">
@@ -375,7 +396,7 @@
       setTimeout(function () { location.reload(); }, 1200);
     }
   </script>
-  <script type="module" src="js/main.js?v=swiss169" onerror="wlRetry()"></script>
+  <script type="module" src="js/main.js?v=swiss171" onerror="wlRetry()"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.5z"/></svg></button>
 </body>
 </html>

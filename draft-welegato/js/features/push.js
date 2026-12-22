@@ -1,9 +1,9 @@
 // 브라우저 알림(새 채팅·상담 요청). 앱의 웹판과 같은 Firebase 설정과 device_tokens 표를 쓴다.
 // 첫 화면에서 묻지 않는다. 로그인한 뒤 우리 안내에서 「켜기」를 눌렀을 때만 브라우저가 묻는다.
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss169";
-import { getSession, sbGet } from "../supabase.js?v=swiss169";
-import { consentAnswered } from "./consent.js?v=swiss169";
-import { toast } from "./safety.js?v=swiss169";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss171";
+import { getSession, sbGet } from "../supabase.js?v=swiss171";
+import { consentAnswered } from "./consent.js?v=swiss171";
+import { toast } from "./safety.js?v=swiss171";
 
 const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
 const CONFIG = {
@@ -12,7 +12,7 @@ const CONFIG = {
   messagingSenderId: "727452698262", appId: "1:727452698262:web:4efade14e8fff83e33a4b7"
 };
 const VAPID = "BAiYwMcVCwKExdYa0kc5H-q5hTm42GYzIW49Okb4UjHueFxiOzxShHXRPUVRFnFi7Ci4YtLomHHJsLEXEsWukHc";
-const OFF = "wl_push_off", ASKED = "wl_push_asked", TOKEN = "wl_push_token";
+const OFF = "wl_push_off", ASKED = "wl_push_asked", TOKEN = "wl_push_token", OLD = "wl_push_old";
 const TEXT = {
   ko: {"ask": "채팅 알림을 받으시겠어요?", "on": "켜기", "denied": "알림 권한이 꺼져 있습니다. 휴대폰(또는 브라우저) 설정에서 welegato 알림을 허용해 주세요.", "title": "상담 요청·메시지 알림", "later": "나중에", "turnOn": "켜기", "turnOff": "끄기", "isOn": "켜짐", "isOff": "꺼짐", "doneOn": "알림을 켰습니다", "doneOff": "알림을 껐습니다"},
   de: {"ask": "Möchten Sie Chat-Benachrichtigungen aktivieren?", "on": "Aktivieren", "denied": "Benachrichtigungen sind blockiert. Erlauben Sie sie für welegato in den Einstellungen Ihres Handys (oder Browsers).", "title": "Beratungsanfragen und Nachrichten", "later": "Später", "turnOn": "Einschalten", "turnOff": "Ausschalten", "isOn": "Eingeschaltet", "isOff": "Ausgeschaltet", "doneOn": "Benachrichtigungen eingeschaltet", "doneOff": "Benachrichtigungen ausgeschaltet"},
@@ -55,6 +55,10 @@ async function register(lang) {
   const r = await tokens("POST", "?on_conflict=token", session, { user_id: uid, token, platform: "web", locale: lang, updated_at: new Date().toISOString() });
   if (!r.ok) throw new Error(`device_tokens ${r.status}`);
   store.set(TOKEN, token);
+  // 옛 주소(app.welegato.com)에서 켜 둔 알림은 지운다. 두면 같은 알림이 두 번 온다.
+  const before = store.get(OLD);
+  if (before && before !== token) await tokens("DELETE", `?token=eq.${encodeURIComponent(before)}`, session).catch(() => {});
+  store.set(OLD, null);
   // 예전 웹앱(Flutter)이 남긴 알림 등록을 지운다. 두면 같은 알림이 두 번 온다.
   for (const old of await navigator.serviceWorker.getRegistrations()) {
     if (old.scope.endsWith("/firebase-cloud-messaging-push-scope")) await old.unregister();
@@ -86,6 +90,9 @@ export async function enablePush(lang) {
 export async function removePushToken() {
   const token = store.get(TOKEN), session = getSession();
   store.set(TOKEN, null);
+  const before = store.get(OLD);
+  store.set(OLD, null);
+  if (before && session) await tokens("DELETE", `?token=eq.${encodeURIComponent(before)}`, session).catch(() => {});
   if (token && session) await tokens("DELETE", `?token=eq.${encodeURIComponent(token)}`, session).catch(() => {});
 }
 export async function disablePush(lang) {
