@@ -1,8 +1,8 @@
 // 달력의 '내 일정'(personal_events, 나만 봄)과 '관심 일정'(music_event_saves).
 // 규칙은 앱의 personal_event.dart, personal_event_sheet.dart 와 같다.
-import { sbGet, sbChange, sbDelete, getSession } from "../supabase.js?v=swiss158";
-import { dialog, toast, safetyText } from "./safety.js?v=swiss158";
-import { CAL_TEXT } from "./calendar_text.js?v=swiss158";
+import { sbGet, sbChange, sbDelete, getSession } from "../supabase.js?v=swiss159";
+import { dialog, toast, safetyText } from "./safety.js?v=swiss159";
+import { CAL_TEXT } from "./calendar_text.js?v=swiss159";
 
 export const calText = (lang) => CAL_TEXT[lang] || CAL_TEXT.en;
 export const my = { uid: null, saves: new Set(), personal: [], state: "idle" };

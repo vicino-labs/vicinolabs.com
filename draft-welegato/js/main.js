@@ -1,18 +1,18 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss158";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss159";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss158";
-import { ui } from "./ui_text.js?v=swiss158";
-import { initConsent, consentText } from "./features/consent.js?v=swiss158";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss158";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss158";
-import { errText } from "./errors.js?v=swiss158";
-import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss158";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss158";
-import { matchesPro } from "./pro_search.js?v=swiss158";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss158";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss158";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss158";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss158";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss159";
+import { ui } from "./ui_text.js?v=swiss159";
+import { initConsent, consentText } from "./features/consent.js?v=swiss159";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss159";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss159";
+import { errText } from "./errors.js?v=swiss159";
+import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss159";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss159";
+import { matchesPro } from "./pro_search.js?v=swiss159";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss159";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss159";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss159";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss159";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 const cardPhoto = (url, fb) => {
   const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
@@ -27,16 +27,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss158";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss158";
-import { openProRegister } from "./features/pro_register.js?v=swiss158";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss158";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss158";
-import { showReturnError } from "./features/account_settings.js?v=swiss158";
-import { openChatThread } from "./features/consults.js?v=swiss158";
-import { subscribeConversation } from "./features/realtime.js?v=swiss158";
-import { openRegionModal } from "./features/region.js?v=swiss158";
-import { openSupportSheet } from "./features/support.js?v=swiss158";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss159";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss159";
+import { openProRegister } from "./features/pro_register.js?v=swiss159";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss159";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss159";
+import { showReturnError } from "./features/account_settings.js?v=swiss159";
+import { openChatThread } from "./features/consults.js?v=swiss159";
+import { subscribeConversation } from "./features/realtime.js?v=swiss159";
+import { openRegionModal } from "./features/region.js?v=swiss159";
+import { openSupportSheet } from "./features/support.js?v=swiss159";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -251,6 +251,10 @@ const IC = {
   globe: ic('<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>'),
 };
 
+// 찾아요 수는 지금 연락할 수 있는 글만(앱과 같다). 마감·기간 지난 글은 목록에만 흐리게 보인다.
+const requestOpen = (s) => s.status !== "closed" && !(s.expires_at && Date.parse(s.expires_at) <= Date.now());
+const openRequests = () => (STORE.students || []).filter(requestOpen).length;
+
 function gateHtml(total, limit) {
   if (getSession() || total - limit <= 0) return "";
   const d = COPY[lang];
@@ -390,11 +394,11 @@ async function loadData() {
     const rpcTotal = typeof totalProRpc === "number" ? totalProRpc : (parseInt(totalProRpc, 10) || 0);
     const totalPros = rpcTotal > 0 ? rpcTotal : (adminTotalPros > 0 ? adminTotalPros : (session ? STORE.pros.length : (STORE.pros.length + hiddenProCount)));
     document.getElementById("cntPros").textContent = totalPros;
-    document.getElementById("cntStudents").textContent = STORE.students.length;
+    document.getElementById("cntStudents").textContent = openRequests();
     document.getElementById("cntJobs").textContent = STORE.jobs.length;
     document.getElementById("cntEvents").textContent = STORE.events.length;
     document.getElementById("cntNews").textContent = STORE.news.length;
-    STORE.heroCounts = { tabPros: totalPros, tabStudents: session ? STORE.students.length : reqCntRpc, tabJobs: STORE.jobs.length, tabEvents: STORE.events.length, tabNews: STORE.news.length };
+    STORE.heroCounts = { tabPros: totalPros, tabStudents: session ? openRequests() : reqCntRpc, tabJobs: STORE.jobs.length, tabEvents: STORE.events.length, tabNews: STORE.news.length };
     if (session) await loadMemberData();
     syncAuthUI();
     updateCountryOptions();
@@ -870,7 +874,7 @@ function render() {
     .forEach(([id, ko]) => { const el = document.getElementById(id); if (el) el.textContent = ui(lang, ko); });
   if (kt) kt.textContent = ui(lang, "8개 언어 · AI 자동 번역");
   const stEl = document.getElementById("cntStudents");
-  if (stEl) stEl.textContent = session ? String(STORE.students.length) : "";
+  if (stEl) stEl.textContent = session ? String(openRequests()) : "";
   if (tab === "consults") {
     box.className = "chat-list";
     document.getElementById("statusText").textContent = d.results(STORE.consults.length);
@@ -1554,7 +1558,7 @@ function render() {
     if (!items.length) { box.innerHTML = topBar + `<div class="empty">${esc(lang === "ko" ? "등록된 레슨 요청이 없거나 로그인 후 열람할 수 있습니다." : d.empty)}</div>`; }
     else {
       box.innerHTML = topBar + shown.map((s) => {
-        const isClosed = s.status === "closed";
+        const isClosed = !requestOpen(s);
         const chip = isClosed
           ? `<span style="padding:4px 10px;border-radius:999px;background:#F7DFE1;color:#A1202A;font-size:0.75rem;font-weight:700;flex:0 0 auto;">${esc(ui(lang, "마감"))}</span>`
           : `<span style="padding:4px 10px;border-radius:999px;background:#E7F3EC;color:#1F6B43;font-size:0.75rem;font-weight:700;flex:0 0 auto;">${esc(ui(lang, "모집중"))}</span>`;
