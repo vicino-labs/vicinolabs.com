@@ -1286,3 +1286,10 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
   .help-apps { margin-top: 30px; }
   .help-apps img { height: 42px; }
 }
+
+/* 상담 신청 창: 누구에게 보내는지 */
+.cs-pro { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0 0 16px; border: 0; background: none; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; }
+.cs-pro img { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--surface); }
+.cs-pro strong { display: block; font-size: 1.08rem; }
+.cs-pro small, .pro-facts small { display: block; font-size: 0.84rem; color: var(--muted); }
+.pe-kinds input:disabled + span { opacity: 0.55; cursor: default; }

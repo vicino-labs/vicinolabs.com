@@ -1,19 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss175";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss176";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss175";
-import { ui } from "./ui_text.js?v=swiss175";
-import { initConsent, consentText } from "./features/consent.js?v=swiss175";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss175";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss175";
-import { errText } from "./errors.js?v=swiss175";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss175";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss175";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss175";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss175";
-import { applyHelpText } from "./help_text.js?v=swiss175";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss175";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss175";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss175";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss176";
+import { ui } from "./ui_text.js?v=swiss176";
+import { initConsent, consentText } from "./features/consent.js?v=swiss176";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss176";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss176";
+import { errText } from "./errors.js?v=swiss176";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss176";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss176";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss176";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss176";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss176";
+import { applyHelpText } from "./help_text.js?v=swiss176";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss176";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss176";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss176";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -31,16 +32,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss175";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss175";
-import { openProRegister } from "./features/pro_register.js?v=swiss175";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss175";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss175";
-import { showReturnError } from "./features/account_settings.js?v=swiss175";
-import { openChatThread } from "./features/consults.js?v=swiss175";
-import { subscribeConversation } from "./features/realtime.js?v=swiss175";
-import { openRegionModal } from "./features/region.js?v=swiss175";
-import { openSupportSheet } from "./features/support.js?v=swiss175";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss176";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss176";
+import { openProRegister } from "./features/pro_register.js?v=swiss176";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss176";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss176";
+import { showReturnError } from "./features/account_settings.js?v=swiss176";
+import { openChatThread } from "./features/consults.js?v=swiss176";
+import { subscribeConversation } from "./features/realtime.js?v=swiss176";
+import { openRegionModal } from "./features/region.js?v=swiss176";
+import { openSupportSheet } from "./features/support.js?v=swiss176";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -310,7 +311,7 @@ async function loadMemberData() {
   if (ids.length) {
     const [memberRows, extraExperts] = await Promise.all([
       sbRpc("get_conversation_counterpart_names", { user_ids: ids }).catch(() => []),
-      sbGet(`expert_profiles?id=in.(${ids.map(encodeURIComponent).join(",")})&select=id,display_name,display_name_latin,photo_path,category_labels`).catch(() => [])
+      sbGet(`expert_profiles?id=in.(${ids.map(encodeURIComponent).join(",")})&select=id,display_name,display_name_latin,photo_path,category_labels,instrument_ids`).catch(() => [])
     ]);
     const people = { ...(STORE.people || {}) };
     STORE.members = Object.fromEntries((Array.isArray(memberRows) ? memberRows : []).filter((m) => m?.id).map((m) => [m.id, m]));
@@ -473,7 +474,7 @@ function openProDetail(p) {
   const d = COPY[lang];
   const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
   document.getElementById("dHeadTitle").textContent = name;
-  const cats = Array.isArray(p.category_labels) ? p.category_labels : [];
+  const subj = subjectNames(p, lang);
   const loc = [countryLabel(p.country, lang), cityName(p.postal_code, lang)].filter(Boolean).join(" · ");
   const ytId = ytEmbedId(p.youtube_url);
   const ytEmbedHtml = ytId
@@ -501,7 +502,7 @@ function openProDetail(p) {
         ${p.headline ? `<div id="proHeadline" style="font-size:1.02rem;font-weight:650;color:var(--ink);margin-bottom:6px;">${esc(p.headline)}</div>` : ""}
         <div class="pro-facts">
           <div>${IC.pin} ${esc(loc || (ui(lang, "유럽 · 한국")))}</div>
-          <div>${IC.note} ${esc(cats.slice(0, 2).map(trCat).join(", ") || (ui(lang, "클래식 음악")))}</div>
+          <div>${IC.note} <span>${esc(subj.majors.join(" · ") || subj.works.join(" · ") || ui(lang, "클래식 음악"))}${subj.majors.length && subj.works.length ? `<small>${esc(subj.works.join(" · "))}</small>` : ""}</span></div>
           <div>${IC.globe} ${esc(ui(lang, "8개 언어 자동 번역"))}</div>
           <div>✓ ${esc(p.is_verified ? verifiedLabel : (ui(lang, "공개 프로필")))}</div>
         </div>
@@ -597,37 +598,63 @@ function openProDetail(p) {
     openSafetyMenu({ userId: p.id, name, context: "profile", lang, onChange: () => { closeDetail(); render(); } });
   });
   const cta = document.getElementById("stickyCtaBox");
-  if (session) {
-    cta.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="width:100%;">${esc(ui(lang, "상담 요청하기 →"))}</button>`;
-    document.getElementById("startChatBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("startChatBtn");
-      btn.disabled = true;
-      const convId = await sbRpc("find_conversation_with", { other_user: p.id }).catch(() => null);
-      if (convId) {
-        await loadMemberData();
-        openChatThread({ convId, title: name, lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail });
-        return;
-      }
-      cta.innerHTML = `<form id="consultReqForm" style="display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;">
-        <textarea id="consultMsg" rows="3" required placeholder="${esc(ui(lang, "첫 인사·원하는 수업/일정 등을 간단히 적어 주세요"))}" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.86rem;outline:none;"></textarea>
-        <button class="btn btn-wine press" type="submit" style="width:100%;">${esc(ui(lang, "상담 요청 보내기"))}</button>
-      </form>`;
-      document.getElementById("consultReqForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const msg = document.getElementById("consultMsg").value.trim();
-        if (!msg || !await ensurePhoneVerified(lang, "consultation")) return;
-        try {
-          await sbRpc("request_consultation", { recipient: p.id, message: msg, as_pro: false });
-          await loadMemberData();
-          cta.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(ui(lang, "상담 요청을 보냈습니다!"))}</div>`;
-        } catch (err) { alert(errText(lang, err)); }
-      });
-    });
-  } else {
-    cta.innerHTML = `<button class="btn btn-wine press" type="button" id="detailAuthBtn" style="width:100%;">${esc(ui(lang, "상담 요청하기 →"))}</button>`;
-    document.getElementById("detailAuthBtn").addEventListener("click", () => { closeDetail(); openAuthModal(lang, onSignedIn, "login", p); });
-  }
+  cta.innerHTML = `<button class="btn btn-wine press" type="button" id="startChatBtn" style="width:100%;">${esc(ui(lang, "상담 요청하기 →"))}</button>`;
+  document.getElementById("startChatBtn").addEventListener("click", (e) => {
+    if (!getSession()) { closeDetail(); askLoginToConsult(p); return; }
+    e.currentTarget.disabled = true;
+    startConsult(p, name, cta);
+  });
   openDetail();
+}
+
+// 로그인하고 나면 바로 그 선생님의 상담 신청 창이 열린다.
+function askLoginToConsult(p) {
+  keepForLogin({ pro: p.id, open: "consult" });
+  openAuthModal(lang, onSignedIn, "login", p);
+}
+
+/** 이미 나눈 대화가 있으면 그 대화를, 없으면 신청 칸을 box 에 연다. */
+async function startConsult(p, name, box) {
+  const d = COPY[lang];
+  const convId = await sbRpc("find_conversation_with", { other_user: p.id }).catch(() => null);
+  if (convId) {
+    await loadMemberData();
+    openChatThread({ convId, title: name, lang, loadingText: d.loading, chatPh: d.chatPh, chatSend: d.chatSend, chatEmpty: d.chatEmpty, openDetail });
+    return;
+  }
+  if (!box.isConnected) return;
+  box.innerHTML = `<form id="consultReqForm" style="display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;">
+    <textarea id="consultMsg" rows="4" required aria-label="${esc(ui(lang, "상담 요청 보내기"))}" placeholder="${esc(ui(lang, "첫 인사·원하는 수업/일정 등을 간단히 적어 주세요"))}" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:1rem;outline:none;"></textarea>
+    <button class="btn btn-wine press" type="submit" style="width:100%;">${esc(ui(lang, "상담 요청 보내기"))}</button>
+  </form>`;
+  const form = box.querySelector("form"), msgEl = box.querySelector("textarea"), send = box.querySelector("button");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = msgEl.value.trim();
+    if (!msg || send.disabled || !await ensurePhoneVerified(lang, "consultation")) return;
+    send.disabled = true;
+    try {
+      await sbRpc("request_consultation", { recipient: p.id, message: msg, as_pro: false });
+      await loadMemberData();
+      box.innerHTML = `<div style="width:100%;text-align:center;color:var(--green);font-weight:700;padding:6px 0;">✓ ${esc(ui(lang, "상담 요청을 보냈습니다!"))}</div>`;
+    } catch (err) { alert(errText(lang, err)); send.disabled = false; }
+  });
+}
+
+/** 검색에서 온 사람: 프로필을 다시 거치지 않고 신청 칸만 연다. */
+function openConsultSheet(p) {
+  const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
+  const fb = fallbackProPhoto(p);
+  document.getElementById("dHeadTitle").textContent = ui(lang, "상담 요청하기 →").replace(/\s*→$/, "");
+  document.getElementById("detailBody").innerHTML = `
+    <button type="button" class="cs-pro press" id="csPro"><img ${cardPhoto(p.photo_path, fb, p.public_profile && p.public_slug)} alt="" />
+      <span><strong>${esc(name)}</strong><small>${esc([subjectLine(p, lang), [countryLabel(p.country, lang), cityName(p.postal_code, lang)].filter(Boolean).join(" ")].filter(Boolean).join(" · "))}</small></span></button>
+    <div id="csBox"></div>
+    <p class="auth-hint" style="margin-top:10px;">${esc(ui(lang, "학생 무료 · 부담 없이 문의"))}</p>`;
+  document.getElementById("detailFoot").innerHTML = "";
+  document.getElementById("csPro").addEventListener("click", () => openProDetail(p));
+  openDetail();
+  startConsult(p, name, document.getElementById("csBox"));
 }
 
 function openPostRequestSheet() {
@@ -957,10 +984,10 @@ function render() {
       const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
       const fb = fallbackProPhoto(p);
       return `<div class="row-card" style="display:flex;gap:16px;align-items:center;cursor:default;">
-        <img ${cardPhoto(p.photo_path, fb, p.public_slug)} alt="${esc(name)}" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
+        <img ${cardPhoto(p.photo_path, fb, p.public_profile && p.public_slug)} alt="${esc(name)}" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
         <div style="flex:1;min-width:0;">
           <strong style="display:block;font-size:1rem;">${esc(name)}</strong>
-          <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([countryLabel(p.country, lang), ...(p.category_labels || []).slice(0, 2).map(trCat)].filter(Boolean).join(" · "))}</span>
+          <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([countryLabel(p.country, lang), subjectLine(p, lang)].filter(Boolean).join(" · "))}</span>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline press" data-unfav-id="${esc(p.id)}" style="padding:6px 12px;font-size:0.78rem;">${esc(ui(lang, "삭제"))}</button>
             <button type="button" class="btn btn-wine press" data-pro-id="${esc(p.id)}" style="padding:6px 14px;font-size:0.78rem;">${esc(ui(lang, "프로필 · 문의"))}</button>
@@ -969,7 +996,7 @@ function render() {
       </div>`;
     }).join("");
     box.querySelectorAll("[data-unfav-id]").forEach((b) => b.addEventListener("click", () => { toggleFav(b.dataset.unfavId); render(); }));
-    box.querySelectorAll("[data-pro-id]").forEach((b) => b.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === b.dataset.proId); if (p) openProDetail(p); }));
+    box.querySelectorAll("[data-pro-id]").forEach((b) => b.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === b.dataset.proId); if (p) (want.open === "consult" && p.id !== getSession().user?.id ? openConsultSheet : openProDetail)(p); }));
     return;
   }
 
@@ -1507,19 +1534,19 @@ function render() {
       const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
       const isLogo = /logo|studio|musikstudio|academy/i.test(p.photo_path || "") || /studio/i.test(name);
       const fb = fallbackProPhoto(p);
-      const photo = `<img ${cardPhoto(p.photo_path, fb, p.public_slug)} alt="${esc(name)}" loading="lazy" />`;
+      const photo = `<img ${cardPhoto(p.photo_path, fb, p.public_profile && p.public_slug)} alt="${esc(name)}" loading="lazy" />`;
       const goldSealIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 9.2 4.1 5.8 3.9 4.7 7.2 2 9.5l1.2 3.3L2 16l2.7 2.3 1.1 3.3 3.4-.2L12 23.5l2.8-2.1 3.4.2 1.1-3.3L22 16l-1.2-3.2L22 9.5l-2.7-2.3-1.1-3.3-3.4.2L12 2zm-1.1 14.3-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>`;
       const badge = p.is_partner
         ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;border-radius:999px;padding:4px 10px;">${esc(ui(lang, "제휴"))}</span>`
         : (p.is_verified ? `<span class="c-badge is-gold">${goldSealIcon}<span>${esc((d.verified || "Verified").replace(/^✓\s*/, ""))}</span></span>` : "");
       const isFav = favIds.has(p.id);
       const favBtn = `<span class="c-fav${isFav ? " is-on" : ""}" data-fav-id="${esc(p.id)}" role="button" aria-pressed="${isFav}" aria-label="${esc(ui(lang, "찜하기"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 6.9 0l.5.6.5-.6a4.9 4.9 0 0 1 6.9 0 4.9 4.9 0 0 1 0 7Z"/></svg></span>`;
-      const subLine = [countryLabel(p.country, lang), (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · ");
+      const subLine = [countryLabel(p.country, lang), subjectLine(p, lang)].filter(Boolean).join(" · ");
       const rawHeadline = p.headline || "";
       const hasHangul = /[가-힣]/.test(rawHeadline);
       const underText = (rawHeadline && (lang === "ko" || !hasHangul))
         ? rawHeadline
-        : (p.category_labels || []).slice(0, 2).map(trCat).join(" · ");
+        : subjectNames(p, lang).works.join(" · ") || subjectLine(p, lang);
       return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><strong data-rom-id="${esc(p.id)}">${esc(name)}</strong><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
     };
     const partners = allPartners;
@@ -1529,11 +1556,11 @@ function render() {
           <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--wine);margin-bottom:12px;">${esc(ui(lang, "welegato 제휴"))}</div>
           <div class="partner-galerie" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
             ${partners.map((p) => `<button type="button" class="press partner-gal-card" data-pro-id="${esc(p.id)}" style="border:1px solid var(--line);border-radius:16px;background:#FFFFFF;padding:18px 20px;display:flex;align-items:center;gap:18px;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,0.05);">
-              ${p.photo_path ? `<img class="partner-gal-img" ${cardPhoto(p.photo_path, fallbackProPhoto(p), p.public_slug)} alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span class="partner-gal-img" style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
+              ${p.photo_path ? `<img class="partner-gal-img" ${cardPhoto(p.photo_path, fallbackProPhoto(p), p.public_profile && p.public_slug)} alt="${esc(p.display_name || "")}" style="width:104px;height:104px;object-fit:contain;border-radius:12px;background:#FFFFFF;flex:0 0 104px;" />` : `<span class="partner-gal-img" style="width:104px;height:104px;border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;color:var(--wine);flex:0 0 104px;">${esc((p.display_name || "P").charAt(0))}</span>`}
               <div class="partner-gal-meta" style="min-width:0;">
                 <span class="partner-gal-badge" style="display:inline-block;font-size:0.72rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;">✓ ${esc(ui(lang, "공식 제휴"))}</span>
                 <strong data-rom-id="${esc(p.id)}" style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc((lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "")}</strong>
-                <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([countryLabel(p.country, lang), (p.category_labels || [])[0] ? trCat(p.category_labels[0]) : ""].filter(Boolean).join(" · "))}</span>
+                <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([countryLabel(p.country, lang), subjectLine(p, lang)].filter(Boolean).join(" · "))}</span>
               </div>
             </button>`).join("")}
           </div>
@@ -1549,7 +1576,7 @@ function render() {
       el.setAttribute("aria-pressed", String(on));
       document.getElementById("navFavCnt").textContent = String(favIds.size);
     }));
-    box.querySelectorAll("[data-pro-id]").forEach((btn) => btn.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === btn.dataset.proId); if (p) openProDetail(p); }));
+    box.querySelectorAll("[data-pro-id]").forEach((btn) => btn.addEventListener("click", () => { const p = STORE.pros.find((x) => x.id === btn.dataset.proId); if (p) (want.open === "consult" && p.id !== getSession().user?.id ? openConsultSheet : openProDetail)(p); }));
     romanizeMissingNames(box);
   } else if (tab === "students") {
     box.className = "req-list";
@@ -1672,14 +1699,15 @@ function openLinked(want) {
   if (want.open === "login") { if (!getSession()) openAuthModal(lang, onSignedIn, "login"); return; }
   if (want.open === "teach") { document.getElementById("goTeachBtn").click(); return; }
   if (!getSession()) {
-    if (want.pro && STORE.pros.some((p) => p.id === want.pro)) return openProDetail(STORE.pros.find((p) => p.id === want.pro));
+    const p = want.pro && STORE.pros.find((x) => x.id === want.pro);
+    if (p) return want.open === "consult" ? askLoginToConsult(p) : openProDetail(p);
     keepForLogin(want);
     openAuthModal(lang, onSignedIn);
     return;
   }
-  if (want.pro) { const p = STORE.pros.find((x) => x.id === want.pro); if (p) openProDetail(p); }
+  if (want.pro) { const p = STORE.pros.find((x) => x.id === want.pro); if (p) (want.open === "consult" && p.id !== getSession().user?.id ? openConsultSheet : openProDetail)(p); }
   else if (want.open === "consultations") jumpTab("consults");
-  else if (want.open) openWalletSheet({ lang, pointBalance, openDetail, closeDetail, tab: want.open === "pro-plus" ? "sub" : "pkg" });
+  else if (want.open && want.open !== "consult") openWalletSheet({ lang, pointBalance, openDetail, closeDetail, tab: want.open === "pro-plus" ? "sub" : "pkg" });
 }
 function openKept() { openLinked(takeKept()); }
 

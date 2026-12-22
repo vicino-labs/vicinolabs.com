@@ -1,7 +1,8 @@
 // Profile editors (Member + Pro) & Supabase Storage avatar upload (1080px full + 480px thumb)
-import { ui } from "../ui_text.js?v=swiss175";
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss175";
-import { getSession, sbGet, sbChange, sbFn } from "../supabase.js?v=swiss175";
+import { ui } from "../ui_text.js?v=swiss176";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss176";
+import { getSession, sbGet, sbChange, sbFn } from "../supabase.js?v=swiss176";
+import { readSubjects, writeSubjects, subjectFields, bindSubjects, missingSubjects } from "./subjects.js?v=swiss176";
 
 async function resizeJpeg(file, maxSide, quality) {
   const bmp = await createImageBitmap(file);
@@ -77,6 +78,10 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
   const rows = await sbGet(`expert_profiles?id=eq.${s.user.id}&select=*`).catch(() => []);
   const row = (Array.isArray(rows) && rows[0]) || {};
   let photoUrl = row.photo_path || "";
+  // 인증 배지를 받은 분은 분야가 잠긴다. 악기는 비어 있을 때 한 번만 넣을 수 있다(0110).
+  const lock = !row.is_verified ? "" : (row.instrument_ids || []).length || !(row.category_labels || []).some((l) => ["악기 레슨", "반주·오페라 코칭", "연주자·앙상블"].includes(l)) ? "all" : "add";
+  const subj = readSubjects(row);
+  let subjChanged = false; // 건드리지 않았으면 저장된 분야를 그대로 둔다.
 
   document.getElementById("detailBody").innerHTML = `
     <form id="ppForm" style="display:grid;gap:12px;">
@@ -102,6 +107,7 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         ${ui(lang, "한 줄 소개")}
         <input id="ppHead" value="${esc(row.headline || "")}" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;" />
       </label>
+      <div class="pr-form">${subjectFields(lang, subj, lock)}</div>
       <label style="display:grid;gap:4px;font-size:0.82rem;font-weight:600;">
         ${ui(lang, "자기소개 · 경력")}
         <textarea id="ppBio" rows="4" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:0.9rem;">${esc(row.bio || "")}</textarea>
@@ -120,6 +126,9 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
       <button type="submit" id="ppSaveBtn" class="btn btn-wine press" style="padding:11px;font-size:0.9rem;">${ui(lang, "저장")}</button>
     </form>
   `;
+  const ppForm = document.getElementById("ppForm");
+  const subjErr = (id, msg) => { const e = ppForm.querySelector(`#${id} .pr-err`); e.hidden = !msg; e.textContent = msg; };
+  bindSubjects(ppForm, subj, () => { subjChanged = true; subjErr("sjMajors", ""); subjErr("sjWorks", ""); });
   document.getElementById("ppPhotoFile").addEventListener("change", async (e) => {
     const f = e.target.files?.[0];
     if (!f) return;
@@ -133,6 +142,8 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
   document.getElementById("ppForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = document.getElementById("ppSaveBtn");
+    const miss = subjChanged && !lock ? missingSubjects(lang, subj)[0] : null;
+    if (miss) { subjErr(...miss); document.getElementById(miss[0]).scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     btn.disabled = true;
     try {
       await sbRestWrite(`expert_profiles?id=eq.${s.user.id}`, "PATCH", {
@@ -142,7 +153,8 @@ export async function openProProfileEdit({ lang, openDetail, onDone }) {
         bio: document.getElementById("ppBio").value.trim(),
         youtube_url: document.getElementById("ppYt").value.trim() || null, // 빈 글자는 서버가 거절한다
         listed_in_search: document.getElementById("ppListed").checked,
-        photo_path: photoUrl || null
+        photo_path: photoUrl || null,
+        ...(!subjChanged || lock === "all" ? {} : lock === "add" ? { instrument_ids: writeSubjects(subj).instrument_ids.filter((i) => i !== "voice") } : writeSubjects(subj))
       });
       // 영상 미리보기를 우리 저장소에 복사해 둔다(앱과 같음).
       const yt = document.getElementById("ppYt").value.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)?.[1];
