@@ -346,8 +346,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .find .region{margin:22px auto 0;max-width:640px;font-size:13.5px;line-height:1.65;color:#767676}
 .find .store{justify-content:center;margin:26px 0 0}
 /* 동그란 분야 */
-.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:34px 18px;list-style:none;margin:0;padding:0}
-.rounds a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rounds{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 0;list-style:none;margin:0;padding:0}
+.rounds li{flex:0 0 20%;padding:0 9px}.rounds a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .rounds .ph{width:124px;height:124px;margin-bottom:8px;border-radius:50%;overflow:hidden}
 .rounds img{transition:transform .5s ease}.rounds a:hover img{transform:scale(1.05)}
 .rounds b{font-size:16px}.rounds span{max-width:19ch;font-size:13.5px;line-height:1.5;color:var(--ink-soft);text-wrap:balance}
@@ -372,7 +372,7 @@ section.block{padding:72px 0}
 }
 @media(max-width:720px){
  .find{padding:44px 0 24px}.find .lead{font-size:16px}section.block{padding:52px 0}
- .rounds{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}.rounds .ph{width:88px;height:88px;margin-bottom:4px}.rounds b{font-size:14px;line-height:1.35}.rounds span{display:none}
+ .rounds{gap:24px 0}.rounds li{flex-basis:33.333%;padding:0 5px}.rounds .ph{width:88px;height:88px;margin-bottom:4px}.rounds b{font-size:14px;line-height:1.35}.rounds span{display:none}
  .sbar button{padding:13px 18px}.sbar input{padding:0 12px}.nums{gap:8px 18px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rounds img,.tile img{transition:none}}
@@ -442,7 +442,7 @@ section.block{padding:72px 0}
         <div class="seal"><svg class="i"><use href="#i-seal-check-fill"/></svg><div><b>金色认证徽章</b><br>只颁发给学位和经历材料经过核实的音乐人</div></div>
       </div>
       <div>
-        <div class="head" style="margin-bottom:12px"><div><div class="kicker">In drei Schritten</div><h2>这样找就可以</h2></div></div>
+        <div class="head" style="margin-bottom:12px"><div><h2>这样找就可以</h2></div></div>
         <ol class="steps">
           <li><span class="n">01</span><b>选择领域和城市</b><span>填写你所在的城市，就能看到在当地活动的老师和演奏者。</span></li>
           <li><span class="n">02</span><b>查看资料和徽章</b><span>看看学历、经历和介绍是否适合你。金色徽章表示材料已经过核实。</span></li>
@@ -456,7 +456,7 @@ section.block{padding:72px 0}
   <section class="block" id="translate">
     <div class="wrap split tr">
       <div>
-        <div class="head" style="margin-bottom:18px"><div><div class="kicker">Übersetzung</div><h2>语言不再是障碍</h2></div></div>
+        <div class="head" style="margin-bottom:18px"><div><h2>语言不再是障碍</h2></div></div>
         <p class="lead">即使对方用德语、韩语或意大利语写消息，AI 也会把消息和资料介绍翻译成你的语言，并保留语气和礼貌。随时可以查看原文。</p>
         <ul class="checks">
           <li><svg class="i"><use href="#i-check"/></svg>聊天、咨询请求、推送通知都能翻译</li>
@@ -478,7 +478,7 @@ section.block{padding:72px 0}
 
   <section class="block moments-sec" id="moments">
     <div class="wrap">
-      <div class="head"><div><div class="kicker">Momente</div><h2>这些时候可以找我们</h2></div></div>
+      <div class="head"><div><h2>这些时候可以找我们</h2></div></div>
       <div class="moments" data-region="dach">
         <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-pianist.webp" alt="弹钢琴的手" loading="lazy" style="object-position:center 78%"></div>
           <div class="body"><b>考试临近却还没有伴奏</b><p>写下考试日期和曲目，马上向伴奏申请咨询吧。</p></div></div>
@@ -562,7 +562,7 @@ section.block{padding:72px 0}
   <!-- 이번 주 클래식(2026-10-14) — 최신 호 소식 네 건(빌드 때 채우고, 새 호가 나오면 스크립트가 바꾼다). -->
   <section class="block" id="weekly">
     <div class="wrap">
-      <div class="head" style="margin-bottom:12px"><div><div class="kicker">Klassik der Woche</div><h2>本周古典音乐</h2></div></div>
+      <div class="head" style="margin-bottom:12px"><div><h2>本周古典音乐</h2></div></div>
       <p class="lead">从官方发布中挑选欧洲和韩国的歌剧、音乐会与比赛资讯，每周为你摘要。</p>
       <ul class="cal-list" id="weekly-list"><li><a href="https://welegato.com/zh/this-week/2026-12-21/#n-0d6dfeaa"><b>贝尔维德雷声乐比赛将于2027年停办一届并于2028年回归</b><span>Hans Gabor Belvedere Singing Competition</span></a></li><li><a href="https://welegato.com/zh/this-week/2026-12-21/#n-da7e576a"><b>2027年ARD慕尼黑国际音乐比赛简章发布：声乐、小提琴、长笛及钢琴三重奏，3月31日截止报名</b><span>Internationaler Musikwettbewerb der ARD</span></a></li><li><a href="https://welegato.com/zh/this-week/2026-12-21/#n-e15ebafd"><b>斯卡拉歌剧院：1月22日起上演新版《采珠人》，佩列季亚特科与科尔恰克领衔</b><span>Teatro alla Scala</span></a></li><li><a href="https://welegato.com/zh/this-week/2026-12-21/#n-c9ff933b"><b>2027伊丽莎白女王音乐比赛声乐组：报名人数创下584人新高</b><span>Concours Reine Elisabeth</span></a></li></ul>
       <div class="cal-links"><a class="btn gold" id="weekly-all" href="https://welegato.com/zh/this-week/2026-12-21/">查看本期全部 <svg class="i"><use href="#i-arrow-right"/></svg></a></div>
@@ -591,7 +591,7 @@ section.block{padding:72px 0}
   <!-- 음악 일정(2026-10-08) — 접수 마감이 가까운 일정과 일정 페이지 링크(빌드 때 채움). -->
   <section class="block" id="calendar">
     <div class="wrap">
-      <div class="head" style="margin-bottom:12px"><div><div class="kicker">Termine</div><h2>比赛与音乐学院招生，不错过截止日期</h2></div></div>
+      <div class="head" style="margin-bottom:12px"><div><h2>比赛与音乐学院招生，不错过截止日期</h2></div></div>
       <p class="lead">欧洲和韩国的比赛截止日期与音乐学院报名期，均在官方网站核实。在应用中收藏后，我们会在截止前 7 天和 1 天提醒你。</p>
       <ul class="cal-list"><li><a href="https://welegato.com/zh/music-calendar/"><b>2027年Gerda Lissner国际声乐比赛</b><span>美国 New York</span><em>2026.12.29 截止</em></a></li><li><a href="https://welegato.com/zh/music-calendar/"><b>第22届首尔国际音乐比赛 2027 · 钢琴</b><span>韩国 서울</span><em>2027.1.3 截止</em></a></li><li><a href="https://welegato.com/zh/music-calendar/"><b>2027学年韩国大学定招（Jeongsi）报名</b><span>韩国</span><em>2027.1.7 截止</em></a></li><li><a href="https://welegato.com/zh/music-calendar/"><b>第九届维也纳奥托·埃德尔曼国际声乐比赛</b><span>奥地利 Wien</span><em>2027.1.8 截止</em></a></li></ul>
       <div class="cal-links"><a class="btn gold" href="https://welegato.com/zh/music-calendar/">查看全部日程 <svg class="i"><use href="#i-arrow-right"/></svg></a><a class="txt" href="https://welegato.com/zh/music-calendar/competitions/">比赛 →</a><a class="txt" href="https://welegato.com/zh/music-calendar/admissions/">音乐学院招生 →</a></div>
@@ -610,7 +610,7 @@ section.block{padding:72px 0}
   <section class="band" id="pros">
     <div class="bg"><img src="/draft-landing/img/band-hall.webp" alt="" loading="lazy"></div>
     <div class="wrap in">
-      <div class="kicker">Für Musiker</div>
+      
       <h2>你在教学生吗？<br>注册成为专业人士吧</h2>
       <p>无论是在读学生，还是已毕业在当地工作，都可以免费注册。学历和经历通过认证后，会获得金色徽章，并在搜索结果最上方展示。</p>
       <a class="btn gold" href="https://app.welegato.com/?lang=zh&amp;open=teach">注册为专业人士 <svg class="i"><use href="#i-arrow-right"/></svg></a>

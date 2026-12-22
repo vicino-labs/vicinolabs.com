@@ -346,8 +346,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .find .region{margin:22px auto 0;max-width:640px;font-size:13.5px;line-height:1.65;color:#767676}
 .find .store{justify-content:center;margin:26px 0 0}
 /* 동그란 분야 */
-.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:34px 18px;list-style:none;margin:0;padding:0}
-.rounds a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rounds{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 0;list-style:none;margin:0;padding:0}
+.rounds li{flex:0 0 20%;padding:0 9px}.rounds a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .rounds .ph{width:124px;height:124px;margin-bottom:8px;border-radius:50%;overflow:hidden}
 .rounds img{transition:transform .5s ease}.rounds a:hover img{transform:scale(1.05)}
 .rounds b{font-size:16px}.rounds span{max-width:19ch;font-size:13.5px;line-height:1.5;color:var(--ink-soft);text-wrap:balance}
@@ -372,7 +372,7 @@ section.block{padding:72px 0}
 }
 @media(max-width:720px){
  .find{padding:44px 0 24px}.find .lead{font-size:16px}section.block{padding:52px 0}
- .rounds{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}.rounds .ph{width:88px;height:88px;margin-bottom:4px}.rounds b{font-size:14px;line-height:1.35}.rounds span{display:none}
+ .rounds{gap:24px 0}.rounds li{flex-basis:33.333%;padding:0 5px}.rounds .ph{width:88px;height:88px;margin-bottom:4px}.rounds b{font-size:14px;line-height:1.35}.rounds span{display:none}
  .sbar button{padding:13px 18px}.sbar input{padding:0 12px}.nums{gap:8px 18px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rounds img,.tile img{transition:none}}
@@ -442,7 +442,7 @@ Gratis para estudiantes y familias.</p><a class="btn gold" href="https://app.wel
         <div class="seal"><svg class="i"><use href="#i-seal-check-fill"/></svg><div><b>Insignia dorada de verificación</b><br>Solo para músicos cuyos títulos y experiencia hemos comprobado</div></div>
       </div>
       <div>
-        <div class="head" style="margin-bottom:12px"><div><div class="kicker">In three steps</div><h2>Cómo funciona</h2></div></div>
+        <div class="head" style="margin-bottom:12px"><div><h2>Cómo funciona</h2></div></div>
         <ol class="steps">
           <li><span class="n">01</span><b>Elige un área y una ciudad</b><span>Añade tu ciudad para ver profesores y músicos que trabajan en tu zona.</span></li>
           <li><span class="n">02</span><b>Revisa perfiles e insignias</b><span>Mira la formación, la experiencia y la presentación. La insignia dorada significa que se revisaron los documentos.</span></li>
@@ -456,7 +456,7 @@ Gratis para estudiantes y familias.</p><a class="btn gold" href="https://app.wel
   <section class="block" id="translate">
     <div class="wrap split tr">
       <div>
-        <div class="head" style="margin-bottom:18px"><div><div class="kicker">Translation</div><h2>El idioma ya no<br>es una barrera</h2></div></div>
+        <div class="head" style="margin-bottom:18px"><div><h2>El idioma ya no<br>es una barrera</h2></div></div>
         <p class="lead">Si alguien te escribe en alemán, coreano o italiano, la IA traduce los mensajes y las presentaciones de perfil a tu idioma, manteniendo el tono y la cortesía. El original está siempre a un toque.</p>
         <ul class="checks">
           <li><svg class="i"><use href="#i-check"/></svg>Chats, solicitudes y notificaciones push</li>
@@ -478,7 +478,7 @@ Gratis para estudiantes y familias.</p><a class="btn gold" href="https://app.wel
 
   <section class="block moments-sec" id="moments">
     <div class="wrap">
-      <div class="head"><div><div class="kicker">Moments</div><h2>Cuándo te podemos ayudar</h2></div></div>
+      <div class="head"><div><h2>Cuándo te podemos ayudar</h2></div></div>
       <div class="moments" data-region="dach">
         <div class="moment"><div class="pic"><img src="/draft-landing/img/moment-pianist.webp" alt="Manos tocando el piano" loading="lazy" style="object-position:center 78%"></div>
           <div class="body"><b>Tu prueba se acerca y aún necesitas pianista</b><p>Envía enseguida a un pianista acompañante la fecha del examen y el repertorio.</p></div></div>
@@ -562,7 +562,7 @@ Gratis para estudiantes y familias.</p><a class="btn gold" href="https://app.wel
   <!-- 이번 주 클래식(2026-10-14) — 최신 호 소식 네 건(빌드 때 채우고, 새 호가 나오면 스크립트가 바꾼다). -->
   <section class="block" id="weekly">
     <div class="wrap">
-      <div class="head" style="margin-bottom:12px"><div><div class="kicker">This week</div><h2>La semana clásica</h2></div></div>
+      <div class="head" style="margin-bottom:12px"><div><h2>La semana clásica</h2></div></div>
       <p class="lead">Ópera, conciertos y concursos en Europa y Corea: cada semana, elegidos de anuncios oficiales y resumidos.</p>
       <ul class="cal-list" id="weekly-list"><li><a href="https://welegato.com/en/this-week/2026-12-21/#n-0d6dfeaa"><b>El Concurso Belvedere hace una pausa en 2027 y regresará en 2028</b><span>Hans Gabor Belvedere Singing Competition</span></a></li><li><a href="https://welegato.com/en/this-week/2026-12-21/#n-da7e576a"><b>Concurso ARD 2027: bases publicadas para canto, violín, flauta y trío con piano, inscripción hasta el 31 de marzo</b><span>Internationaler Musikwettbewerb der ARD</span></a></li><li><a href="https://welegato.com/en/this-week/2026-12-21/#n-e15ebafd"><b>La Scala: nueva producción de Los pescadores de perlas desde el 22 de enero con Peretyatko y Korchak</b><span>Teatro alla Scala</span></a></li><li><a href="https://welegato.com/en/this-week/2026-12-21/#n-c9ff933b"><b>Concurso Reina Elisabeth de Canto 2027: récord de 584 inscripciones</b><span>Concours Reine Elisabeth</span></a></li></ul>
       <div class="cal-links"><a class="btn gold" id="weekly-all" href="https://welegato.com/en/this-week/2026-12-21/">Leer el número completo (en inglés) <svg class="i"><use href="#i-arrow-right"/></svg></a></div>
@@ -591,7 +591,7 @@ Gratis para estudiantes y familias.</p><a class="btn gold" href="https://app.wel
   <!-- 음악 일정(2026-10-08) — 접수 마감이 가까운 일정과 일정 페이지 링크(빌드 때 채움). -->
   <section class="block" id="calendar">
     <div class="wrap">
-      <div class="head" style="margin-bottom:12px"><div><div class="kicker">Calendar</div><h2>Concursos y pruebas de acceso: no te pierdas ningún plazo</h2></div></div>
+      <div class="head" style="margin-bottom:12px"><div><h2>Concursos y pruebas de acceso: no te pierdas ningún plazo</h2></div></div>
       <p class="lead">Plazos de concursos y periodos de inscripción en conservatorios, comprobados en las webs oficiales. Guarda una fecha en la app y te avisamos 7 días y 1 día antes.</p>
       <ul class="cal-list"><li><a href="https://welegato.com/en/music-calendar/"><b>Gerda Lissner International Vocal Competition 2027</b><span>New York, United States</span><em>hasta el 29.12.2026</em></a></li><li><a href="https://welegato.com/en/music-calendar/"><b>22nd Seoul International Music Competition 2027 · Piano</b><span>서울, South Korea</span><em>hasta el 3.1.2027</em></a></li><li><a href="https://welegato.com/en/music-calendar/"><b>Korean university regular admission (Jeongsi) 2027 — applications</b><span>South Korea</span><em>hasta el 7.1.2027</em></a></li><li><a href="https://welegato.com/en/music-calendar/"><b>9th International Otto Edelmann Singing Competition – Vienna</b><span>Wien, Austria</span><em>hasta el 8.1.2027</em></a></li></ul>
       <div class="cal-links"><a class="btn gold" href="https://welegato.com/en/music-calendar/">Ver todas las fechas <svg class="i"><use href="#i-arrow-right"/></svg></a><a class="txt" href="https://welegato.com/en/music-calendar/competitions/">Concursos →</a><a class="txt" href="https://welegato.com/en/music-calendar/admissions/">Pruebas de acceso →</a></div>
@@ -610,7 +610,7 @@ Gratis para estudiantes y familias.</p><a class="btn gold" href="https://app.wel
   <section class="band" id="pros">
     <div class="bg"><img src="/draft-landing/img/band-hall.webp" alt="" loading="lazy"></div>
     <div class="wrap in">
-      <div class="kicker">For musicians</div>
+      
       <h2>¿Enseñas música?<br>Únete como profesional</h2>
       <p>Tanto si aún estudias como si ya trabajas allí, el registro es gratuito. Cuando verifiquemos tu formación y experiencia, recibirás una insignia dorada y aparecerás arriba en la búsqueda.</p>
       <a class="btn gold" href="https://app.welegato.com/?lang=es&amp;open=teach">Únete como profesional <svg class="i"><use href="#i-arrow-right"/></svg></a>

@@ -1,18 +1,18 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss168";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss169";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss168";
-import { ui } from "./ui_text.js?v=swiss168";
-import { initConsent, consentText } from "./features/consent.js?v=swiss168";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss168";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss168";
-import { errText } from "./errors.js?v=swiss168";
-import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss168";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss168";
-import { matchesPro } from "./pro_search.js?v=swiss168";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss168";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss168";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss168";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss168";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss169";
+import { ui } from "./ui_text.js?v=swiss169";
+import { initConsent, consentText } from "./features/consent.js?v=swiss169";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss169";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss169";
+import { errText } from "./errors.js?v=swiss169";
+import { readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss169";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss169";
+import { matchesPro } from "./pro_search.js?v=swiss169";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss169";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss169";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss169";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss169";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 const cardPhoto = (url, fb) => {
   const small = url && innerWidth < 800 && /\/avatars\/[^/]+\/[^/]+$/.test(url) ? url.replace(/(\/avatars\/[^/]+\/)/, "$1thumb/") : "";
@@ -27,16 +27,16 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss168";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss168";
-import { openProRegister } from "./features/pro_register.js?v=swiss168";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss168";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss168";
-import { showReturnError } from "./features/account_settings.js?v=swiss168";
-import { openChatThread } from "./features/consults.js?v=swiss168";
-import { subscribeConversation } from "./features/realtime.js?v=swiss168";
-import { openRegionModal } from "./features/region.js?v=swiss168";
-import { openSupportSheet } from "./features/support.js?v=swiss168";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss169";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss169";
+import { openProRegister } from "./features/pro_register.js?v=swiss169";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss169";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss169";
+import { showReturnError } from "./features/account_settings.js?v=swiss169";
+import { openChatThread } from "./features/consults.js?v=swiss169";
+import { subscribeConversation } from "./features/realtime.js?v=swiss169";
+import { openRegionModal } from "./features/region.js?v=swiss169";
+import { openSupportSheet } from "./features/support.js?v=swiss169";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -1660,6 +1660,9 @@ async function onSignedIn() {
 // 주소로 부탁받은 화면을 연다. 로그인해야 하면 로그인부터.
 function openLinked(want) {
   if (!want) return;
+  // welegato.com 첫 화면의 로그인·프로로 시작 버튼
+  if (want.open === "login") { if (!getSession()) openAuthModal(lang, onSignedIn, "login"); return; }
+  if (want.open === "teach") { document.getElementById("goTeachBtn").click(); return; }
   if (!getSession()) {
     if (want.pro && STORE.pros.some((p) => p.id === want.pro)) return openProDetail(STORE.pros.find((p) => p.id === want.pro));
     keepForLogin(want);
