@@ -1,12 +1,12 @@
 // 선생님·연주자 처음 등록. 앱의 expert_application_screen 과 같은 규칙, 모양은 새 웹에 맞춤.
 // 전공은 묻지 않는다: 앱도 고르게만 하고 저장하지 않는다. 악기는 필요한 분야에서만 보인다.
-import { esc } from "../config.js?v=swiss143";
-import { getSession, sbGet, sbPost, sbRpc } from "../supabase.js?v=swiss143";
-import { getMyReferralStatus } from "./extras.js?v=swiss143";
-import { uploadAvatar } from "./profile_edit.js?v=swiss143";
-import { ensurePhoneVerified } from "./phone.js?v=swiss143";
-import { hasContactInfo } from "./contact_info.js?v=swiss143";
-import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./pro_text.js?v=swiss143";
+import { esc } from "../config.js?v=swiss144";
+import { getSession, sbGet, sbPost, sbRpc } from "../supabase.js?v=swiss144";
+import { getMyReferralStatus } from "./extras.js?v=swiss144";
+import { uploadAvatar } from "./profile_edit.js?v=swiss144";
+import { ensurePhoneVerified } from "./phone.js?v=swiss144";
+import { hasContactInfo } from "./contact_info.js?v=swiss144";
+import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./pro_text.js?v=swiss144";
 
 const MAIN = ["DE", "AT", "CH", "KR", "IT", "FR"];
 const MORE = ["NL", "BE", "LU", "GB", "IE", "ES", "PT", "CZ", "PL", "SK", "HU", "SI", "HR", "GR", "RO", "BG", "LI", "XN"];
