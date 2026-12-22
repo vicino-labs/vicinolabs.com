@@ -1,25 +1,26 @@
-import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss138";
+import { PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss139";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss138";
-import { ui } from "./ui_text.js?v=swiss138";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss138";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss138";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss138";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss138";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss139";
+import { ui } from "./ui_text.js?v=swiss139";
+import { matchesPro } from "./pro_search.js?v=swiss139";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss139";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss139";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss139";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss139";
 const trCat = (lbl) => {
   const m = (COPY[lang] && COPY[lang].cats) || {};
   return m[lbl] || lbl;
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss138";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss138";
-import { openProRegister } from "./features/pro_register.js?v=swiss138";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss138";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss138";
-import { showReturnError } from "./features/account_settings.js?v=swiss138";
-import { openChatThread } from "./features/consults.js?v=swiss138";
-import { subscribeConversation } from "./features/realtime.js?v=swiss138";
-import { openRegionModal } from "./features/region.js?v=swiss138";
-import { openSupportSheet } from "./features/support.js?v=swiss138";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss139";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss139";
+import { openProRegister } from "./features/pro_register.js?v=swiss139";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss139";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss139";
+import { showReturnError } from "./features/account_settings.js?v=swiss139";
+import { openChatThread } from "./features/consults.js?v=swiss139";
+import { subscribeConversation } from "./features/realtime.js?v=swiss139";
+import { openRegionModal } from "./features/region.js?v=swiss139";
+import { openSupportSheet } from "./features/support.js?v=swiss139";
 
 const _navLang = (navigator.language || "").toLowerCase();
 let lang = SUPPORTED_LANGS.find((c) => _navLang.startsWith(c)) || "de";
@@ -1454,13 +1455,7 @@ function render() {
     box.className = "grid";
     if (extra === "VERIFIED") items = items.filter((r) => r.is_verified);
     if (extra === "ONLINE") items = items.filter((r) => r.online_ok || /online|zoom|온라인/i.test([r.headline, r.bio, ...(r.category_labels || [])].join(" ")));
-    if (q) {
-      const qTerms = q === "통역" ? ["통역", "정착"] : [q];
-      items = items.filter((p) => {
-        const hay = [p.display_name, p.display_name_latin, p.headline, p.bio, p.country, ...(p.category_labels || [])].join(" ").toLowerCase();
-        return qTerms.some((t) => hay.includes(t));
-      });
-    }
+    if (q) items = items.filter((p) => matchesPro(p, q));
     const totalAll = (!session && country === "ALL" && extra === "ALL" && !q) ? items.length + hiddenProCount : items.length;
     const allPartners = STORE.pros.filter((p) => p.is_partner && !isBlocked(p.id));
     const nonPartnerItems = items.filter((p) => !p.is_partner);

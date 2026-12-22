@@ -1,14 +1,14 @@
 // 계정 설정: 이름 · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
 // 앱의 회원정보수정(account_info_edit_screen)과 같은 규칙. 이메일 변경은 웹에만 있다.
-import { APPLE_WEB, esc } from "../config.js?v=swiss138";
+import { APPLE_WEB, esc } from "../config.js?v=swiss139";
 import {
   getSession, sbGet, sbChange, reloadUser, changeUser, verifyEmailChange, linkUrl, unlinkIdentity
-} from "../supabase.js?v=swiss138";
-import { changePhone } from "./phone.js?v=swiss138";
-import { authError, passwordProblem } from "./auth.js?v=swiss138";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss138";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss138";
-import { toast } from "./safety.js?v=swiss138";
+} from "../supabase.js?v=swiss139";
+import { changePhone } from "./phone.js?v=swiss139";
+import { authError, passwordProblem } from "./auth.js?v=swiss139";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss139";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss139";
+import { toast } from "./safety.js?v=swiss139";
 
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 

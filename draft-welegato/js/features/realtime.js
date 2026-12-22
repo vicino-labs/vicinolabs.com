@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "../config.js?v=swiss138";
-import { getSession, refreshSession } from "../supabase.js?v=swiss138";
+import { SUPABASE_URL, SUPABASE_KEY } from "../config.js?v=swiss139";
+import { getSession, refreshSession } from "../supabase.js?v=swiss139";
 
 let clientPromise = null;
 let lastToken = null;
