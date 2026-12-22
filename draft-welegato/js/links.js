@@ -1,6 +1,6 @@
 // 다른 곳에서 건너온 주소: ?lang= ?cat= ?instrument= ?city= ?pro= ?open= ?checkout= ?from=
 // 안내 페이지, 메일, 결제 뒤 돌아오는 길이 모두 이 값을 붙인다. 앱의 웹판과 같은 이름이다.
-import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss188";
+import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss189";
 
 export const CATS = ["voice", "instrument", "theory", "accompanist", "ensemble", "german", "italian", "english", "practice-room", "interpretation"];
 const OPEN_KEY = "wl_open_after_login";
@@ -16,7 +16,7 @@ export function readLink(langs) {
   if (inst >= 0) link.inst = inst;
   if (city && city.length <= 60) link.city = city;
   if (UUID.test(q.get("pro") || "")) link.pro = q.get("pro");
-  if (["points", "pro-plus", "consultations", "login", "teach", "consult"].includes(q.get("open"))) link.open = q.get("open");
+  if (["points", "pro-plus", "consultations", "login", "teach", "consult", "team"].includes(q.get("open"))) link.open = q.get("open");
   if (q.get("checkout")) link.checkout = q.get("checkout");
   if (q.get("from")) link.from = true;
   const names = ["lang", "cat", "instrument", "city", "pro", "open", "checkout", "from"];
