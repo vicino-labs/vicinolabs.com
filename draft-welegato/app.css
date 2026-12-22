@@ -894,7 +894,7 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
   .ws-top-opera .tabs-row .mode-tabs { padding: 4px 10px 2px !important; gap: 9px !important; max-width: 100% !important; width: 100% !important; }
   .ws-top-opera .tabs-row .m-tab { font-size: 0.74rem !important; }
   .chat-summary-bar { padding: 12px 14px !important; border-radius: 14px !important; }
-  .chat-summary-bar #sumGoBtn { width: 100% !important; text-align: center !important; justify-content: center !important; }
+  .chat-summary-bar #sumGoBtn { width: 100% !important; text-align: left !important; justify-content: flex-start !important; }
   .ws-top-opera #wsLoggedTitle { font-size: 1.55rem !important; }
   .conv-row .conv-time, .conv-row span[style*="0.7"] { margin-right: 2px; }
 }
