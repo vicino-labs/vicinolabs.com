@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss192";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss193";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -56,6 +56,27 @@ export async function consumeOAuthCallback() {
     }
   } catch {}
   return false;
+}
+
+// 회사 홈페이지(vicinolabs.com)에서 로그인한 채 넘어온 때: #wlt= 일회용 표로 새 세션을 받는다(엣지 함수 site-link).
+// 우리 홈페이지에서 온 것이 아니면 쓰지 않고, 이미 로그인돼 있으면 그대로 둔다.
+export async function consumeSiteTicket() {
+  const code = /^#wlt=([\w-]{43})$/.exec(location.hash)?.[1];
+  if (!code) return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  if (currentSession || !/^https:\/\/vicinolabs\.com(\/|$)/.test(document.referrer)) return false;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/site-link`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "redeem", code }),
+      signal: AbortSignal.timeout(6000)
+    });
+    const d = r.ok ? await r.json() : null;
+    if (!d?.access_token || !d.user?.id) return false;
+    saveSession(toSession(d));
+    return true;
+  } catch { return false; }
 }
 
 export async function refreshSession() {

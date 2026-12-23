@@ -470,6 +470,23 @@
     });
   }
 
+  /* welegato.com 으로 갈 때 로그인을 잇는다(2026-12-23). 60초짜리 일회용 표만 # 뒤에 붙인다.
+     표를 못 받으면(2.5초) 그냥 간다. 받는 쪽: draft-welegato/js/supabase.js consumeSiteTicket */
+  var WL = "https://welegato.com";
+  function ticket() {
+    var stop = new Promise(function (res) { setTimeout(function () { res("") }, 2500) });
+    return Promise.race([stop, fn("site-link", { action: "issue", target: WL }).then(function (r) { return r.ok && r.j.code || "" }).catch(function () { return "" })]);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !session()) return;
+    if (a.origin !== WL || a.pathname !== "/" || a.hash) return;
+    e.preventDefault();
+    var w = a.target === "_blank" ? window.open("about:blank", "_blank") : null;
+    if (w) try { w.opener = null } catch (er) { }
+    ticket().then(function (c) { var u = a.href + (c ? "#wlt=" + c : ""); if (w && !w.closed) w.location.href = u; else if (!w) location.href = u });
+  });
+
   /* 돌아왔을 때: 구글·카카오 로그인 뒤, 또는 결제 뒤 */
   var back = fromHash(), pend = null;
   nav();
