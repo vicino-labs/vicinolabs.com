@@ -125,6 +125,15 @@
   };
   var lang = (document.documentElement.lang || "en").slice(0, 2); if (!T[lang]) lang = "en";
   var t = T[lang];
+  /* 가입 메일에는 링크가 아니라 코드가 온다(위레가토 앱·웹과 같음). 2026-12-23 코드 칸 추가. */
+  var MORE = {"ko": {"name": "이름", "apple": "Apple로 계속", "rule": "8자 이상, 영문자와 숫자를 함께 써 주세요."}, "en": {"name": "Name", "apple": "Continue with Apple", "rule": "At least 8 characters, with letters and numbers."}, "de": {"name": "Name", "apple": "Mit Apple fortfahren", "rule": "Mindestens 8 Zeichen, mit Buchstaben und Zahlen."}, "it": {"name": "Nome", "apple": "Continua con Apple", "rule": "Almeno 8 caratteri, con lettere e numeri."}, "fr": {"name": "Nom", "apple": "Continuer avec Apple", "rule": "Au moins 8 caractères, avec des lettres et des chiffres."}, "es": {"name": "Nombre", "apple": "Continuar con Apple", "rule": "Al menos 8 caracteres, con letras y números."}}[lang];
+  var APPLE = '<svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-2px;margin-right:6px" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84s2.01.84 3.39.81c1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.17 1.15.09 2.33-.58 3.04-1.44z"/></svg>';
+  var CODE = {"ko": {"h": "이메일 인증", "p": "{email}(으)로 인증 코드를 보냈습니다. 메일에 있는 코드를 아래에 입력해 주세요.", "spam": "메일이 안 보이면 스팸함도 확인해 주세요.", "ph": "인증 코드", "ok": "확인", "re": "코드 다시 받기", "sent": "코드를 다시 보냈습니다.", "ch": "이메일 주소 변경", "bad": "인증 코드가 틀렸거나 만료됐습니다. 새 코드를 받아 주세요."},
+    "en": {"h": "Verify your email", "p": "We sent a verification code to {email}. Enter the code from the email below.", "spam": "If you cannot find it, please check your spam folder.", "ph": "Verification code", "ok": "Confirm", "re": "Send a new code", "sent": "We sent you a new code.", "ch": "Change email address", "bad": "The code is wrong or has expired. Please request a new one."},
+    "de": {"h": "E-Mail bestätigen", "p": "Wir haben einen Bestätigungscode an {email} gesendet. Bitte geben Sie den Code aus der E-Mail unten ein.", "spam": "Falls die E-Mail nicht da ist, schauen Sie bitte auch im Spam-Ordner nach.", "ph": "Bestätigungscode", "ok": "Bestätigen", "re": "Neuen Code senden", "sent": "Wir haben Ihnen einen neuen Code gesendet.", "ch": "E-Mail-Adresse ändern", "bad": "Der Code ist falsch oder abgelaufen. Bitte fordern Sie einen neuen an."},
+    "it": {"h": "Verifica l’email", "p": "Abbiamo inviato un codice di verifica a {email}. Inserisci qui sotto il codice che trovi nell’email.", "spam": "Se non la trovi, controlla anche la cartella spam.", "ph": "Codice di verifica", "ok": "Conferma", "re": "Invia un nuovo codice", "sent": "Ti abbiamo inviato un nuovo codice.", "ch": "Cambia indirizzo email", "bad": "Il codice è errato o scaduto. Richiedine uno nuovo."},
+    "fr": {"h": "Vérifiez votre e-mail", "p": "Nous avons envoyé un code de vérification à {email}. Saisissez ci-dessous le code reçu par e-mail.", "spam": "Si vous ne trouvez pas l’e-mail, regardez aussi dans les indésirables.", "ph": "Code de vérification", "ok": "Valider", "re": "Recevoir un nouveau code", "sent": "Nous vous avons envoyé un nouveau code.", "ch": "Modifier l’adresse e-mail", "bad": "Le code est incorrect ou a expiré. Demandez-en un nouveau."},
+    "es": {"h": "Verifica tu correo", "p": "Hemos enviado un código de verificación a {email}. Introduce abajo el código que aparece en el correo.", "spam": "Si no lo encuentras, revisa también la carpeta de spam.", "ph": "Código de verificación", "ok": "Confirmar", "re": "Enviar un código nuevo", "sent": "Te hemos enviado un código nuevo.", "ch": "Cambiar el correo", "bad": "El código es incorrecto o ha caducado. Pide uno nuevo."}}[lang];
   var LOC = { ko: "ko-KR", en: "en-IE", de: "de-DE", it: "it-IT", fr: "fr-FR", es: "es-ES" }[lang];
   function euro(c) { try { return new Intl.NumberFormat(LOC, { style: "currency", currency: "EUR" }).format(c / 100) } catch (e) { return (c / 100).toFixed(2) + " €" } }
   function europe() {
@@ -192,11 +201,12 @@
   function cfReset() { cfTok = ""; cfErr = ""; if (cfId !== null && window.turnstile) turnstile.reset(cfId) }
   function authErr(j, up) {
     var c = (j && (j.error_code || j.error_description || j.error)) || "";
+    if (c === "otp_expired" || c === "otp_disabled") return CODE.bad;
     if (c === "captcha_failed") return t.e.captcha;
     if (c === "email_not_confirmed") return t.e.confirm;
     if (c === "over_request_rate_limit" || c === "over_email_send_rate_limit") return t.e.too_many;
     if (c === "user_already_exists" || c === "email_exists") return t.e.taken;
-    if (c === "weak_password") return t.e.weak;
+    if (c === "weak_password") return MORE.rule;
     if (c === "invalid_credentials") return t.e.login;
     return (up ? t.e.signup : t.e.login) + " (" + (c || "?") + ")";
   }
@@ -210,22 +220,39 @@
     ".vlck .tiers{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.vlck .tier{border:1px solid var(--line,#e7dfd0);border-radius:999px;padding:7px 14px;background:transparent;cursor:pointer;font:inherit;color:inherit;transition:background .18s,border-color .18s}.vlck .tier:hover{border-color:#c9a45c;background:var(--soft,#f1ebdd)}.vlck .tier.on{background:var(--acc,#6d1f2c);color:#fff;border-color:var(--acc,#6d1f2c)}" +
     ".vlck label.w{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;margin:0 0 10px;cursor:pointer}.vlck label.w input{width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:2px 0 0;padding:0;accent-color:var(--acc,#6d1f2c)}" +
     ".vlck .fine{font-size:12px;color:var(--mut,#655e52);line-height:1.55;margin:6px 0}" +
-    ".vlck input[type=email],.vlck input[type=password]{width:100%;box-sizing:border-box;border:1px solid var(--line,#e7dfd0);border-radius:14px;padding:13px 14px;font:inherit;margin:0 0 10px;background:#fff;color:var(--ink,#1d1a16);outline:none;transition:border-color .18s,box-shadow .18s}.vlck input[type=email]:focus,.vlck input[type=password]:focus{border-color:var(--acc,#6d1f2c);box-shadow:0 0 0 3px rgba(201,164,92,.28)}" +
+    ".vlck input[type=email],.vlck input[type=password],.vlck input[data-name],.vlck input[data-code]{width:100%;box-sizing:border-box;border:1px solid var(--line,#e7dfd0);border-radius:14px;padding:13px 14px;font:inherit;margin:0 0 10px;background:#fff;color:var(--ink,#1d1a16);outline:none;transition:border-color .18s,box-shadow .18s}.vlck input[type=email]:focus,.vlck input[type=password]:focus,.vlck input[data-name]:focus,.vlck input[data-code]:focus{border-color:var(--acc,#6d1f2c);box-shadow:0 0 0 3px rgba(201,164,92,.28)}" +
     ".vlck .btn{display:block;width:100%;margin:12px 0 0;background:var(--acc,#6d1f2c);color:#fff;border:1px solid var(--acc,#6d1f2c);border-radius:999px;padding:14px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background .18s,transform .18s}.vlck .btn:hover:not([disabled]){background:var(--acc2,#8a2a3a)}" +
     ".vlck .btn.ghost{background:rgba(255,255,255,.5);color:var(--ink,#1d1a16);border:1px solid var(--line,#e7dfd0);font-weight:600}.vlck .btn.ghost:hover:not([disabled]){background:var(--soft,#f1ebdd);border-color:#c9a45c}.vlck .btn[disabled]{opacity:.5;cursor:default}" +
     ".vlck .link{background:none;border:0;color:var(--acc,#6d1f2c);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:13px;padding:0}.vlck .link:hover{color:var(--acc2,#8a2a3a)}" +
-    ".vlck .err{color:#8f1f2c;background:#f8e8e6;border:1px solid #e5c3bd;border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0 0}.vlck .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:999px;background:transparent;border:1px solid transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--mut,#655e52)}.vlck .x:hover{background:var(--soft,#f1ebdd);border-color:var(--line,#e7dfd0);color:var(--ink,#1d1a16)}" +
+    ".vlck input[data-code]{text-align:center;font-size:22px;letter-spacing:.2em}.vlck input[data-code]::placeholder{font-size:16px;letter-spacing:0}.vlck .note{color:var(--mut,#655e52);font-size:13px;margin:12px 0 0}.vlck .err{color:#8f1f2c;background:#f8e8e6;border:1px solid #e5c3bd;border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0 0}.vlck .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:999px;background:transparent;border:1px solid transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--mut,#655e52)}.vlck .x:hover{background:var(--soft,#f1ebdd);border-color:var(--line,#e7dfd0);color:var(--ink,#1d1a16)}" +
     ".vlck .or{display:flex;align-items:center;gap:12px;text-align:center;color:var(--mut,#655e52);font-size:12px;margin:16px 0 2px}.vlck .or::before,.vlck .or::after{content:'';flex:1;height:1px;background:var(--line,#e7dfd0)}.vlck a{color:var(--acc,#6d1f2c)}" +
     ".vlck :focus-visible{outline:2px solid #c9a45c;outline-offset:2px}@media(max-width:430px){.vlck .in{padding:26px 20px 22px}.vlck .opts{grid-template-columns:1fr}.vlck h3{font-size:21px}}@media(prefers-reduced-motion:reduce){.vlck *{transition:none!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var dlg = document.createElement("dialog"); dlg.className = "vlck"; dlg.setAttribute("aria-label", t.s1); document.body.appendChild(dlg);
-  var S = { app: "", tier: "plus-10", every: "year", step: 1, signup: false, waiver: false, busy: false, err: "", status: null, outOk: false };
+  var S = { app: "", tier: "plus-10", every: "year", step: 1, signup: false, waiver: false, busy: false, err: "", status: null, outOk: false, code: false, email: "", name: "", note: "" };
   var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) };
   function product() { return S.once ? S.tier : S.tier + "-" + S.every }
   function steps(n) { return '<div class="steps">' + [1, 2, 3].map(function (i) { return "<i" + (i <= n ? ' class="on"' : "") + "></i>" }).join("") + "</div>" }
   function head(title, sub) { return '<button class="x" type="button" data-x aria-label="' + esc(t.close) + '">×</button><h3>' + esc(title) + "</h3>" + (sub ? '<p class="sub">' + esc(sub) + "</p>" : "") }
   function planLabel() { return NAME[S.app] + " " + (S.once ? ONCE[S.app][S.tier].name : TIER[S.app][S.tier]) }
 
+  function authForm() {
+    if (S.code) return codeForm();
+    var h = (S.signup ? '<input type="text" autocomplete="name" maxlength="80" placeholder="' + esc(MORE.name) + '" aria-label="' + esc(MORE.name) + '" value="' + esc(S.name) + '" data-name>' : "") + '<input type="email" autocomplete="email" placeholder="' + esc(t.email) + '" value="' + esc(S.email) + '" data-email><input type="password" autocomplete="' + (S.signup ? "new-password" : "current-password") + '" placeholder="' + esc(t.pw) + '" data-pw>';
+    if (S.signup) h += '<p class="fine" style="margin-top:-2px">' + esc(MORE.rule) + "</p>";
+    h += '<div id="vlck-cf" style="margin:4px 0 4px"></div>';
+    h += '<button class="btn" type="button" data-auth' + (S.busy ? " disabled" : "") + ">" + esc(S.signup ? t.signup : t.login) + "</button>";
+    h += '<p class="fine" style="text-align:center"><button class="link" type="button" data-toggle>' + esc(S.signup ? t.toLogin : t.toSignup) + "</button></p>";
+    h += '<p class="or">' + esc(t.or) + '</p><button class="btn ghost" type="button" data-oauth="google">' + esc(t.google) + '</button><button class="btn ghost" type="button" data-oauth="kakao">' + esc(t.kakao) + '</button><button class="btn ghost" type="button" data-oauth="apple">' + APPLE + esc(MORE.apple) + "</button>";
+    return h;
+  }
+  function codeForm() {
+    return '<p><b>' + esc(CODE.h) + '</b><br>' + esc(CODE.p).replace("{email}", "<b>" + esc(S.email) + "</b>") + '</p><p class="fine">' + esc(CODE.spam) + "</p>" +
+      '<input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-label="' + esc(CODE.ph) + '" placeholder="' + esc(CODE.ph) + '" data-code>' +
+      '<div id="vlck-cf" style="margin:4px 0 4px"></div>' +
+      '<button class="btn" type="button" data-verify' + (S.busy ? " disabled" : "") + ">" + esc(CODE.ok) + "</button>" +
+      '<p class="fine" style="display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:14px"><button class="link" type="button" data-resend>' + esc(CODE.re) + '</button><button class="link" type="button" data-recode>' + esc(CODE.ch) + "</button></p>";
+  }
   function render() {
     var h = "", P = PRICE[S.app] || {};
     if (S.step === 0) {
@@ -238,11 +265,7 @@
       if (me) h += "<p>" + esc(t.logged) + ": <b>" + esc(me.email || "") + '</b></p><button class="btn ghost" type="button" data-signout>' + esc(t.signout) + '</button><button class="btn" type="button" data-x>' + esc(t.close) + "</button>";
       else {
         h += '<p class="fine" style="margin-top:0">' + esc(t.acct) + "</p>";
-        h += '<input type="email" autocomplete="email" placeholder="' + esc(t.email) + '" data-email><input type="password" autocomplete="' + (S.signup ? "new-password" : "current-password") + '" placeholder="' + esc(t.pw) + '" data-pw>';
-        h += '<div id="vlck-cf" style="margin:4px 0 4px"></div>';
-        h += '<button class="btn" type="button" data-auth' + (S.busy ? " disabled" : "") + ">" + esc(S.signup ? t.signup : t.login) + "</button>";
-        h += '<p class="fine" style="text-align:center"><button class="link" type="button" data-toggle>' + esc(S.signup ? t.toLogin : t.toSignup) + "</button></p>";
-        h += '<p class="or">' + esc(t.or) + '</p><button class="btn ghost" type="button" data-oauth="google">' + esc(t.google) + '</button><button class="btn ghost" type="button" data-oauth="kakao">' + esc(t.kakao) + "</button>";
+        h += authForm();
       }
     } else if (S.step === 1 && S.once) {
       h = head(planLabel(), t.once) + steps(1);
@@ -275,22 +298,19 @@
         else h += '<button class="btn" type="button" data-pay' + (S.busy ? " disabled" : "") + ">" + esc(t.pay) + "</button>";
       } else {
         h += '<p class="fine" style="margin-top:0">' + esc(t.idnote) + "</p>";
-        h += '<input type="email" autocomplete="email" placeholder="' + esc(t.email) + '" data-email><input type="password" autocomplete="' + (S.signup ? "new-password" : "current-password") + '" placeholder="' + esc(t.pw) + '" data-pw>';
-        h += '<div id="vlck-cf" style="margin:4px 0 4px"></div>';
-        h += '<button class="btn" type="button" data-auth' + (S.busy ? " disabled" : "") + ">" + esc(S.signup ? t.signup : t.login) + "</button>";
-        h += '<p class="fine" style="text-align:center"><button class="link" type="button" data-toggle>' + esc(S.signup ? t.toLogin : t.toSignup) + "</button></p>";
-        h += '<p class="or">' + esc(t.or) + '</p><button class="btn ghost" type="button" data-oauth="google">' + esc(t.google) + '</button><button class="btn ghost" type="button" data-oauth="kakao">' + esc(t.kakao) + "</button>";
+        h += authForm();
       }
       h += '<p class="fine" style="margin-top:14px"><button class="link" type="button" data-back>← ' + esc(t.back) + "</button></p>";
     }
-    if (S.err) h += '<p class="err">' + esc(S.err) + "</p>";
+    if (S.note) h += '<p class="note" role="status">' + esc(S.note) + "</p>";
+    if (S.err) h += '<p class="err" role="alert">' + esc(S.err) + "</p>";
     dlg.innerHTML = '<div class="in" style="position:relative">' + h + "</div>";
     nav();
     if ((S.step === 2 || S.step === 9) && !session()) { cfId = null; cfLoad = null; cfTok = ""; cfReady().catch(function () { }) }
   }
   function open(app, tier) {
     S.once = !!(ONCE[app] && ONCE[app][tier]);
-    S.app = app; S.tier = S.once || TIER[app][tier] ? tier : "plus-10"; S.step = 1; S.err = ""; S.busy = false; S.status = null; S.waiver = false;
+    S.app = app; S.tier = S.once || TIER[app][tier] ? tier : "plus-10"; S.step = 1; S.err = ""; S.note = ""; S.busy = false; S.status = null; S.waiver = false;
     render(); if (!dlg.open) dlg.showModal();
   }
   function refresh() {
@@ -311,19 +331,45 @@
     }).catch(function () { S.busy = false; S.err = t.e.other; render() });
   }
   function doAuth() {
-    var em = (dlg.querySelector("[data-email]") || {}).value || "", pw = (dlg.querySelector("[data-pw]") || {}).value || "";
-    if (!em || !pw) return;
-    S.busy = true; S.err = ""; var up = S.signup;
+    var em = ((dlg.querySelector("[data-email]") || {}).value || "").trim(), pw = (dlg.querySelector("[data-pw]") || {}).value || "";
+    var ni = dlg.querySelector("[data-name]"), nm = ni ? ni.value.trim() : "";
+    var miss = ni && !nm ? ni : !em ? dlg.querySelector("[data-email]") : !pw ? dlg.querySelector("[data-pw]") : null;
+    if (miss) { miss.focus(); return }
+    S.name = nm;
+    S.email = em; S.busy = true; S.err = ""; S.note = ""; var up = S.signup;
     var btn = dlg.querySelector("[data-auth]"); if (btn) btn.disabled = true;
     captcha().then(function (cap) {
       var body = { email: em, password: pw, gotrue_meta_security: { captcha_token: cap } };
+      if (up) body.data = { name: nm };
       return auth(up ? "signup" : "token?grant_type=password", body);
     }).then(function (r) {
       S.busy = false; cfReset();
       if (r.ok && r.j.access_token) { store(r.j); return refresh() }
-      if (r.ok && up) { S.err = t.e.confirm; render(); return }
+      /* 이미 있는 주소로 가입하면 서버는 오류 대신 identities 가 빈 답을 준다(메일은 안 간다). */
+      var u = r.j && (r.j.user || r.j);
+      if (r.ok && up && u && u.identities && !u.identities.length) { S.signup = false; S.err = t.e.taken; render(); return }
+      if (r.ok && up) { S.code = true; render(); focusCode(); return }
+      /* 가입만 하고 인증을 못 마친 사람: 새 코드를 보내고 코드 칸으로 */
+      if (!up && r.j && r.j.error_code === "email_not_confirmed") { S.code = true; render(); resend(); return }
       S.err = authErr(r.j, up); render();
     }).catch(function () { S.busy = false; S.err = t.e.captcha; render() });
+  }
+  function focusCode() { var i = dlg.querySelector("[data-code]"); if (i) i.focus() }
+  function verify() {
+    var c = ((dlg.querySelector("[data-code]") || {}).value || "").replace(/\s/g, ""); if (!c || S.busy) return;
+    S.busy = true; S.err = ""; S.note = ""; var b = dlg.querySelector("[data-verify]"); if (b) b.disabled = true;
+    auth("verify", { type: "signup", email: S.email, token: c }).then(function (r) {
+      S.busy = false;
+      if (r.ok && r.j.access_token) { S.code = false; S.signup = false; store(r.j); return refresh() }
+      S.err = authErr(r.j, true); render(); focusCode();
+    }).catch(function () { S.busy = false; S.err = t.e.other; render() });
+  }
+  function resend() {
+    if (S.busy) return;
+    S.busy = true; S.err = ""; S.note = "";
+    captcha().then(function (cap) { return auth("resend", { type: "signup", email: S.email, gotrue_meta_security: { captcha_token: cap } }) })
+      .then(function (r) { S.busy = false; if (r.ok) S.note = CODE.sent; else S.err = authErr(r.j, true); render(); focusCode() })
+      .catch(function () { S.busy = false; S.err = t.e.captcha; render() });
   }
   dlg.addEventListener("click", function (e) {
     var b = e.target.closest("button,input"); if (!b) { if (e.target === dlg) dlg.close(); return }
@@ -334,9 +380,12 @@
     if (b.hasAttribute("data-every")) { S.every = b.getAttribute("data-every"); render(); return }
     if (b.hasAttribute("data-waiver")) { S.waiver = b.checked; S.err = ""; return }
     if (b.hasAttribute("data-next")) { if (!S.waiver) { S.err = t.e.waiver; render(); return } S.step = 2; S.err = ""; refresh(); return }
-    if (b.hasAttribute("data-back")) { S.step = 1; S.err = ""; render(); return }
-    if (b.hasAttribute("data-toggle")) { S.signup = !S.signup; S.err = ""; render(); return }
+    if (b.hasAttribute("data-back")) { S.step = 1; S.err = ""; S.note = ""; render(); return }
+    if (b.hasAttribute("data-toggle")) { S.email = ((dlg.querySelector("[data-email]") || {}).value || "").trim(); S.signup = !S.signup; S.err = ""; render(); return }
     if (b.hasAttribute("data-auth")) { doAuth(); return }
+    if (b.hasAttribute("data-verify")) { verify(); return }
+    if (b.hasAttribute("data-resend")) { resend(); return }
+    if (b.hasAttribute("data-recode")) { S.code = false; S.signup = true; S.err = ""; S.note = ""; render(); return }
     if (b.hasAttribute("data-signout")) { save(null); S.status = null; render(); return }
     if (b.hasAttribute("data-logout")) { save(null); S.status = null; render(); return }
     if (b.hasAttribute("data-pay")) { pay(); return }
@@ -349,7 +398,7 @@
       location.href = SB + "/auth/v1/authorize?provider=" + b.getAttribute("data-oauth") + "&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     }
   });
-  dlg.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches("[data-pw],[data-email]")) doAuth() });
+  dlg.addEventListener("keydown", function (e) { if (e.key !== "Enter") return; if (e.target.matches("[data-pw],[data-email],[data-name]")) doAuth(); else if (e.target.matches("[data-code]")) verify() });
 
   /* 머리줄의 로그인 자리(2026-12-17, 대표님): 한 번 로그인하면 이 사이트의 모든 앱 결제에 이어진다. */
   var navBtn = null, footBtn = null;
@@ -371,7 +420,7 @@
     navBtn = document.createElement("button"); navBtn.type = "button"; navBtn.className = "vlid";
     var before = host.querySelector(".langmenu,.langswitch,.mobmenu");
     host.insertBefore(navBtn, before || null);
-    function openAcct() { S.step = 9; S.err = ""; S.busy = false; render(); if (!dlg.open) dlg.showModal() }
+    function openAcct() { S.step = 9; S.err = ""; S.note = ""; S.busy = false; render(); if (!dlg.open) dlg.showModal() }
     navBtn.addEventListener("click", openAcct);
     var foot = document.querySelector("footer .footbottom") || document.querySelector("footer");
     if (foot) {
