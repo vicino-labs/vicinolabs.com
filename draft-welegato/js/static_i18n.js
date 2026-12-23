@@ -1,4 +1,4 @@
-import { COPY } from "./i18n.js?v=swiss202";
+import { COPY } from "./i18n.js?v=swiss203";
 // Full 8-language translations for static HTML sections (DE / KO / EN / IT / FR / ES / ZH / RU)
 export const STATIC_I18N = {
   de: {

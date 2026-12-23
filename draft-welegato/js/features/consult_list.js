@@ -1,6 +1,6 @@
 // 상담 요청 목록: 앱 screens/consultations_screen.dart 와 같은 규칙과 모양.
 // 문구는 앱 번역(app_*.arb)에서 가져왔다. 바꿀 때는 앱과 함께 바꾼다.
-import { esc } from "../config.js?v=swiss202";
+import { esc } from "../config.js?v=swiss203";
 
 const T = {
   ko: {"received": "받은 요청", "sent": "보낸 요청", "noReceived": "받은 상담 요청이 없습니다", "noSent": "보낸 상담 요청이 없습니다", "note": "48시간 안에 답하지 않으면 요청이 자동으로 만료됩니다.", "accept": "수락", "decline": "거절", "cancel": "요청 취소", "open": "채팅 열기", "offer": "프로 사용자의 제안", "pending": "대기 중", "accepted": "수락됨", "declined": "거절됨", "expired": "기한 만료", "cancelled": "취소됨", "free": "거절은 포인트가 들지 않습니다.", "noArchived": "보관된 요청이 없습니다", "under6": "만 6세 미만 (유아)", "a6_10": "만 6~10세 (초등 · Grundschule)", "a10_15": "만 10~15세", "a15_18": "만 15~18세", "adult": "만 18세 이상 (성인)", "hobby": "취미 (비전공)", "major": "전공", "beginner": "초급", "intermediate": "중급", "advanced": "고급", "en": "영어", "it": "이탈리아어", "fr": "프랑스어", "conversation": "회화", "exam": "시험 준비", "music": "음악용 (딕션·가사)"},
