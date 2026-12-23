@@ -1,14 +1,14 @@
 // 로그인 · 가입 · 메일 코드 확인 · 비밀번호 재설정 · 역할 선택. 순서와 규칙은 앱과 같다
 // (signup_screen, email_code_verification_screen, reset_password_screen, role_choice_screen).
-import { passkeyReady, passkeyText, passkeyError, signInWithPasskey } from "./passkey.js?v=swiss191";
-import { TURNSTILE_SITE_KEY, APPLE_WEB, esc } from "../config.js?v=swiss191";
+import { passkeyReady, passkeyText, passkeyError, signInWithPasskey } from "./passkey.js?v=swiss192";
+import { TURNSTILE_SITE_KEY, APPLE_WEB, esc } from "../config.js?v=swiss192";
 import {
   signInPassword, signUpPassword, sendPasswordReset, startOAuth, verifyEmailCode, resendSignUpCode, changePassword,
   saveSession, getSession, sbGet, sbRpc, sbFn, sbChange
-} from "../supabase.js?v=swiss191";
-import { trackSignup, consentText } from "./consent.js?v=swiss191";
-import { toast } from "./safety.js?v=swiss191";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss191";
+} from "../supabase.js?v=swiss192";
+import { trackSignup, consentText } from "./consent.js?v=swiss192";
+import { toast } from "./safety.js?v=swiss192";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss192";
 
 const DISPOSABLE = new Set(["10minutemail.com", "10minutemail.net", "20minutemail.com", "33mail.com", "dispostable.com", "emailondeck.com", "fakeinbox.com", "getairmail.com", "getnada.com", "guerrillamail.com", "guerrillamail.net", "guerrillamail.org", "guerrillamailblock.com", "harakirimail.com", "inboxbear.com", "maildrop.cc", "mailinator.com", "mailinator.net", "mailnesia.com", "mailsac.com", "mintemail.com", "moakt.com", "mohmal.com", "mytemp.email", "sharklasers.com", "spamgourmet.com", "temp-mail.org", "tempail.com", "tempinbox.com", "tempmail.com", "tempmail.net", "tempmailo.com", "tempr.email", "throwawaymail.com", "trashmail.com", "yopmail.com", "yopmail.fr", "yopmail.net"]);
 const COMMON = ["password", "passwort", "qwerty", "qwertz", "asdf", "welegato", "iloveyou", "letmein", "admin"];
@@ -231,7 +231,7 @@ export function renderAuthModal(lang, onSuccess) {
       try { await signInPassword(email, $("authPw").value, captchaToken); }
       catch (e) {
         if (e.code !== "email_not_confirmed") throw e;
-        go("code"); // 가입만 하고 코드를 안 넣은 사람
+        signupPw = ""; go("code"); // 가입만 하고 코드를 안 넣은 사람
         document.getElementById("authErr").textContent = t.authErrorEmailNotConfirmed;
         return;
       }
@@ -247,8 +247,9 @@ export function renderAuthModal(lang, onSuccess) {
       if (!$("authTerms").checked) { fail(t.termsAgreementRequiredError, "authTerms"); return; }
       if (!captchaOk()) return;
       store.set(REF_KEY, refCode(ref));
-      const res = await signUpPassword(email, $("authPw").value, $("authName").value.trim(), captchaToken);
-      if (res.access_token) await signedIn(); else go("code");
+      const pw = $("authPw").value;
+      const res = await signUpPassword(email, pw, $("authName").value.trim(), captchaToken);
+      if (res.access_token) await signedIn(); else { signupPw = pw; go("code"); }
     },
     reset: async () => {
       if (!checkEmail() || !captchaOk()) return;
@@ -258,7 +259,9 @@ export function renderAuthModal(lang, onSuccess) {
     code: async () => {
       const code = $("authCode").value.replace(/\s/g, "");
       if (!code) { $("authCode").focus(); return; }
-      saveSession(await verifyEmailCode("signup", email, code));
+      const s = await verifyEmailCode("signup", email, code);
+      if (signupPw) { await changePassword(s.access_token, signupPw).catch(() => {}); signupPw = ""; }
+      saveSession(s);
       trackSignup();
       await signedIn();
     },
@@ -282,6 +285,8 @@ export function renderAuthModal(lang, onSuccess) {
 }
 
 // --- 가입 직후 한 번: 배우러 왔는지, 가르치러 왔는지 + 메일 동의 ---
+// 인증 전에 다시 가입하면 서버는 처음 비밀번호를 그대로 둔다. 코드 확인 뒤 방금 적은 것으로 맞춘다(실패해도 로그인은 된다).
+let signupPw = "";
 const roleKey = () => `wl_role_done_${getSession()?.user?.id}`;
 
 // 선생님으로 등록했거나 앱·웹에서 이미 답한 사람에게는 묻지 않는다.

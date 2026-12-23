@@ -354,10 +354,18 @@ function codeSend(){var b=document.getElementById("cdre");b.disabled=true;msg("a
 captcha().then(function(tok){return auth("resend",{type:"signup",email:codeFor,gotrue_meta_security:{captcha_token:tok}})})
 .then(function(r){b.disabled=false;cfReset();if(r.ok)msg("amsg",CODE[lang].sent);else msg("amsg",authErr(r.j,true),true)},
 function(){b.disabled=false;cfReset();msg("amsg",T[lang].err.captcha,true)});}
+/* 인증 전에 다시 가입하면 서버는 처음 적은 이름·비밀번호를 그대로 둔다. 코드 확인 뒤 방금 적은 것으로 맞춘다. */
+function keepSignup(d,name,pw){var H={apikey:KEY,Authorization:"Bearer "+d.access_token,"Content-Type":"application/json"},u=d.user||{},jobs=[];
+function call(m,path,body){return fetch(SB+path,{method:m,headers:H,body:JSON.stringify(body)}).catch(function(){})}
+if(name&&(u.user_metadata||{}).name!==name){jobs.push(call("PUT","/auth/v1/user",{data:{name:name}}));
+if(u.id)jobs.push(call("PATCH","/rest/v1/profiles?id=eq."+u.id,{display_name:name}))}
+return Promise.all(jobs).then(function(){if(pw)return call("PUT","/auth/v1/user",{password:pw})});}
 function codeCheck(){var c=document.getElementById("cd").value.replace(/\s/g,""),b=document.getElementById("cdok");if(!c||b.disabled)return;
 b.disabled=true;msg("amsg","");
 auth("verify",{type:"signup",email:codeFor,token:c}).then(function(r){b.disabled=false;
-if(r.ok&&r.j.access_token){codeFor="";signup=false;store(r.j);document.getElementById("cd").value="";document.getElementById("pw").value="";return refreshStatus()}
+if(r.ok&&r.j.access_token){var fresh=signup,nm=document.getElementById("nm").value.trim(),pw=document.getElementById("pw").value;
+codeFor="";signup=false;store(r.j);document.getElementById("cd").value="";document.getElementById("pw").value="";
+return (fresh?keepSignup(r.j,nm,pw):Promise.resolve()).then(refreshStatus)}
 msg("amsg",authErr(r.j,true),true)},function(){b.disabled=false;msg("amsg",T[lang].err.other,true)});}
 var MONEY={ko:"ko-KR",en:"en-GB",de:"de-DE"};
 function euroC(c){if(c==null)return "";

@@ -232,7 +232,7 @@
     ".vlck :focus-visible{outline:2px solid #c9a45c;outline-offset:2px}@media(max-width:430px){.vlck .in{padding:26px 20px 22px}.vlck .opts{grid-template-columns:1fr}.vlck h3{font-size:21px}}@media(prefers-reduced-motion:reduce){.vlck *{transition:none!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var dlg = document.createElement("dialog"); dlg.className = "vlck"; dlg.setAttribute("aria-label", t.s1); document.body.appendChild(dlg);
-  var S = { app: "", tier: "plus-10", every: "year", step: 1, signup: false, waiver: false, busy: false, err: "", status: null, outOk: false, code: false, email: "", name: "", terms: false, note: "" };
+  var S = { app: "", tier: "plus-10", every: "year", step: 1, signup: false, waiver: false, busy: false, err: "", status: null, outOk: false, code: false, email: "", name: "", pw: "", terms: false, note: "" };
   var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) };
   function product() { return S.once ? S.tier : S.tier + "-" + S.every }
   function steps(n) { return '<div class="steps">' + [1, 2, 3].map(function (i) { return "<i" + (i <= n ? ' class="on"' : "") + "></i>" }).join("") + "</div>" }
@@ -358,19 +358,33 @@
       /* 이미 있는 주소로 가입하면 서버는 오류 대신 identities 가 빈 답을 준다(메일은 안 간다). */
       var u = r.j && (r.j.user || r.j);
       if (r.ok && up && u && u.identities && !u.identities.length) { S.signup = false; S.err = t.e.taken; render(); return }
-      if (r.ok && up) { S.code = true; render(); focusCode(); return }
+      if (r.ok && up) { S.pw = pw; S.code = true; render(); focusCode(); return }
       /* 가입만 하고 인증을 못 마친 사람: 새 코드를 보내고 코드 칸으로 */
-      if (!up && r.j && r.j.error_code === "email_not_confirmed") { S.code = true; render(); resend(); return }
+      if (!up && r.j && r.j.error_code === "email_not_confirmed") { S.pw = ""; S.code = true; render(); resend(); return }
       S.err = authErr(r.j, up); render();
     }).catch(function () { S.busy = false; S.err = t.e.captcha; render() });
   }
   function focusCode() { var i = dlg.querySelector("[data-code]"); if (i) i.focus() }
+  /* 인증 전에 다시 가입하면 서버는 처음 적은 이름·비밀번호를 그대로 둔다(2026-12-23).
+     코드로 본인임이 확인된 뒤 방금 적은 것으로 맞춘다. 실패해도 로그인은 막지 않는다. */
+  function keepSignup(d, name, pw) {
+    var H = { apikey: KEY, Authorization: "Bearer " + d.access_token, "Content-Type": "application/json" }, u = d.user || {}, jobs = [];
+    function call(m, path, body) { return fetch(SB + path, { method: m, headers: H, body: JSON.stringify(body) }).catch(function () { }) }
+    if (name && (u.user_metadata || {}).name !== name) {
+      jobs.push(call("PUT", "/auth/v1/user", { data: { name: name } }));
+      if (u.id) jobs.push(call("PATCH", "/rest/v1/profiles?id=eq." + u.id, { display_name: name }));
+    }
+    return Promise.all(jobs).then(function () { if (pw) return call("PUT", "/auth/v1/user", { password: pw }) });
+  }
   function verify() {
     var c = ((dlg.querySelector("[data-code]") || {}).value || "").replace(/\s/g, ""); if (!c || S.busy) return;
     S.busy = true; S.err = ""; S.note = ""; var b = dlg.querySelector("[data-verify]"); if (b) b.disabled = true;
     auth("verify", { type: "signup", email: S.email, token: c }).then(function (r) {
       S.busy = false;
-      if (r.ok && r.j.access_token) { S.code = false; S.signup = false; store(r.j); return refresh() }
+      if (r.ok && r.j.access_token) {
+        var nm = S.name, pw = S.pw; S.code = false; S.signup = false; S.pw = ""; store(r.j);
+        return (pw ? keepSignup(r.j, nm, pw) : Promise.resolve()).then(refresh);
+      }
       S.err = authErr(r.j, true); render(); focusCode();
     }).catch(function () { S.busy = false; S.err = t.e.other; render() });
   }
