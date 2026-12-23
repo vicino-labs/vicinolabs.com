@@ -1,3 +1,4 @@
+import { COPY } from "./i18n.js?v=swiss201";
 // Full 8-language translations for static HTML sections (DE / KO / EN / IT / FR / ES / ZH / RU)
 export const STATIC_I18N = {
   de: {
@@ -204,22 +205,12 @@ export const STATIC_I18N = {
 
 export function applyStaticI18n(lang) {
   const s = STATIC_I18N[lang] || STATIC_I18N.de;
-  const heroKickers = {
-    ko: ["FINDEN", "PROFI"],
-    de: ["FINDEN", "PROFI"],
-    en: ["FIND", "PRO"],
-    it: ["CERCA", "PRO"],
-    fr: ["TROUVER", "PRO"],
-    es: ["BUSCAR", "PRO"],
-    zh: ["查找", "专业用户"],
-    ru: ["ПОИСК", "PRO"],
-  };
   // 가운데 숫자(heroCountPill)는 main.js paintHeroCounts 가 그린다.
-  const hk = heroKickers[lang] || heroKickers.de;
   const kl = document.querySelector(".split-learn .kicker");
   const kt = document.querySelector(".split-teach .kicker");
-  if (kl) kl.textContent = hk[0];
-  if (kt) kt.textContent = hk[1];
+  // 앱 첫 화면과 같은 머리글. 오른쪽은 줄 맞춤용 빈칸(대표님 2026-12-23).
+  if (kl) kl.textContent = (COPY[lang] || COPY.de).kickerDir;
+  if (kt) kt.textContent = "\u00a0";
   const pStrip = document.getElementById("portalStrip");
   if (pStrip) {
     const h2 = pStrip.querySelector("h2");

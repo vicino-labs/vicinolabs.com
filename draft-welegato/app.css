@@ -917,7 +917,6 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
   .ws-top-opera .tabs-row .mode-tabs { padding: 4px 10px 2px !important; gap: 9px !important; max-width: 100% !important; width: 100% !important; }
   .ws-top-opera .tabs-row .m-tab { font-size: 0.74rem !important; }
   .chat-summary-bar { padding: 12px 14px !important; border-radius: 14px !important; }
-  .chat-summary-bar #sumGoBtn { width: 100% !important; text-align: left !important; justify-content: flex-start !important; }
   .ws-top-opera #wsLoggedTitle { font-size: 1.55rem !important; }
   .conv-row .conv-time, .conv-row span[style*="0.7"] { margin-right: 2px; }
 }
@@ -1222,15 +1221,16 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .sup-channels { display: flex; gap: 8px; margin-top: 10px; }
 .sup-channels .btn { flex: 1 1 0; min-width: 0; min-height: 40px; border-radius: 999px; padding: 6px 8px; font-size: 0.8rem; }
 
-/* 채팅·상담 맨 위 한 줄: 앱의 「상담 요청」 줄과 같은 모양. */
-.chat-summary-bar { padding: 4px 16px 10px !important; }
-.sum-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.sum-ic { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; background: var(--wine-soft); color: var(--wine); display: grid; place-items: center; }
-.sum-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.sum-tx strong { font-size: 0.95rem; }
-.sum-tx span { font-size: 0.84rem; color: var(--ink-soft); }
-.sum-tx .is-new { color: var(--wine); font-weight: 600; }
-.sum-go { font-size: 1.5rem; line-height: 1; color: var(--ink-soft); }
+/* 채팅·상담 맨 위: 숫자 두 개, 자동 번역, 큰 버튼 (처음 모양, 2026-12-23). */
+.chat-summary-bar { padding: 14px 18px 12px !important; }
+.sum-line { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding-bottom: 12px; }
+.sum-nums { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; min-width: 0; font-size: 0.92rem; color: var(--ink); }
+.sum-nums i { color: #DDD3C5; font-style: normal; }
+.sum-nums .is-new { color: var(--wine); font-weight: 600; font-size: 0.84rem; }
+.sum-tr { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #FFFFFF; color: var(--muted); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.sum-tr.is-on { background: var(--wine-soft); border-color: #E3C7CC; color: var(--wine); }
+.sum-line #sumGoBtn { flex: 0 0 auto; min-height: 42px; padding: 0 22px; border-radius: 999px; font-size: 0.88rem; white-space: nowrap; }
+@media (max-width: 820px) { .chat-summary-bar #sumGoBtn { width: 100% !important; min-height: 46px; text-align: center !important; justify-content: center !important; } }
 .sum-note { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.74rem; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 .sc-filter-btn.is-active { background: var(--ink); border-color: var(--ink); }
 
@@ -1356,3 +1356,25 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .cq-actions .btn { min-height: 40px; padding: 8px 18px; border-radius: 999px; font-size: 0.86rem; }
 
 .sup-team { width: 100%; min-height: 44px; margin-top: 10px; border-radius: 999px; }
+
+/* 넓은 첫 화면을 앱(아이패드)과 같게: 두 사진을 한 그라데이션으로 묶고 글자는 크림색, 아래는 흰색으로 이어진다 (대표님 2026-12-23 "앱이 더 자연스러운 것 같다") */
+@media (min-width: 901px) {
+  .split-hero { height: clamp(600px, 90dvh, 1000px); min-height: 600px; border-bottom: 0; }
+  .split-hero::before {
+    inset: 0 0 -1px; height: auto;
+    background:
+      linear-gradient(0deg, #FFFFFF 0, #FFFFFF 6px, rgba(255,255,255,0.94) 34px, rgba(255,255,255,0.6) 82px, rgba(255,255,255,0) 146px),
+      linear-gradient(0deg, rgba(14,10,9,0) 0, rgba(14,10,9,0.6) 140px, rgba(14,10,9,0.55) 290px, rgba(14,10,9,0.12) 460px, rgba(14,10,9,0.08) calc(100% - 180px), rgba(14,10,9,0.55) 100%);
+  }
+  .split-content::before { display: none; }
+  .split-side { padding-bottom: 104px; }
+  .split-learn, .split-teach { background: transparent; color: #F6EFE3; }
+  .split-side h1, .split-side h2, .split-sub { color: #F6EFE3; text-shadow: 0 2px 16px rgba(0,0,0,0.62); }
+  .split-sub { opacity: 1; }
+  .split-learn .kicker { color: #F2E2BE !important; letter-spacing: 0.1em; text-transform: none; text-shadow: 0 1px 10px rgba(0,0,0,0.65); }
+  .split-teach .kicker { visibility: hidden; }
+  .split-teach .btn-gold { background: #FFFFFF; color: #111111; border: 1px solid #E8E8E8; border-radius: 8px; }
+  .split-teach .btn-gold:hover { background: #F7F3EB; border-color: #C9A66B; }
+}
+/* 도움말 버튼: 어두운 바탕(맨 아래 검은 칸)에서도 보이게 크림색 테두리 */
+.support-fab { border: 1.5px solid #F6EFE3; box-shadow: 0 6px 20px rgba(0,0,0,0.32); }
