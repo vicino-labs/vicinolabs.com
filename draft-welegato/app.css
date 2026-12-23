@@ -1226,7 +1226,17 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .sum-line { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding-bottom: 12px; }
 .sum-nums { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; min-width: 0; font-size: 0.92rem; color: var(--ink); }
 .sum-nums i { color: #DDD3C5; font-style: normal; }
-.sum-nums .is-new { color: var(--wine); font-weight: 600; font-size: 0.84rem; }
+.sum-new { margin-left: 10px; padding: 2px 9px; border-radius: 999px; background: #FFFFFF; color: var(--wine); font-size: 0.78rem; font-weight: 700; }
+.sum-short { display: none; }
+/* 휴대폰: 늘 한 줄. 좁거나 말이 긴 언어는 「文A ON」만. */
+@media (max-width: 820px) {
+  .sum-line { width: 100%; }
+  .sum-nums { flex-wrap: nowrap; width: 100%; gap: 8px; font-size: clamp(0.78rem, 3.5vw, 0.92rem); white-space: nowrap; }
+  .sum-nums .sum-tr { margin-left: auto; padding: 0 11px; font-size: 0.76rem; flex: 0 0 auto; }
+}
+@media (max-width: 420px) { .sum-nums:lang(de) { font-size: 0.75rem; gap: 6px; } .sum-nums:lang(de) .sum-tr { padding: 0 8px; } }
+@media (max-width: 380px) { .sum-full { display: none; } .sum-short { display: inline; } }
+@media (max-width: 560px) { :not(:lang(ko)):not(:lang(zh)) > .sum-full { display: none; } :not(:lang(ko)):not(:lang(zh)) > .sum-short { display: inline; } }
 .sum-tr { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #FFFFFF; color: var(--muted); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
 .sum-tr.is-on { background: var(--wine-soft); border-color: #E3C7CC; color: var(--wine); }
 .sum-line #sumGoBtn { flex: 0 0 auto; min-height: 42px; padding: 0 22px; border-radius: 999px; font-size: 0.88rem; white-space: nowrap; }

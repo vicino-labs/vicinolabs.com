@@ -1,20 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss201";
+import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss202";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss201";
-import { ui } from "./ui_text.js?v=swiss201";
-import { initConsent, consentText } from "./features/consent.js?v=swiss201";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss201";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss201";
-import { errText } from "./errors.js?v=swiss201";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss201";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss201";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss201";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss201";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss201";
-import { applyHelpText } from "./help_text.js?v=swiss201";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss201";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss201";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss201";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss202";
+import { ui } from "./ui_text.js?v=swiss202";
+import { initConsent, consentText } from "./features/consent.js?v=swiss202";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss202";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss202";
+import { errText } from "./errors.js?v=swiss202";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss202";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss202";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss202";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss202";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss202";
+import { applyHelpText } from "./help_text.js?v=swiss202";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss202";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss202";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss202";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss201";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss201";
-import { openProRegister } from "./features/pro_register.js?v=swiss201";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss201";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss201";
-import { showReturnError } from "./features/account_settings.js?v=swiss201";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss201";
-import { openChatThread } from "./features/consults.js?v=swiss201";
-import { subscribeConversation } from "./features/realtime.js?v=swiss201";
-import { openRegionModal } from "./features/region.js?v=swiss201";
-import { openSupportSheet } from "./features/support.js?v=swiss201";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss202";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss202";
+import { openProRegister } from "./features/pro_register.js?v=swiss202";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss202";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss202";
+import { showReturnError } from "./features/account_settings.js?v=swiss202";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss202";
+import { openChatThread } from "./features/consults.js?v=swiss202";
+import { subscribeConversation } from "./features/realtime.js?v=swiss202";
+import { openRegionModal } from "./features/region.js?v=swiss202";
+import { openSupportSheet } from "./features/support.js?v=swiss202";
 
 const _navLang = (navigator.language || "").toLowerCase();
 // 직접 고른 언어를 기억한다. 고른 적이 없으면 브라우저 언어.
@@ -783,12 +783,12 @@ function renderSummaryBar() {
     sumBar.style.display = "block";
     sumBar.innerHTML = `<div class="sum-line">
       <div class="sum-nums">
-        <strong>${esc(ui(lang, "상담 요청"))} ${consCnt}</strong>${fresh ? `<span class="is-new">${esc(ui(lang, "새 요청 {n}건", { n: fresh }))}</span>` : ""}
+        <strong>${esc(ui(lang, "상담 요청"))} ${consCnt}</strong>
         <i aria-hidden="true">·</i>
         <strong>${esc(ui(lang, "안 읽은 메시지"))} <span id="sumUnread">${unreadCnt}</span></strong>
-        <button type="button" id="sumTrToggle" class="sum-tr press${trOn ? " is-on" : ""}" aria-pressed="${trOn}">文A ${esc(ui(lang, "자동 번역 {s}", { s: trOn ? "ON" : "OFF" }))}</button>
+        <button type="button" id="sumTrToggle" class="sum-tr press${trOn ? " is-on" : ""}" aria-pressed="${trOn}" aria-label="${esc(ui(lang, "자동 번역 {s}", { s: trOn ? "ON" : "OFF" }))}">文A <span class="sum-full">${esc(ui(lang, "자동 번역 {s}", { s: trOn ? "ON" : "OFF" }))}</span><span class="sum-short">${trOn ? "ON" : "OFF"}</span></button>
       </div>
-      <button type="button" class="btn btn-wine press" id="sumGoBtn">${esc(goLabel)}</button>
+      <button type="button" class="btn btn-wine press" id="sumGoBtn">${esc(goLabel)}${toConsults && fresh ? `<span class="sum-new">${esc(ui(lang, "새 요청 {n}건", { n: fresh }))}</span>` : ""}</button>
     </div>
     <p class="sum-note">${esc(ui(lang, "위레가토는 레슨비를 중개하지 않습니다. 직거래 송금·선입금·개인정보 요구 시 사기에 유의해 주세요."))}</p>`;
     document.getElementById("sumTrToggle")?.addEventListener("click", () => {
