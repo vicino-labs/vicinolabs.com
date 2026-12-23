@@ -180,6 +180,12 @@ body.is-hero .nav.is-scrolled {
   backdrop-filter: blur(12px) !important;
   border-bottom: 1px solid #EAE2D4 !important;
 }
+/* 사진 위를 내려가는 동안에도 로고가 보이게 은은한 어둠이 상단바를 따라온다 */
+body.is-hero .nav::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 130px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+  background: linear-gradient(180deg, rgba(14,10,9,0.58) 0, rgba(14,10,9,0.4) 52px, rgba(14,10,9,0) 100%);
+}
+body.is-hero .nav.is-over-photo:not(.is-scrolled)::before { opacity: 1; }
 body.is-hero .nav.is-scrolled .brand { color: var(--wine) !important; text-shadow: none; }
 body.is-hero .nav .btn-dark,
 body.is-hero .nav .btn-wine {
@@ -234,6 +240,14 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
   transition: transform 800ms var(--ease-spring); z-index: 0;
 }
 .split-side:hover .split-bg { transform: scale(1.03); }
+/* 두 칸이 나란할 때 작은 머리글·제목·설명·버튼을 양쪽 같은 줄에(언어마다 줄 수가 달라도) */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 901px) {
+    .split-hero { grid-template-rows: minmax(0, 1fr) repeat(4, auto); row-gap: 14px; }
+    .split-hero > .split-side { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .split-side > .split-content { grid-row: 2 / -1; display: grid; grid-template-rows: subgrid; justify-items: center; align-items: start; }
+  }
+}
 /* 글자 뒤만 가리는 그라데이션. 글 길이(언어)와 화면 크기에 따라 글자를 따라간다. --fade 는 글 위로 번지는 높이. */
 .split-content::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none; --fade: 130px;
