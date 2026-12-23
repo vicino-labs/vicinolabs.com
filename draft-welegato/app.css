@@ -1383,9 +1383,10 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
   .split-sub { opacity: 1; }
   .split-learn .kicker { color: #F2E2BE !important; letter-spacing: 0.1em; text-transform: none; text-shadow: 0 1px 10px rgba(0,0,0,0.65); }
   .split-teach .kicker { visibility: hidden; }
-  .split-teach .btn-gold { background: #FFFFFF; color: #111111; border: 1px solid #E8E8E8; border-radius: 8px; }
-  .split-teach .btn-gold:hover { background: #F7F3EB; border-color: #C9A66B; }
 }
+/* 프로 버튼은 PC와 휴대폰 모두 흰 버튼 (대표님 2026-12-23) */
+.split-hero .split-teach .btn-gold { background: #FFFFFF; color: #111111; border: 1px solid #E8E8E8; border-radius: 8px; }
+.split-hero .split-teach .btn-gold:hover { background: #F7F3EB; border-color: #C9A66B; }
 /* 도움말 버튼: 어두운 바탕(맨 아래 검은 칸)에서도 보이게 크림색 테두리 */
 .support-fab { border: 1.5px solid #F6EFE3; box-shadow: 0 6px 20px rgba(0,0,0,0.32); }
 /* 한국어 프로 설명이 PC에서 두 줄에 들어가게 (2026-12-23) */

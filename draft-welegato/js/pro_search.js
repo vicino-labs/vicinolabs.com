@@ -1,5 +1,5 @@
 // 선생님 검색. 고른 악기·분야를 8개 언어 이름으로 찾고, 말할 때 쓰는 이름(Geige, Bratsche)도 알아듣는다.
-import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./features/pro_text.js?v=swiss205";
+import { PRO_TEXT, INSTRUMENT_IDS, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./features/pro_text.js?v=swiss206";
 
 const ALSO = {
   violin: "geige fiddle", viola: "bratsche 비올라", cello: "cello violoncello", doubleBass: "bass kontrabass 더블베이스",
