@@ -1,5 +1,5 @@
 // 서버가 거절한 까닭을 사람이 읽을 말로 바꾼다. 앱과 같은 문장이다.
-import { ui } from "./ui_text.js?v=swiss204";
+import { ui } from "./ui_text.js?v=swiss205";
 
 const TEXT = [
   [/insufficient_points/, "포인트가 부족합니다."],

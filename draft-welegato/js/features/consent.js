@@ -1,6 +1,6 @@
 // 쿠키·광고 측정 동의. 앱의 웹판(legato/web/consent.js)과 같은 문장과 규칙이다.
 // 거부가 동의만큼 쉬워야 하고, 동의하기 전에는 구글 태그를 싣지 않는다. 맞춤 광고는 동의해도 켜지 않는다.
-import { esc } from "../config.js?v=swiss204";
+import { esc } from "../config.js?v=swiss205";
 
 const ADS = "AW-18490539023";
 const SIGNUP = "AW-18490539023/MnU4CPSTxrodEI_4_PBE";

@@ -45,7 +45,7 @@ export const COPY = {
     learnBtn: "선생님·일정 둘러보기 →",
     teachTitle: "프로 등록하기",
     teachSub: "레슨·연주부터 독일어·통역·정착 도움까지,\n무료로 프로필을 등록하고 웹과 앱에서 바로 연결하세요.",
-    teachBtn: "로그인 · 무료로 등록 →",
+    teachBtn: "로그인 · 선생님으로 시작 →",
     wsTitle: "", wsHeading: "선생님 · 연주자 찾기", kickerDir: "유럽 · 한국 클래식 디렉토리",
     tabPros: "선생님", tabStudents: "찾아요", tabJobs: "오디션·채용", tabEvents: "음악 일정", tabNews: "뉴스", tabConsults: "상담 요청", tabChat: "채팅",
     lblSearch: "검색", lblCountry: "국가", lblFilter: "필터", searchPh: "이름, 전공, 도시...",
