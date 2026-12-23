@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss193";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=swiss194";
 
 const SESSION_KEY = "wl_draft_session_v1";
 let currentSession = null;
@@ -63,8 +63,11 @@ export async function consumeOAuthCallback() {
 export async function consumeSiteTicket() {
   const code = /^#wlt=([\w-]{43})$/.exec(location.hash)?.[1];
   if (!code) return false;
+  // 언어 주소로 한 번 넘어가면 referrer 가 우리 주소로 바뀐다. 첫 쪽(build_home.py HEAD_JS)이 확인한 표를 남겨 둔다.
+  let ours = document.referrer.startsWith("https://vicinolabs.com/");
+  try { ours ||= sessionStorage.getItem("wl_ticket_ok") === location.hash; sessionStorage.removeItem("wl_ticket_ok"); } catch {}
   history.replaceState(null, "", location.pathname + location.search);
-  if (currentSession || !/^https:\/\/vicinolabs\.com(\/|$)/.test(document.referrer)) return false;
+  if (currentSession || !ours) return false;
   try {
     const r = await fetch(`${SUPABASE_URL}/functions/v1/site-link`, {
       method: "POST",

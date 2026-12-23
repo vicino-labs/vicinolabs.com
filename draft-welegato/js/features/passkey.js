@@ -1,8 +1,8 @@
 // 패스키(WebAuthn) — 앱의 web/passkey.js, auth_gateway.dart 와 같은 서버 주소를 쓴다.
 // 패스키는 welegato.com 에 묶여 있어(RP ID, 절대 바꾸지 않음) 다른 주소에서는 브라우저가 막는다.
-import { SUPABASE_URL, SUPABASE_KEY, PASSKEY_HOST } from "../config.js?v=swiss193";
-import { getSession, refreshSession, saveSession } from "../supabase.js?v=swiss193";
-import { toast } from "./safety.js?v=swiss193";
+import { SUPABASE_URL, SUPABASE_KEY, PASSKEY_HOST } from "../config.js?v=swiss194";
+import { getSession, refreshSession, saveSession } from "../supabase.js?v=swiss194";
+import { toast } from "./safety.js?v=swiss194";
 
 // 문구: 앱 ARB(passkey…)와 같음. Failed 만 웹에서 더했다.
 const T = {
