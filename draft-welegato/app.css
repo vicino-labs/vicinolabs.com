@@ -149,7 +149,8 @@ body.is-hero .nav {
   backdrop-filter: none !important;
   transition: background 0.25s ease, border-color 0.25s ease;
 }
-body.is-hero .nav .brand { color: var(--wine) !important; text-shadow: 0 1px 12px rgba(255,255,255,0.72); }
+/* 첫 화면 로고도 로그인한 화면과 같은 크림색(대표님 2026-12-23). 내려서 띠가 하얘지면 와인색. */
+body.is-hero .nav .brand { text-shadow: 0 1px 10px rgba(14,10,9,0.45); }
 body.is-hero .nav .lang-btn { color: #1A130C !important; }
 body.is-hero .nav .btn-outline,
 body.is-hero .nav .nav-btn,
@@ -179,7 +180,7 @@ body.is-hero .nav.is-scrolled {
   backdrop-filter: blur(12px) !important;
   border-bottom: 1px solid #EAE2D4 !important;
 }
-body.is-hero .nav.is-scrolled .brand { text-shadow: none; }
+body.is-hero .nav.is-scrolled .brand { color: var(--wine) !important; text-shadow: none; }
 body.is-hero .nav .btn-dark,
 body.is-hero .nav .btn-wine {
   background: #111111 !important;
@@ -216,6 +217,11 @@ body.is-hero .ws-top-opera .loc-chip { color: var(--ink-soft) !important; }
   height: 100dvh; min-height: 640px;
   border-bottom: 1px solid var(--line); overflow: hidden;
   background: #FFFFFF;
+}
+/* 밝은 창문 위에서도 크림색 로고가 보이게 맨 위만 은은하게 어둡게 */
+.split-hero::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 170px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14,10,9,0.62) 0, rgba(14,10,9,0.46) 56px, rgba(14,10,9,0.14) 118px, rgba(14,10,9,0) 100%);
 }
 .split-side {
   position: relative; padding: 64px 48px 58px;
