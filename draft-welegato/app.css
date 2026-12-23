@@ -974,12 +974,15 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
 .c-fav:hover { transform: scale(1.08); }
 .c-fav svg { width: 20px; height: 20px; fill: none; stroke: #191919; stroke-width: 2.1; stroke-linejoin: round; }
 .c-fav.is-on svg { fill: var(--wine); stroke: var(--wine); }
-.split-center-pill.is-short, .split-counts { display: none; }
+.split-center-pill.is-short { display: none; }
 .split-center-pill:empty { visibility: hidden; }
 @media (max-width: 1180px) { .split-center-pill { display: none; } }
 @media (min-width: 901px) and (max-width: 1180px) { .split-center-pill.is-short { display: block; } }
-@media (max-width: 900px) { .split-counts { display: block; margin: 0; min-height: 1.4em; font-size: 0.8rem; line-height: 1.4; font-weight: 600; color: var(--ink-soft); } }
-@media (max-width: 900px) and (max-height: 699px) { .split-counts { display: none; } } /* 작은 휴대폰: 제목이 얼굴을 가리지 않게 */
+/* 휴대폰·작은 태블릿 세로: 두 사진의 경계에 걸친다(대표님 2026-12-23) */
+@media (max-width: 900px) and (orientation: portrait) {
+  .split-center-pill.is-short { display: block; top: 50%; transform: translate(-50%, -50%); background: rgba(255,255,255,0.96); border-color: rgba(201,166,107,0.55); font-size: 0.76rem; letter-spacing: 0.01em; padding: 7px 16px; }
+}
+@media (max-width: 480px) and (orientation: portrait) { .split-center-pill.is-short:is(:lang(fr), :lang(es)) { font-size: 0.68rem; letter-spacing: 0; padding: 7px 12px; } }
 .msg-row .msg-me, .msg-row .msg-other { max-width: 100% !important; }
 /* 관리자: 인증 심사·신고 */
 .adm-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
@@ -1176,6 +1179,7 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 @media (max-width: 900px) and (orientation: portrait) {
   .split-hero { height: 100vh; height: 100svh; min-height: 540px; max-height: 1100px; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .split-side { min-height: 0; padding: 12px 18px 18px; }
+  .split-learn { padding-bottom: 32px; }
   .split-content { gap: 8px; }
   .split-content .kicker { display: none; }
   .split-side h1, .split-side h2 { font-size: clamp(1.55rem, 7.4vw, 2.1rem); }
