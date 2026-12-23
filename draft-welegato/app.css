@@ -974,7 +974,12 @@ body.is-hero .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important
 .c-fav:hover { transform: scale(1.08); }
 .c-fav svg { width: 20px; height: 20px; fill: none; stroke: #191919; stroke-width: 2.1; stroke-linejoin: round; }
 .c-fav.is-on svg { fill: var(--wine); stroke: var(--wine); }
+.split-center-pill.is-short, .split-counts { display: none; }
+.split-center-pill:empty { visibility: hidden; }
 @media (max-width: 1180px) { .split-center-pill { display: none; } }
+@media (min-width: 901px) and (max-width: 1180px) { .split-center-pill.is-short { display: block; } }
+@media (max-width: 900px) { .split-counts { display: block; margin: 0; min-height: 1.4em; font-size: 0.8rem; line-height: 1.4; font-weight: 600; color: var(--ink-soft); } }
+@media (max-width: 900px) and (max-height: 699px) { .split-counts { display: none; } } /* 작은 휴대폰: 제목이 얼굴을 가리지 않게 */
 .msg-row .msg-me, .msg-row .msg-other { max-width: 100% !important; }
 /* 관리자: 인증 심사·신고 */
 .adm-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
@@ -1168,7 +1173,7 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
   #appView { scroll-margin-top: 20px; } /* 고정 메뉴에 제목이 가리지 않게 */
 }
 /* 휴대폰 첫 화면: 두 칸이 한 화면에 함께 보인다. 작은 머리글은 얼굴에 걸쳐 뺀다(바로 아래 제목이 같은 말). */
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 900px) and (orientation: portrait) {
   .split-hero { height: 100vh; height: 100svh; min-height: 540px; max-height: 1100px; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .split-side { min-height: 0; padding: 12px 18px 18px; }
   .split-content { gap: 8px; }

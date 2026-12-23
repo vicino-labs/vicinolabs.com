@@ -1,9 +1,9 @@
 // 브라우저 알림(새 채팅·상담 요청). 앱의 웹판과 같은 Firebase 설정과 device_tokens 표를 쓴다.
 // 첫 화면에서 묻지 않는다. 로그인한 뒤 우리 안내에서 「켜기」를 눌렀을 때만 브라우저가 묻는다.
-import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss196";
-import { getSession, sbGet } from "../supabase.js?v=swiss196";
-import { consentAnswered } from "./consent.js?v=swiss196";
-import { toast } from "./safety.js?v=swiss196";
+import { SUPABASE_URL, SUPABASE_KEY, esc } from "../config.js?v=swiss197";
+import { getSession, sbGet } from "../supabase.js?v=swiss197";
+import { consentAnswered } from "./consent.js?v=swiss197";
+import { toast } from "./safety.js?v=swiss197";
 
 const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
 const CONFIG = {
