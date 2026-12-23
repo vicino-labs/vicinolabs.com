@@ -1,6 +1,6 @@
-import { ensurePhoneVerified } from "./phone.js?v=swiss199";
-import { esc } from "../config.js?v=swiss199";
-import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss199";
+import { ensurePhoneVerified } from "./phone.js?v=swiss200";
+import { esc } from "../config.js?v=swiss200";
+import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss200";
 
 export async function openChatThread({ convId, title = "Chat", lang, loadingText, chatPh, chatSend, chatEmpty, openDetail }) {
   const session = getSession();
@@ -9,7 +9,7 @@ export async function openChatThread({ convId, title = "Chat", lang, loadingText
   document.getElementById("detailBody").innerHTML = `<div style="color:var(--muted);">${esc(loadingText)}</div>`;
   document.getElementById("detailFoot").innerHTML = `
     <form id="sendMsgForm" style="display:flex;gap:8px;width:100%;">
-      <input id="msgInput" type="text" placeholder="${esc(chatPh)}" required style="flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-family:inherit;outline:none;" />
+      <input id="msgInput" type="text" placeholder="${esc(chatPh)}" required style="flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-family:inherit;outline:none;" />
       <button class="btn btn-wine press" type="submit">${esc(chatSend)}</button>
     </form>`;
   openDetail();

@@ -1,6 +1,6 @@
 // 다른 곳에서 건너온 주소: ?lang= ?cat= ?instrument= ?city= ?pro= ?open= ?checkout= ?from=
 // 안내 페이지, 메일, 결제 뒤 돌아오는 길이 모두 이 값을 붙인다. 앱의 웹판과 같은 이름이다.
-import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss199";
+import { PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss200";
 
 export const CATS = ["voice", "instrument", "theory", "accompanist", "ensemble", "german", "italian", "english", "practice-room", "interpretation"];
 const OPEN_KEY = "wl_open_after_login";

@@ -1,13 +1,13 @@
-import { ui } from "../ui_text.js?v=swiss199";
-import { errText } from "../errors.js?v=swiss199";
-import { renderPasskeySection } from "./passkey.js?v=swiss199";
-import { esc, pickI18n } from "../config.js?v=swiss199";
-import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss199";
-import { isAdminSession, openAdminModal, cancelProRegistration, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss199";
-import { openAccountSettings } from "./account_settings.js?v=swiss199";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss199";
-import { PRO_TEXT } from "./pro_text.js?v=swiss199";
-import { openProProfileEdit } from "./profile_edit.js?v=swiss199";
+import { ui } from "../ui_text.js?v=swiss200";
+import { errText } from "../errors.js?v=swiss200";
+import { renderPasskeySection } from "./passkey.js?v=swiss200";
+import { esc, pickI18n } from "../config.js?v=swiss200";
+import { getSession, sbGet, sbRpc, sbFn } from "../supabase.js?v=swiss200";
+import { isAdminSession, openAdminModal, cancelProRegistration, getMyReferralStatus, reopenLessonRequest } from "./extras.js?v=swiss200";
+import { openAccountSettings } from "./account_settings.js?v=swiss200";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss200";
+import { PRO_TEXT } from "./pro_text.js?v=swiss200";
+import { openProProfileEdit } from "./profile_edit.js?v=swiss200";
 
 // 결제 동의와 포인트 내역 이름은 앱(app_*.arb)과 같은 문장이다.
 const WAIVER = { pkg: "결제 즉시 포인트를 지급받는 데 동의하며, 이로써 14일 청약철회권이 소멸됨을 확인합니다.", sub: "구독이 즉시 시작되는 데 동의하며, 14일 이내에 철회하면 이미 제공된 부분(지급된 포인트 포함)을 뺀 금액만 돌려받는다는 것을 확인합니다." };
@@ -183,14 +183,14 @@ export async function openMyPageSheet({ lang, pointBalance, openDetail, onLogout
       </button>
 
       ${sec(ui(lang, "초대 · 이벤트"))}
-      <div style="display:grid;gap:6px;">
-        <div style="background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:0.86rem;">${esc(ui(lang, "내 추천 코드"))} <strong style="margin-left:6px;letter-spacing:0.05em;">${esc(refCode || "—")}</strong></span>
-          ${refCode ? `<button type="button" class="btn btn-outline press" id="copyRefBtn" style="padding:4px 10px;font-size:0.74rem;">${esc(ui(lang, "복사"))}</button>` : ""}
+      <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:6px;">
+        <div style="background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <span style="font-size:0.86rem;min-width:0;">${esc(ui(lang, "내 추천 코드"))} <strong style="margin-left:6px;letter-spacing:0.05em;">${esc(refCode || "—")}</strong></span>
+          ${refCode ? `<button type="button" class="btn btn-outline press" id="copyRefBtn" style="flex:none;padding:4px 10px;font-size:0.74rem;">${esc(ui(lang, "복사"))}</button>` : ""}
         </div>
         <form id="claimRefForm" style="display:flex;gap:6px;">
-          <input id="claimRefInput" type="text" placeholder="${esc(ui(lang, "친구 코드 입력"))}" required style="flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-family:inherit;font-size:0.84rem;outline:none;" />
-          <button class="btn btn-wine press" type="submit" style="padding:7px 13px;font-size:0.8rem;">${esc(ui(lang, "등록"))}</button>
+          <input id="claimRefInput" type="text" placeholder="${esc(ui(lang, "친구 코드 입력"))}" required style="flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-family:inherit;font-size:0.84rem;outline:none;" />
+          <button class="btn btn-wine press" type="submit" style="flex:none;padding:7px 13px;font-size:0.8rem;">${esc(ui(lang, "등록"))}</button>
         </form>
       </div>
 
