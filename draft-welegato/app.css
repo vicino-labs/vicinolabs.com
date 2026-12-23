@@ -1388,3 +1388,5 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 }
 /* 도움말 버튼: 어두운 바탕(맨 아래 검은 칸)에서도 보이게 크림색 테두리 */
 .support-fab { border: 1.5px solid #F6EFE3; box-shadow: 0 6px 20px rgba(0,0,0,0.32); }
+/* 한국어 프로 설명이 PC에서 두 줄에 들어가게 (2026-12-23) */
+@media (min-width: 901px) { .split-teach .split-sub:lang(ko) { max-width: 26rem; } }
