@@ -1,18 +1,19 @@
 // 계정 설정: 사진 · 이름 · 소개(프로 프로필은 마이페이지의 「프로 프로필 수정」에서) · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
 // 앱의 회원정보수정(account_info_edit_screen)과 같은 규칙. 이메일 변경은 웹에만 있다.
-import { APPLE_WEB, esc } from "../config.js?v=swiss206";
+import { APPLE_WEB, esc } from "../config.js?v=swiss207";
 import {
   getSession, sbGet, sbChange, reloadUser, changeUser, verifyEmailChange, linkUrl, unlinkIdentity
-} from "../supabase.js?v=swiss206";
-import { changePhone } from "./phone.js?v=swiss206";
-import { authError, passwordProblem } from "./auth.js?v=swiss206";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss206";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss206";
-import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss206";
-import { consentText } from "./consent.js?v=swiss206";
-import { pushText, pushSupported, pushOn, enablePush, disablePush } from "./push.js?v=swiss206";
-import { deleteMyAccount } from "./extras.js?v=swiss206";
-import { toast } from "./safety.js?v=swiss206";
+} from "../supabase.js?v=swiss207";
+import { changePhone } from "./phone.js?v=swiss207";
+import { authError, passwordProblem } from "./auth.js?v=swiss207";
+import { mountPassword } from "./password_check.js?v=swiss207";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss207";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss207";
+import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss207";
+import { consentText } from "./consent.js?v=swiss207";
+import { pushText, pushSupported, pushOn, enablePush, disablePush } from "./push.js?v=swiss207";
+import { deleteMyAccount } from "./extras.js?v=swiss207";
+import { toast } from "./safety.js?v=swiss207";
 
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 
@@ -81,7 +82,7 @@ export async function openAccountSettings({ lang, openDetail, isPro, onLogout })
       ${open === "email" ? emailForm() : ""}
       ${row("phone", t.phoneLabel, me.phone_number || t.phoneNotRegisteredMessage, me.phone_verified ? t.changePhoneButton : t.verifyPhoneButton, me.phone_verified && t.verified)}
       ${row("password", t.passwordLabel, hasPw ? t.passwordSetMessage : t.passwordNotSetMessage, hasPw ? t.changePasswordButton : t.setPasswordButton)}
-      ${open === "password" ? form("password", `<p class="auth-hint">${esc(hasPw ? at.passwordRuleHint : t.setPasswordScreenBody)}</p>`
+      ${open === "password" ? form("password", (hasPw ? "" : `<p class="auth-hint">${esc(t.setPasswordScreenBody)}</p>`)
         + input("asPw", t.newPasswordLabel, `type="password" autocomplete="new-password"`) + input("asPw2", t.confirmNewPasswordLabel, `type="password" autocomplete="new-password"`), hasPw ? t.changePasswordButton : t.setPasswordButton) : ""}
       <h4 class="serif as-head">${esc(t.accountLinkSectionTitle)}</h4><p class="auth-hint">${esc(t.accountLinkSectionBody)}</p>
       ${providers.map((p) => {
@@ -109,6 +110,7 @@ export async function openAccountSettings({ lang, openDetail, isPro, onLogout })
     });
     const f = body.querySelector(".as-form");
     if (!f) return;
+    mountPassword(lang, document.getElementById("asPw"), document.getElementById("asPw2"));
     f.querySelector("[data-cancel]").addEventListener("click", () => { open = null; step = null; paint(); });
     f.addEventListener("submit", async (e) => {
       e.preventDefault();

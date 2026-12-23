@@ -1391,3 +1391,25 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .support-fab { border: 1.5px solid #F6EFE3; box-shadow: 0 6px 20px rgba(0,0,0,0.32); }
 /* 한국어 프로 설명이 PC에서 두 줄에 들어가게 (2026-12-23) */
 @media (min-width: 901px) { .split-teach .split-sub:lang(ko) { max-width: 26rem; } }
+/* 비밀번호를 적는 동안 조건 확인 (앱의 PasswordChecklist 와 같게, 2026-12-23) */
+.pw-box { position: relative; display: flex; }
+.pw-box input { flex: 1; min-width: 0; padding-right: 48px; }
+.pw-eye { position: absolute; right: 0; top: 0; bottom: 0; width: 46px; display: grid; place-items: center; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
+.pw-eye .pw-slash { display: none; }
+.pw-eye.is-shown .pw-slash { display: inline; }
+.pw-check { margin-top: 3px; font-size: 0.78rem; line-height: 1.45; color: #6B6B6B; --lv: #B3261E; }
+.pw-check[data-level="1"] { --lv: #9A6500; }
+.pw-check[data-level="2"], .pw-check li.is-ok, .pw-same.is-ok { --lv: #2E7D4F; }
+.pw-bar { display: flex; align-items: center; gap: 4px; min-height: 18px; }
+.pw-bar i { flex: 1; height: 5px; border-radius: 3px; background: #ECECEC; transition: background 0.2s; }
+.pw-bar i.is-on { background: var(--lv); }
+.pw-bar b { min-width: 56px; padding-left: 6px; text-align: right; font-size: 0.74rem; color: var(--lv); }
+.pw-check ul { list-style: none; margin: 2px 0 0; padding: 0; }
+.pw-check li, .pw-same { position: relative; margin: 4px 0 0; padding-left: 22px; word-break: keep-all; overflow-wrap: anywhere; }
+.pw-same { font-size: 0.78rem; line-height: 1.45; }
+.pw-check li::before, .pw-same::before { content: ""; position: absolute; left: 0; top: 0.1em; width: 14px; height: 14px; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 50%; }
+.pw-check li.is-ok, .pw-same.is-ok { color: #2E7D4F; }
+.pw-check li.is-bad, .pw-same.is-bad { color: #B3261E; }
+.pw-check li.is-ok::before, .pw-same.is-ok::before { border: 0; background: #2E7D4F; }
+.pw-check li.is-ok::after, .pw-same.is-ok::after { content: ""; position: absolute; left: 5px; top: calc(0.1em + 3px); width: 3px; height: 6px; border: solid #FFFFFF; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.pw-check li[hidden], .pw-same[hidden] { display: none; }

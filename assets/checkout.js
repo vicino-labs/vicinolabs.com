@@ -126,6 +126,8 @@
   var lang = (document.documentElement.lang || "en").slice(0, 2); if (!T[lang]) lang = "en";
   var t = T[lang];
   /* 가입 메일에는 링크가 아니라 코드가 온다(위레가토 앱·웹과 같음). 2026-12-23 코드 칸 추가. */
+  /* 비밀번호 조건(앱·welegato.com 과 같은 문구): 8자, 영문자, 숫자, 보기, 숨기기 */
+  var PWR = {"ko": ["8자 이상", "영문자 포함", "숫자 포함", "비밀번호 보기", "비밀번호 숨기기"], "en": ["At least 8 characters", "Contains a letter", "Contains a number", "Show password", "Hide password"], "de": ["Mindestens 8 Zeichen", "Enthält einen Buchstaben", "Enthält eine Zahl", "Passwort anzeigen", "Passwort verbergen"], "it": ["Almeno 8 caratteri", "Contiene una lettera", "Contiene un numero", "Mostra password", "Nascondi password"], "fr": ["Au moins 8 caractères", "Contient une lettre", "Contient un chiffre", "Afficher le mot de passe", "Masquer le mot de passe"], "es": ["Al menos 8 caracteres", "Contiene una letra", "Contiene un número", "Mostrar contraseña", "Ocultar contraseña"]}[lang];
   var MORE = {"ko": {"name": "이름", "apple": "Apple로 계속", "rule": "8자 이상, 영문자와 숫자를 함께 써 주세요."}, "en": {"name": "Name", "apple": "Continue with Apple", "rule": "At least 8 characters, with letters and numbers."}, "de": {"name": "Name", "apple": "Mit Apple fortfahren", "rule": "Mindestens 8 Zeichen, mit Buchstaben und Zahlen."}, "it": {"name": "Nome", "apple": "Continua con Apple", "rule": "Almeno 8 caratteri, con lettere e numeri."}, "fr": {"name": "Nom", "apple": "Continuer avec Apple", "rule": "Au moins 8 caractères, avec des lettres et des chiffres."}, "es": {"name": "Nombre", "apple": "Continuar con Apple", "rule": "Al menos 8 caracteres, con letras y números."}}[lang];
   /* welegato.com 가입 창과 같은 동의 문구 (대표님 2026-12-23) */
   var PARENT = {"ko": "만 16세 미만 자녀가 쓸 앱은 보호자의 아이디로 가입하고 구독해 주세요.", "en": "Is the app for a child under 16? Please sign up and subscribe with a parent’s or guardian’s own ID.", "de": "Ist die App für ein Kind unter 16? Dann registrieren Sie sich bitte als Elternteil und schließen das Abo über Ihre eigene ID ab.", "it": "L’app è per un figlio sotto i 16 anni? Registrati e abbonati con l’ID di un genitore o tutore.", "fr": "L’app est destinée à un enfant de moins de 16 ans ? Inscrivez-vous et abonnez-vous avec l’identifiant d’un parent ou tuteur.", "es": "¿La app es para un menor de 16 años? Regístrate y suscríbete con el ID del padre, la madre o el tutor."}[lang];
@@ -223,11 +225,12 @@
     ".vlck .tiers{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.vlck .tier{border:1px solid var(--line,#e7dfd0);border-radius:999px;padding:7px 14px;background:transparent;cursor:pointer;font:inherit;color:inherit;transition:background .18s,border-color .18s}.vlck .tier:hover{border-color:#c9a45c;background:var(--soft,#f1ebdd)}.vlck .tier.on{background:var(--acc,#6d1f2c);color:#fff;border-color:var(--acc,#6d1f2c)}" +
     ".vlck label.w{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;margin:0 0 10px;cursor:pointer}.vlck label.w input{width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:2px 0 0;padding:0;accent-color:var(--acc,#6d1f2c)}" +
     ".vlck .fine{font-size:12px;color:var(--mut,#655e52);line-height:1.55;margin:6px 0}" +
-    ".vlck input[type=email],.vlck input[type=password],.vlck input[data-name],.vlck input[data-code]{width:100%;box-sizing:border-box;border:1px solid var(--line,#e7dfd0);border-radius:14px;padding:13px 14px;font:inherit;margin:0 0 10px;background:#fff;color:var(--ink,#1d1a16);outline:none;transition:border-color .18s,box-shadow .18s}.vlck input[type=email]:focus,.vlck input[type=password]:focus,.vlck input[data-name]:focus,.vlck input[data-code]:focus{border-color:var(--acc,#6d1f2c);box-shadow:0 0 0 3px rgba(201,164,92,.28)}" +
+    ".vlck input[type=email],.vlck input[data-pw],.vlck input[data-name],.vlck input[data-code]{width:100%;box-sizing:border-box;border:1px solid var(--line,#e7dfd0);border-radius:14px;padding:13px 14px;font:inherit;margin:0 0 10px;background:#fff;color:var(--ink,#1d1a16);outline:none;transition:border-color .18s,box-shadow .18s}.vlck input[type=email]:focus,.vlck input[data-pw]:focus,.vlck input[data-name]:focus,.vlck input[data-code]:focus{border-color:var(--acc,#6d1f2c);box-shadow:0 0 0 3px rgba(201,164,92,.28)}" +
     ".vlck .btn{display:block;width:100%;margin:12px 0 0;background:var(--acc,#6d1f2c);color:#fff;border:1px solid var(--acc,#6d1f2c);border-radius:999px;padding:14px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background .18s,transform .18s}.vlck .btn:hover:not([disabled]){background:var(--acc2,#8a2a3a)}" +
     ".vlck .btn.ghost{background:rgba(255,255,255,.5);color:var(--ink,#1d1a16);border:1px solid var(--line,#e7dfd0);font-weight:600}.vlck .btn.ghost:hover:not([disabled]){background:var(--soft,#f1ebdd);border-color:#c9a45c}.vlck .btn[disabled]{opacity:.5;cursor:default}" +
     ".vlck .link{background:none;border:0;color:var(--acc,#6d1f2c);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:13px;padding:0}.vlck .link:hover{color:var(--acc2,#8a2a3a)}" +
     ".vlck input[data-code]{text-align:center;font-size:22px;letter-spacing:.2em}.vlck input[data-code]::placeholder{font-size:16px;letter-spacing:0}.vlck .note{color:var(--mut,#655e52);font-size:13px;margin:12px 0 0}.vlck .err{color:#8f1f2c;background:#f8e8e6;border:1px solid #e5c3bd;border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0 0}.vlck .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:999px;background:transparent;border:1px solid transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--mut,#655e52)}.vlck .x:hover{background:var(--soft,#f1ebdd);border-color:var(--line,#e7dfd0);color:var(--ink,#1d1a16)}" +
+    ".vlck .pwx{text-align:right;margin:-4px 0 4px}.vlck .pwr{list-style:none;margin:0 0 12px;padding:0;font-size:13px;line-height:1.5;color:var(--mut,#655e52)}.vlck .pwr li{margin:3px 0 0;padding:0}.vlck .pwr li::before{content:'○';display:inline-block;width:20px}.vlck .pwr li.no{color:#8f1f2c}.vlck .pwr li.ok{color:#2e7d4f}.vlck .pwr li.ok::before{content:'✓';font-weight:700}" +
     ".vlck .or{display:flex;align-items:center;gap:12px;text-align:center;color:var(--mut,#655e52);font-size:12px;margin:16px 0 2px}.vlck .or::before,.vlck .or::after{content:'';flex:1;height:1px;background:var(--line,#e7dfd0)}.vlck a{color:var(--acc,#6d1f2c)}" +
     ".vlck :focus-visible{outline:2px solid #c9a45c;outline-offset:2px}@media(max-width:430px){.vlck .in{padding:26px 20px 22px}.vlck .opts{grid-template-columns:1fr}.vlck h3{font-size:21px}}@media(prefers-reduced-motion:reduce){.vlck *{transition:none!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -242,7 +245,8 @@
   function authForm() {
     if (S.code) return codeForm();
     var h = (S.signup ? '<input type="text" autocomplete="name" maxlength="80" placeholder="' + esc(MORE.name) + '" aria-label="' + esc(MORE.name) + '" value="' + esc(S.name) + '" data-name>' : "") + '<input type="email" autocomplete="email" placeholder="' + esc(t.email) + '" value="' + esc(S.email) + '" data-email><input type="password" autocomplete="' + (S.signup ? "new-password" : "current-password") + '" placeholder="' + esc(t.pw) + '" data-pw>';
-    if (S.signup) h += '<p class="fine" style="margin-top:-2px">' + esc(MORE.rule) + "</p>";
+    h += '<p class="fine pwx"><button class="link" type="button" data-eye>' + esc(PWR[3]) + "</button></p>";
+    if (S.signup) h += '<ul class="pwr" data-pwr>' + PWR.slice(0, 3).map(function (x) { return "<li>" + esc(x) + "</li>" }).join("") + "</ul>";
     if (S.signup) h += '<label class="w"><input type="checkbox" data-terms' + (S.terms ? " checked" : "") + "><span>" + esc(LEGAL.terms) + '</span></label><p class="fine" style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://welegato.com/legal/terms/" target="_blank" rel="noopener">' + esc(LEGAL.tos) + '</a><a href="https://welegato.com/legal/" target="_blank" rel="noopener">' + esc(LEGAL.pp) + '</a></p><p class="fine">' + esc(PARENT) + "</p>";
     h += '<div id="vlck-cf" style="margin:4px 0 4px"></div>';
     h += '<button class="btn" type="button" data-auth' + (S.busy ? " disabled" : "") + ">" + esc(S.signup ? t.signup : t.login) + "</button>";
@@ -334,6 +338,16 @@
       S.busy = false; var c = r.j && r.j.error; S.err = t.e[c] || t.e.other; if (c === "unauthorized") save(null); render();
     }).catch(function () { S.busy = false; S.err = t.e.other; render() });
   }
+  /* 비밀번호를 적는 동안 조건이 채워지는지 바로 보인다(대표님 2026-12-23). */
+  function pwRules() {
+    var i = dlg.querySelector("[data-pw]"), u = dlg.querySelector("[data-pwr]"); if (!i || !u) return;
+    var v = i.value, ok = [v.length >= 8, /[A-Za-z]/.test(v), /[0-9]/.test(v)];
+    for (var k = 0; k < 3; k++) u.children[k].className = ok[k] ? "ok" : v ? "no" : "";
+  }
+  function eye(b) {
+    var i = dlg.querySelector("[data-pw]"); if (!i) return;
+    i.type = i.type === "password" ? "text" : "password"; b.textContent = PWR[i.type === "password" ? 3 : 4]; i.focus();
+  }
   /* 적은 비밀번호가 지워지지 않게 다시 그리지 않고 오류만 보인다. */
   function showErr(m) {
     var o = dlg.querySelector(".err"); if (!o) { o = document.createElement("p"); o.className = "err"; o.setAttribute("role", "alert"); var b = dlg.querySelector("[data-auth]"); b.parentNode.insertBefore(o, b) }
@@ -407,6 +421,7 @@
     if (b.hasAttribute("data-next")) { if (!S.waiver) { S.err = t.e.waiver; render(); return } S.step = 2; S.err = ""; refresh(); return }
     if (b.hasAttribute("data-back")) { S.step = 1; S.err = ""; S.note = ""; render(); return }
     if (b.hasAttribute("data-toggle")) { S.email = ((dlg.querySelector("[data-email]") || {}).value || "").trim(); S.signup = !S.signup; S.err = ""; render(); return }
+    if (b.hasAttribute("data-eye")) { eye(b); return }
     if (b.hasAttribute("data-auth")) { doAuth(); return }
     if (b.hasAttribute("data-verify")) { verify(); return }
     if (b.hasAttribute("data-resend")) { resend(); return }
@@ -423,6 +438,7 @@
       location.href = SB + "/auth/v1/authorize?provider=" + b.getAttribute("data-oauth") + "&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     }
   });
+  dlg.addEventListener("input", function (e) { if (e.target.matches("[data-pw]")) pwRules() });
   dlg.addEventListener("keydown", function (e) { if (e.key !== "Enter") return; if (e.target.matches("[data-pw],[data-email],[data-name]")) doAuth(); else if (e.target.matches("[data-code]")) verify() });
 
   /* 머리줄의 로그인 자리(2026-12-17, 대표님): 한 번 로그인하면 이 사이트의 모든 앱 결제에 이어진다. */
