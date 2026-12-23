@@ -11,13 +11,20 @@
 | welegato | home search profile chat chat-list chat-room requests calendar jobs news | 아이폰 1000×2022 |
 | squillo | iphone-… 과 ipad-… : warmup studies panofka concone edition mine song choir settings | 아이폰 1000, 아이패드 1400 너비 |
 | prova | iphone-… 과 ipad-… : home review notes compare library me rec video wide lesson | 아이폰 1000, 아이패드 1400 너비 |
-| chiave, leggii | ipad-… (안에 있는 이름 그대로) | 아이패드 1400 너비 |
+| chiave | ipad-… : home free-scores new-score scan audio ask settings editions editor keyboard export playing quartet | 아이패드 1400 너비 |
+| leggii | ipad-… : library score performance annotation practice accompaniment recordings settings free-scores editions import together ask | 아이패드 1400 너비 |
+| pianino | iphone-… : home metronome tuner | 아이폰 1000 |
+| appoggio | iphone-… : home training record settings (**ko en de it 만**, 앱에 프랑스어·스페인어가 없음) | 아이폰 1000 |
+| nomio | iphone-… : home income expenses trends accounts | 아이폰 1000 |
 
 ## 하실 일 (순서)
 1. **프로바와 스퀼로: 사진을 모두 새것으로 바꿉니다.** 예전 사진은 남기지 않습니다.
 2. **위레가토:** 지금 `welegato/shots/screen-<이름>[-언어].webp` 자리를 같은 이름의 새 사진으로 바꿉니다.
 3. **끼아베와 렛지:** 지금 사진은 그대로 두고, 없는 언어와 없는 장면만 새 사진으로 채웁니다.
    다른 언어 화면을 대신 보여 주던 자리(예: 독일어 페이지에 영어 화면)를 먼저 바꿉니다.
+
+4. **피아니노, 아뽀조, 노미오:** 대표 사진(`shots/hero-<언어>.webp`)을 `iphone-home`으로 바꿉니다.
+   피아니노는 건반 카드가 초록에서 검정으로 바뀐 지금 디자인입니다. 아뽀조의 프랑스어·스페인어 페이지는 영어 사진을 씁니다.
 
 ## 지킬 것
 - 각 언어 페이지에는 그 언어 사진만 씁니다. 여섯 언어를 모두 확인합니다.
