@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vicino Labs Journal — Lessons, Sheet Music & Practice Guides</title>
+<meta name="description" content="Practical guides for musicians in Europe and Korea: finding teachers and accompanists, digital sheet music workflows, and daily practice.">
+<link rel="canonical" href="https://vicinolabs.com/draft-blog/en/">
+<link rel="alternate" hreflang="ko" href="https://vicinolabs.com/draft-blog/ko/"><link rel="alternate" hreflang="de" href="https://vicinolabs.com/draft-blog/de/"><link rel="alternate" hreflang="en" href="https://vicinolabs.com/draft-blog/en/"><link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/draft-blog/en/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vicino Labs Journal — Lessons, Sheet Music & Practice Guides">
+<meta property="og:description" content="Practical guides for musicians in Europe and Korea: finding teachers and accompanists, digital sheet music workflows, and daily practice.">
+<meta property="og:image" content="https://vicinolabs.com/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonts-v2.css">
+<link rel="stylesheet" href="/draft-blog/style.css">
+
+</head>
+<body>
+<div class="draft-banner">Draft preview (draft-blog) · Currently set to noindex (not indexed).</div>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/draft-blog/en/">
+      <img src="/icon-512.png" alt="Vicino Labs">
+      <span>Vicino Labs</span>
+      <span class="sub">Journal</span>
+    </a>
+    <nav class="lang-sw" aria-label="Language"><a href="/draft-blog/ko/" class="">KO</a><a href="/draft-blog/de/" class="">DE</a><a href="/draft-blog/en/" class="on">EN</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">VICINO LABS JOURNAL · DRAFT</div>
+    <h1 class="serif">Practical guides for<br>everyday music life</h1>
+    <p class="lead">Whether you study in Europe, Korea, or anywhere in between: find teachers and accompanists, organize sheet music, and keep practice simple.</p>
+  </section>
+  <div class="filters"><button class="fbtn on" data-cat="all">All</button><button class="fbtn" data-cat="welegato">welegato · Lessons/Auditions</button><button class="fbtn" data-cat="guide">App Guides</button><button class="fbtn" data-cat="tips">Study & Practice</button></div>
+  <section class="grid">
+<a class="card" href="/draft-blog/en/finding-teacher-accompanist/" data-card-cat="welegato">
+  <div class="card-media "><div class="shot-row"><img class="icon" src="/apps/hi/welegato.png" alt="welegato"><img class="icon" src="/apps/hi/appoggio.png" alt="Appoggio"><img class="icon" src="/apps/hi/pianino.png" alt="Pianino"></div></div>
+  <div class="card-body">
+    <div class="meta"><span class="pill">welegato · Lessons/Auditions</span><span>Dec 25, 2026</span></div>
+    <h2>How to find a music teacher or accompanist by city and major</h2>
+    <p>A practical checklist for auditions, entrance exams, and recitals—plus how to start a clear conversation from the first message.</p>
+    <span class="more">Read article →</span>
+  </div>
+</a>
+<a class="card" href="/draft-blog/en/sheet-music-workflow/" data-card-cat="guide">
+  <div class="card-media alt"><div class="shot-row"><img class="hero-shot" src="/leggii/shots/en/hero.webp" alt="Leggii preview"><img class="icon" src="/apps/hi/chiave.png" alt="Chiave"><img class="icon" src="/apps/hi/squillo.png" alt="Squillo"></div></div>
+  <div class="card-body">
+    <div class="meta"><span class="pill">App Guides</span><span>Dec 25, 2026</span></div>
+    <h2>One clean workflow from digital scores to transposition and practice</h2>
+    <p>See how Leggii, Chiave, Squillo, and Edition welegato connect without forcing you to rebuild your library.</p>
+    <span class="more">Read article →</span>
+  </div>
+</a></section>
+  <section class="matrix-box">
+    <h3>Planned topic matrix (Role × City × Major)</h3>
+    <p>Every musician searches differently. Upcoming posts address specific cities, instruments, and exam workflows.</p>
+    <div class="chip-grid"><div class="chip-col"><strong>welegato (Lessons & Auditions)</strong><span>Berlin, Munich, Vienna, Seoul · Voice, piano, strings, winds · Entrance exams & accompaniment</span></div><div class="chip-col"><strong>Leggii (Sheet Music Reader)</strong><span>Orchestra bowings · Pianist page turns · Opera cues · IMSLP search · Choir parts</span></div><div class="chip-col"><strong>Chiave (Score Editor & Transposition)</strong><span>Vocal transposition · Bb/Eb/F instruments · Paper score scan · MusicXML workflow</span></div><div class="chip-col"><strong>Squillo · Prova · Nomio</strong><span>Daily vocalises & Concone · Lesson recordings (audio-only analysis) · Multi-currency budget</span></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <span>© 2026 Vicino Labs · <a href="https://vicinolabs.com/en/">vicinolabs.com</a> · <a href="https://welegato.com/en/">welegato.com</a></span>
+    <span>Draft Blog Prototype</span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.fbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const cat=btn.dataset.cat;
+    document.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('on',b===btn));
+    document.querySelectorAll('[data-card-cat]').forEach(c=>{
+      c.style.display=(cat==='all'||c.dataset.cardCat===cat)?'':'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
