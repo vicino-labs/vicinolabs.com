@@ -1,4 +1,4 @@
-import { COPY } from "./i18n.js?v=swiss207";
+import { COPY } from "./i18n.js?v=swiss208";
 // Full 8-language translations for static HTML sections (DE / KO / EN / IT / FR / ES / ZH / RU)
 export const STATIC_I18N = {
   de: {
@@ -22,7 +22,7 @@ export const STATIC_I18N = {
     footerDesc: "We + Legato — verbunden durch Musik. welegato bringt Musiklernende und Lehrkräfte in Europa und Korea zusammen. Entwickelt von Vicino Labs.",
     footerLoc: "Europa & Südkorea · Online überall",
     fCol1: "Service", fCol2: "Rechtliches", fCol3: "Kontakt",
-    fLinks1: ["Klassik-Briefing", "Musik-Termine", "Studium in Deutschland", "Studium in Österreich", "Studium in Italien"],
+    fLinks1: ["Klassik-Briefing", "Musik-Termine", "Musikstudium", "Studium in Österreich", "Studium in Italien"],
     fLinks2: ["Datenschutz", "AGB", "Impressum", "Verträge hier kündigen"],
     fContact: "Kontakt"
   },
@@ -47,7 +47,7 @@ export const STATIC_I18N = {
     footerDesc: "We + Legato — 음악으로 이어지는 우리. 유럽과 한국에서 음악을 배우는 사람과 선생님·연주자를 잇는 welegato는 Vicino Labs가 만들고 운영합니다.",
     footerLoc: "유럽과 한국 · 온라인 레슨은 어디서나",
     fCol1: "서비스", fCol2: "법적 고지", fCol3: "문의",
-    fLinks1: ["오늘의 클래식 브리핑", "음악 일정(콩쿠르·입시)", "독일 음대 유학·입시 안내", "오스트리아 음대 유학 안내", "이탈리아 음악원 유학 안내"],
+    fLinks1: ["오늘의 클래식 브리핑", "음악 일정(콩쿠르·입시)", "유학·입시", "오스트리아 음대 유학 안내", "이탈리아 음악원 유학 안내"],
     fLinks2: ["개인정보처리방침", "이용약관 (AGB)", "Impressum", "Verträge hier kündigen"],
     fContact: "문의하기"
   },
@@ -72,7 +72,7 @@ export const STATIC_I18N = {
     footerDesc: "We + Legato — connected through music. welegato connects learners with classical teachers and musicians across Europe and Korea, built by Vicino Labs.",
     footerLoc: "Europe & South Korea · Online worldwide",
     fCol1: "Service", fCol2: "Legal", fCol3: "Contact",
-    fLinks1: ["Classical Briefing", "Music Dates", "Music Study in Germany", "Music Study in Austria", "Music Study in Italy"],
+    fLinks1: ["Classical Briefing", "Music Dates", "Study music", "Music Study in Austria", "Music Study in Italy"],
     fLinks2: ["Privacy Policy", "Terms (AGB)", "Impressum", "Cancel contract"],
     fContact: "Contact us"
   },
@@ -97,7 +97,7 @@ export const STATIC_I18N = {
     footerDesc: "We + Legato — uniti dalla musica. Creato e gestito da Vicino Labs.",
     footerLoc: "Europa & Corea · Online ovunque",
     fCol1: "Servizi", fCol2: "Note legali", fCol3: "Contatti",
-    fLinks1: ["Briefing Classico", "Calendario musicale", "Studiare in Germania", "Studiare in Austria", "Studiare in Italia"],
+    fLinks1: ["Briefing Classico", "Calendario musicale", "Studiare musica", "Studiare in Austria", "Studiare in Italia"],
     fLinks2: ["Privacy", "Termini (AGB)", "Impressum", "Disdici contratto"],
     fContact: "Contattaci"
   },
@@ -122,7 +122,7 @@ export const STATIC_I18N = {
     footerDesc: "We + Legato — unis par la musique. Conçu par Vicino Labs.",
     footerLoc: "Europe & Corée · En ligne partout",
     fCol1: "Service", fCol2: "Mentions légales", fCol3: "Contact",
-    fLinks1: ["Briefing Classique", "Calendrier musical", "Étudier en Allemagne", "Étudier en Autriche", "Étudier en Italie"],
+    fLinks1: ["Briefing Classique", "Calendrier musical", "Étudier la musique", "Étudier en Autriche", "Étudier en Italie"],
     fLinks2: ["Confidentialité", "CGU (AGB)", "Impressum", "Résilier un contrat"],
     fContact: "Nous contacter"
   },
