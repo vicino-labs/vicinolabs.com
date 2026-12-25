@@ -175,10 +175,12 @@ body.is-hero .nav.is-scrolled .lang-dd-btn {
   border-color: #DCD4C7 !important;
   color: #111111 !important;
 }
+/* 로그인한 화면과 같은 옅어지는 띠(대표님 2026-12-26) */
 body.is-hero .nav.is-scrolled {
-  background: rgba(255,255,255,0.98) !important;
-  backdrop-filter: blur(12px) !important;
-  border-bottom: 1px solid #EAE2D4 !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.68) 65%, rgba(255, 255, 255, 0) 100%) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 0 !important;
 }
 /* 사진 위를 내려가는 동안에도 로고가 보이게 은은한 어둠이 상단바를 따라온다 */
 body.is-hero .nav::before {
