@@ -1413,3 +1413,15 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .pw-check li.is-ok::before, .pw-same.is-ok::before { border: 0; background: #2E7D4F; }
 .pw-check li.is-ok::after, .pw-same.is-ok::after { content: ""; position: absolute; left: 5px; top: calc(0.1em + 3px); width: 3px; height: 6px; border: solid #FFFFFF; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .pw-check li[hidden], .pw-same[hidden] { display: none; }
+
+/* 첫 화면 가운데 메뉴(대표님 2026-12-25): 누르면 아래 탭이나 유학·입시로 간다 */
+.split-center-pill { top: 11px; padding: 1px 10px; white-space: nowrap; z-index: 3; }
+.split-center-pill :is(button, a) { display: inline-block; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: none; padding: 9px 10px; cursor: pointer; letter-spacing: inherit; }
+.split-center-pill :is(button, a):hover { color: var(--wine); }
+.split-center-pill :is(button, a):focus-visible { outline: 2px solid var(--wine); outline-offset: -3px; border-radius: 999px; }
+.split-center-pill b { font-weight: 600; color: var(--wine); font-variant-numeric: tabular-nums; }
+.split-center-pill.no-cnt b, .split-center-pill.no-jobs [data-hero-tab="jobs"] { display: none; }
+/* 투명한 상단바가 가운데 메뉴의 클릭을 막지 않게 */
+body.is-hero .nav:not(.is-scrolled) { pointer-events: none; }
+body.is-hero .nav:not(.is-scrolled) :is(.brand, .nav-right) { pointer-events: auto; }
+@media (max-width: 900px) { .split-center-pill.is-short { padding: 1px 6px; } .split-center-pill :is(button, a) { padding: 10px 7px; } }

@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png?v=10" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="app.css?v=swiss208" />
+  <link rel="stylesheet" href="app.css?v=swiss209" />
 </head>
 <body class="is-hero">
 
@@ -53,8 +53,8 @@
   <!-- VIEW 1: STANDALONE FULL-SCREEN 50:50 SPLIT (no peeking marketplace below!) -->
   <main id="heroView">
     <section class="split-hero">
-      <span class="split-center-pill" id="heroCountPill">Lehrkräfte — · Europa &amp; Südkorea</span>
-      <span class="split-center-pill is-short" id="heroCountPillShort"></span>
+      <nav class="split-center-pill" id="heroCountPill" aria-label="welegato"></nav>
+      <nav class="split-center-pill is-short" id="heroCountPillShort" aria-label="welegato"></nav>
 
       <div class="split-side split-learn">
         <img class="split-bg" src="cards/violin.webp" alt="Student learning violin" loading="eager" />
@@ -397,7 +397,7 @@
       setTimeout(function () { location.reload(); }, 1200);
     }
   </script>
-  <script type="module" src="js/main.js?v=swiss208" onerror="wlRetry()"></script>
+  <script type="module" src="js/main.js?v=swiss209" onerror="wlRetry()"></script>
   <button type="button" id="supportFab" class="support-fab press" aria-label="welegato Support"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.5z"/></svg></button>
 </body>
 </html>
