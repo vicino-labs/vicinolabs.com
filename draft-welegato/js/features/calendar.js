@@ -1,8 +1,8 @@
-import { countryLabel } from "./pro_text.js?v=swiss213";
-import { cityName } from "../config.js?v=swiss213";
-import { webUrl } from "../links.js?v=swiss213";
-import { getSession } from "../supabase.js?v=swiss213";
-import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss213";
+import { countryLabel } from "./pro_text.js?v=swiss214";
+import { cityName } from "../config.js?v=swiss214";
+import { webUrl } from "../links.js?v=swiss214";
+import { getSession } from "../supabase.js?v=swiss214";
+import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss214";
 // Music Calendar 2-column view (matches original app's MusicCalendarScreen)
 const calState = {
   year: new Date().getFullYear(),
@@ -42,6 +42,12 @@ function dDayBadge(applyUntil, lang) {
 let lastArgs = null;
 function redrawLast() {
   if (lastArgs && lastArgs[0].isConnected && lastArgs[0].querySelector("#calPrev")) renderMusicCalendar(...lastArgs);
+}
+
+// 분야 버튼 줄과 휴대폰 메뉴의 「마스터클래스」: 일정을 마스터클래스만 고른 목록으로 연다.
+export const masterclassLabel = (lang) => calText(lang).musicKindMasterclass;
+export function pickMasterclasses() {
+  Object.assign(calState, { kind: "masterclass", country: "ALL", savedOnly: false, selectedDay: null, mode: "list" });
 }
 
 export function renderMusicCalendar(box, events, opts) {
