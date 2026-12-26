@@ -38,9 +38,9 @@ PRIVACY = {
  "ko": {
   "title": "프로바(Prova) 개인정보처리방침",
   "h1": "개인정보처리방침",
-  "meta": [("시행일", "2026.11.10"), ("버전", "1.2"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2026.12.26"), ("버전", "1.3"), ("운영자", "Vicino Labs")],
   "lede": "Vicino Labs가 만든 프로바(Prova)는 레슨과 연습을 녹음·녹화하고, 테이크를 비교하고, 오디션·콩쿠르 제출 영상을 점검하는 앱입니다. 녹음과 영상은 이용자의 기기에만 저장되며, 계정 없이 쓸 수 있습니다. 위레가토 통합 아이디로 로그인해 AI 분석, 클라우드, 구독을 쓸 때와 “프로바에게 물어보기”를 쓸 때만 저희 서버(EU)와 아래 서비스를 거칩니다. 앱이 다루는 정보를 정확하게 적어 둡니다.",
-  "footer": "본 방침은 2026년 11월 10일부터 시행됩니다 (버전 1.2). 이전 버전 1.1: 2026년 11월 9일, 1.0: 2026년 11월 7일.",
+  "footer": "본 방침은 2026년 12월 26일부터 시행됩니다 (버전 1.3). 이전 버전 1.2: 2026년 11월 10일, 1.1: 2026년 11월 9일, 1.0: 2026년 11월 7일. 이번 변경: 홈페이지에서 산 구독에 관한 내용을 더했습니다.",
   "other": "이용약관 보기 →",
   "sections": [
    ("처리자(운영자) 정보", _op_ref("ko") + "<p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p>"),
@@ -100,7 +100,16 @@ PRIVACY = {
 <li>앱은 구매 증명(구매 토큰)을 저희 서버로 보내고, 서버가 스토어에 실제 구매인지, 구독이 유효한지 확인합니다. 서버에는 토큰 자체가 아니라 되돌릴 수 없는 <strong>해시값</strong>과 상품, 시각, 구독 만료일, 아이디와의 연결, AI 시간 기록만 저장합니다.</li>
 <li>충전 기록은 같은 구매가 두 번 지급되지 않도록, 아이디를 삭제한 뒤에도 계정과 분리된 해시로 보관합니다.</li>
 </ul>
-<p>처리 근거: 구매한 서비스의 제공(b호), 남용 방지(f호). 스토어의 처리에는 <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google 개인정보처리방침</a> 또는 <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>이 적용됩니다.</p>"""),
+<p>처리 근거: 구매한 서비스의 제공(b호), 남용 방지(f호). 스토어의 처리에는 <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google 개인정보처리방침</a> 또는 <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>이 적용됩니다.</p>
+<p><strong>홈페이지에서 산 구독</strong></p>
+<p>저희 홈페이지(vicinolabs.com/prova/plus/)에서 Prova Plus를 구독하는 경우입니다. 홈페이지 결제는 유럽에서만 받으며 위레가토 통합 아이디로 로그인해야 합니다. 카드 결제는 Stripe Payments Europe, Ltd.(아일랜드 더블린)가 처리합니다. 카드 번호는 Stripe가 직접 받고 저희는 보지 않습니다.</p>
+<ul>
+<li>저희 서버에는 아이디 번호, Stripe의 구독 번호와 고객 번호, 상품, 금액, 결제 주기, 구독 상태와 기간, 그리고 청구 국가(두 글자 국가 코드)를 저장합니다.</li>
+<li>청구 국가는 유럽 밖 결제를 막고, 나라별 매출 합계로 부가가치세 의무가 생기는지 확인하는 데 씁니다. 주소 전체는 저장하지 않습니다.</li>
+<li>영수증은 가입하신 이메일 주소로 보내 드립니다(독일 민법 제312f조).</li>
+<li>결제 기록은 상법·조세기본법에 따라 <strong>10년간</strong> 보관합니다.</li>
+</ul>
+<p>처리 근거: 계약의 이행(제6조 제1항 b호), 법적 의무(c호), 남용 방지(f호). Stripe의 처리에는 <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe 개인정보처리방침</a>이 적용됩니다.</p>"""),
    ("프로바에게 물어보기", """<p>도우미에 질문하면 질문, 앱 언어, 지금 보고 있는 화면 이름, 최근 대화 몇 개를 저희 서버와 Google Gemini API로 보내 답을 만듭니다. 로그인하지 않아도 쓸 수 있고, <strong>질문 내용은 저장하지 않습니다.</strong> 녹음·영상과 테이크 제목은 보내지 않으며, 테이크 고르기는 기기 안에서만 합니다.</p>
 <p>무료로 하루 30회까지 쓸 수 있도록, 남용 방지를 위해 설치 번호의 해시, 시각, 질문 길이, 언어, 제안된 동작의 종류를 <strong>30일</strong> 보관한 뒤 지웁니다. 처리 근거: 요청한 기능의 제공(b호), 남용 방지(f호).</p>"""),
    ("AI 답 신고", """<p>프로바에게 물어보기의 답이나 AI 분석 결과가 부적절하거나 틀렸다고 생각되면 <strong>신고</strong>할 수 있습니다. 신고할 때만 신고한 AI 글(물어보기는 질문과 답), 고른 이유, 적은 의견, 앱 언어, 설치 번호의 해시를 저희 서버로 보내고, 담당자에게 알림 메일이 갑니다. 신고는 검토와 AI 품질 개선에만 쓰며 <strong>180일</strong> 보관한 뒤 지웁니다. 남용 방지를 위해 설치당 하루 10건까지 받습니다. 처리 근거: 서비스 개선과 부적절한 AI 출력 대응을 위한 정당한 이익(f호).</p>"""),
@@ -110,6 +119,7 @@ PRIVACY = {
 <li><strong>Google</strong> — Gemini API(AI 분석·도우미), Google Play 결제와 구매 확인, Google 로그인</li>
 <li><strong>Cloudflare</strong> — 클라우드의 파일 저장(R2, Plus), 이메일 로그인의 자동 가입 방지(Turnstile)</li>
 <li><strong>Apple</strong> — App Store 결제(iPhone·iPad)</li>
+<li><strong>Stripe</strong> — 홈페이지에서 산 구독의 카드 결제, Stripe Payments Europe, Ltd.(아일랜드 더블린) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">방침</a>)</li>
 </ul>
 <p>이 업체들이 EU 밖(예: 미국)에서 처리하는 경우, EU 표준계약조항 또는 EU-미국 데이터 프라이버시 프레임워크를 근거로 합니다.</p>"""),
    ("수집하지 않는 정보", """<p>로그인하지 않으면 이름·이메일·전화번호를 받지 않습니다. 위치, 연락처, 광고 식별자는 수집하지 않으며, 광고 네트워크와 분석·추적 SDK가 없습니다. 영상의 화면은 AI 분석에도 보내지 않습니다.</p>"""),
@@ -126,9 +136,9 @@ PRIVACY = {
  "en": {
   "title": "Prova Privacy Policy",
   "h1": "Privacy Policy",
-  "meta": [("Effective", "2026-11-10"), ("Version", "1.2"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2026-12-26"), ("Version", "1.3"), ("Operator", "Vicino Labs")],
   "lede": "Prova, made by Vicino Labs, records and films your lessons and practice, lets you compare takes and helps you check audition and competition videos. Recordings and videos are stored only on your device, and you can use it without an account. Only when you sign in with a welegato ID to use AI analysis, the cloud or a subscription, or when you use Ask Prova, does anything go through our server (EU) and the services below. Here is exactly what the app handles.",
-  "footer": "This policy is effective from 10 November 2026 (version 1.2). Previous versions 1.1: 9 November 2026, 1.0: 7 November 2026.",
+  "footer": "This policy is effective from 26 December 2026 (version 1.3). Previous versions 1.2: 10 November 2026, 1.1: 9 November 2026, 1.0: 7 November 2026. What changed: details on subscriptions bought on our website were added.",
   "other": "Terms of Service →",
   "sections": [
    ("Data controller", _op_ref("en") + "<p>Vicino Labs is the “controller” under the EU General Data Protection Regulation (GDPR) for any personal data processed in connection with this app.</p>"),
@@ -188,7 +198,16 @@ PRIVACY = {
 <li>The app sends the proof of purchase (purchase token) to our server, which checks with the store that the purchase is real and the subscription active. The server stores an irreversible <strong>hash</strong> instead of the token, plus the product, time, subscription end date, the link to your ID and AI time records.</li>
 <li>Top-up records are kept as hashes, separated from the account, even after an ID is deleted, so the same purchase is never credited twice.</li>
 </ul>
-<p>Legal basis: providing what you bought (b), preventing abuse (f). The store's processing falls under the <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google Privacy Policy</a> or <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple Privacy Policy</a>.</p>"""),
+<p>Legal basis: providing what you bought (b), preventing abuse (f). The store's processing falls under the <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google Privacy Policy</a> or <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple Privacy Policy</a>.</p>
+<p><strong>Subscriptions bought on our website</strong></p>
+<p>This applies if you subscribe to Prova Plus on our website (vicinolabs.com/prova/plus/). Website payment is available in Europe only and requires signing in with a welegato ID. The card payment is handled by Stripe Payments Europe, Ltd. (Dublin, Ireland). Stripe receives your card number directly; we never see it.</p>
+<ul>
+<li>Our server stores your account number, the Stripe subscription and customer reference, the product, the amount, the billing period, the status and the period end, and the billing country (two-letter code).</li>
+<li>We use the billing country to refuse payments from outside Europe and to count sales per country, so we can see whether VAT duties arise. We do not store the full address.</li>
+<li>We send the receipt to the email address you signed up with (§ 312f German Civil Code).</li>
+<li>Payment records are kept for <strong>10 years</strong>, as German commercial and tax law require.</li>
+</ul>
+<p>Legal bases: performance of the contract (Art. 6(1)(b)), legal obligation (c), preventing abuse (f). Stripe’s processing is covered by the <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe privacy policy</a>.</p>"""),
    ("Ask Prova", """<p>When you ask the assistant, your question, the app language, the name of the screen you are on and a few recent messages go to our server and the Google Gemini API to write the answer. It works without signing in, and <strong>questions are not stored.</strong> No recordings, videos or take titles are sent; picking a take happens on the device.</p>
 <p>To keep it free with up to 30 questions a day, a hash of the install number, the time, the question length, the language and the kinds of suggested actions are kept for <strong>30 days</strong> to prevent abuse, then deleted. Legal basis: providing the feature you asked for (b), preventing abuse (f).</p>"""),
    ("Reporting an AI answer", """<p>If an Ask Prova answer or an AI analysis seems offensive or wrong, you can <strong>report</strong> it. Only then do the reported AI text (for Ask Prova, the question and the answer), the reason you chose, your comment, the app language and a hash of the install number go to our server, and our team gets a notification mail. Reports are used only for review and to improve the AI, and are kept for <strong>180 days</strong>, then deleted. To prevent abuse we accept up to 10 reports a day per install. Legal basis: our legitimate interest in improving the service and handling inappropriate AI output (f).</p>"""),
@@ -198,6 +217,7 @@ PRIVACY = {
 <li><strong>Google</strong> — Gemini API (AI analysis and assistant), Google Play payments and purchase checks, Google sign-in</li>
 <li><strong>Cloudflare</strong> — file storage of the cloud (R2, Plus), protection against automated email sign-ups (Turnstile)</li>
 <li><strong>Apple</strong> — App Store payments (iPhone, iPad)</li>
+<li><strong>Stripe</strong> — card payments for subscriptions bought on our website, Stripe Payments Europe, Ltd. (Dublin, Ireland) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">policy</a>)</li>
 </ul>
 <p>Where these providers process data outside the EU (e.g. in the USA), this is based on the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework.</p>"""),
    ("Data we don't collect", """<p>Without signing in we receive no name, email or phone number. We collect no location, contacts or advertising ID, and there are no ad networks or analytics or tracking SDKs. The picture of a video is not sent, not even for AI analysis.</p>"""),
@@ -214,9 +234,9 @@ PRIVACY = {
  "de": {
   "title": "Prova Datenschutzerklärung",
   "h1": "Datenschutzerklärung",
-  "meta": [("Gültig ab", "10.11.2026"), ("Version", "1.2"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.3"), ("Betreiber", "Vicino Labs")],
   "lede": "Prova von Vicino Labs nimmt Unterricht und Üben auf und filmt sie, lässt Sie Takes vergleichen und hilft beim Prüfen von Bewerbungsvideos für Vorspiele und Wettbewerbe. Aufnahmen und Videos werden nur auf Ihrem Gerät gespeichert; ein Konto brauchen Sie dafür nicht. Nur wenn Sie sich mit einer welegato-ID anmelden, um KI-Analyse, Cloud oder ein Abo zu nutzen, oder „Prova fragen“ verwenden, laufen Daten über unseren Server (EU) und die unten genannten Dienste. Hier steht genau, welche Daten die App verarbeitet.",
-  "footer": "Diese Erklärung gilt ab dem 10. November 2026 (Version 1.2). Frühere Versionen 1.1: 9. November 2026, 1.0: 7. November 2026.",
+  "footer": "Diese Erklärung gilt ab dem 26. Dezember 2026 (Version 1.3). Frühere Versionen 1.2: 10. November 2026, 1.1: 9. November 2026, 1.0: 7. November 2026. Neu: Angaben zu auf unserer Website abgeschlossenen Abos.",
   "other": "Nutzungsbedingungen →",
   "sections": [
    ("Verantwortlicher", _op_ref("de") + "<p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für Verarbeitungen im Zusammenhang mit dieser App.</p>"),
@@ -276,7 +296,16 @@ PRIVACY = {
 <li>Die App sendet den Kaufnachweis (Kauf-Token) an unseren Server, der beim Store prüft, ob der Kauf echt und das Abo aktiv ist. Gespeichert wird statt des Tokens ein nicht umkehrbarer <strong>Hash</strong>, dazu Produkt, Zeitpunkt, Abo-Ende, die Verknüpfung mit Ihrer ID und KI-Zeit-Einträge.</li>
 <li>Einträge zu Aufladungen bleiben als vom Konto getrennter Hash auch nach Löschen einer ID erhalten, damit derselbe Kauf nie doppelt gutgeschrieben wird.</li>
 </ul>
-<p>Rechtsgrundlage: Erbringung des Gekauften (lit. b), Missbrauchsschutz (lit. f). Für den Store gilt die <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzerklärung von Google</a> bzw. die <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzrichtlinie von Apple</a>.</p>"""),
+<p>Rechtsgrundlage: Erbringung des Gekauften (lit. b), Missbrauchsschutz (lit. f). Für den Store gilt die <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzerklärung von Google</a> bzw. die <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzrichtlinie von Apple</a>.</p>
+<p><strong>Auf unserer Website abgeschlossene Abos</strong></p>
+<p>Dies gilt, wenn Sie Prova Plus auf unserer Website (vicinolabs.com/prova/plus/) abonnieren. Zahlungen über die Website nehmen wir nur in Europa und nur nach Anmeldung mit einer welegato-ID entgegen. Die Kartenzahlung wickelt Stripe Payments Europe, Ltd. (Dublin, Irland) ab. Ihre Kartennummer erhält Stripe direkt, wir sehen sie nie.</p>
+<ul>
+<li>Auf unserem Server speichern wir die Kontonummer der ID, die Abo- und Kundennummer von Stripe, das Produkt, den Betrag, den Abrechnungsrhythmus, den Status und das Ende des Zeitraums sowie das Rechnungsland (zweistelliger Ländercode).</li>
+<li>Mit dem Rechnungsland lehnen wir Zahlungen von außerhalb Europas ab und zählen die Umsätze je Land, um zu sehen, ob umsatzsteuerliche Pflichten entstehen. Die vollständige Anschrift speichern wir nicht.</li>
+<li>Die Rechnung schicken wir an die E-Mail-Adresse Ihres Kontos (§ 312f BGB).</li>
+<li>Zahlungsbelege bewahren wir nach handels- und steuerrechtlichen Vorgaben <strong>10 Jahre</strong> auf.</li>
+</ul>
+<p>Rechtsgrundlagen: Vertragserfüllung (Art. 6 Abs. 1 lit. b), rechtliche Verpflichtung (lit. c), Missbrauchsabwehr (lit. f). Für die Verarbeitung durch Stripe gilt die <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Stripe</a>.</p>"""),
    ("Prova fragen", """<p>Wenn Sie den Assistenten fragen, gehen Ihre Frage, die App-Sprache, der Name des geöffneten Bildschirms und einige letzte Nachrichten an unseren Server und die Gemini-API von Google, um die Antwort zu schreiben. Das geht auch ohne Anmeldung, und <strong>Fragen werden nicht gespeichert.</strong> Aufnahmen, Videos und Take-Titel werden nicht gesendet; Takes werden auf dem Gerät ausgewählt.</p>
 <p>Damit der Dienst mit bis zu 30 Fragen pro Tag kostenlos bleibt, speichern wir zum Missbrauchsschutz einen Hash der Installationsnummer, Zeitpunkt, Länge der Frage, Sprache und die Art der vorgeschlagenen Aktionen für <strong>30 Tage</strong> und löschen sie dann. Rechtsgrundlage: Bereitstellung der Funktion (lit. b), Missbrauchsschutz (lit. f).</p>"""),
    ("KI-Antworten melden", """<p>Wenn eine Antwort von „Prova fragen“ oder eine KI-Analyse anstößig oder falsch wirkt, können Sie sie <strong>melden</strong>. Nur dann gehen der gemeldete KI-Text (bei „Prova fragen“ Frage und Antwort), der gewählte Grund, Ihr Kommentar, die App-Sprache sowie ein Hash der Installationsnummer an unseren Server, und unser Team erhält eine Benachrichtigung per E-Mail. Meldungen dienen nur der Prüfung und der Verbesserung der KI und werden <strong>180 Tage</strong> gespeichert und dann gelöscht. Zum Missbrauchsschutz nehmen wir bis zu 10 Meldungen pro Tag und Installation an. Rechtsgrundlage: berechtigtes Interesse an der Verbesserung des Dienstes und am Umgang mit unangemessenen KI-Ausgaben (lit. f).</p>"""),
@@ -286,6 +315,7 @@ PRIVACY = {
 <li><strong>Google</strong> – Gemini-API (KI-Analyse und Assistent), Google-Play-Zahlungen und Kaufprüfung, Google-Anmeldung</li>
 <li><strong>Cloudflare</strong> – Dateispeicher der Cloud (R2, Plus), Schutz vor automatischen E-Mail-Registrierungen (Turnstile)</li>
 <li><strong>Apple</strong> – App-Store-Zahlungen (iPhone, iPad)</li>
+<li><strong>Stripe</strong> – Kartenzahlungen für auf der Website abgeschlossene Abos, Stripe Payments Europe, Ltd. (Dublin, Irland) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">Erklärung</a>)</li>
 </ul>
 <p>Verarbeiten diese Anbieter Daten außerhalb der EU (z. B. in den USA), geschieht das auf Grundlage der EU-Standardvertragsklauseln oder des EU-U.S. Data Privacy Framework.</p>"""),
    ("Nicht erhobene Daten", """<p>Ohne Anmeldung erhalten wir weder Namen noch E-Mail-Adresse oder Telefonnummer. Standort, Kontakte und Werbe-IDs erheben wir nicht; es gibt keine Werbenetzwerke und keine Analyse- oder Tracking-SDKs. Das Bild eines Videos wird nicht gesendet, auch nicht für die KI-Analyse.</p>"""),
@@ -302,9 +332,9 @@ PRIVACY = {
  "it": {
   "title": "Prova — Informativa sulla privacy",
   "h1": "Informativa sulla privacy",
-  "meta": [("In vigore dal", "10.11.2026"), ("Versione", "1.2"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.3"), ("Gestore", "Vicino Labs")],
   "lede": "Prova, di Vicino Labs, registra e filma lezioni e studio, ti fa confrontare le take e ti aiuta a controllare i video per audizioni e concorsi. Registrazioni e video restano solo sul tuo dispositivo e puoi usarla senza account. Solo quando accedi con un welegato ID per usare l'analisi AI, il cloud o un abbonamento, o quando usi «Chiedi a Prova», qualcosa passa dal nostro server (UE) e dai servizi indicati sotto. Ecco esattamente quali dati tratta l'app.",
-  "footer": "Questa informativa è in vigore dal 10 novembre 2026 (versione 1.2). Versioni precedenti 1.1: 9 novembre 2026, 1.0: 7 novembre 2026.",
+  "footer": "Questa informativa è in vigore dal 26 dicembre 2026 (versione 1.3). Versioni precedenti 1.2: 10 novembre 2026, 1.1: 9 novembre 2026, 1.0: 7 novembre 2026. Novità: informazioni sugli abbonamenti sottoscritti sul nostro sito.",
   "other": "Termini di utilizzo →",
   "sections": [
    ("Titolare del trattamento", _op_ref("it") + "<p>Vicino Labs è il titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) per i dati trattati in relazione a questa app.</p>"),
@@ -364,7 +394,16 @@ PRIVACY = {
 <li>L'app invia la prova d'acquisto (token) al nostro server, che verifica con lo store che l'acquisto sia reale e l'abbonamento attivo. Al posto del token viene salvato un <strong>hash</strong> irreversibile, con prodotto, momento, scadenza dell'abbonamento, collegamento al tuo ID e registrazioni del tempo AI.</li>
 <li>Le registrazioni delle ricariche restano come hash separati dall'account anche dopo l'eliminazione di un ID, così lo stesso acquisto non viene accreditato due volte.</li>
 </ul>
-<p>Base giuridica: fornire quanto acquistato (lett. b), prevenire abusi (lett. f). Per lo store vale l'<a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Google</a> o l'<a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Apple</a>.</p>"""),
+<p>Base giuridica: fornire quanto acquistato (lett. b), prevenire abusi (lett. f). Per lo store vale l'<a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Google</a> o l'<a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Apple</a>.</p>
+<p><strong>Abbonamenti sottoscritti sul nostro sito</strong></p>
+<p>Vale se ti abboni a Prova Plus sul nostro sito (vicinolabs.com/prova/plus/). Il pagamento sul sito è disponibile solo in Europa e richiede l'accesso con un welegato ID. Il pagamento con carta è gestito da Stripe Payments Europe, Ltd. (Dublino, Irlanda). Il numero della carta lo riceve direttamente Stripe, noi non lo vediamo mai.</p>
+<ul>
+<li>Sul nostro server conserviamo il numero del tuo account, il riferimento dell'abbonamento e del cliente di Stripe, il prodotto, l'importo, la periodicità, lo stato e la fine del periodo, oltre al paese di fatturazione (codice di due lettere).</li>
+<li>Il paese di fatturazione ci serve per rifiutare i pagamenti da fuori Europa e per contare il fatturato per paese, così da vedere se sorgono obblighi IVA. Non conserviamo l'indirizzo completo.</li>
+<li>La ricevuta arriva all'indirizzo e-mail del tuo account (§ 312f del Codice civile tedesco).</li>
+<li>I documenti di pagamento sono conservati per <strong>10 anni</strong>, come prevedono le norme commerciali e fiscali tedesche.</li>
+</ul>
+<p>Basi giuridiche: esecuzione del contratto (art. 6, par. 1, lett. b), obbligo legale (lett. c), prevenzione degli abusi (lett. f). Al trattamento di Stripe si applica l'<a href="https://stripe.com/privacy" target="_blank" rel="noopener">informativa privacy di Stripe</a>.</p>"""),
    ("Chiedi a Prova", """<p>Quando fai una domanda all'assistente, la domanda, la lingua dell'app, il nome della schermata aperta e alcuni messaggi recenti vanno al nostro server e all'API Gemini di Google per scrivere la risposta. Funziona anche senza accesso e <strong>le domande non vengono salvate.</strong> Registrazioni, video e titoli delle take non vengono inviati; la scelta della take avviene sul dispositivo.</p>
 <p>Per mantenerlo gratuito con fino a 30 domande al giorno, per prevenire abusi conserviamo per <strong>30 giorni</strong> un hash del numero di installazione, il momento, la lunghezza della domanda, la lingua e il tipo di azioni proposte, poi li cancelliamo. Base giuridica: fornire la funzione (lett. b), prevenire abusi (lett. f).</p>"""),
    ("Segnalare una risposta AI", """<p>Se una risposta di «Chiedi a Prova» o un'analisi AI ti sembra offensiva o sbagliata, puoi <strong>segnalarla</strong>. Solo allora il testo AI segnalato (per «Chiedi a Prova», domanda e risposta), il motivo scelto, il tuo commento, la lingua dell'app e un hash del numero di installazione vanno al nostro server, e il nostro team riceve un'email di avviso. Le segnalazioni servono solo per la verifica e per migliorare l'AI e sono conservate per <strong>180 giorni</strong>, poi cancellate. Per prevenire abusi accettiamo fino a 10 segnalazioni al giorno per installazione. Base giuridica: legittimo interesse a migliorare il servizio e a gestire risposte AI inappropriate (lett. f).</p>"""),
@@ -374,6 +413,7 @@ PRIVACY = {
 <li><strong>Google</strong> — API Gemini (analisi AI e assistente), pagamenti e verifica acquisti di Google Play, accesso con Google</li>
 <li><strong>Cloudflare</strong> — archiviazione dei file del cloud (R2, Plus), protezione dalle registrazioni email automatiche (Turnstile)</li>
 <li><strong>Apple</strong> — pagamenti App Store (iPhone, iPad)</li>
+<li><strong>Stripe</strong> — pagamenti con carta per gli abbonamenti sottoscritti sul sito, Stripe Payments Europe, Ltd. (Dublino, Irlanda) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">informativa</a>)</li>
 </ul>
 <p>Se questi fornitori trattano dati fuori dall'UE (ad es. negli USA), ciò avviene in base alle Clausole contrattuali standard UE o all'EU-U.S. Data Privacy Framework.</p>"""),
    ("Dati che non raccogliamo", """<p>Senza accesso non riceviamo nome, email né numero di telefono. Non raccogliamo posizione, contatti né ID pubblicitari, e non ci sono reti pubblicitarie né SDK di analisi o tracciamento. L'immagine di un video non viene inviata, nemmeno per l'analisi AI.</p>"""),

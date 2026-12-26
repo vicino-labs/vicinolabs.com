@@ -109,7 +109,16 @@ PRIVACY = {
 <li><strong>보관 기간:</strong> 마지막으로 스캔한 날부터 1년이 지나면 지웁니다. 다만 유료 구독 기록은 세법상 보관 의무 기간(최대 10년) 동안 보관합니다.</li>
 </ul>
 <p>처리 근거: 요금제의 제공(b호), 무료 체험 남용 방지(f호).</p>"""),
-   ("구매·구독", f"""<p>Pro·Pro+ 구독은 Google Play 또는 App Store 결제로 구매합니다. 결제와 카드 정보는 스토어가 처리하며 저희는 받지 않습니다. 스토어의 처리에는 <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google 개인정보처리방침</a> 또는 <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>이 적용됩니다.</p>"""),
+   ("구매·구독", f"""<p>Pro·Pro+ 구독은 Google Play 또는 App Store 결제로 구매합니다. 결제와 카드 정보는 스토어가 처리하며 저희는 받지 않습니다. 스토어의 처리에는 <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google 개인정보처리방침</a> 또는 <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>이 적용됩니다.</p>
+<p><strong>홈페이지에서 산 구독</strong></p>
+<p>저희 홈페이지(vicinolabs.com/chiave/plus/)에서 Chiave Pro와 Pro+를 구독하는 경우입니다. 홈페이지 결제는 유럽에서만 받으며 위레가토 통합 아이디로 로그인해야 합니다. 카드 결제는 Stripe Payments Europe, Ltd.(아일랜드 더블린)가 처리합니다. 카드 번호는 Stripe가 직접 받고 저희는 보지 않습니다.</p>
+<ul>
+<li>저희 서버에는 아이디 번호, Stripe의 구독 번호와 고객 번호, 상품, 금액, 결제 주기, 구독 상태와 기간, 그리고 청구 국가(두 글자 국가 코드)를 저장합니다.</li>
+<li>청구 국가는 유럽 밖 결제를 막고, 나라별 매출 합계로 부가가치세 의무가 생기는지 확인하는 데 씁니다. 주소 전체는 저장하지 않습니다.</li>
+<li>영수증은 가입하신 이메일 주소로 보내 드립니다(독일 민법 제312f조).</li>
+<li>결제 기록은 상법·조세기본법에 따라 <strong>10년간</strong> 보관합니다.</li>
+</ul>
+<p>처리 근거: 계약의 이행(제6조 제1항 b호), 법적 의무(c호), 남용 방지(f호). Stripe의 처리에는 <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe 개인정보처리방침</a>이 적용됩니다.</p>"""),
    ("위레가토 통합 아이디 (선택)", """<p>로그인하지 않아도 끼아베의 모든 기능을 쓸 수 있습니다. 로그인하면 같은 회사가 운영하는 위레가토의 계정(위레가토 통합 아이디)을 씁니다.</p>
 <ul>
 <li><strong>계정 정보</strong>(이메일, 이름, 로그인 방식 Apple·Google·카카오·이메일, 계정 번호)는 <a href="https://welegato.com/legal/" target="_blank" rel="noopener">위레가토 개인정보처리방침</a>에 따라 처리됩니다. 끼아베에서 가입하면 “끼아베에서 가입함” 표시가 계정에 남습니다.</li>
@@ -194,7 +203,16 @@ PRIVACY = {
 <li><strong>Retention period:</strong> deleted one year after your last scan. Records of paid subscriptions are kept for as long as tax law requires (up to 10 years).</li>
 </ul>
 <p>Legal basis: providing your plan (b), preventing abuse of the free trial (f).</p>"""),
-   ("Purchases and subscriptions", f"""<p>Pro and Pro+ subscriptions are bought through Google Play or the App Store. The store handles payment and card details; we never receive them. The store's processing falls under the <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google Privacy Policy</a> or the <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple Privacy Policy</a>.</p>"""),
+   ("Purchases and subscriptions", f"""<p>Pro and Pro+ subscriptions are bought through Google Play or the App Store. The store handles payment and card details; we never receive them. The store's processing falls under the <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google Privacy Policy</a> or the <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple Privacy Policy</a>.</p>
+<p><strong>Subscriptions bought on our website</strong></p>
+<p>This applies if you subscribe to Chiave Pro and Pro+ on our website (vicinolabs.com/chiave/plus/). Website payment is available in Europe only and requires signing in with a welegato ID. The card payment is handled by Stripe Payments Europe, Ltd. (Dublin, Ireland). Stripe receives your card number directly; we never see it.</p>
+<ul>
+<li>Our server stores your account number, the Stripe subscription and customer reference, the product, the amount, the billing period, the status and the period end, and the billing country (two-letter code).</li>
+<li>We use the billing country to refuse payments from outside Europe and to count sales per country, so we can see whether VAT duties arise. We do not store the full address.</li>
+<li>We send the receipt to the email address you signed up with (§ 312f German Civil Code).</li>
+<li>Payment records are kept for <strong>10 years</strong>, as German commercial and tax law require.</li>
+</ul>
+<p>Legal bases: performance of the contract (Art. 6(1)(b)), legal obligation (c), preventing abuse (f). Stripe’s processing is covered by the <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe privacy policy</a>.</p>"""),
    ("welegato ID (optional)", """<p>Every feature of Chiave works without signing in. If you sign in, you use an account of welegato, run by the same company (the welegato ID).</p>
 <ul>
 <li><strong>Account data</strong> (email, name, sign-in method Apple, Google, Kakao or email, account number) is processed under the <a href="https://welegato.com/legal/" target="_blank" rel="noopener">welegato privacy policy</a>. An ID created in Chiave is marked “signed up in Chiave”.</li>
@@ -279,7 +297,16 @@ PRIVACY = {
 <li><strong>Speicherdauer:</strong> Löschung ein Jahr nach dem letzten Scan. Aufzeichnungen zu bezahlten Abos bewahren wir so lange auf, wie es das Steuerrecht verlangt (bis zu 10 Jahre).</li>
 </ul>
 <p>Rechtsgrundlage: Bereitstellung Ihres Tarifs (lit. b), Missbrauchsschutz bei der Testphase (lit. f).</p>"""),
-   ("Käufe und Abos", f"""<p>Pro- und Pro+-Abos kaufen Sie über Google Play oder den App Store. Zahlung und Kartendaten verarbeitet der Store; wir erhalten sie nicht. Für den Store gilt die <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzerklärung von Google</a> bzw. die <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzrichtlinie von Apple</a>.</p>"""),
+   ("Käufe und Abos", f"""<p>Pro- und Pro+-Abos kaufen Sie über Google Play oder den App Store. Zahlung und Kartendaten verarbeitet der Store; wir erhalten sie nicht. Für den Store gilt die <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzerklärung von Google</a> bzw. die <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzrichtlinie von Apple</a>.</p>
+<p><strong>Auf unserer Website abgeschlossene Abos</strong></p>
+<p>Dies gilt, wenn Sie Chiave Pro und Pro+ auf unserer Website (vicinolabs.com/chiave/plus/) abonnieren. Zahlungen über die Website nehmen wir nur in Europa und nur nach Anmeldung mit einer welegato-ID entgegen. Die Kartenzahlung wickelt Stripe Payments Europe, Ltd. (Dublin, Irland) ab. Ihre Kartennummer erhält Stripe direkt, wir sehen sie nie.</p>
+<ul>
+<li>Auf unserem Server speichern wir die Kontonummer der ID, die Abo- und Kundennummer von Stripe, das Produkt, den Betrag, den Abrechnungsrhythmus, den Status und das Ende des Zeitraums sowie das Rechnungsland (zweistelliger Ländercode).</li>
+<li>Mit dem Rechnungsland lehnen wir Zahlungen von außerhalb Europas ab und zählen die Umsätze je Land, um zu sehen, ob umsatzsteuerliche Pflichten entstehen. Die vollständige Anschrift speichern wir nicht.</li>
+<li>Die Rechnung schicken wir an die E-Mail-Adresse Ihres Kontos (§ 312f BGB).</li>
+<li>Zahlungsbelege bewahren wir nach handels- und steuerrechtlichen Vorgaben <strong>10 Jahre</strong> auf.</li>
+</ul>
+<p>Rechtsgrundlagen: Vertragserfüllung (Art. 6 Abs. 1 lit. b), rechtliche Verpflichtung (lit. c), Missbrauchsabwehr (lit. f). Für die Verarbeitung durch Stripe gilt die <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Stripe</a>.</p>"""),
    ("welegato-ID (freiwillig)", """<p>Alle Funktionen von Chiave funktionieren ohne Anmeldung. Wenn Sie sich anmelden, nutzen Sie ein Konto von welegato, einem Dienst desselben Unternehmens (die welegato-ID).</p>
 <ul>
 <li><strong>Kontodaten</strong> (E-Mail, Name, Anmeldeweg Apple, Google, Kakao oder E-Mail, Kontonummer) werden nach der <a href="https://welegato.com/legal/" target="_blank" rel="noopener">welegato-Datenschutzerklärung</a> verarbeitet. Eine in Chiave erstellte ID wird als „in Chiave registriert“ markiert.</li>
@@ -364,7 +391,16 @@ PRIVACY = {
 <li><strong>Periodo di conservazione:</strong> cancellati un anno dopo l’ultima scansione. I dati sugli abbonamenti a pagamento sono conservati per il periodo richiesto dalla legge fiscale (fino a 10 anni).</li>
 </ul>
 <p>Base giuridica: fornire il tuo piano (lett. b), prevenire abusi della prova gratuita (lett. f).</p>"""),
-   ("Acquisti e abbonamenti", f"""<p>Gli abbonamenti Pro e Pro+ si acquistano tramite Google Play o l'App Store. Il pagamento e i dati della carta li gestisce lo store; noi non li riceviamo. Per lo store vale l'<a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Google</a> o l'<a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Apple</a>.</p>"""),
+   ("Acquisti e abbonamenti", f"""<p>Gli abbonamenti Pro e Pro+ si acquistano tramite Google Play o l'App Store. Il pagamento e i dati della carta li gestisce lo store; noi non li riceviamo. Per lo store vale l'<a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Google</a> o l'<a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Apple</a>.</p>
+<p><strong>Abbonamenti sottoscritti sul nostro sito</strong></p>
+<p>Vale se ti abboni a Chiave Pro e Pro+ sul nostro sito (vicinolabs.com/chiave/plus/). Il pagamento sul sito è disponibile solo in Europa e richiede l'accesso con un welegato ID. Il pagamento con carta è gestito da Stripe Payments Europe, Ltd. (Dublino, Irlanda). Il numero della carta lo riceve direttamente Stripe, noi non lo vediamo mai.</p>
+<ul>
+<li>Sul nostro server conserviamo il numero del tuo account, il riferimento dell'abbonamento e del cliente di Stripe, il prodotto, l'importo, la periodicità, lo stato e la fine del periodo, oltre al paese di fatturazione (codice di due lettere).</li>
+<li>Il paese di fatturazione ci serve per rifiutare i pagamenti da fuori Europa e per contare il fatturato per paese, così da vedere se sorgono obblighi IVA. Non conserviamo l'indirizzo completo.</li>
+<li>La ricevuta arriva all'indirizzo e-mail del tuo account (§ 312f del Codice civile tedesco).</li>
+<li>I documenti di pagamento sono conservati per <strong>10 anni</strong>, come prevedono le norme commerciali e fiscali tedesche.</li>
+</ul>
+<p>Basi giuridiche: esecuzione del contratto (art. 6, par. 1, lett. b), obbligo legale (lett. c), prevenzione degli abusi (lett. f). Al trattamento di Stripe si applica l'<a href="https://stripe.com/privacy" target="_blank" rel="noopener">informativa privacy di Stripe</a>.</p>"""),
    ("welegato ID (facoltativo)", """<p>Tutte le funzioni di Chiave funzionano senza accesso. Se accedi, usi un account di welegato, servizio della stessa società (il welegato ID).</p>
 <ul>
 <li>I <strong>dati dell'account</strong> (email, nome, modo di accesso Apple, Google, Kakao o email, numero di account) sono trattati secondo l'<a href="https://welegato.com/legal/" target="_blank" rel="noopener">informativa privacy di welegato</a>. Un ID creato in Chiave viene segnato «registrato in Chiave».</li>

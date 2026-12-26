@@ -30,9 +30,9 @@ PRIVACY = {
  "ko": {
   "title": "스퀼로(Squillo) 개인정보처리방침",
   "h1": "개인정보처리방침",
-  "meta": [("시행일", "2026.12.05"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2026.12.26"), ("버전", "1.1"), ("운영자", "Vicino Labs")],
   "lede": "Vicino Labs가 만든 스퀼로(Squillo)는 성악가와 노래하는 분을 위한 발성 연습 앱입니다. 기본 발성과 무료 연습곡은 로그인 없이 쓸 수 있고, 설정과 「나의 연습」 악보는 이용자의 기기에 저장됩니다. 선택 로그인(위레가토 통합 아이디), 체험과 구독, Pro 백업, 무료 악보 찾기를 쓸 때만 저희 서버(EU)와 아래 서비스를 거칩니다. 앱이 다루는 정보를 정확하게 적어 둡니다.",
-  "footer": "본 방침은 2026년 12월 5일부터 시행됩니다 (버전 1.0).",
+  "footer": "본 방침은 2026년 12월 26일부터 시행됩니다 (버전 1.1). 이전 버전 1.0: 2026년 12월 5일. 이번 변경: 홈페이지에서 산 구독에 관한 내용을 더했습니다.",
   "other": "이용약관 보기 →",
   "sections": [
    ("처리자(운영자) 정보", _op_ref("ko", LAST) + "<p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p>"),
@@ -64,7 +64,16 @@ PRIVACY = {
 <li><strong>구독:</strong> Pro 구독은 Google Play 또는 App Store 결제로 삽니다. 결제와 카드 정보는 스토어가 처리하며 저희는 받지 않습니다. 구독이 유효한지 확인하기 위해 아이디 번호, 상품 이름, 상태, 만료 시각, 스토어의 구매 확인 값을 저장합니다.</li>
 <li><strong>보관 기간:</strong> 결제와 관련된 기록은 세법상 보관 의무 기간(최대 10년) 동안 보관합니다.</li>
 </ul>
-<p>스토어의 처리에는 <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google 개인정보처리방침</a> 또는 <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>이 적용됩니다. 처리 근거: 계약 이행(b호), 법적 의무(c호), 체험 남용 방지(f호).</p>"""),
+<p>스토어의 처리에는 <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google 개인정보처리방침</a> 또는 <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>이 적용됩니다. 처리 근거: 계약 이행(b호), 법적 의무(c호), 체험 남용 방지(f호).</p>
+<p><strong>홈페이지에서 산 구독</strong></p>
+<p>저희 홈페이지(vicinolabs.com/squillo/plus/)에서 Squillo Pro를 구독하는 경우입니다. 홈페이지 결제는 유럽에서만 받으며 위레가토 통합 아이디로 로그인해야 합니다. 카드 결제는 Stripe Payments Europe, Ltd.(아일랜드 더블린)가 처리합니다. 카드 번호는 Stripe가 직접 받고 저희는 보지 않습니다.</p>
+<ul>
+<li>저희 서버에는 아이디 번호, Stripe의 구독 번호와 고객 번호, 상품, 금액, 결제 주기, 구독 상태와 기간, 그리고 청구 국가(두 글자 국가 코드)를 저장합니다.</li>
+<li>청구 국가는 유럽 밖 결제를 막고, 나라별 매출 합계로 부가가치세 의무가 생기는지 확인하는 데 씁니다. 주소 전체는 저장하지 않습니다.</li>
+<li>영수증은 가입하신 이메일 주소로 보내 드립니다(독일 민법 제312f조).</li>
+<li>결제 기록은 상법·조세기본법에 따라 <strong>10년간</strong> 보관합니다.</li>
+</ul>
+<p>처리 근거: 계약의 이행(제6조 제1항 b호), 법적 의무(c호), 남용 방지(f호). Stripe의 처리에는 <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe 개인정보처리방침</a>이 적용됩니다.</p>"""),
    ("Pro 백업 (선택)", """<p>Pro(체험 포함) 이용자가 로그인한 상태로 백업을 쓰면, 같은 아이디의 기기들에서 「나의 연습」 악보를 똑같이 맞춥니다. 용량은 아이디당 1GB입니다.</p>
 <ul>
 <li><strong>저장하는 정보:</strong> 「나의 연습」 악보 파일(MusicXML)과 파일 이름, 크기, 지문값(SHA-256), 바뀐 시각.</li>
@@ -78,6 +87,7 @@ PRIVACY = {
 <li><strong>Google</strong> — Google Play 결제, Google 로그인</li>
 <li><strong>Apple</strong> — App Store 결제, Apple로 로그인(iPhone·iPad)</li>
 <li><strong>Kakao</strong> — 카카오 로그인</li>
+<li><strong>Stripe</strong> — 홈페이지에서 산 구독의 카드 결제, Stripe Payments Europe, Ltd.(아일랜드 더블린) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">방침</a>)</li>
 </ul>
 <p>이 업체들이 EU 밖(예: 미국)에서 처리하는 경우, EU 표준계약조항 또는 EU-미국 데이터 프라이버시 프레임워크를 근거로 합니다.</p>"""),
    ("welegato 배너와 외부 링크", f"""<p>앱 화면에는 welegato(같은 회사가 운영하는 음악 플랫폼, welegato.com)로 가는 링크가 있고, 설정에는 다른 Vicino Labs 앱의 스토어 페이지로 가는 링크가 있습니다. 광고 네트워크나 추적 도구가 아닌 자체 링크입니다.</p>
@@ -97,9 +107,9 @@ PRIVACY = {
  "en": {
   "title": "Squillo Privacy Policy",
   "h1": "Privacy Policy",
-  "meta": [("Effective", "2026-12-05"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2026-12-26"), ("Version", "1.1"), ("Operator", "Vicino Labs")],
   "lede": "Squillo, made by Vicino Labs, is a vocal warm-up and practice app for singers. The basic warm-ups and the free studies work without an account, and your settings and My pieces scores are stored on your device. Only the optional sign-in (welegato ID), the trial and subscription, Pro backup and the free score search go through our server (EU) and the services below. Here is exactly what the app handles.",
-  "footer": "This policy is effective from 5 December 2026 (version 1.0).",
+  "footer": "This policy is effective from 26 December 2026 (version 1.1). Previous version 1.0: 5 December 2026. What changed: details on subscriptions bought on our website were added.",
   "other": "Terms of Service →",
   "sections": [
    ("Controller", _op_ref("en", LAST) + "<p>Vicino Labs is the controller under the EU General Data Protection Regulation (GDPR) for the processing of personal data in connection with this app.</p>"),
@@ -131,7 +141,16 @@ PRIVACY = {
 <li><strong>Subscription:</strong> Pro is bought through Google Play or the App Store. The store handles payment and card details; we do not receive them. To check that a subscription is valid we store the account number, product name, status, expiry time and the store's purchase confirmation value.</li>
 <li><strong>Retention:</strong> payment-related records are kept for the period required by tax law (up to 10 years).</li>
 </ul>
-<p>The stores' processing is governed by the <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google Privacy Policy</a> or the <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple Privacy Policy</a>. Legal basis: performance of the contract (b), legal obligation (c), preventing trial abuse (f).</p>"""),
+<p>The stores' processing is governed by the <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google Privacy Policy</a> or the <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Apple Privacy Policy</a>. Legal basis: performance of the contract (b), legal obligation (c), preventing trial abuse (f).</p>
+<p><strong>Subscriptions bought on our website</strong></p>
+<p>This applies if you subscribe to Squillo Pro on our website (vicinolabs.com/squillo/plus/). Website payment is available in Europe only and requires signing in with a welegato ID. The card payment is handled by Stripe Payments Europe, Ltd. (Dublin, Ireland). Stripe receives your card number directly; we never see it.</p>
+<ul>
+<li>Our server stores your account number, the Stripe subscription and customer reference, the product, the amount, the billing period, the status and the period end, and the billing country (two-letter code).</li>
+<li>We use the billing country to refuse payments from outside Europe and to count sales per country, so we can see whether VAT duties arise. We do not store the full address.</li>
+<li>We send the receipt to the email address you signed up with (§ 312f German Civil Code).</li>
+<li>Payment records are kept for <strong>10 years</strong>, as German commercial and tax law require.</li>
+</ul>
+<p>Legal bases: performance of the contract (Art. 6(1)(b)), legal obligation (c), preventing abuse (f). Stripe’s processing is covered by the <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe privacy policy</a>.</p>"""),
    ("Pro backup (optional)", """<p>When a Pro user (including during the trial) signs in and uses backup, My pieces scores are kept the same on all devices signed in with that ID. Storage is 1 GB per ID.</p>
 <ul>
 <li><strong>What is stored:</strong> My pieces score files (MusicXML) with file name, size, fingerprint (SHA-256) and last change time.</li>
@@ -145,6 +164,7 @@ PRIVACY = {
 <li><strong>Google</strong> — Google Play billing, Google sign-in</li>
 <li><strong>Apple</strong> — App Store billing, Sign in with Apple (iPhone, iPad)</li>
 <li><strong>Kakao</strong> — Kakao sign-in</li>
+<li><strong>Stripe</strong> — card payments for subscriptions bought on our website, Stripe Payments Europe, Ltd. (Dublin, Ireland) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">policy</a>)</li>
 </ul>
 <p>Where these providers process data outside the EU (for example in the USA), this is based on the EU Standard Contractual Clauses or the EU-US Data Privacy Framework.</p>"""),
    ("welegato banner and external links", f"""<p>The app shows a link to welegato (a music platform run by the same company, welegato.com), and Settings has links to the store pages of other Vicino Labs apps. These are our own links, not an ad network or tracking tool.</p>
@@ -164,9 +184,9 @@ PRIVACY = {
  "de": {
   "title": "Squillo Datenschutzerklärung",
   "h1": "Datenschutzerklärung",
-  "meta": [("Gültig ab", "05.12.2026"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.1"), ("Betreiber", "Vicino Labs")],
   "lede": "Squillo von Vicino Labs ist eine App zum Einsingen und Üben für Sängerinnen und Sänger. Die Grundübungen und die kostenlosen Etüden funktionieren ohne Konto, Einstellungen und Noten unter „Meine Stücke“ bleiben auf deinem Gerät. Nur die optionale Anmeldung (welegato-ID), Testphase und Abo, das Pro-Backup und die kostenlose Notensuche laufen über unseren Server (EU) und die unten genannten Dienste. Hier steht genau, welche Daten die App verarbeitet.",
-  "footer": "Diese Erklärung gilt ab dem Tag, an dem der Betreiber sie bestätigt (Version 1.0, Entwurf).",
+  "footer": "Diese Erklärung gilt ab dem 26. Dezember 2026 (Version 1.1). Vorherige Version 1.0: 5. Dezember 2026. Neu: Angaben zu auf unserer Website abgeschlossenen Abos.",
   "other": "Nutzungsbedingungen →",
   "sections": [
    ("Verantwortlicher", _op_ref("de", LAST) + "<p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für die Verarbeitung personenbezogener Daten im Zusammenhang mit dieser App.</p>"),
@@ -198,7 +218,16 @@ PRIVACY = {
 <li><strong>Abo:</strong> Pro wird über Google Play oder den App Store gekauft. Zahlung und Kartendaten verarbeitet der Store, wir erhalten sie nicht. Um zu prüfen, ob ein Abo gültig ist, speichern wir Kontonummer, Produktname, Status, Ablaufzeit und den Kaufnachweis des Stores.</li>
 <li><strong>Speicherdauer:</strong> Zahlungsbezogene Daten bewahren wir so lange auf, wie es das Steuerrecht verlangt (bis zu 10 Jahre).</li>
 </ul>
-<p>Für die Verarbeitung durch die Stores gelten die <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzerklärung von Google</a> bzw. die <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzrichtlinie von Apple</a>. Rechtsgrundlage: Vertragserfüllung (lit. b), rechtliche Pflicht (lit. c), Schutz vor Missbrauch der Testphase (lit. f).</p>"""),
+<p>Für die Verarbeitung durch die Stores gelten die <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzerklärung von Google</a> bzw. die <a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzrichtlinie von Apple</a>. Rechtsgrundlage: Vertragserfüllung (lit. b), rechtliche Pflicht (lit. c), Schutz vor Missbrauch der Testphase (lit. f).</p>
+<p><strong>Auf unserer Website abgeschlossene Abos</strong></p>
+<p>Dies gilt, wenn du Squillo Pro auf unserer Website (vicinolabs.com/squillo/plus/) abonnierst. Zahlungen über die Website nehmen wir nur in Europa und nur nach Anmeldung mit einer welegato-ID entgegen. Die Kartenzahlung wickelt Stripe Payments Europe, Ltd. (Dublin, Irland) ab. Deine Kartennummer erhält Stripe direkt, wir sehen sie nie.</p>
+<ul>
+<li>Auf unserem Server speichern wir die Kontonummer der ID, die Abo- und Kundennummer von Stripe, das Produkt, den Betrag, den Abrechnungsrhythmus, den Status und das Ende des Zeitraums sowie das Rechnungsland (zweistelliger Ländercode).</li>
+<li>Mit dem Rechnungsland lehnen wir Zahlungen von außerhalb Europas ab und zählen die Umsätze je Land, um zu sehen, ob umsatzsteuerliche Pflichten entstehen. Die vollständige Anschrift speichern wir nicht.</li>
+<li>Die Rechnung schicken wir an die E-Mail-Adresse deines Kontos (§ 312f BGB).</li>
+<li>Zahlungsbelege bewahren wir nach handels- und steuerrechtlichen Vorgaben <strong>10 Jahre</strong> auf.</li>
+</ul>
+<p>Rechtsgrundlagen: Vertragserfüllung (Art. 6 Abs. 1 lit. b), rechtliche Verpflichtung (lit. c), Missbrauchsabwehr (lit. f). Für die Verarbeitung durch Stripe gilt die <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Stripe</a>.</p>"""),
    ("Pro-Backup (freiwillig)", """<p>Nutzt du als Pro-Kunde (auch in der Testphase) angemeldet das Backup, bleiben deine Noten unter „Meine Stücke“ auf allen Geräten mit derselben ID gleich. Der Speicher beträgt 1 GB pro ID.</p>
 <ul>
 <li><strong>Was gespeichert wird:</strong> Notendateien aus „Meine Stücke“ (MusicXML) mit Dateiname, Größe, Prüfsumme (SHA-256) und Änderungszeit.</li>
@@ -212,6 +241,7 @@ PRIVACY = {
 <li><strong>Google</strong> – Abrechnung über Google Play, Google-Anmeldung</li>
 <li><strong>Apple</strong> – Abrechnung über den App Store, Mit Apple anmelden (iPhone, iPad)</li>
 <li><strong>Kakao</strong> – Kakao-Anmeldung</li>
+<li><strong>Stripe</strong> – Kartenzahlungen für auf der Website abgeschlossene Abos, Stripe Payments Europe, Ltd. (Dublin, Irland) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">Erklärung</a>)</li>
 </ul>
 <p>Soweit diese Anbieter Daten außerhalb der EU verarbeiten (z. B. in den USA), geschieht dies auf Grundlage der EU-Standardvertragsklauseln oder des EU-US Data Privacy Framework.</p>"""),
    ("welegato-Banner und externe Links", f"""<p>Die App zeigt einen Link zu welegato (einer Musikplattform desselben Unternehmens, welegato.com), in den Einstellungen gibt es Links zu den Store-Seiten anderer Vicino-Labs-Apps. Das sind unsere eigenen Links, kein Werbenetzwerk und kein Tracking-Tool.</p>
@@ -231,9 +261,9 @@ PRIVACY = {
  "it": {
   "title": "Squillo Informativa sulla privacy",
   "h1": "Informativa sulla privacy",
-  "meta": [("In vigore dal", "05.12.2026"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.1"), ("Gestore", "Vicino Labs")],
   "lede": "Squillo, creata da Vicino Labs, è un'app di vocalizzi e studio per cantanti. I vocalizzi di base e gli studi gratuiti funzionano senza account; impostazioni e spartiti di “I miei brani” restano sul tuo dispositivo. Solo l'accesso facoltativo (ID welegato), la prova e l'abbonamento, il backup Pro e la ricerca di spartiti gratuiti passano dal nostro server (UE) e dai servizi indicati sotto. Ecco esattamente quali dati tratta l'app.",
-  "footer": "Questa informativa entra in vigore dal giorno in cui il gestore la conferma (versione 1.0, bozza).",
+  "footer": "Questa informativa è in vigore dal 26 dicembre 2026 (versione 1.1). Versione precedente 1.0: 5 dicembre 2026. Novità: informazioni sugli abbonamenti sottoscritti sul nostro sito.",
   "other": "Termini di servizio →",
   "sections": [
    ("Titolare del trattamento", _op_ref("it", LAST) + "<p>Vicino Labs è titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) per i dati personali trattati in relazione a questa app.</p>"),
@@ -265,7 +295,16 @@ PRIVACY = {
 <li><strong>Abbonamento:</strong> Pro si acquista tramite Google Play o App Store. Pagamento e dati della carta sono gestiti dallo store e non li riceviamo. Per verificare che l'abbonamento sia valido salviamo numero di account, nome del prodotto, stato, scadenza e la conferma d'acquisto dello store.</li>
 <li><strong>Conservazione:</strong> i dati legati ai pagamenti sono conservati per il periodo richiesto dalla legge fiscale (fino a 10 anni).</li>
 </ul>
-<p>Al trattamento da parte degli store si applicano l'<a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">informativa sulla privacy di Google</a> o l'<a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">informativa sulla privacy di Apple</a>. Base giuridica: esecuzione del contratto (lett. b), obbligo legale (lett. c), prevenzione degli abusi della prova (lett. f).</p>"""),
+<p>Al trattamento da parte degli store si applicano l'<a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">informativa sulla privacy di Google</a> o l'<a href="{APPLE_PRIVACY}" target="_blank" rel="noopener">informativa sulla privacy di Apple</a>. Base giuridica: esecuzione del contratto (lett. b), obbligo legale (lett. c), prevenzione degli abusi della prova (lett. f).</p>
+<p><strong>Abbonamenti sottoscritti sul nostro sito</strong></p>
+<p>Vale se ti abboni a Squillo Pro sul nostro sito (vicinolabs.com/squillo/plus/). Il pagamento sul sito è disponibile solo in Europa e richiede l'accesso con un welegato ID. Il pagamento con carta è gestito da Stripe Payments Europe, Ltd. (Dublino, Irlanda). Il numero della carta lo riceve direttamente Stripe, noi non lo vediamo mai.</p>
+<ul>
+<li>Sul nostro server conserviamo il numero del tuo account, il riferimento dell'abbonamento e del cliente di Stripe, il prodotto, l'importo, la periodicità, lo stato e la fine del periodo, oltre al paese di fatturazione (codice di due lettere).</li>
+<li>Il paese di fatturazione ci serve per rifiutare i pagamenti da fuori Europa e per contare il fatturato per paese, così da vedere se sorgono obblighi IVA. Non conserviamo l'indirizzo completo.</li>
+<li>La ricevuta arriva all'indirizzo e-mail del tuo account (§ 312f del Codice civile tedesco).</li>
+<li>I documenti di pagamento sono conservati per <strong>10 anni</strong>, come prevedono le norme commerciali e fiscali tedesche.</li>
+</ul>
+<p>Basi giuridiche: esecuzione del contratto (art. 6, par. 1, lett. b), obbligo legale (lett. c), prevenzione degli abusi (lett. f). Al trattamento di Stripe si applica l'<a href="https://stripe.com/privacy" target="_blank" rel="noopener">informativa privacy di Stripe</a>.</p>"""),
    ("Backup Pro (facoltativo)", """<p>Se un utente Pro (anche durante la prova) usa il backup con l'accesso effettuato, gli spartiti di “I miei brani” restano uguali su tutti i dispositivi con lo stesso ID. Lo spazio è di 1 GB per ID.</p>
 <ul>
 <li><strong>Cosa salviamo:</strong> i file degli spartiti di “I miei brani” (MusicXML) con nome, dimensione, impronta (SHA-256) e ora dell'ultima modifica.</li>
@@ -279,6 +318,7 @@ PRIVACY = {
 <li><strong>Google</strong>: pagamenti Google Play, accesso con Google</li>
 <li><strong>Apple</strong>: pagamenti App Store, Accedi con Apple (iPhone, iPad)</li>
 <li><strong>Kakao</strong>: accesso con Kakao</li>
+<li><strong>Stripe</strong>: pagamenti con carta per gli abbonamenti sottoscritti sul sito, Stripe Payments Europe, Ltd. (Dublino, Irlanda) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">informativa</a>)</li>
 </ul>
 <p>Se questi fornitori trattano dati fuori dall'UE (ad esempio negli USA), ciò avviene sulla base delle clausole contrattuali standard UE o del EU-US Data Privacy Framework.</p>"""),
    ("Banner welegato e link esterni", f"""<p>L'app mostra un link a welegato (piattaforma musicale della stessa azienda, welegato.com) e nelle impostazioni ci sono link alle pagine store di altre app di Vicino Labs. Sono nostri link, non una rete pubblicitaria né uno strumento di tracciamento.</p>

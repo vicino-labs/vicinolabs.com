@@ -17,9 +17,9 @@ TERMS = {
  "ko": {
   "title": "스퀼로(Squillo) 이용약관",
   "h1": "이용약관",
-  "meta": [("시행일", "2026.12.05"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2026.12.26"), ("버전", "1.1"), ("운영자", "Vicino Labs")],
   "lede": "본 약관은 Vicino Labs가 만든 발성 연습 앱 스퀼로(Squillo)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.",
-  "footer": "본 약관은 2026년 12월 5일부터 시행됩니다 (버전 1.0).",
+  "footer": "본 약관은 2026년 12월 26일부터 시행됩니다 (버전 1.1). 이전 버전 1.0: 2026년 12월 5일. 이번 변경: 홈페이지에서 산 구독에 관한 내용을 더했습니다.",
   "other": "개인정보처리방침 보기 →",
   "sections": [
    ("목적", "<p>본 약관은 Vicino Labs(이하 “회사”)가 제공하는 모바일 앱 스퀼로(Squillo, 이하 “앱”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p>"),
@@ -43,6 +43,14 @@ TERMS = {
 <li>가격은 구매 전에 스토어 결제 화면에 표시되며, 나라마다 다를 수 있습니다. 결제·환불은 각 스토어의 정책과 절차에 따릅니다. 디지털 콘텐츠의 특성상, 구매 즉시 이용이 시작되는 데 동의하면 법이 허용하는 범위에서 청약철회권이 소멸할 수 있으며, 이 경우에도 스토어의 환불 절차는 이용할 수 있습니다.</li>
 <li>다른 기기에서 산 구독은 같은 스토어 계정으로 앱의 “구매 복원”을 눌러 다시 열 수 있습니다.</li>
 <li>요금제 조건을 바꿀 때는 미리 알리며, 이미 결제한 기간에는 적용하지 않습니다.</li>
+<li><strong>홈페이지에서 구독한 경우:</strong> 저희 홈페이지(vicinolabs.com/squillo/plus/)에서 Squillo Pro를 구독하면 계약 상대방은 회사이고, 카드 결제는 Stripe가 대행합니다. 홈페이지 구독은 <strong>유럽(EU, 노르웨이, 아이슬란드, 리히텐슈타인, 스위스)에서만</strong> 판매합니다. 이 약관에서 스토어의 결제·해지·환불에 관한 부분 대신 다음이 적용됩니다.
+<ul>
+<li>위레가토 통합 아이디로 로그인해야 구독할 수 있고, 앱에서 같은 아이디로 로그인하면 이어집니다.</li>
+<li>구독은 해지할 때까지 같은 기간으로 자동 갱신됩니다. 해지는 홈페이지의 “나의 구독”에서 언제든 신청할 수 있습니다. 해지하면 <strong>다음 결제일에 자동 결제되지 않고</strong>, 이미 결제한 기간이 끝날 때까지 쓸 수 있습니다. 앱에서는 홈페이지 구독을 변경하거나 해지할 수 없습니다.</li>
+<li>지금 바로 구독을 시작하는 데 동의하시면 그에 따라 청약철회권이 사라집니다(독일 민법 제356조 제5항). 이 동의는 결제 전에 화면에서 받습니다.</li>
+<li>가격은 결제 화면에 표시되며, 소규모사업자로 부가가치세는 붙지 않습니다(독일 부가가치세법 제19조). 영수증은 이메일로 보내 드립니다.</li>
+<li>아이디를 삭제하기 전에 홈페이지 구독을 먼저 해지해 주세요. 아이디를 삭제한 뒤에는 “나의 구독”에 들어갈 수 없습니다.</li>
+</ul></li>
 </ol>"""),
    ("Pro 백업", """<ol>
 <li>Pro 백업은 「나의 연습」 악보를 같은 아이디의 기기들에 맞추는 기능이며, 용량은 아이디당 1GB입니다.</li>
@@ -80,9 +88,9 @@ TERMS = {
  "en": {
   "title": "Squillo Terms of Service",
   "h1": "Terms of Service",
-  "meta": [("Effective", "2026-12-05"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2026-12-26"), ("Version", "1.1"), ("Operator", "Vicino Labs")],
   "lede": "These terms are the agreement between Vicino Labs and the people who use Squillo, our vocal warm-up and practice app. By installing and using the app you agree to them.",
-  "footer": "These terms are effective from 5 December 2026 (version 1.0).",
+  "footer": "These terms are effective from 26 December 2026 (version 1.1). Previous version 1.0: 5 December 2026. What changed: details on subscriptions bought on our website were added.",
   "other": "Privacy Policy →",
   "sections": [
    ("Scope", "<p>These terms govern the use of the mobile app Squillo (the “app”) provided by Vicino Labs (the “company”).</p>"),
@@ -106,6 +114,14 @@ TERMS = {
 <li>Prices are shown in the store before purchase and may differ by country. Payments and refunds follow each store's policies. Because this is digital content, if you agree that use starts immediately, your right of withdrawal may expire to the extent the law allows; the store's refund process remains available.</li>
 <li>A subscription bought on another device can be restored with “Restore purchases” in the app, using the same store account.</li>
 <li>Changes to plan conditions will be announced in advance and do not apply to periods already paid.</li>
+<li><strong>Subscriptions bought on our website:</strong> If you subscribe to Squillo Pro on our website (vicinolabs.com/squillo/plus/), your contract is with us and the card payment is handled by Stripe. Website subscriptions are sold <strong>in Europe only (EU, Norway, Iceland, Liechtenstein, Switzerland)</strong>. The following applies instead of what these terms say about store payments, cancellations and refunds.
+<ul>
+<li>You need a welegato ID to subscribe. Sign in to the app with the same ID to use the subscription there.</li>
+<li>The subscription renews automatically for the same period until you cancel. You can cancel at any time under “Your subscription” on the website. After that <strong>you are not charged again</strong>, and the subscription keeps working until the period you paid for ends. A website subscription cannot be changed or cancelled in the app.</li>
+<li>If you agree to start using the subscription right away, your right of withdrawal lapses accordingly (§ 356(5) German Civil Code). We ask for that agreement on screen before payment.</li>
+<li>Prices are shown at checkout and no VAT is added (small business, § 19 German VAT Act). The receipt is sent by email.</li>
+<li>Please cancel a website subscription before you delete your ID. Once the ID is deleted, you can no longer open “Your subscription”.</li>
+</ul></li>
 </ol>"""),
    ("Pro backup", """<ol>
 <li>Pro backup keeps your My pieces scores the same on the devices signed in with the same ID; storage is 1 GB per ID.</li>
@@ -143,9 +159,9 @@ TERMS = {
  "de": {
   "title": "Squillo Nutzungsbedingungen",
   "h1": "Nutzungsbedingungen",
-  "meta": [("Gültig ab", "05.12.2026"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.1"), ("Betreiber", "Vicino Labs")],
   "lede": "Diese Bedingungen sind die Vereinbarung zwischen Vicino Labs und allen, die Squillo nutzen, unsere App zum Einsingen und Üben. Mit Installation und Nutzung der App stimmst du ihnen zu.",
-  "footer": "Diese Bedingungen gelten ab dem Tag, an dem der Betreiber sie bestätigt (Version 1.0, Entwurf).",
+  "footer": "Diese Bedingungen gelten ab dem 26. Dezember 2026 (Version 1.1). Vorherige Version 1.0: 5. Dezember 2026. Neu: Angaben zu auf unserer Website abgeschlossenen Abos.",
   "other": "Datenschutzerklärung →",
   "sections": [
    ("Geltungsbereich", "<p>Diese Bedingungen regeln die Nutzung der mobilen App Squillo („App“) von Vicino Labs („Unternehmen“).</p>"),
@@ -169,6 +185,14 @@ TERMS = {
 <li>Preise werden vor dem Kauf im Store angezeigt und können je nach Land abweichen. Zahlung und Erstattung richten sich nach den Regeln des jeweiligen Stores. Da es sich um digitale Inhalte handelt, kann dein Widerrufsrecht im gesetzlich zulässigen Umfang erlöschen, wenn du dem sofortigen Beginn der Nutzung zustimmst; das Erstattungsverfahren des Stores bleibt davon unberührt.</li>
 <li>Ein auf einem anderen Gerät gekauftes Abo kannst du mit „Käufe wiederherstellen“ in der App mit demselben Store-Konto wieder freischalten.</li>
 <li>Änderungen der Tarifbedingungen werden vorher angekündigt und gelten nicht für bereits bezahlte Zeiträume.</li>
+<li><strong>Auf unserer Website abgeschlossene Abos:</strong> Wenn du Squillo Pro auf unserer Website (vicinolabs.com/squillo/plus/) abonnierst, sind wir dein Vertragspartner; die Kartenzahlung wickelt Stripe ab. Website-Abos verkaufen wir <strong>nur in Europa (EU, Norwegen, Island, Liechtenstein, Schweiz)</strong>. Anstelle der Regelungen zu Zahlung, Kündigung und Erstattung über den Store gilt Folgendes.
+<ul>
+<li>Für das Abo brauchst du eine welegato-ID. Melde dich in der App mit derselben ID an, dann gilt es auch dort.</li>
+<li>Das Abo verlängert sich automatisch um denselben Zeitraum, bis du kündigst. Kündigen kannst du jederzeit auf der Website unter „Mein Abo“. Danach wird <strong>nichts mehr abgebucht</strong>, und das Abo läuft bis zum Ende des bezahlten Zeitraums weiter. In der App lässt sich ein Website-Abo weder ändern noch kündigen.</li>
+<li>Wenn du der sofortigen Nutzung zustimmst, erlischt dein Widerrufsrecht entsprechend (§ 356 Abs. 5 BGB). Diese Zustimmung holen wir vor der Zahlung auf dem Bildschirm ein.</li>
+<li>Die Preise stehen auf der Zahlungsseite; Umsatzsteuer wird nicht berechnet (Kleinunternehmer, § 19 UStG). Die Rechnung kommt per E-Mail.</li>
+<li>Bitte kündige ein Website-Abo, bevor du deine ID löschst. Ist die ID gelöscht, kommst du nicht mehr in den Bereich „Mein Abo“.</li>
+</ul></li>
 </ol>"""),
    ("Pro-Backup", """<ol>
 <li>Das Pro-Backup hält deine Noten unter „Meine Stücke“ auf allen Geräten mit derselben ID gleich; der Speicher beträgt 1 GB pro ID.</li>
@@ -206,9 +230,9 @@ TERMS = {
  "it": {
   "title": "Squillo Termini di servizio",
   "h1": "Termini di servizio",
-  "meta": [("In vigore dal", "05.12.2026"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.1"), ("Gestore", "Vicino Labs")],
   "lede": "Questi termini sono l'accordo tra Vicino Labs e chi usa Squillo, la nostra app di vocalizzi e studio. Installando e usando l'app li accetti.",
-  "footer": "Questi termini entrano in vigore dal giorno in cui il gestore li conferma (versione 1.0, bozza).",
+  "footer": "Questi termini sono in vigore dal 26 dicembre 2026 (versione 1.1). Versione precedente 1.0: 5 dicembre 2026. Novità: informazioni sugli abbonamenti sottoscritti sul nostro sito.",
   "other": "Informativa sulla privacy →",
   "sections": [
    ("Oggetto", "<p>Questi termini regolano l'uso dell'app mobile Squillo (l'“app”) fornita da Vicino Labs (l'“azienda”).</p>"),
@@ -232,6 +256,14 @@ TERMS = {
 <li>I prezzi sono indicati nello store prima dell'acquisto e possono variare da paese a paese. Pagamenti e rimborsi seguono le regole di ciascuno store. Trattandosi di contenuti digitali, se accetti che l'uso inizi subito il diritto di recesso può estinguersi nei limiti di legge; la procedura di rimborso dello store resta disponibile.</li>
 <li>Un abbonamento acquistato su un altro dispositivo si riattiva con “Ripristina acquisti” nell'app, usando lo stesso account dello store.</li>
 <li>Le modifiche alle condizioni dei piani vengono annunciate in anticipo e non si applicano ai periodi già pagati.</li>
+<li><strong>Abbonamenti sottoscritti sul nostro sito:</strong> se ti abboni a Squillo Pro sul nostro sito (vicinolabs.com/squillo/plus/), il contratto è con noi e il pagamento con carta è gestito da Stripe. Gli abbonamenti dal sito sono venduti <strong>solo in Europa (UE, Norvegia, Islanda, Liechtenstein, Svizzera)</strong>. Al posto di quanto previsto per pagamenti, disdette e rimborsi degli store vale quanto segue.
+<ul>
+<li>Per abbonarti serve un welegato ID. Accedi all'app con lo stesso ID per usare lì l'abbonamento.</li>
+<li>L'abbonamento si rinnova automaticamente per lo stesso periodo finché non lo disdici. Puoi disdirlo in qualsiasi momento sul sito, nella pagina del tuo abbonamento. Da quel momento <strong>non ti viene addebitato altro</strong> e l'abbonamento resta attivo fino alla fine del periodo già pagato. Dall'app un abbonamento del sito non si può né modificare né disdire.</li>
+<li>Se accetti di usare subito l'abbonamento, il diritto di recesso si estingue di conseguenza (§ 356, comma 5, del Codice civile tedesco). Chiediamo questo consenso a schermo prima del pagamento.</li>
+<li>I prezzi sono indicati nella pagina di pagamento e non viene applicata l'IVA (piccolo imprenditore, § 19 della legge tedesca sull'IVA). La ricevuta arriva via e-mail.</li>
+<li>Disdici l'abbonamento del sito prima di eliminare il tuo ID: dopo non potrai più aprire la pagina del tuo abbonamento.</li>
+</ul></li>
 </ol>"""),
    ("Backup Pro", """<ol>
 <li>Il backup Pro mantiene uguali gli spartiti di “I miei brani” sui dispositivi con lo stesso ID; lo spazio è di 1 GB per ID.</li>

@@ -15,9 +15,9 @@ TERMS = {
  "ko": {
   "title": "끼아베(Chiave) 이용약관",
   "h1": "이용약관",
-  "meta": [("시행일", "2026.12.26"), ("버전", "1.1"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2026.12.26"), ("버전", "1.2"), ("운영자", "Vicino Labs")],
   "lede": "본 약관은 Vicino Labs가 만든 악보 앱 끼아베(Chiave)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.",
-  "footer": "본 약관은 2026년 12월 26일부터 시행됩니다 (버전 1.1). 이전 버전 1.0: 2026년 11월 6일.",
+  "footer": "본 약관은 2026년 12월 26일부터 시행됩니다 (버전 1.2). 이전 버전 1.1: 2026년 12월 26일, 1.0: 2026년 11월 6일. 이번 변경: 홈페이지에서 산 구독에 관한 내용을 더했습니다.",
   "other": "개인정보처리방침 보기 →",
   "sections": [
    ("목적", "<p>본 약관은 Vicino Labs(이하 “회사”)가 제공하는 모바일 앱 끼아베(Chiave, 이하 “앱”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p>"),
@@ -43,6 +43,15 @@ TERMS = {
 <li>스캔 페이지는 현금으로 바꾸거나 다른 사람에게 넘길 수 없습니다.</li>
 <li>가격은 구매 전에 스토어 결제 화면에 표시되며, 나라마다 다를 수 있습니다. 결제·환불은 각 스토어의 정책과 절차에 따릅니다. 디지털 콘텐츠의 특성상, 구매 즉시 이용이 시작되는 데 동의하면 법이 허용하는 범위에서 청약철회권이 소멸할 수 있으며, 이 경우에도 스토어의 환불 절차는 이용할 수 있습니다.</li>
 <li>매월 페이지 수나 요금제 조건을 바꿀 때는 미리 알리며, 이미 결제한 기간에는 적용하지 않습니다.</li>
+<li><strong>홈페이지에서 구독한 경우:</strong> 저희 홈페이지(vicinolabs.com/chiave/plus/)에서 Chiave Pro와 Pro+를 구독하면 계약 상대방은 회사이고, 카드 결제는 Stripe가 대행합니다. 홈페이지 구독은 <strong>유럽(EU, 노르웨이, 아이슬란드, 리히텐슈타인, 스위스)에서만</strong> 판매합니다. 이 약관에서 스토어의 결제·해지·환불에 관한 부분 대신 다음이 적용됩니다.
+<ul>
+<li>위레가토 통합 아이디로 로그인해야 구독할 수 있고, 앱에서 같은 아이디로 로그인하면 이어집니다.</li>
+<li>구독은 해지할 때까지 같은 기간으로 자동 갱신됩니다. 해지는 홈페이지의 “나의 구독”에서 언제든 신청할 수 있습니다. 해지하면 <strong>다음 결제일에 자동 결제되지 않고</strong>, 이미 결제한 기간이 끝날 때까지 쓸 수 있습니다. 앱에서는 홈페이지 구독을 변경하거나 해지할 수 없습니다.</li>
+<li>지금 바로 구독을 시작하는 데 동의하시면 그에 따라 청약철회권이 사라집니다(독일 민법 제356조 제5항). 이 동의는 결제 전에 화면에서 받습니다.</li>
+<li>요금제를 올리면(Pro → Pro+) 바로 바뀌고 남은 기간에 대한 차액만 결제됩니다.</li>
+<li>가격은 결제 화면에 표시되며, 소규모사업자로 부가가치세는 붙지 않습니다(독일 부가가치세법 제19조). 영수증은 이메일로 보내 드립니다.</li>
+<li>아이디를 삭제하기 전에 홈페이지 구독을 먼저 해지해 주세요. 아이디를 삭제한 뒤에는 “나의 구독”에 들어갈 수 없습니다.</li>
+</ul></li>
 </ol>"""),
    ("악보 스캔", """<ol>
 <li>스캔 결과는 AI가 읽은 것으로 <strong>틀리거나 빠진 음표가 있을 수 있습니다.</strong> 연주나 출판에 쓰기 전에 원본과 비교해 확인해 주세요.</li>
@@ -73,9 +82,9 @@ TERMS = {
  "en": {
   "title": "Chiave Terms of Service",
   "h1": "Terms of Service",
-  "meta": [("Effective", "2026-12-26"), ("Version", "1.1"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2026-12-26"), ("Version", "1.2"), ("Operator", "Vicino Labs")],
   "lede": "These terms are the agreement between you and Vicino Labs for using Chiave, a sheet music app. By installing and using the app you agree to them.",
-  "footer": "These terms are effective from 26 December 2026 (version 1.1). Previous version 1.0: 6 November 2026.",
+  "footer": "These terms are effective from 26 December 2026 (version 1.2). Previous versions 1.1: 26 December 2026, 1.0: 6 November 2026. What changed: details on subscriptions bought on our website were added.",
   "other": "Privacy Policy →",
   "sections": [
    ("Scope", "<p>These terms govern the use of the mobile app Chiave (the “app”) provided by Vicino Labs (the “company”).</p>"),
@@ -101,6 +110,15 @@ TERMS = {
 <li>Scan pages have no cash value and cannot be transferred.</li>
 <li>Prices are shown in the store before you buy and may differ by country. Payment and refunds follow each store's rules and process. For digital content, if you agree that use starts immediately, your right of withdrawal may end as far as the law allows; the store's refund process remains available.</li>
 <li>Changes to the monthly pages or plan terms are announced in advance and do not apply to periods already paid.</li>
+<li><strong>Subscriptions bought on our website:</strong> If you subscribe to Chiave Pro and Pro+ on our website (vicinolabs.com/chiave/plus/), your contract is with us and the card payment is handled by Stripe. Website subscriptions are sold <strong>in Europe only (EU, Norway, Iceland, Liechtenstein, Switzerland)</strong>. The following applies instead of what these terms say about store payments, cancellations and refunds.
+<ul>
+<li>You need a welegato ID to subscribe. Sign in to the app with the same ID to use the subscription there.</li>
+<li>The subscription renews automatically for the same period until you cancel. You can cancel at any time under “Your subscription” on the website. After that <strong>you are not charged again</strong>, and the subscription keeps working until the period you paid for ends. A website subscription cannot be changed or cancelled in the app.</li>
+<li>If you agree to start using the subscription right away, your right of withdrawal lapses accordingly (§ 356(5) German Civil Code). We ask for that agreement on screen before payment.</li>
+<li>Moving up a plan (Pro → Pro+) takes effect at once, and only the difference for the remaining time is charged.</li>
+<li>Prices are shown at checkout and no VAT is added (small business, § 19 German VAT Act). The receipt is sent by email.</li>
+<li>Please cancel a website subscription before you delete your ID. Once the ID is deleted, you can no longer open “Your subscription”.</li>
+</ul></li>
 </ol>"""),
    ("Score scanning", """<ol>
 <li>Scan results are read by AI and <strong>can contain wrong or missing notes.</strong> Please check them against the original before performing or publishing.</li>
@@ -131,9 +149,9 @@ TERMS = {
  "de": {
   "title": "Chiave Nutzungsbedingungen",
   "h1": "Nutzungsbedingungen",
-  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.1"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.2"), ("Betreiber", "Vicino Labs")],
   "lede": "Diese Bedingungen regeln die Nutzung von Chiave, einer Noten-App von Vicino Labs. Mit Installation und Nutzung der App stimmen Sie ihnen zu.",
-  "footer": "Diese Bedingungen gelten ab dem 26. Dezember 2026 (Version 1.1). Vorherige Version 1.0: 6. November 2026.",
+  "footer": "Diese Bedingungen gelten ab dem 26. Dezember 2026 (Version 1.2). Frühere Versionen 1.1: 26. Dezember 2026, 1.0: 6. November 2026. Neu: Angaben zu auf unserer Website abgeschlossenen Abos.",
   "other": "Datenschutzerklärung →",
   "sections": [
    ("Geltungsbereich", "<p>Diese Bedingungen regeln die Nutzung der mobilen App Chiave („App“) von Vicino Labs („Anbieter“).</p>"),
@@ -159,6 +177,15 @@ TERMS = {
 <li>Scan-Seiten haben keinen Geldwert und sind nicht übertragbar.</li>
 <li>Preise werden vor dem Kauf im Store angezeigt und können je nach Land abweichen. Zahlung und Erstattung richten sich nach den Regeln und Abläufen des jeweiligen Stores. Bei digitalen Inhalten kann das Widerrufsrecht im gesetzlich zulässigen Umfang erlöschen, wenn Sie dem sofortigen Beginn zustimmen; das Erstattungsverfahren des Stores bleibt möglich.</li>
 <li>Änderungen der monatlichen Seiten oder der Tarifbedingungen kündigen wir vorher an; sie gelten nicht für bereits bezahlte Zeiträume.</li>
+<li><strong>Auf unserer Website abgeschlossene Abos:</strong> Wenn Sie Chiave Pro und Pro+ auf unserer Website (vicinolabs.com/chiave/plus/) abonnieren, sind wir Ihr Vertragspartner; die Kartenzahlung wickelt Stripe ab. Website-Abos verkaufen wir <strong>nur in Europa (EU, Norwegen, Island, Liechtenstein, Schweiz)</strong>. Anstelle der Regelungen zu Zahlung, Kündigung und Erstattung über den Store gilt Folgendes.
+<ul>
+<li>Für das Abo brauchen Sie eine welegato-ID. Melden Sie sich in der App mit derselben ID an, dann gilt es auch dort.</li>
+<li>Das Abo verlängert sich automatisch um denselben Zeitraum, bis Sie kündigen. Kündigen können Sie jederzeit auf der Website unter „Mein Abo“. Danach wird <strong>nichts mehr abgebucht</strong>, und das Abo läuft bis zum Ende des bezahlten Zeitraums weiter. In der App lässt sich ein Website-Abo weder ändern noch kündigen.</li>
+<li>Wenn Sie der sofortigen Nutzung zustimmen, erlischt Ihr Widerrufsrecht entsprechend (§ 356 Abs. 5 BGB). Diese Zustimmung holen wir vor der Zahlung auf dem Bildschirm ein.</li>
+<li>Ein Wechsel nach oben (Pro → Pro+) gilt sofort; berechnet wird nur die Differenz für die restliche Zeit.</li>
+<li>Die Preise stehen auf der Zahlungsseite; Umsatzsteuer wird nicht berechnet (Kleinunternehmer, § 19 UStG). Die Rechnung kommt per E-Mail.</li>
+<li>Bitte kündigen Sie ein Website-Abo, bevor Sie Ihre ID löschen. Ist die ID gelöscht, kommen Sie nicht mehr in den Bereich „Mein Abo“.</li>
+</ul></li>
 </ol>"""),
    ("Notenscan", """<ol>
 <li>Scan-Ergebnisse liest eine KI; sie <strong>können falsche oder fehlende Noten enthalten.</strong> Bitte vergleiche sie vor Aufführung oder Veröffentlichung mit dem Original.</li>
@@ -189,9 +216,9 @@ TERMS = {
  "it": {
   "title": "Chiave — Termini di utilizzo",
   "h1": "Termini di utilizzo",
-  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.1"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.2"), ("Gestore", "Vicino Labs")],
   "lede": "Questi termini regolano l'uso di Chiave, un'app per spartiti di Vicino Labs. Installando e usando l'app li accetti.",
-  "footer": "Questi termini sono in vigore dal 26 dicembre 2026 (versione 1.1). Versione precedente 1.0: 6 novembre 2026.",
+  "footer": "Questi termini sono in vigore dal 26 dicembre 2026 (versione 1.2). Versioni precedenti 1.1: 26 dicembre 2026, 1.0: 6 novembre 2026. Novità: informazioni sugli abbonamenti sottoscritti sul nostro sito.",
   "other": "Informativa sulla privacy →",
   "sections": [
    ("Oggetto", "<p>Questi termini regolano l'uso dell'app mobile Chiave (“app”) fornita da Vicino Labs (“fornitore”).</p>"),
@@ -217,6 +244,15 @@ TERMS = {
 <li>Le pagine di scansione non hanno valore in denaro e non sono trasferibili.</li>
 <li>I prezzi sono indicati nello store prima dell’acquisto e possono variare da paese a paese. Pagamenti e rimborsi seguono le regole e le procedure di ciascuno store. Per i contenuti digitali, se accetti l'inizio immediato dell'uso, il diritto di recesso può estinguersi nei limiti di legge; la procedura di rimborso dello store resta disponibile.</li>
 <li>Le modifiche alle pagine mensili o alle condizioni dei piani vengono annunciate prima e non valgono per periodi già pagati.</li>
+<li><strong>Abbonamenti sottoscritti sul nostro sito:</strong> se ti abboni a Chiave Pro e Pro+ sul nostro sito (vicinolabs.com/chiave/plus/), il contratto è con noi e il pagamento con carta è gestito da Stripe. Gli abbonamenti dal sito sono venduti <strong>solo in Europa (UE, Norvegia, Islanda, Liechtenstein, Svizzera)</strong>. Al posto di quanto previsto per pagamenti, disdette e rimborsi degli store vale quanto segue.
+<ul>
+<li>Per abbonarti serve un welegato ID. Accedi all'app con lo stesso ID per usare lì l'abbonamento.</li>
+<li>L'abbonamento si rinnova automaticamente per lo stesso periodo finché non lo disdici. Puoi disdirlo in qualsiasi momento sul sito, nella pagina del tuo abbonamento. Da quel momento <strong>non ti viene addebitato altro</strong> e l'abbonamento resta attivo fino alla fine del periodo già pagato. Dall'app un abbonamento del sito non si può né modificare né disdire.</li>
+<li>Se accetti di usare subito l'abbonamento, il diritto di recesso si estingue di conseguenza (§ 356, comma 5, del Codice civile tedesco). Chiediamo questo consenso a schermo prima del pagamento.</li>
+<li>Il passaggio a un piano superiore (Pro → Pro+) ha effetto immediato e paghi solo la differenza per il tempo restante.</li>
+<li>I prezzi sono indicati nella pagina di pagamento e non viene applicata l'IVA (piccolo imprenditore, § 19 della legge tedesca sull'IVA). La ricevuta arriva via e-mail.</li>
+<li>Disdici l'abbonamento del sito prima di eliminare il tuo ID: dopo non potrai più aprire la pagina del tuo abbonamento.</li>
+</ul></li>
 </ol>"""),
    ("Scansione degli spartiti", """<ol>
 <li>I risultati della scansione sono letti da un'AI e <strong>possono contenere note errate o mancanti.</strong> Confrontali con l'originale prima di eseguirli o pubblicarli.</li>

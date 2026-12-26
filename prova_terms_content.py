@@ -18,9 +18,9 @@ TERMS = {
  "ko": {
   "title": "프로바(Prova) 이용약관",
   "h1": "이용약관",
-  "meta": [("시행일", "2026.11.07"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2026.12.26"), ("버전", "1.1"), ("운영자", "Vicino Labs")],
   "lede": "본 약관은 Vicino Labs가 만든 레슨·연습 녹음 앱 프로바(Prova)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.",
-  "footer": "본 약관은 2026년 11월 7일부터 시행됩니다 (버전 1.0).",
+  "footer": "본 약관은 2026년 12월 26일부터 시행됩니다 (버전 1.1). 이전 버전 1.0: 2026년 11월 7일. 이번 변경: 홈페이지에서 산 구독에 관한 내용을 더했습니다.",
   "other": "개인정보처리방침 보기 →",
   "sections": [
    ("목적", "<p>본 약관은 Vicino Labs(이하 “회사”)가 제공하는 모바일 앱 프로바(Prova, 이하 “앱”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p>"),
@@ -62,6 +62,15 @@ TERMS = {
 <li>렛지 악보와 프로바를 함께 구독하는 분 등에게 할인 같은 제안이 표시될 수 있으며, 그 조건은 제안이 표시될 때 안내합니다.</li>
 <li>가격은 구매 전에 스토어 결제 화면에 표시되며, 나라마다 다를 수 있습니다. 결제·환불은 각 스토어의 정책과 절차에 따릅니다. 디지털 콘텐츠의 특성상, 구매 즉시 이용이 시작되는 데 동의하면 법이 허용하는 범위에서 청약철회권이 소멸할 수 있으며, 이 경우에도 스토어의 환불 절차는 이용할 수 있습니다.</li>
 <li>구독에 포함된 AI 시간이나 클라우드 용량 등의 조건을 바꿀 때는 미리 알리며, 이미 결제한 기간과 이미 충전한 시간에는 적용하지 않습니다.</li>
+<li><strong>홈페이지에서 구독한 경우:</strong> 저희 홈페이지(vicinolabs.com/prova/plus/)에서 Prova Plus를 구독하면 계약 상대방은 회사이고, 카드 결제는 Stripe가 대행합니다. 홈페이지 구독은 <strong>유럽(EU, 노르웨이, 아이슬란드, 리히텐슈타인, 스위스)에서만</strong> 판매합니다. 이 약관에서 스토어의 결제·해지·환불에 관한 부분 대신 다음이 적용됩니다.
+<ul>
+<li>위레가토 통합 아이디로 로그인해야 구독할 수 있고, 앱에서 같은 아이디로 로그인하면 이어집니다.</li>
+<li>구독은 해지할 때까지 같은 기간으로 자동 갱신됩니다. 해지는 홈페이지의 “나의 구독”에서 언제든 신청할 수 있습니다. 해지하면 <strong>다음 결제일에 자동 결제되지 않고</strong>, 이미 결제한 기간이 끝날 때까지 쓸 수 있습니다. 앱에서는 홈페이지 구독을 변경하거나 해지할 수 없습니다.</li>
+<li>지금 바로 구독을 시작하는 데 동의하시면 그에 따라 청약철회권이 사라집니다(독일 민법 제356조 제5항). 이 동의는 결제 전에 화면에서 받습니다.</li>
+<li>요금제를 올리면(10 GB → 50 GB) 바로 바뀌고 남은 기간에 대한 차액만 결제됩니다.</li>
+<li>가격은 결제 화면에 표시되며, 소규모사업자로 부가가치세는 붙지 않습니다(독일 부가가치세법 제19조). 영수증은 이메일로 보내 드립니다.</li>
+<li>아이디를 삭제하기 전에 홈페이지 구독을 먼저 해지해 주세요. 아이디를 삭제한 뒤에는 “나의 구독”에 들어갈 수 없습니다.</li>
+</ul></li>
 </ol>"""),
    ("클라우드 (Plus)", """<ol>
 <li>Plus를 구독하고 로그인하면 테이크의 오디오와 테이크 정보를 같은 아이디의 기기들에 맞춥니다. 영상은 이용자가 별표하거나 고른 테이크만 올립니다.</li>
@@ -96,9 +105,9 @@ TERMS = {
  "en": {
   "title": "Prova Terms of Service",
   "h1": "Terms of Service",
-  "meta": [("Effective", "2026-11-07"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2026-12-26"), ("Version", "1.1"), ("Operator", "Vicino Labs")],
   "lede": "These terms are the agreement between you and Vicino Labs for using Prova, an app for recording lessons and practice. By installing and using the app you agree to them.",
-  "footer": "These terms are effective from 7 November 2026 (version 1.0).",
+  "footer": "These terms are effective from 26 December 2026 (version 1.1). Previous version 1.0: 7 November 2026. What changed: details on subscriptions bought on our website were added.",
   "other": "Privacy Policy →",
   "sections": [
    ("Scope", "<p>These terms govern the use of the mobile app Prova (the “app”) provided by Vicino Labs (the “company”).</p>"),
@@ -140,6 +149,15 @@ TERMS = {
 <li>Offers, such as a discount for people who subscribe to both Leggii and Prova, may be shown; their conditions are explained when the offer is shown.</li>
 <li>Prices are shown in the store before you buy and may differ by country. Payment and refunds follow each store's rules and process. For digital content, if you agree that use starts immediately, your right of withdrawal may end as far as the law allows; the store's refund process remains available.</li>
 <li>Changes to the AI time or cloud space included in a subscription are announced in advance and do not apply to periods already paid or time already topped up.</li>
+<li><strong>Subscriptions bought on our website:</strong> If you subscribe to Prova Plus on our website (vicinolabs.com/prova/plus/), your contract is with us and the card payment is handled by Stripe. Website subscriptions are sold <strong>in Europe only (EU, Norway, Iceland, Liechtenstein, Switzerland)</strong>. The following applies instead of what these terms say about store payments, cancellations and refunds.
+<ul>
+<li>You need a welegato ID to subscribe. Sign in to the app with the same ID to use the subscription there.</li>
+<li>The subscription renews automatically for the same period until you cancel. You can cancel at any time under “Your subscription” on the website. After that <strong>you are not charged again</strong>, and the subscription keeps working until the period you paid for ends. A website subscription cannot be changed or cancelled in the app.</li>
+<li>If you agree to start using the subscription right away, your right of withdrawal lapses accordingly (§ 356(5) German Civil Code). We ask for that agreement on screen before payment.</li>
+<li>Moving up a plan (10 GB → 50 GB) takes effect at once, and only the difference for the remaining time is charged.</li>
+<li>Prices are shown at checkout and no VAT is added (small business, § 19 German VAT Act). The receipt is sent by email.</li>
+<li>Please cancel a website subscription before you delete your ID. Once the ID is deleted, you can no longer open “Your subscription”.</li>
+</ul></li>
 </ol>"""),
    ("Cloud (Plus)", """<ol>
 <li>With Plus and signed in, the audio and details of your takes are kept the same on the devices of your ID. Video is uploaded only for takes you star or choose.</li>
@@ -174,9 +192,9 @@ TERMS = {
  "de": {
   "title": "Prova Nutzungsbedingungen",
   "h1": "Nutzungsbedingungen",
-  "meta": [("Gültig ab", "07.11.2026"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.1"), ("Betreiber", "Vicino Labs")],
   "lede": "Diese Bedingungen regeln die Nutzung von Prova, einer App von Vicino Labs zum Aufnehmen von Unterricht und Üben. Mit Installation und Nutzung der App stimmen Sie ihnen zu.",
-  "footer": "Diese Bedingungen gelten ab dem 7. November 2026 (Version 1.0).",
+  "footer": "Diese Bedingungen gelten ab dem 26. Dezember 2026 (Version 1.1). Vorherige Version 1.0: 7. November 2026. Neu: Angaben zu auf unserer Website abgeschlossenen Abos.",
   "other": "Datenschutzerklärung →",
   "sections": [
    ("Geltungsbereich", "<p>Diese Bedingungen regeln die Nutzung der mobilen App Prova („App“) von Vicino Labs („Anbieter“).</p>"),
@@ -218,6 +236,15 @@ TERMS = {
 <li>Es können Angebote angezeigt werden, etwa ein Rabatt für Personen, die Leggii und Prova abonnieren; die Bedingungen werden mit dem Angebot erklärt.</li>
 <li>Preise werden vor dem Kauf im Store angezeigt und können je nach Land abweichen. Zahlung und Erstattung richten sich nach den Regeln und Abläufen des jeweiligen Stores. Bei digitalen Inhalten kann das Widerrufsrecht im gesetzlich zulässigen Umfang erlöschen, wenn Sie dem sofortigen Beginn zustimmen; das Erstattungsverfahren des Stores bleibt möglich.</li>
 <li>Änderungen der in einem Abo enthaltenen KI-Zeit oder des Cloud-Speichers kündigen wir vorher an; sie gelten nicht für bereits bezahlte Zeiträume oder bereits aufgeladene Zeit.</li>
+<li><strong>Auf unserer Website abgeschlossene Abos:</strong> Wenn Sie Prova Plus auf unserer Website (vicinolabs.com/prova/plus/) abonnieren, sind wir Ihr Vertragspartner; die Kartenzahlung wickelt Stripe ab. Website-Abos verkaufen wir <strong>nur in Europa (EU, Norwegen, Island, Liechtenstein, Schweiz)</strong>. Anstelle der Regelungen zu Zahlung, Kündigung und Erstattung über den Store gilt Folgendes.
+<ul>
+<li>Für das Abo brauchen Sie eine welegato-ID. Melden Sie sich in der App mit derselben ID an, dann gilt es auch dort.</li>
+<li>Das Abo verlängert sich automatisch um denselben Zeitraum, bis Sie kündigen. Kündigen können Sie jederzeit auf der Website unter „Mein Abo“. Danach wird <strong>nichts mehr abgebucht</strong>, und das Abo läuft bis zum Ende des bezahlten Zeitraums weiter. In der App lässt sich ein Website-Abo weder ändern noch kündigen.</li>
+<li>Wenn Sie der sofortigen Nutzung zustimmen, erlischt Ihr Widerrufsrecht entsprechend (§ 356 Abs. 5 BGB). Diese Zustimmung holen wir vor der Zahlung auf dem Bildschirm ein.</li>
+<li>Ein Wechsel nach oben (10 GB → 50 GB) gilt sofort; berechnet wird nur die Differenz für die restliche Zeit.</li>
+<li>Die Preise stehen auf der Zahlungsseite; Umsatzsteuer wird nicht berechnet (Kleinunternehmer, § 19 UStG). Die Rechnung kommt per E-Mail.</li>
+<li>Bitte kündigen Sie ein Website-Abo, bevor Sie Ihre ID löschen. Ist die ID gelöscht, kommen Sie nicht mehr in den Bereich „Mein Abo“.</li>
+</ul></li>
 </ol>"""),
    ("Cloud (Plus)", """<ol>
 <li>Mit Plus und Anmeldung werden Ton und Angaben Ihrer Takes auf den Geräten Ihrer ID gleich gehalten. Videos werden nur bei Takes hochgeladen, die Sie markieren oder auswählen.</li>
@@ -252,9 +279,9 @@ TERMS = {
  "it": {
   "title": "Prova — Termini di utilizzo",
   "h1": "Termini di utilizzo",
-  "meta": [("In vigore dal", "07.11.2026"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.1"), ("Gestore", "Vicino Labs")],
   "lede": "Questi termini regolano l'uso di Prova, un'app di Vicino Labs per registrare lezioni e studio. Installando e usando l'app li accetti.",
-  "footer": "Questi termini sono in vigore dal 7 novembre 2026 (versione 1.0).",
+  "footer": "Questi termini sono in vigore dal 26 dicembre 2026 (versione 1.1). Versione precedente 1.0: 7 novembre 2026. Novità: informazioni sugli abbonamenti sottoscritti sul nostro sito.",
   "other": "Informativa sulla privacy →",
   "sections": [
    ("Oggetto", "<p>Questi termini regolano l'uso dell'app mobile Prova (“app”) fornita da Vicino Labs (“fornitore”).</p>"),
@@ -296,6 +323,15 @@ TERMS = {
 <li>Possono essere mostrate offerte, ad esempio uno sconto per chi si abbona sia a Leggii sia a Prova; le condizioni sono spiegate insieme all'offerta.</li>
 <li>I prezzi sono indicati nello store prima dell’acquisto e possono variare da paese a paese. Pagamenti e rimborsi seguono le regole e le procedure di ciascuno store. Per i contenuti digitali, se accetti l'inizio immediato dell'uso, il diritto di recesso può estinguersi nei limiti di legge; la procedura di rimborso dello store resta disponibile.</li>
 <li>Le modifiche al tempo AI o allo spazio cloud inclusi in un abbonamento vengono annunciate prima e non valgono per periodi già pagati o tempo già ricaricato.</li>
+<li><strong>Abbonamenti sottoscritti sul nostro sito:</strong> se ti abboni a Prova Plus sul nostro sito (vicinolabs.com/prova/plus/), il contratto è con noi e il pagamento con carta è gestito da Stripe. Gli abbonamenti dal sito sono venduti <strong>solo in Europa (UE, Norvegia, Islanda, Liechtenstein, Svizzera)</strong>. Al posto di quanto previsto per pagamenti, disdette e rimborsi degli store vale quanto segue.
+<ul>
+<li>Per abbonarti serve un welegato ID. Accedi all'app con lo stesso ID per usare lì l'abbonamento.</li>
+<li>L'abbonamento si rinnova automaticamente per lo stesso periodo finché non lo disdici. Puoi disdirlo in qualsiasi momento sul sito, nella pagina del tuo abbonamento. Da quel momento <strong>non ti viene addebitato altro</strong> e l'abbonamento resta attivo fino alla fine del periodo già pagato. Dall'app un abbonamento del sito non si può né modificare né disdire.</li>
+<li>Se accetti di usare subito l'abbonamento, il diritto di recesso si estingue di conseguenza (§ 356, comma 5, del Codice civile tedesco). Chiediamo questo consenso a schermo prima del pagamento.</li>
+<li>Il passaggio a un piano superiore (10 GB → 50 GB) ha effetto immediato e paghi solo la differenza per il tempo restante.</li>
+<li>I prezzi sono indicati nella pagina di pagamento e non viene applicata l'IVA (piccolo imprenditore, § 19 della legge tedesca sull'IVA). La ricevuta arriva via e-mail.</li>
+<li>Disdici l'abbonamento del sito prima di eliminare il tuo ID: dopo non potrai più aprire la pagina del tuo abbonamento.</li>
+</ul></li>
 </ol>"""),
    ("Cloud (Plus)", """<ol>
 <li>Con Plus e l'accesso, audio e dati delle take restano uguali sui dispositivi del tuo ID. Il video viene caricato solo per le take che contrassegni con la stella o scegli.</li>
