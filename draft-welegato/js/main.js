@@ -1,20 +1,20 @@
-import { cityName, eventsFor, jobsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss215";
+import { cityName, eventsFor, jobsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss216";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss215";
-import { ui } from "./ui_text.js?v=swiss215";
-import { initConsent, consentText } from "./features/consent.js?v=swiss215";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss215";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss215";
-import { errText } from "./errors.js?v=swiss215";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss215";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss215";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss215";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss215";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss215";
-import { applyHelpText } from "./help_text.js?v=swiss215";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss215";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss215";
-import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss215";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss216";
+import { ui } from "./ui_text.js?v=swiss216";
+import { initConsent, consentText } from "./features/consent.js?v=swiss216";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss216";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss216";
+import { errText } from "./errors.js?v=swiss216";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss216";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss216";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss216";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss216";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss216";
+import { applyHelpText } from "./help_text.js?v=swiss216";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss216";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss216";
+import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss216";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,18 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss215";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss215";
-import { openProRegister } from "./features/pro_register.js?v=swiss215";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss215";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss215";
-import { showReturnError } from "./features/account_settings.js?v=swiss215";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss215";
-import { openChatThread } from "./features/consults.js?v=swiss215";
-import { subscribeConversation } from "./features/realtime.js?v=swiss215";
-import { openRegionModal } from "./features/region.js?v=swiss215";
-import { openSupportSheet } from "./features/support.js?v=swiss215";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss216";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss216";
+import { openProRegister } from "./features/pro_register.js?v=swiss216";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss216";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss216";
+import { showReturnError } from "./features/account_settings.js?v=swiss216";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss216";
+import { openChatThread } from "./features/consults.js?v=swiss216";
+import { subscribeConversation } from "./features/realtime.js?v=swiss216";
+import { openRegionModal } from "./features/region.js?v=swiss216";
+import { openSupportSheet } from "./features/support.js?v=swiss216";
+const BLOG_TAB = { ko: ["블로그", "/ko/blog/"] }; // 블로그 메뉴: 글이 모인 언어만. _src/seo_pages.py 의 BLOG_TAB 과 같게
 const STUDY_PAGES = { ko: "/ko/music-study/", de: "/de/musikstudium/", en: "/en/study-music/", it: "/it/studiare-musica/", fr: "/fr/etudier-la-musique/" };
 
 const _navLang = (navigator.language || "").toLowerCase();
@@ -361,11 +362,12 @@ async function loadMemberData() {
 function paintHeroCounts() {
   const d = COPY[lang], c = STORE.heroCounts || {};
   const item = (k) => {
+    if (k === "tabBlog") return BLOG_TAB[lang] ? `<a href="${BLOG_TAB[lang][1]}" data-hero-study>${esc(BLOG_TAB[lang][0])}</a>` : "";
     if (k === "tabStudy") return STUDY_PAGES[lang] ? `<a href="${STUDY_PAGES[lang]}" data-hero-study>${esc(d[k])}</a>` : "";
     return `<button type="button" data-hero-tab="${k.slice(3).toLowerCase()}">${esc(d[k])}${typeof c[k] === "number" ? ` <b>${c[k]}</b>` : ""}</button>`;
   };
   const put = (id, keys) => { const el = document.getElementById(id); if (el) el.innerHTML = keys.map(item).join(""); };
-  put("heroCountPill", ["tabPros", "tabStudents", "tabJobs", "tabEvents", "tabStudy", "tabNews"]);
+  put("heroCountPill", ["tabPros", "tabStudents", "tabJobs", "tabEvents", "tabStudy", "tabBlog", "tabNews"]);
   put("heroCountPillShort", ["tabPros", "tabJobs", "tabEvents", "tabStudy"]);
   fitHeroMenu();
 }
@@ -1704,6 +1706,8 @@ function applyLang(next) {
   const d = COPY[lang];
   paintHeroCounts();
   const studyTab = document.getElementById("studyTab"); // 유학·입시: 페이지가 있는 다섯 언어에서만 보인다
+  const blogTab = document.getElementById("blogTab");
+  if (blogTab) { const b = BLOG_TAB[lang]; blogTab.hidden = !b; blogTab.style.display = b ? "" : "none"; if (b) { blogTab.textContent = b[0]; blogTab.href = b[1]; } }
   if (studyTab) { studyTab.hidden = !STUDY_PAGES[lang]; studyTab.style.display = STUDY_PAGES[lang] ? "" : "none"; if (STUDY_PAGES[lang]) studyTab.href = STUDY_PAGES[lang]; }
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const k = el.getAttribute("data-i18n");
@@ -1949,6 +1953,7 @@ function renderMobileTabMenu() {
     ["jobs", d.tabJobs || "Auditions & Jobs", cntOf("cntJobs")],
     ["events", d.tabEvents || "Termine", cntOf("cntEvents")],
     ...(STUDY_PAGES[lang] ? [["study", d.tabStudy, ""]] : []),
+    ...(BLOG_TAB[lang] ? [["blog", BLOG_TAB[lang][0], ""]] : []),
     ["news", d.tabNews || "News", cntOf("cntNews")],
   ];
   const isLoggedIn = !!getSession();
@@ -1968,6 +1973,7 @@ function renderMobileTabMenu() {
     b.addEventListener("click", () => {
       const k = b.getAttribute("data-mtab");
       if (k === "study") { location.href = STUDY_PAGES[lang]; return; }
+      if (k === "blog") { location.href = BLOG_TAB[lang][1]; return; }
       document.querySelector(`.mode-tabs .m-tab[data-tab="${k}"]`)?.click();
       mobileMenuBtn.closest(".nav-right")?.classList.remove("is-menu-open");
       mobileTabMenu.style.display = "none";
