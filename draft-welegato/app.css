@@ -1428,3 +1428,9 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 body.is-hero .nav:not(.is-scrolled) { pointer-events: none; }
 body.is-hero .nav:not(.is-scrolled) :is(.brand, .nav-right) { pointer-events: auto; }
 @media (max-width: 900px) { .split-center-pill.is-short { padding: 1px 6px; } .split-center-pill :is(button, a) { padding: 10px 7px; } }
+
+/* 휴대폰: 메뉴를 옆으로 밀지 않고 다음 줄로 내린다(2026-12-26 대표님) */
+@media (max-width: 820px) {
+  .ws-top-opera .tabs-row .mode-tabs { flex-wrap: wrap !important; overflow-x: visible !important; gap: 0 18px !important; }
+  .ws-top-opera .tabs-row .m-tab { min-height: 40px; }
+}

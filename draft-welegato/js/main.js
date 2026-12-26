@@ -1,20 +1,20 @@
-import { cityName, eventsFor, jobsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss216";
+import { cityName, eventsFor, jobsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss219";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss216";
-import { ui } from "./ui_text.js?v=swiss216";
-import { initConsent, consentText } from "./features/consent.js?v=swiss216";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss216";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss216";
-import { errText } from "./errors.js?v=swiss216";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss216";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss216";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss216";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss216";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss216";
-import { applyHelpText } from "./help_text.js?v=swiss216";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss216";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss216";
-import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss216";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss219";
+import { ui } from "./ui_text.js?v=swiss219";
+import { initConsent, consentText } from "./features/consent.js?v=swiss219";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss219";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss219";
+import { errText } from "./errors.js?v=swiss219";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss219";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss219";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss219";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss219";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss219";
+import { applyHelpText } from "./help_text.js?v=swiss219";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss219";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss219";
+import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss219";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss216";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss216";
-import { openProRegister } from "./features/pro_register.js?v=swiss216";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss216";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss216";
-import { showReturnError } from "./features/account_settings.js?v=swiss216";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss216";
-import { openChatThread } from "./features/consults.js?v=swiss216";
-import { subscribeConversation } from "./features/realtime.js?v=swiss216";
-import { openRegionModal } from "./features/region.js?v=swiss216";
-import { openSupportSheet } from "./features/support.js?v=swiss216";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss219";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss219";
+import { openProRegister } from "./features/pro_register.js?v=swiss219";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss219";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss219";
+import { showReturnError } from "./features/account_settings.js?v=swiss219";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss219";
+import { openChatThread } from "./features/consults.js?v=swiss219";
+import { subscribeConversation } from "./features/realtime.js?v=swiss219";
+import { openRegionModal } from "./features/region.js?v=swiss219";
+import { openSupportSheet } from "./features/support.js?v=swiss219";
 const BLOG_TAB = { ko: ["블로그", "/ko/blog/"] }; // 블로그 메뉴: 글이 모인 언어만. _src/seo_pages.py 의 BLOG_TAB 과 같게
 const STUDY_PAGES = { ko: "/ko/music-study/", de: "/de/musikstudium/", en: "/en/study-music/", it: "/it/studiare-musica/", fr: "/fr/etudier-la-musique/" };
 
@@ -57,6 +57,7 @@ let lang = PAGE_LANG ? PAGE_LANG : inLink.lang ? inLink.lang : SUPPORTED_LANGS.i
 let view = "hero"; // "hero" | "app" (separate views — no scrolling from hero into marketplace!)
 let tab = "pros";
 let hiddenProCount = 0;
+let totalMembers = 0;
 let pointBalance = 0;
 let favIds = new Set();
 try { favIds = new Set(JSON.parse(localStorage.getItem("wl_draft_favs") || "[]")); } catch {}
@@ -364,10 +365,10 @@ function paintHeroCounts() {
   const item = (k) => {
     if (k === "tabBlog") return BLOG_TAB[lang] ? `<a href="${BLOG_TAB[lang][1]}" data-hero-study>${esc(BLOG_TAB[lang][0])}</a>` : "";
     if (k === "tabStudy") return STUDY_PAGES[lang] ? `<a href="${STUDY_PAGES[lang]}" data-hero-study>${esc(d[k])}</a>` : "";
-    return `<button type="button" data-hero-tab="${k.slice(3).toLowerCase()}">${esc(d[k])}${typeof c[k] === "number" ? ` <b>${c[k]}</b>` : ""}</button>`;
+    return `<button type="button" data-hero-tab="${k.slice(3).toLowerCase()}">${esc(d[k])}${typeof c[k] === "number" || typeof c[k] === "string" ? ` <b>${c[k]}</b>` : ""}</button>`;
   };
   const put = (id, keys) => { const el = document.getElementById(id); if (el) el.innerHTML = keys.map(item).join(""); };
-  put("heroCountPill", ["tabPros", "tabStudents", "tabJobs", "tabEvents", "tabStudy", "tabBlog", "tabNews"]);
+  put("heroCountPill", ["tabPros", "tabStudents", "tabJobs", "tabEvents", "tabNews", "tabStudy", "tabBlog"]);
   put("heroCountPillShort", ["tabPros", "tabJobs", "tabEvents", "tabStudy"]);
   fitHeroMenu();
 }
@@ -409,11 +410,12 @@ async function loadData() {
       }
       return await sbRpc("public_pros").catch(() => []);
     };
-    const [reqCntRpc, pros, hiddenCnt, totalProRpc, adminProsList, students, jobs, events, news] = await Promise.all([
+    const [reqCntRpc, pros, hiddenCnt, totalProRpc, totalMemberRpc, adminProsList, students, jobs, events, news] = await Promise.all([
       (session ? Promise.resolve(null) : sbRpc("lesson_request_count").catch(() => null)),
       loadPros(),
       sbRpc("members_only_pro_count").catch(() => 0),
       sbRpc("total_pro_count").catch(() => 0),
+      sbRpc("total_member_count").catch(() => 0),
       (session && isAdminSession() ? sbRpc("admin_list_pros").catch(() => null) : Promise.resolve(null)),
       (session
         ? sbRpc("get_lesson_requests_v3", {
@@ -447,12 +449,14 @@ async function loadData() {
     const adminTotalPros = Array.isArray(adminProsList) ? adminProsList.length : 0;
     const rpcTotal = typeof totalProRpc === "number" ? totalProRpc : (parseInt(totalProRpc, 10) || 0);
     const totalPros = rpcTotal > 0 ? rpcTotal : (adminTotalPros > 0 ? adminTotalPros : (session ? STORE.pros.length : (STORE.pros.length + hiddenProCount)));
-    document.getElementById("cntPros").textContent = totalPros;
+    // 선생님/전체 회원(2026-12-26 대표님). 전체를 못 받으면 선생님 수만.
+    totalMembers = Number(totalMemberRpc) > totalPros ? Number(totalMemberRpc) : 0;
+    document.getElementById("cntPros").textContent = totalMembers ? `${totalPros}/${totalMembers}` : totalPros;
     document.getElementById("cntStudents").textContent = requestCount();
     document.getElementById("cntJobs").textContent = STORE.jobs.length;
     document.getElementById("cntEvents").textContent = STORE.events.length;
     document.getElementById("cntNews").textContent = STORE.news.length;
-    STORE.heroCounts = { tabPros: totalPros, tabStudents: session ? requestCount() : reqCntRpc, tabJobs: STORE.jobs.length, tabEvents: STORE.events.length, tabNews: STORE.news.length };
+    STORE.heroCounts = { tabPros: totalMembers ? `${totalPros}/${totalMembers}` : totalPros, tabStudents: session ? requestCount() : reqCntRpc, tabJobs: STORE.jobs.length, tabEvents: STORE.events.length, tabNews: STORE.news.length };
     if (session) await loadMemberData();
     syncAuthUI();
     updateCountryOptions();
@@ -1568,6 +1572,7 @@ function render() {
     const nonPartnerItems = items.filter((p) => !p.is_partner);
     const shown = session ? nonPartnerItems : nonPartnerItems.slice(0, PUBLIC_PRO_LIMIT);
     document.getElementById("statusText").textContent = (!session && totalAll > PUBLIC_PRO_LIMIT) ? d.previewNote(shown.length, totalAll) : d.results(totalAll);
+    if (totalMembers) document.getElementById("statusText").textContent += ` · ${d.memberTotal(totalMembers)}`;
     if (!items.length && !allPartners.length) { box.innerHTML = `<div class="empty">${esc(d.empty)}</div>`; return; }
     const bannerHtml = `<div class="want-banner" style="grid-column:1 / -1;background:#FCF9F4;border:1px solid #E9E0D1;border-radius:14px;padding:15px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:0;">
       <div class="want-banner-text">
@@ -1952,9 +1957,9 @@ function renderMobileTabMenu() {
     ["students", d.tabStudents || "Gesuche", cntOf("cntStudents")],
     ["jobs", d.tabJobs || "Auditions & Jobs", cntOf("cntJobs")],
     ["events", d.tabEvents || "Termine", cntOf("cntEvents")],
+    ["news", d.tabNews || "News", cntOf("cntNews")],
     ...(STUDY_PAGES[lang] ? [["study", d.tabStudy, ""]] : []),
     ...(BLOG_TAB[lang] ? [["blog", BLOG_TAB[lang][0], ""]] : []),
-    ["news", d.tabNews || "News", cntOf("cntNews")],
   ];
   const isLoggedIn = !!getSession();
   const favTxt = document.getElementById("navFavBtn")?.textContent?.trim() || "♥ 0";
