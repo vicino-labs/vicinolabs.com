@@ -378,6 +378,18 @@ export const HELP_TEXT = {
  }
 };
 
+// 마스터클래스 타일은 선생님 찾기가 아니라 음악 일정의 마스터클래스 페이지로 간다(2026-12-26).
+const MASTERCLASS = {
+  de: ["Meisterkurse", "Kurse mit bekannten Künstlerinnen und Künstlern"],
+  ko: ["마스터클래스", "세계적인 음악가에게 배우는 특별 수업"],
+  en: ["Masterclasses", "Study with leading artists"],
+  it: ["Masterclass", "Studiare con grandi artisti"],
+  fr: ["Masterclasses", "Travailler avec de grands artistes"],
+  es: ["Clases magistrales", "Aprender con grandes artistas"],
+  zh: ["大师课", "跟随知名音乐家学习"],
+  ru: ["Мастер-классы", "Занятия с известными артистами"],
+};
+
 export function applyHelpText(lang) {
   const box = document.getElementById("helpSection");
   if (!box) return;
@@ -385,7 +397,9 @@ export function applyHelpText(lang) {
   box.querySelector("h2").textContent = t.title;
   box.querySelector(".help-lead").textContent = t.lead;
   box.querySelector(".help-region").textContent = t.region;
-  box.querySelectorAll(".help-field").forEach((a, i) => {
+  const mc = box.querySelector('[data-cat="masterclass"]');
+  if (mc) [mc.querySelector("b").textContent, mc.querySelector("span").textContent] = MASTERCLASS[lang] || MASTERCLASS.de;
+  box.querySelectorAll('.help-field:not([data-cat="masterclass"])').forEach((a, i) => {
     const off = a.dataset.cat === "interpretation" && lang !== "ko"; // 통역·정착 도움은 한국어에만(대표님)
     a.querySelector("b").textContent = off ? "" : t.fields[i][0];
     a.querySelector("span").textContent = off ? "" : t.fields[i][1];

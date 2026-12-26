@@ -1309,6 +1309,7 @@ label > input[type="checkbox"], label > input[type="radio"] { flex: 0 0 auto; wi
 .help-fields { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 0; margin: 0; padding: 0; list-style: none; }
 .help-fields li { flex: 0 0 20%; padding: 0 9px; }
 .help-fields li[hidden] { display: none; }
+@media (min-width: 1000px) { html:lang(ko) .help-fields li { flex-basis: 16.666%; } } /* 한국어만 열한 개: 여섯 개와 다섯 개로 */
 .help-field { display: flex; flex-direction: column; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
 .help-field img { width: 124px; height: 124px; margin-bottom: 8px; border-radius: 50%; object-fit: cover; transition: box-shadow 200ms ease; }
 .help-field:hover img, .help-field:focus-visible img { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--wine); }

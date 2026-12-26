@@ -1857,7 +1857,7 @@ document.querySelectorAll(".qcat").forEach((b) => b.addEventListener("click", ()
   document.getElementById("qInput").value = b.dataset.qq || "";
   jumpTab("pros");
 }));
-document.querySelectorAll(".help-field").forEach((a) => a.addEventListener("click", (e) => {
+document.querySelectorAll('.help-field:not([data-cat="masterclass"])').forEach((a) => a.addEventListener("click", (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   document.getElementById("qInput").value = searchText({ cat: PRO_CATS.indexOf(a.dataset.cat) }, lang);
