@@ -1,259 +1,137 @@
-"""파우사(Pausa) 이용약관 본문 (ko/en/de/it). pausa_legal.py가 HTML로 만든다.
+# -*- coding: utf-8 -*-
+# 파우자 이용약관 2.0 (2026-12-26). 페이지는 pausa_legal_v2.py 가 만듭니다.
+T={}
+T['ko']=dict(title='파우자(Pausa) 이용약관',h1='이용약관',meta=[('시행일','2026.12.26'),('버전','2.0'),('운영자','Vicino Labs')],
+lede='본 약관은 Vicino Labs가 만든 사운드 앱 파우자(Pausa)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.',footer='본 약관은 2026년 12월 26일부터 시행됩니다 (버전 2.0).',s=[
+('목적',['본 약관은 Vicino Labs(이하 “회사”)가 제공하는 모바일 앱 파우자(Pausa, 이하 “앱”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.']),
+('사업자 정보',['@op']),
+('약관의 효력과 변경',[['본 약관은 앱 안 또는 회사가 정한 방법으로 게시하면 효력이 생깁니다.','회사는 관련 법령을 위반하지 않는 범위에서 약관을 고칠 수 있으며, 시행일과 변경 이유를 미리 알립니다.','변경된 약관에 동의하지 않으면 앱 이용을 멈추고 삭제할 수 있습니다.']]),
+('서비스 내용',[['<b>장면과 소리:</b> 장면을 고르고 소리를 섞습니다. 나만의 믹스로 저장하는 기능은 구독에 들어 있습니다.','<b>자리 고르기:</b> 카페의 자리에 따라 소리의 방향과 거리가 달라집니다.','<b>바이노럴 비트:</b> 기기에서 바로 만드는 소리로, 왼쪽과 오른쪽 귀에 서로 다른 음을 들려줍니다. 헤드폰으로 들어야 합니다.','<b>취침 타이머:</b> 정한 시간이 지나면 소리가 천천히 작아지며 꺼집니다.','<b>호흡:</b> 원을 따라 숨을 고릅니다. 호흡 원은 무료이고, 일부 안내 리추얼은 구독에 들어 있습니다.','<b>연주 무대 도구:</b> 미리 서 보기, 숨 고르기, 조율음과 첫 음을 돕습니다.','<b>날씨, 쉼표 기록, 홈 화면 위젯</b>','일부 소리는 처음 쓸 때 인터넷에서 내려받습니다. 받은 뒤에는 인터넷 없이도 재생됩니다.','로그인 없이 모두 쓸 수 있고 광고가 없습니다. 원하시면 위레가토 아이디로 로그인할 수 있으며, 로그인은 만 16세 이상만 할 수 있습니다.']]),
+('건강과 안전',[['파우자는 의료기기나 치료 도구가 아닙니다. 수면, 집중, 휴식, 건강에 어떤 효과가 있다고 약속하지 않으며, 질병의 진단·치료·예방을 위한 것이 아닙니다.','바이노럴 비트를 비롯한 앱의 모든 소리는 분위기를 위한 것입니다.','호흡하다가 어지럽거나 불편하면 멈추고 평소처럼 숨을 쉬어 주세요.','적당한 음량으로 들어 주세요. 큰 소리로 오래 들으면 청력이 상할 수 있습니다.','운전 중이거나 기계를 다룰 때처럼 주의를 기울여야 하는 상황에서는 앱을 쓰지 마세요.']]),
+('구독과 무료 체험',[['유료 기능은 App Store 또는 Google Play 인앱 결제로 삽니다. 연간 구독과 월간 구독이 있습니다.','구독은 해지할 때까지 같은 기간으로 자동 갱신되며, 스토어의 구독 관리에서 언제든 해지할 수 있습니다. 해지해도 이미 결제한 기간이 끝날 때까지 쓸 수 있습니다. 구독이 끝나면 유료 소리와 장면은 잠깁니다.','<b>무료 체험:</b> 처음 설치하면 3일 동안 모든 기능을 무료로 쓸 수 있습니다. 로그인이나 결제 수단은 필요하지 않습니다. 3일이 지나면 무료 기능으로 계속 쓸 수 있고, 자동으로 결제되지 않습니다. 체험은 기기마다 한 번입니다.','<b>구독과 아이디:</b> 로그인하지 않아도 구독할 수 있습니다. 나중에 로그인하면 이 기기의 구독이 위레가토 아이디에 연결되어, 같은 아이디로 로그인한 다른 기기에서도 쓸 수 있습니다. 구독 하나는 아이디 하나에만 연결됩니다. 아이디를 삭제해도 스토어 구독은 저절로 해지되지 않으니 스토어에서 따로 해지해 주세요.','가격은 구매 전에 스토어 결제 화면에 표시되며, 나라마다 다를 수 있습니다. 결제·환불은 각 스토어의 정책과 절차에 따릅니다. 디지털 콘텐츠의 특성상, 구매 즉시 이용이 시작되는 데 동의하면 법이 허용하는 범위에서 청약철회권이 소멸할 수 있으며, 이 경우에도 스토어의 환불 절차는 이용할 수 있습니다.']]),
+('음악과 소리의 이용 범위',[['앱의 음악과 소리는 이용자 개인이 앱 안에서 비상업적으로 듣는 용도로만 이용이 허락됩니다. 구독 중에도 같습니다.','매장, 카페, 식당, 사무실 등에서 손님이나 여러 사람에게 들려주는 공개 재생은 허락되지 않습니다. 이런 영업용 이용은 본 약관에 포함되지 않습니다.','앱의 음악과 소리를 녹음하거나 추출해 따로 쓰거나 다른 사람에게 나눠 주는 것은 허락되지 않습니다.']]),
+('외부 서비스',['앱의 결제는 App Store와 Google Play를 통해 이루어집니다. 이 서비스들은 앱과 별개이며 각자의 이용약관과 개인정보처리방침이 적용됩니다. 외부 서비스의 내용과 이용 가능 여부에 대해 회사는 책임지지 않습니다.','날씨는 MET Norway의 예보이며 실제와 다를 수 있습니다. 안전이 걸린 결정에는 쓰지 말아 주세요.']),
+('지적재산권',['앱의 로고, “Pausa·파우자” 명칭, 디자인, 문구, 소스코드와 앱에 들어 있는 음악·소리에 대한 권리는 회사 또는 회사에 이용을 허락한 권리자에게 있습니다. 회사의 사전 서면 동의 없이 복제·배포·전송·출판·역설계하거나 2차적 저작물을 만들 수 없습니다. 법이 허용한 경우는 예외입니다.']),
+('이용자의 의무',[['법이 허용한 경우를 빼고, 앱을 역설계·디컴파일하거나 결제·이용 제한을 우회하지 않습니다.','앱의 음악과 소리를 위 이용 범위를 넘어 쓰지 않습니다.','앱의 정상적인 운영을 방해하지 않습니다.','관련 법령과 본 약관을 지킵니다.']]),
+('서비스의 변경·중단',['회사는 운영상·기술상 필요에 따라 앱 기능의 전부 또는 일부를 바꾸거나 중단할 수 있으며, 긴급한 경우가 아니면 미리 알립니다. 스토어나 기기 운영체제의 변경으로 관련 기능이 제한될 수 있습니다.']),
+('책임',[['회사는 고의 또는 중대한 과실, 생명·신체·건강의 침해, 그리고 제조물책임법에 따른 경우에는 법률에 따라 제한 없이 책임을 집니다.','경과실의 경우 회사는 계약상 본질적인 의무를 위반했을 때에만, 계약 체결 시 예견할 수 있었던 통상적인 손해에 한해 책임을 집니다.','저장한 믹스와 설정은 기기에만 저장됩니다. 회사는 이를 보관하지 않으며, 기기 분실·앱 삭제·초기화로 잃어버린 믹스를 되살려 드릴 수 없습니다.']]),
+('준거법과 관할',['본 약관에는 독일연방공화국 법이 적용됩니다. 소비자인 이용자가 상거소 국가(예: EU 회원국)의 강행 소비자보호 규정에 따라 갖는 권리는 영향을 받지 않습니다. 그 밖의 경우 관할 법원은 회사 소재지(독일 도르트문트)의 법원입니다.']),
+('문의처',['약관에 관한 문의는 아래로 연락해 주세요.','@card'])])
 
-2026-11-12 버전 1.0 초안 (앱 1.0). 운영자 승인 전 초안. 시행일은 "2026.11.13" 자리를 운영자가 채운다.
-prova_terms_content.py의 틀과 문구를 따랐다. 책임 제한은 Prova·Leggii·Chiave와 같은 독일법상 허용 범위.
-앱 1.0: 믹서(음악 + 빗소리·장작불·카페 소음·바람), 기기에서 만드는 바이노럴 비트, 취침 타이머(서서히 작아짐),
-상황 프리셋, 믹스 저장, 백그라운드·오프라인 재생(모든 소리 앱 안에 포함). 계정 없음, 광고 없음.
-결제: 연간 구독(7일 무료 체험)·월간 구독·한 번 결제 평생 이용권, App Store·Google Play만. 가격은 약관에 적지 않음.
-의료 제품 아님(효과 주장 없음), 적당한 음량, 운전 중 금지. 음악·소리는 개인·비상업 청취만, 매장 공개 재생 등
-영업용 이용은 포함 안 됨(영업용 이용권은 나중에 따로 생길 수 있으나 약관에는 아직 쓰지 않음).
-나중에 위레가토 통합 아이디 로그인을 넣으면 이 약관(아이디 장)을 반드시 고쳐야 한다.
-"""
+T['en']=dict(title='Pausa Terms of Service',h1='Terms of Service',meta=[('Effective','2026-12-26'),('Version','2.0'),('Operator','Vicino Labs')],
+lede='These terms are the agreement between you and Vicino Labs for using Pausa, a soundscape app. By installing and using the app you agree to them.',footer='These terms are effective from 26 December 2026 (version 2.0).',s=[
+('Scope',['These terms govern the use of the mobile app Pausa (the “app”) provided by Vicino Labs (the “company”).']),
+('Provider',['@op']),
+('Validity and changes',[['These terms take effect when published in the app or in another way chosen by the company.','The company may change them within the law and will announce the effective date and reason in advance.','If you do not agree to changed terms, you may stop using and delete the app.']]),
+('What the app offers',[['<b>Scenes and sounds:</b> pick a scene and mix sounds. Saving your own mixes is part of the subscription.','<b>Your seat:</b> the direction and distance of the sounds change with the seat you choose in the café.','<b>Binaural tone:</b> generated live on your device, with a different tone in each ear. Use headphones.','<b>Sleep timer:</b> after the time you set, the sound slowly fades out and stops.','<b>Breathing:</b> follow the circle and settle your breath. The breathing circle is free; some guided rituals are part of the subscription.','<b>Stage tools:</b> stand in the hall in advance, settle your breath, tune and hear your first note.','<b>Weather, pause log and home screen widget</b>','Some sounds are downloaded the first time you use them. After that they play offline.','Everything works without signing in, and there are no ads. If you like, you can sign in with a welegato ID; you must be at least 16 to do so.']]),
+('Health and safety',[['Pausa is not a medical device or a therapy. It makes no promise of any effect on sleep, focus, relaxation or health, and is not meant to diagnose, treat or prevent any condition.','All sounds in the app, including the binaural tone, are for atmosphere only.','If you feel dizzy or uncomfortable during a breathing exercise, stop and breathe normally.','Please listen at a moderate volume. Listening loudly for long periods can damage your hearing.','Do not use the app while driving, operating machinery or in any other situation that needs your attention.']]),
+('Subscriptions and free trial',[['Paid features are bought as in-app purchases through the App Store or Google Play: a yearly subscription or a monthly subscription.','A subscription renews for the same period until cancelled; cancel any time in the store’s subscription settings. It keeps working until the paid period ends. After that, paid sounds and scenes are locked.','<b>Free trial:</b> for 3 days after you first install the app, all features are free. No sign-in and no payment method are needed. After 3 days you can keep using the free features; you are not charged automatically. The trial is available once per device.','<b>Subscription and ID:</b> you can subscribe without signing in. If you sign in later, the subscription on this device is linked to your welegato ID and also works on other devices signed in with the same ID. One subscription can be linked to one ID only. Deleting your ID does not cancel a store subscription; please cancel it separately in the store.','Prices are shown in the store before you buy and may differ by country. Payment and refunds follow each store’s rules and process. For digital content, if you agree that use starts immediately, your right of withdrawal may end as far as the law allows; the store’s refund process remains available.']]),
+('Use of the music and sounds',[['The music and sounds in the app are licensed to you only for personal, non-commercial listening inside the app. This also applies with a subscription.','Playing them to customers or the public, for example in a shop, café, restaurant or office, is not allowed. Business use of this kind is not covered by these terms.','You may not record or extract the music and sounds to use them elsewhere or pass them on to others.']]),
+('External services',['Payments in the app go through the App Store and Google Play. They are separate from the app and governed by their own terms and privacy policies. The company is not responsible for their content or availability.','The weather is a forecast by MET Norway and may differ from actual conditions. Please do not rely on it for decisions that affect safety.']),
+('Intellectual property',['The rights to the app’s logo, the name “Pausa”, its design, texts and source code and to the music and sounds in the app belong to the company or to the rights holders who licensed them to it. Except where the law allows it, you may not copy, distribute, transmit, publish, reverse-engineer or create derivative works without prior written consent.']),
+('Your obligations',[['Do not reverse-engineer or decompile the app, except where the law allows it, or circumvent payment or usage limits.','Do not use the music and sounds beyond the scope described above.','Do not disrupt the app’s normal operation.','Comply with applicable law and these terms.']]),
+('Changes and discontinuation',['The company may change or discontinue all or part of the app for operational or technical reasons and will announce this in advance unless urgent. Changes to the stores or to the device’s operating system may limit related features.']),
+('Liability',[['The company is liable without limitation for intent and gross negligence, for injury to life, body or health, and under the Product Liability Act.','For slight negligence the company is liable only for breach of essential contractual obligations, limited to the typical damage foreseeable when the contract was made.','Saved mixes and settings are stored only on your device. The company does not keep them and cannot restore mixes lost through loss of the device, deletion or reset.']]),
+('Governing law and jurisdiction',['German law applies. Mandatory consumer-protection rules of the country where you, as a consumer, habitually reside (e.g. an EU member state) remain unaffected. Otherwise the courts at the company’s seat (Dortmund, Germany) have jurisdiction.']),
+('Contact',['For questions about these terms, please contact us.','@card'])])
 
-from appoggio_privacy_content import _id_card
-from prova_privacy_content import _op_ref
+T['de']=dict(title='Pausa Nutzungsbedingungen',h1='Nutzungsbedingungen',meta=[('Gültig ab','26.12.2026'),('Version','2.0'),('Betreiber','Vicino Labs')],
+lede='Diese Bedingungen regeln die Nutzung von Pausa, einer Klang-App von Vicino Labs. Mit Installation und Nutzung der App stimmen Sie ihnen zu.',footer='Diese Bedingungen gelten ab dem 26. Dezember 2026 (Version 2.0).',s=[
+('Geltungsbereich',['Diese Bedingungen regeln die Nutzung der mobilen App Pausa („App“) von Vicino Labs („Anbieter“).']),
+('Anbieter',['@op']),
+('Geltung und Änderungen',[['Die Bedingungen gelten ab Veröffentlichung in der App oder auf andere vom Anbieter gewählte Weise.','Der Anbieter kann sie im Rahmen des Gesetzes ändern und kündigt Datum und Grund vorher an.','Wenn Sie geänderten Bedingungen nicht zustimmen, können Sie die Nutzung beenden und die App löschen.']]),
+('Leistungen',[['<b>Orte und Klänge:</b> einen Ort wählen und Klänge mischen. Das Speichern eigener Mixe gehört zum Abo.','<b>Platzwahl:</b> Je nach Platz im Café ändern sich Richtung und Entfernung der Klänge.','<b>Binauraler Ton:</b> wird direkt auf Ihrem Gerät erzeugt, auf jedem Ohr ein anderer Ton. Nur mit Kopfhörern.','<b>Sleep-Timer:</b> Nach der eingestellten Zeit wird der Klang langsam leiser und verstummt.','<b>Atmen:</b> dem Kreis folgen und zur Ruhe kommen. Der Atemkreis ist kostenlos, einige geführte Rituale gehören zum Abo.','<b>Bühnenwerkzeuge:</b> vorab im Saal stehen, durchatmen, stimmen und den ersten Ton hören.','<b>Wetter, Pausenprotokoll und Widget für den Startbildschirm</b>','Einige Klänge werden bei der ersten Nutzung aus dem Internet geladen. Danach laufen sie auch offline.','Alles funktioniert ohne Anmeldung und ohne Werbung. Auf Wunsch können Sie sich mit einer welegato-ID anmelden; das ist ab 16 Jahren möglich.']]),
+('Gesundheit und Sicherheit',[['Pausa ist kein Medizinprodukt und keine Therapie. Die App verspricht keine Wirkung auf Schlaf, Konzentration, Entspannung oder Gesundheit und dient nicht der Diagnose, Behandlung oder Vorbeugung von Krankheiten.','Alle Klänge der App, auch der binaurale Ton, dienen nur der Atmosphäre.','Wird Ihnen bei einer Atemübung schwindelig oder unwohl, hören Sie bitte auf und atmen Sie normal weiter.','Bitte hören Sie in angemessener Lautstärke. Langes, lautes Hören kann das Gehör schädigen.','Nutzen Sie die App nicht beim Autofahren, beim Bedienen von Maschinen oder in anderen Situationen, die Ihre Aufmerksamkeit erfordern.']]),
+('Abos und kostenlose Testphase',[['Kostenpflichtige Funktionen kaufen Sie als In-App-Kauf über den App Store oder Google Play: als Jahres- oder Monatsabo.','Ein Abo verlängert sich um denselben Zeitraum, bis Sie kündigen; kündigen können Sie jederzeit in den Abo-Einstellungen des Stores. Es läuft bis zum Ende des bezahlten Zeitraums. Danach sind kostenpflichtige Klänge und Orte gesperrt.','<b>Testphase:</b> Nach der ersten Installation nutzen Sie 3 Tage lang alle Funktionen kostenlos. Weder Anmeldung noch Zahlungsmittel sind nötig. Danach können Sie die kostenlosen Funktionen weiter nutzen; es wird nichts automatisch abgebucht. Die Testphase gibt es pro Gerät einmal.','<b>Abo und ID:</b> Ein Abo ist auch ohne Anmeldung möglich. Melden Sie sich später an, wird das Abo auf diesem Gerät mit Ihrer welegato-ID verknüpft und gilt auch auf anderen Geräten mit derselben ID. Ein Abo kann nur mit einer ID verknüpft sein. Das Löschen der ID kündigt das Store-Abo nicht; bitte kündigen Sie es gesondert im Store.','Preise werden vor dem Kauf im Store angezeigt und können je nach Land abweichen. Zahlung und Erstattung richten sich nach den Regeln und Abläufen des jeweiligen Stores. Bei digitalen Inhalten kann das Widerrufsrecht im gesetzlich zulässigen Umfang erlöschen, wenn Sie dem sofortigen Beginn zustimmen; das Erstattungsverfahren des Stores bleibt möglich.']]),
+('Nutzung der Musik und Klänge',[['Musik und Klänge der App sind Ihnen nur zum privaten, nicht kommerziellen Hören in der App lizenziert. Das gilt auch mit Abo.','Das Abspielen für Kundschaft oder Publikum, etwa in Geschäften, Cafés, Restaurants oder Büros, ist nicht erlaubt. Eine solche geschäftliche Nutzung ist von diesen Bedingungen nicht umfasst.','Musik und Klänge dürfen nicht aufgenommen oder herausgelöst werden, um sie anderweitig zu nutzen oder weiterzugeben.']]),
+('Externe Dienste',['Zahlungen in der App laufen über den App Store und Google Play. Sie sind von der App getrennt; es gelten deren eigene Bedingungen und Datenschutzerklärungen. Für deren Inhalte und Verfügbarkeit ist der Anbieter nicht verantwortlich.','Das Wetter ist eine Vorhersage von MET Norway und kann vom tatsächlichen Wetter abweichen. Bitte stützen Sie keine sicherheitsrelevanten Entscheidungen darauf.']),
+('Geistiges Eigentum',['Die Rechte an Logo, dem Namen „Pausa“, Gestaltung, Texten und Quellcode der App sowie an den enthaltenen Musikstücken und Klängen liegen beim Anbieter oder bei den Rechteinhabern, die sie ihm lizenziert haben. Ohne vorherige schriftliche Zustimmung sind Vervielfältigung, Verbreitung, Übertragung, Veröffentlichung, Reverse Engineering und Bearbeitungen nicht erlaubt, soweit das Gesetz sie nicht gestattet.']),
+('Pflichten der Nutzerinnen und Nutzer',[['Kein Reverse Engineering oder Dekompilieren der App, soweit das Gesetz es nicht gestattet, und keine Umgehung der Bezahlung oder der Nutzungsgrenzen.','Keine Nutzung der Musik und Klänge über den oben beschriebenen Umfang hinaus.','Keine Störung des normalen Betriebs der App.','Einhaltung der Gesetze und dieser Bedingungen.']]),
+('Änderung und Einstellung',['Der Anbieter kann Funktionen der App aus betrieblichen oder technischen Gründen ganz oder teilweise ändern oder einstellen und kündigt dies, außer in dringenden Fällen, vorher an. Änderungen der Stores oder des Betriebssystems können zugehörige Funktionen einschränken.']),
+('Haftung',[['Der Anbieter haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz.','Bei leichter Fahrlässigkeit haftet der Anbieter nur bei Verletzung wesentlicher Vertragspflichten und begrenzt auf den bei Vertragsschluss vorhersehbaren, typischen Schaden.','Gespeicherte Mixe und Einstellungen liegen nur auf Ihrem Gerät. Der Anbieter speichert sie nicht und kann Mixe, die durch Verlust des Geräts, Löschung oder Zurücksetzen verloren gehen, nicht wiederherstellen.']]),
+('Anwendbares Recht und Gerichtsstand',['Es gilt deutsches Recht. Zwingende Verbraucherschutzvorschriften des Staates, in dem Sie als Verbraucherin oder Verbraucher Ihren gewöhnlichen Aufenthalt haben (z. B. ein EU-Mitgliedstaat), bleiben unberührt. Im Übrigen ist Gerichtsstand der Sitz des Anbieters (Dortmund).']),
+('Kontakt',['Bei Fragen zu diesen Bedingungen schreiben Sie uns bitte:','@card'])])
 
-# Contact is the last section: keep N in step with the section list.
-N = 14
+T['it']=dict(title='Pausa: termini di utilizzo',h1='Termini di utilizzo',meta=[('In vigore dal','26.12.2026'),('Versione','2.0'),('Gestore','Vicino Labs')],
+lede='Questi termini regolano l’uso di Pausa, un’app di sottofondi sonori di Vicino Labs. Installando e usando l’app li accetti.',footer='Questi termini sono in vigore dal 26 dicembre 2026 (versione 2.0).',s=[
+('Oggetto',['Questi termini regolano l’uso dell’app mobile Pausa (“app”) fornita da Vicino Labs (“fornitore”).']),
+('Fornitore',['@op']),
+('Validità e modifiche',[['I termini sono validi dalla pubblicazione nell’app o in altro modo scelto dal fornitore.','Il fornitore può modificarli nei limiti di legge, comunicando in anticipo data e motivo.','Se non accetti i termini modificati puoi smettere di usare l’app ed eliminarla.']]),
+('Cosa offre l’app',[['<b>Luoghi e suoni:</b> scegli un luogo e mescola i suoni. Salvare i tuoi mix fa parte dell’abbonamento.','<b>Il tuo posto:</b> direzione e distanza dei suoni cambiano con il posto scelto nel bar.','<b>Tono binaurale:</b> generato in tempo reale sul dispositivo, con un tono diverso per ciascun orecchio. Servono le cuffie.','<b>Timer di spegnimento:</b> allo scadere del tempo impostato il suono si abbassa piano e si spegne.','<b>Respiro:</b> segui il cerchio e calma il respiro. Il cerchio è gratuito; alcuni rituali guidati fanno parte dell’abbonamento.','<b>Strumenti per il palco:</b> prova a stare in sala, respira, accorda e ascolta la tua prima nota.','<b>Meteo, diario delle pause e widget per la schermata Home</b>','Alcuni suoni si scaricano da internet al primo utilizzo. Poi funzionano anche offline.','Tutto funziona senza accesso e senza pubblicità. Se vuoi puoi accedere con un welegato ID; bisogna avere almeno 16 anni.']]),
+('Salute e sicurezza',[['Pausa non è un dispositivo medico né una terapia. Non promette alcun effetto su sonno, concentrazione, rilassamento o salute e non serve a diagnosticare, curare o prevenire malattie.','Tutti i suoni dell’app, compreso il tono binaurale, servono solo a creare atmosfera.','Se durante un esercizio di respiro ti gira la testa o provi disagio, fermati e respira normalmente.','Ascolta a volume moderato. Ascoltare a lungo ad alto volume può danneggiare l’udito.','Non usare l’app mentre guidi, usi macchinari o in altre situazioni che richiedono attenzione.']]),
+('Abbonamenti e prova gratuita',[['Le funzioni a pagamento si acquistano in-app tramite l’App Store o Google Play, con un abbonamento annuale o mensile.','Un abbonamento si rinnova per lo stesso periodo fino alla disdetta; puoi annullarlo in qualsiasi momento nelle impostazioni degli abbonamenti dello store. Resta attivo fino alla fine del periodo pagato, poi i suoni e i luoghi a pagamento si bloccano.','<b>Prova gratuita:</b> per 3 giorni dalla prima installazione tutte le funzioni sono gratuite. Non servono né accesso né metodo di pagamento. Dopo 3 giorni puoi continuare con le funzioni gratuite e non ti viene addebitato nulla in automatico. La prova è disponibile una volta per dispositivo.','<b>Abbonamento e ID:</b> puoi abbonarti senza accedere. Se accedi più tardi, l’abbonamento di questo dispositivo viene collegato al tuo welegato ID e vale anche su altri dispositivi con lo stesso ID. Un abbonamento può essere collegato a un solo ID. Eliminare l’ID non annulla l’abbonamento dello store: disdicilo a parte nello store.','I prezzi sono indicati nello store prima dell’acquisto e possono variare da paese a paese. Pagamenti e rimborsi seguono le regole e le procedure di ciascuno store. Per i contenuti digitali, se accetti l’inizio immediato dell’uso, il diritto di recesso può estinguersi nei limiti di legge; la procedura di rimborso dello store resta disponibile.']]),
+('Uso della musica e dei suoni',[['La musica e i suoni dell’app ti sono concessi in licenza solo per l’ascolto personale e non commerciale all’interno dell’app. Vale anche con un abbonamento.','Non è consentito diffonderli per clienti o pubblico, ad esempio in negozi, bar, ristoranti o uffici. Questo uso commerciale non rientra in questi termini.','Non è consentito registrare o estrarre la musica e i suoni per usarli altrove o darli ad altri.']]),
+('Servizi esterni',['I pagamenti nell’app passano dall’App Store e da Google Play. Sono separati dall’app e regolati dai propri termini e informative. Il fornitore non risponde del loro contenuto o della loro disponibilità.','Il meteo è una previsione di MET Norway e può differire dalla realtà. Non usarlo per decisioni che riguardano la sicurezza.']),
+('Proprietà intellettuale',['I diritti su logo, nome “Pausa”, grafica, testi e codice sorgente dell’app e sulla musica e i suoni in essa contenuti appartengono al fornitore o ai titolari che glieli hanno concessi in licenza. Salvo nei casi consentiti dalla legge, senza consenso scritto preventivo non è permesso copiare, distribuire, trasmettere, pubblicare, decompilare o creare opere derivate.']),
+('Obblighi dell’utente',[['Non decompilare l’app, salvo nei casi consentiti dalla legge, né aggirare il pagamento o i limiti d’uso.','Non usare la musica e i suoni oltre i limiti descritti sopra.','Non ostacolare il normale funzionamento dell’app.','Rispettare la legge e questi termini.']]),
+('Modifica e sospensione',['Il fornitore può modificare o sospendere in tutto o in parte le funzioni dell’app per motivi organizzativi o tecnici, avvisando prima salvo urgenza. Cambiamenti degli store o del sistema operativo possono limitare le funzioni collegate.']),
+('Responsabilità',[['Il fornitore risponde senza limiti per dolo e colpa grave, per danni alla vita, al corpo o alla salute e ai sensi della legge sulla responsabilità del produttore.','Per colpa lieve risponde solo in caso di violazione di obblighi contrattuali essenziali, nei limiti del danno tipico prevedibile alla conclusione del contratto.','I mix salvati e le impostazioni restano solo sul dispositivo. Il fornitore non li conserva e non può recuperare mix persi per smarrimento del dispositivo, cancellazione o ripristino.']]),
+('Legge applicabile e foro',['Si applica la legge tedesca. Restano salve le norme imperative a tutela dei consumatori del paese in cui risiedi abitualmente (ad es. uno Stato UE). Per il resto è competente il foro della sede del fornitore (Dortmund, Germania).']),
+('Contatti',['Per domande su questi termini scrivici:','@card'])])
+T['fr']=dict(title='Pausa : conditions d’utilisation',h1='Conditions d’utilisation',meta=[('En vigueur le','26/12/2026'),('Version','2.0'),('Exploitant','Vicino Labs')],
+lede='Ces conditions régissent l’utilisation de Pausa, une application d’ambiances sonores de Vicino Labs. En installant et en utilisant l’application, vous les acceptez.',footer='Ces conditions sont en vigueur depuis le 26 décembre 2026 (version 2.0).',s=[
+('Objet',['Ces conditions régissent l’utilisation de l’application mobile Pausa (« application ») proposée par Vicino Labs (« fournisseur »).']),
+('Fournisseur',['@op']),
+('Validité et modifications',[['Les conditions s’appliquent dès leur publication dans l’application ou par un autre moyen choisi par le fournisseur.','Le fournisseur peut les modifier dans les limites de la loi et annonce à l’avance la date et le motif.','Si vous n’acceptez pas les conditions modifiées, vous pouvez cesser d’utiliser l’application et la supprimer.']]),
+('Ce que propose l’application',[['<b>Lieux et sons :</b> choisissez un lieu et mélangez les sons. L’enregistrement de vos propres mix fait partie de l’abonnement.','<b>Votre place :</b> la direction et la distance des sons changent selon la place choisie dans le café.','<b>Son binaural :</b> créé en direct sur votre appareil, avec un son différent dans chaque oreille. Un casque est nécessaire.','<b>Minuterie de sommeil :</b> au bout du temps choisi, le son baisse doucement puis s’arrête.','<b>Respiration :</b> suivez le cercle et posez votre souffle. Le cercle est gratuit ; certains rituels guidés font partie de l’abonnement.','<b>Outils de scène :</b> se tenir dans la salle à l’avance, respirer, s’accorder et entendre sa première note.','<b>Météo, journal de pauses et widget pour l’écran d’accueil</b>','Certains sons sont téléchargés à la première utilisation. Ils fonctionnent ensuite hors ligne.','Tout fonctionne sans compte et sans publicité. Si vous le souhaitez, vous pouvez vous connecter avec un welegato ID à partir de 16 ans.']]),
+('Santé et sécurité',[['Pausa n’est ni un dispositif médical ni une thérapie. L’application ne promet aucun effet sur le sommeil, la concentration, la détente ou la santé et ne sert pas à diagnostiquer, traiter ou prévenir une maladie.','Tous les sons de l’application, y compris le son binaural, servent uniquement à créer une atmosphère.','Si un exercice de respiration vous donne des vertiges ou vous met mal à l’aise, arrêtez et respirez normalement.','Écoutez à un volume modéré. Une écoute forte et prolongée peut abîmer l’audition.','N’utilisez pas l’application en conduisant, en manipulant des machines ou dans toute autre situation qui exige votre attention.']]),
+('Abonnements et essai gratuit',[['Les fonctions payantes s’achètent dans l’application via l’App Store ou Google Play, avec un abonnement annuel ou mensuel.','Un abonnement se renouvelle pour la même durée jusqu’à sa résiliation, possible à tout moment dans les réglages d’abonnement du store. Il reste actif jusqu’à la fin de la période payée ; ensuite, les sons et lieux payants sont verrouillés.','<b>Essai gratuit :</b> pendant 3 jours après la première installation, toutes les fonctions sont gratuites. Ni compte ni moyen de paiement ne sont nécessaires. Au bout de 3 jours, vous pouvez continuer avec les fonctions gratuites ; rien n’est débité automatiquement. L’essai est proposé une fois par appareil.','<b>Abonnement et identifiant :</b> vous pouvez vous abonner sans vous connecter. Si vous vous connectez plus tard, l’abonnement de cet appareil est associé à votre welegato ID et vaut aussi sur les autres appareils connectés avec le même identifiant. Un abonnement ne peut être associé qu’à un seul identifiant. Supprimer l’identifiant ne résilie pas l’abonnement du store : veuillez le résilier séparément dans le store.','Les prix sont affichés dans le store avant l’achat et peuvent varier selon les pays. Paiements et remboursements suivent les règles et procédures de chaque store. Pour les contenus numériques, si vous acceptez que l’utilisation commence immédiatement, le droit de rétractation peut s’éteindre dans les limites de la loi ; la procédure de remboursement du store reste possible.']]),
+('Utilisation de la musique et des sons',[['La musique et les sons vous sont concédés uniquement pour une écoute personnelle et non commerciale dans l’application. Cela vaut aussi avec un abonnement.','Il est interdit de les diffuser à une clientèle ou à un public, par exemple dans un magasin, un café, un restaurant ou un bureau. Un tel usage professionnel n’est pas couvert par ces conditions.','Il est interdit d’enregistrer ou d’extraire la musique et les sons pour les utiliser ailleurs ou les transmettre à d’autres.']]),
+('Services externes',['Les paiements passent par l’App Store et Google Play. Ces services sont distincts de l’application et soumis à leurs propres conditions et politiques de confidentialité. Le fournisseur n’est pas responsable de leur contenu ni de leur disponibilité.','La météo est une prévision de MET Norway et peut différer de la réalité. Ne vous y fiez pas pour des décisions touchant à la sécurité.']),
+('Propriété intellectuelle',['Les droits sur le logo, le nom « Pausa », le design, les textes et le code source de l’application, ainsi que sur la musique et les sons qu’elle contient, appartiennent au fournisseur ou aux titulaires qui les lui ont concédés. Sauf dans les cas permis par la loi, il est interdit de copier, distribuer, transmettre, publier, décompiler ou créer des œuvres dérivées sans accord écrit préalable.']),
+('Vos obligations',[['Ne pas décompiler l’application, sauf dans les cas permis par la loi, ni contourner le paiement ou les limites d’utilisation.','Ne pas utiliser la musique et les sons au-delà du cadre décrit ci-dessus.','Ne pas perturber le fonctionnement normal de l’application.','Respecter la loi et ces conditions.']]),
+('Modification et arrêt',['Le fournisseur peut modifier ou arrêter tout ou partie des fonctions pour des raisons d’organisation ou techniques, en prévenant à l’avance sauf urgence. Des changements dans les stores ou le système d’exploitation peuvent limiter certaines fonctions.']),
+('Responsabilité',[['Le fournisseur est responsable sans limite en cas de faute intentionnelle ou de négligence grave, d’atteinte à la vie, au corps ou à la santé, et selon la loi allemande sur la responsabilité du fait des produits.','En cas de négligence légère, il n’est responsable que de la violation d’obligations contractuelles essentielles, dans la limite du dommage typique prévisible à la conclusion du contrat.','Les mix enregistrés et les réglages se trouvent uniquement sur votre appareil. Le fournisseur ne les conserve pas et ne peut pas rétablir des mix perdus par la perte de l’appareil, une suppression ou une réinitialisation.']]),
+('Droit applicable et juridiction',['Le droit allemand s’applique. Les règles impératives de protection des consommateurs du pays où vous résidez habituellement (par exemple un État membre de l’UE) restent applicables. Pour le reste, les tribunaux du siège du fournisseur (Dortmund, Allemagne) sont compétents.']),
+('Contact',['Pour toute question sur ces conditions, écrivez-nous :','@card'])])
 
-TERMS = {
- "ko": {
-  "title": "파우사(Pausa) 이용약관",
-  "h1": "이용약관",
-  "meta": [("시행일", "2026.11.13"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
-  "lede": "본 약관은 Vicino Labs가 만든 사운드 앱 파우사(Pausa)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.",
-  "footer": "본 약관은 2026년 11월 13일부터 시행됩니다 (버전 1.0).",
-  "other": "개인정보처리방침 보기 →",
-  "sections": [
-   ("목적", "<p>본 약관은 Vicino Labs(이하 “회사”)가 제공하는 모바일 앱 파우사(Pausa, 이하 “앱”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p>"),
-   ("사업자 정보", _op_ref("ko", N)),
-   ("약관의 효력과 변경", """<ol>
-<li>본 약관은 앱 안 또는 회사가 정한 방법으로 게시하면 효력이 생깁니다.</li>
-<li>회사는 관련 법령을 위반하지 않는 범위에서 약관을 고칠 수 있으며, 시행일과 변경 이유를 미리 알립니다.</li>
-<li>변경된 약관에 동의하지 않으면 앱 이용을 멈추고 삭제할 수 있습니다.</li>
-</ol>"""),
-   ("서비스 내용", """<ol>
-<li><strong>믹스:</strong> 음악에 빗소리, 장작불, 카페 소음, 바람을 원하는 만큼 섞습니다.</li>
-<li><strong>바이노럴 비트:</strong> 기기에서 바로 만드는 소리로, 왼쪽과 오른쪽 귀에 서로 다른 음을 들려줍니다. 헤드폰으로 들어야 합니다.</li>
-<li><strong>취침 타이머:</strong> 정한 시간이 지나면 소리가 천천히 작아지며 꺼집니다.</li>
-<li><strong>상황:</strong> 카페, 독서, 작업, 잠들기 전 같은 상황에 맞춘 믹스를 고르고, 나만의 믹스를 저장합니다.</li>
-<li>모든 소리는 앱 안에 들어 있어, 다른 앱을 쓰거나 화면이 꺼져 있어도, 인터넷 없이도 재생됩니다.</li>
-<li>계정이 필요 없으며, 앱에는 광고가 없습니다.</li>
-</ol>"""),
-   ("건강과 안전", """<ol>
-<li>파우사는 의료기기나 치료 도구가 아닙니다. 수면, 집중, 휴식, 건강에 어떤 효과가 있다고 약속하지 않으며, 질병의 진단·치료·예방을 위한 것이 아닙니다.</li>
-<li>바이노럴 비트를 비롯한 앱의 모든 소리는 분위기를 위한 것입니다.</li>
-<li>적당한 음량으로 들어 주세요. 큰 소리로 오래 들으면 청력이 상할 수 있습니다.</li>
-<li>운전 중이거나 기계를 다룰 때처럼 주의를 기울여야 하는 상황에서는 앱을 쓰지 마세요.</li>
-</ol>"""),
-   ("구독, 평생 이용권, 무료 체험", """<ol>
-<li>유료 기능은 App Store 또는 Google Play 인앱 결제로 삽니다. 연간 구독, 월간 구독, 그리고 한 번 결제하는 평생 이용권이 있습니다.</li>
-<li>구독은 해지할 때까지 같은 기간으로 자동 갱신되며, 스토어의 구독 관리에서 언제든 해지할 수 있습니다. 해지해도 이미 결제한 기간이 끝날 때까지 쓸 수 있습니다.</li>
-<li><strong>무료 체험:</strong> 연간 구독에는 7일 무료 체험이 있습니다. 시작하기 전에 앱이 체험이 끝나는 날짜를 보여 드립니다. App Store에서는 체험이 끝나기 최소 24시간 전까지, Google Play에서는 체험이 끝나기 전까지 해지하지 않으면 연간 구독으로 바뀌어 결제됩니다. 알림을 허용하면 체험이 끝나기 2일 전에 기기에서 알림을 드립니다.</li>
-<li><strong>평생 이용권:</strong> 한 번 결제하며 자동 갱신되지 않습니다. 같은 스토어 계정으로 앱의 “구매 복원”에서 다시 불러올 수 있습니다.</li>
-<li>가격은 구매 전에 스토어 결제 화면에 표시되며, 나라마다 다를 수 있습니다. 결제·환불은 각 스토어의 정책과 절차에 따릅니다. 디지털 콘텐츠의 특성상, 구매 즉시 이용이 시작되는 데 동의하면 법이 허용하는 범위에서 청약철회권이 소멸할 수 있으며, 이 경우에도 스토어의 환불 절차는 이용할 수 있습니다.</li>
-</ol>"""),
-   ("음악과 소리의 이용 범위", """<ol>
-<li>앱의 음악과 소리는 이용자 개인이 앱 안에서 비상업적으로 듣는 용도로만 이용이 허락됩니다. 구독이나 평생 이용권도 같습니다.</li>
-<li>매장, 카페, 식당, 사무실 등에서 손님이나 여러 사람에게 들려주는 공개 재생은 허락되지 않습니다. 이런 영업용 이용은 본 약관에 포함되지 않습니다.</li>
-<li>앱의 음악과 소리를 녹음하거나 추출해 따로 쓰거나 다른 사람에게 나눠 주는 것은 허락되지 않습니다.</li>
-</ol>"""),
-   ("외부 서비스", """<p>앱의 결제는 App Store와 Google Play를 통해 이루어집니다. 이 서비스들은 앱과 별개이며 각자의 이용약관과 개인정보처리방침이 적용됩니다. 외부 서비스의 내용과 이용 가능 여부에 대해 회사는 책임지지 않습니다.</p>"""),
-   ("지적재산권", """<p>앱의 로고, “Pausa·파우사” 명칭, 디자인, 문구, 소스코드와 앱에 들어 있는 음악·소리에 대한 권리는 회사 또는 회사에 이용을 허락한 권리자에게 있습니다. 회사의 사전 서면 동의 없이 복제·배포·전송·출판·역설계하거나 2차적 저작물을 만들 수 없습니다.</p>"""),
-   ("이용자의 의무", """<ol>
-<li>앱을 역설계·디컴파일하거나 결제·이용 제한을 우회하지 않습니다.</li>
-<li>앱의 음악과 소리를 위 이용 범위를 넘어 쓰지 않습니다.</li>
-<li>앱의 정상적인 운영을 방해하지 않습니다.</li>
-<li>관련 법령과 본 약관을 지킵니다.</li>
-</ol>"""),
-   ("서비스의 변경·중단", """<p>회사는 운영상·기술상 필요에 따라 앱 기능의 전부 또는 일부를 바꾸거나 중단할 수 있으며, 긴급한 경우가 아니면 미리 알립니다. 스토어나 기기 운영체제의 변경으로 관련 기능이 제한될 수 있습니다.</p>"""),
-   ("책임", """<ol>
-<li>회사는 고의 또는 중대한 과실, 생명·신체·건강의 침해, 그리고 제조물책임법에 따른 경우에는 법률에 따라 제한 없이 책임을 집니다.</li>
-<li>경과실의 경우 회사는 계약상 본질적인 의무를 위반했을 때에만, 계약 체결 시 예견할 수 있었던 통상적인 손해에 한해 책임을 집니다.</li>
-<li>저장한 믹스와 설정은 기기에만 저장됩니다. 회사는 이를 보관하지 않으며, 기기 분실·앱 삭제·초기화로 잃어버린 믹스를 되살려 드릴 수 없습니다.</li>
-</ol>"""),
-   ("준거법과 관할", """<p>본 약관에는 독일연방공화국 법이 적용됩니다. 소비자인 이용자가 상거소 국가(예: EU 회원국)의 강행 소비자보호 규정에 따라 갖는 권리는 영향을 받지 않습니다. 그 밖의 경우 관할 법원은 회사 소재지(독일 도르트문트)의 법원입니다.</p>"""),
-   ("문의처", "<p>약관에 관한 문의는 아래로 연락해 주세요.</p>" + _id_card("ko")),
-  ],
- },
- "en": {
-  "title": "Pausa Terms of Service",
-  "h1": "Terms of Service",
-  "meta": [("Effective", "2026-11-13"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
-  "lede": "These terms are the agreement between you and Vicino Labs for using Pausa, a soundscape app. By installing and using the app you agree to them.",
-  "footer": "These terms are effective from 13 November 2026 (version 1.0).",
-  "other": "Privacy Policy →",
-  "sections": [
-   ("Scope", "<p>These terms govern the use of the mobile app Pausa (the “app”) provided by Vicino Labs (the “company”).</p>"),
-   ("Provider", _op_ref("en", N)),
-   ("Validity and changes", """<ol>
-<li>These terms take effect when published in the app or in another way chosen by the company.</li>
-<li>The company may change them within the law and will announce the effective date and reason in advance.</li>
-<li>If you do not agree to changed terms, you may stop using and delete the app.</li>
-</ol>"""),
-   ("What the app offers", """<ol>
-<li><strong>Mix:</strong> blend music with rain, fireplace, café murmur and wind, each at the level you like.</li>
-<li><strong>Binaural tone:</strong> generated live on your device, with a different tone in each ear. Use headphones.</li>
-<li><strong>Sleep timer:</strong> after the time you set, the sound slowly fades out and stops.</li>
-<li><strong>Moments:</strong> pick a mix made for the café, reading, desk work or bedtime, and save your own mixes.</li>
-<li>Every sound is built into the app, so it plays in the background, with the screen off and offline.</li>
-<li>No account is needed, and the app contains no ads.</li>
-</ol>"""),
-   ("Health and safety", """<ol>
-<li>Pausa is not a medical device or a therapy. It makes no promise of any effect on sleep, focus, relaxation or health, and is not meant to diagnose, treat or prevent any condition.</li>
-<li>All sounds in the app, including the binaural tone, are for atmosphere only.</li>
-<li>Please listen at a moderate volume. Listening loudly for long periods can damage your hearing.</li>
-<li>Do not use the app while driving, operating machinery or in any other situation that needs your attention.</li>
-</ol>"""),
-   ("Subscriptions, lifetime purchase and free trial", """<ol>
-<li>Paid features are bought as in-app purchases through the App Store or Google Play: a yearly subscription, a monthly subscription and a one-time lifetime purchase.</li>
-<li>A subscription renews for the same period until cancelled; cancel any time in the store's subscription settings. It keeps working until the paid period ends.</li>
-<li><strong>Free trial:</strong> the yearly subscription comes with a 7-day free trial. Before you start, the app shows the date the trial ends. Unless you cancel at least 24 hours before the trial ends (App Store) or before the trial ends (Google Play), it turns into a paid yearly subscription. If you allow notifications, your device reminds you 2 days before the trial ends.</li>
-<li><strong>Lifetime purchase:</strong> paid once and never renewed. With the same store account you can bring it back with “Restore purchases” in the app.</li>
-<li>Prices are shown in the store before you buy and may differ by country. Payment and refunds follow each store's rules and process. For digital content, if you agree that use starts immediately, your right of withdrawal may end as far as the law allows; the store's refund process remains available.</li>
-</ol>"""),
-   ("Use of the music and sounds", """<ol>
-<li>The music and sounds in the app are licensed to you only for personal, non-commercial listening inside the app. This also applies with a subscription or the lifetime purchase.</li>
-<li>Playing them to customers or the public, for example in a shop, café, restaurant or office, is not allowed. Business use of this kind is not covered by these terms.</li>
-<li>You may not record or extract the music and sounds to use them elsewhere or pass them on to others.</li>
-</ol>"""),
-   ("External services", """<p>Payments in the app go through the App Store and Google Play. They are separate from the app and governed by their own terms and privacy policies. The company is not responsible for their content or availability.</p>"""),
-   ("Intellectual property", """<p>The rights to the app's logo, the name “Pausa”, its design, texts and source code and to the music and sounds in the app belong to the company or to the rights holders who licensed them to it. You may not copy, distribute, transmit, publish, reverse-engineer or create derivative works without prior written consent.</p>"""),
-   ("Your obligations", """<ol>
-<li>Do not reverse-engineer or decompile the app or circumvent payment or usage limits.</li>
-<li>Do not use the music and sounds beyond the scope described above.</li>
-<li>Do not disrupt the app's normal operation.</li>
-<li>Comply with applicable law and these terms.</li>
-</ol>"""),
-   ("Changes and discontinuation", """<p>The company may change or discontinue all or part of the app for operational or technical reasons and will announce this in advance unless urgent. Changes to the stores or to the device's operating system may limit related features.</p>"""),
-   ("Liability", """<ol>
-<li>The company is liable without limitation for intent and gross negligence, for injury to life, body or health, and under the Product Liability Act.</li>
-<li>For slight negligence the company is liable only for breach of essential contractual obligations, limited to the typical damage foreseeable when the contract was made.</li>
-<li>Saved mixes and settings are stored only on your device. The company does not keep them and cannot restore mixes lost through loss of the device, deletion or reset.</li>
-</ol>"""),
-   ("Governing law and jurisdiction", """<p>German law applies. Mandatory consumer-protection rules of the country where you, as a consumer, habitually reside (e.g. an EU member state) remain unaffected. Otherwise the courts at the company's seat (Dortmund, Germany) have jurisdiction.</p>"""),
-   ("Contact", "<p>For questions about these terms, please contact us.</p>" + _id_card("en")),
-  ],
- },
- "de": {
-  "title": "Pausa Nutzungsbedingungen",
-  "h1": "Nutzungsbedingungen",
-  "meta": [("Gültig ab", "13.11.2026"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
-  "lede": "Diese Bedingungen regeln die Nutzung von Pausa, einer Klang-App von Vicino Labs. Mit Installation und Nutzung der App stimmen Sie ihnen zu.",
-  "footer": "Diese Bedingungen gelten ab dem 13. November 2026 (Version 1.0).",
-  "other": "Datenschutzerklärung →",
-  "sections": [
-   ("Geltungsbereich", "<p>Diese Bedingungen regeln die Nutzung der mobilen App Pausa („App“) von Vicino Labs („Anbieter“).</p>"),
-   ("Anbieter", _op_ref("de", N)),
-   ("Geltung und Änderungen", """<ol>
-<li>Die Bedingungen gelten ab Veröffentlichung in der App oder auf andere vom Anbieter gewählte Weise.</li>
-<li>Der Anbieter kann sie im Rahmen des Gesetzes ändern und kündigt Datum und Grund vorher an.</li>
-<li>Wenn Sie geänderten Bedingungen nicht zustimmen, können Sie die App nicht mehr nutzen und löschen sie.</li>
-</ol>"""),
-   ("Leistungen", """<ol>
-<li><strong>Mix:</strong> Musik mit Regen, Kaminfeuer, Cafégeräuschen und Wind mischen, jeweils so laut, wie Sie möchten.</li>
-<li><strong>Binauraler Ton:</strong> wird direkt auf Ihrem Gerät erzeugt, auf jedem Ohr ein anderer Ton. Nur mit Kopfhörern.</li>
-<li><strong>Sleep-Timer:</strong> Nach der eingestellten Zeit wird der Klang langsam leiser und verstummt.</li>
-<li><strong>Momente:</strong> einen passenden Mix fürs Café, zum Lesen, für die Arbeit oder vor dem Schlafen wählen und eigene Mixe speichern.</li>
-<li>Alle Klänge stecken in der App; sie laufen im Hintergrund, bei ausgeschaltetem Bildschirm und offline.</li>
-<li>Ein Konto ist nicht nötig, und die App enthält keine Werbung.</li>
-</ol>"""),
-   ("Gesundheit und Sicherheit", """<ol>
-<li>Pausa ist kein Medizinprodukt und keine Therapie. Die App verspricht keine Wirkung auf Schlaf, Konzentration, Entspannung oder Gesundheit und dient nicht der Diagnose, Behandlung oder Vorbeugung von Krankheiten.</li>
-<li>Alle Klänge der App, auch der binaurale Ton, dienen nur der Atmosphäre.</li>
-<li>Bitte hör in angemessener Lautstärke. Langes, lautes Hören kann das Gehör schädigen.</li>
-<li>Nutzen Sie die App nicht beim Autofahren, beim Bedienen von Maschinen oder in anderen Situationen, die Ihre Aufmerksamkeit erfordern.</li>
-</ol>"""),
-   ("Abos, Kauf auf Lebenszeit und kostenloser Probezeitraum", """<ol>
-<li>Kostenpflichtige Funktionen kaufen Sie als In-App-Kauf über den App Store oder Google Play: ein Jahresabo, ein Monatsabo und einen einmaligen Kauf auf Lebenszeit.</li>
-<li>Ein Abo verlängert sich um denselben Zeitraum, bis Sie kündigen; kündigen können Sie jederzeit in den Abo-Einstellungen des Stores. Es läuft bis zum Ende des bezahlten Zeitraums.</li>
-<li><strong>Probezeitraum:</strong> Zum Jahresabo gehört ein kostenloser Probezeitraum von 7 Tagen. Vor dem Start zeigt Ihnen die App das Enddatum. Wenn Sie nicht spätestens 24 Stunden vor Ende (App Store) bzw. vor Ende (Google Play) kündigst, geht er in ein kostenpflichtiges Jahresabo über. Wenn Sie Benachrichtigungen erlauben, erinnert Sie Ihr Gerät 2 Tage vor dem Ende.</li>
-<li><strong>Kauf auf Lebenszeit:</strong> wird einmal bezahlt und verlängert sich nicht. Mit demselben Store-Konto können Sie ihn in der App über „Käufe wiederherstellen“ zurückholen.</li>
-<li>Preise werden vor dem Kauf im Store angezeigt und können je nach Land abweichen. Zahlung und Erstattung richten sich nach den Regeln und Abläufen des jeweiligen Stores. Bei digitalen Inhalten kann das Widerrufsrecht im gesetzlich zulässigen Umfang erlöschen, wenn Sie dem sofortigen Beginn zustimmen; das Erstattungsverfahren des Stores bleibt möglich.</li>
-</ol>"""),
-   ("Nutzung der Musik und Klänge", """<ol>
-<li>Musik und Klänge der App sind Ihnen nur zum privaten, nicht kommerziellen Hören in der App lizenziert. Das gilt auch mit Abo oder Kauf auf Lebenszeit.</li>
-<li>Das Abspielen für Kundschaft oder Publikum, etwa in Geschäften, Cafés, Restaurants oder Büros, ist nicht erlaubt. Eine solche geschäftliche Nutzung ist von diesen Bedingungen nicht umfasst.</li>
-<li>Musik und Klänge dürfen nicht aufgenommen oder herausgelöst werden, um sie anderweitig zu nutzen oder weiterzugeben.</li>
-</ol>"""),
-   ("Externe Dienste", """<p>Zahlungen in der App laufen über den App Store und Google Play. Sie sind von der App getrennt; es gelten deren eigene Bedingungen und Datenschutzerklärungen. Für deren Inhalte und Verfügbarkeit ist der Anbieter nicht verantwortlich.</p>"""),
-   ("Geistiges Eigentum", """<p>Die Rechte an Logo, dem Namen „Pausa“, Gestaltung, Texten und Quellcode der App sowie an den enthaltenen Musikstücken und Klängen liegen beim Anbieter oder bei den Rechteinhabern, die sie ihm lizenziert haben. Ohne vorherige schriftliche Zustimmung sind Vervielfältigung, Verbreitung, Übertragung, Veröffentlichung, Reverse Engineering und Bearbeitungen nicht erlaubt.</p>"""),
-   ("Pflichten der Nutzer", """<ol>
-<li>Kein Reverse Engineering oder Dekompilieren der App und keine Umgehung der Bezahlung oder der Nutzungsgrenzen.</li>
-<li>Keine Nutzung der Musik und Klänge über den oben beschriebenen Umfang hinaus.</li>
-<li>Keine Störung des normalen Betriebs der App.</li>
-<li>Einhaltung der Gesetze und dieser Bedingungen.</li>
-</ol>"""),
-   ("Änderung und Einstellung", """<p>Der Anbieter kann Funktionen der App aus betrieblichen oder technischen Gründen ganz oder teilweise ändern oder einstellen und kündigt dies, außer in dringenden Fällen, vorher an. Änderungen der Stores oder des Betriebssystems können zugehörige Funktionen einschränken.</p>"""),
-   ("Haftung", """<ol>
-<li>Der Anbieter haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz.</li>
-<li>Bei leichter Fahrlässigkeit haftet der Anbieter nur bei Verletzung wesentlicher Vertragspflichten und begrenzt auf den bei Vertragsschluss vorhersehbaren, typischen Schaden.</li>
-<li>Gespeicherte Mixe und Einstellungen liegen nur auf Ihrem Gerät. Der Anbieter speichert sie nicht und kann Mixe, die durch Verlust des Geräts, Löschung oder Zurücksetzen verloren gehen, nicht wiederherstellen.</li>
-</ol>"""),
-   ("Anwendbares Recht und Gerichtsstand", """<p>Es gilt deutsches Recht. Zwingende Verbraucherschutzvorschriften des Staates, in dem Sie als Verbraucher Ihren gewöhnlichen Aufenthalt haben (z. B. ein EU-Mitgliedstaat), bleiben unberührt. Im Übrigen ist Gerichtsstand der Sitz des Anbieters (Dortmund).</p>"""),
-   ("Kontakt", "<p>Fragen zu diesen Bedingungen richte bitte an:</p>" + _id_card("de")),
-  ],
- },
- "it": {
-  "title": "Pausa — Termini di utilizzo",
-  "h1": "Termini di utilizzo",
-  "meta": [("In vigore dal", "13.11.2026"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
-  "lede": "Questi termini regolano l'uso di Pausa, un'app di sottofondi sonori di Vicino Labs. Installando e usando l'app li accetti.",
-  "footer": "Questi termini sono in vigore dal 13 novembre 2026 (versione 1.0).",
-  "other": "Informativa sulla privacy →",
-  "sections": [
-   ("Oggetto", "<p>Questi termini regolano l'uso dell'app mobile Pausa (“app”) fornita da Vicino Labs (“fornitore”).</p>"),
-   ("Fornitore", _op_ref("it", N)),
-   ("Validità e modifiche", """<ol>
-<li>I termini sono validi dalla pubblicazione nell'app o in altro modo scelto dal fornitore.</li>
-<li>Il fornitore può modificarli nei limiti di legge, comunicando in anticipo data e motivo.</li>
-<li>Se non accetti i termini modificati puoi smettere di usare l'app ed eliminarla.</li>
-</ol>"""),
-   ("Cosa offre l'app", """<ol>
-<li><strong>Mix:</strong> mescola la musica con pioggia, camino, brusio del caffè e vento, ciascuno al volume che preferisci.</li>
-<li><strong>Tono binaurale:</strong> generato in tempo reale sul dispositivo, con un tono diverso per ciascun orecchio. Servono le cuffie.</li>
-<li><strong>Timer di spegnimento:</strong> allo scadere del tempo impostato il suono si abbassa piano e si spegne.</li>
-<li><strong>Momenti:</strong> scegli un mix pensato per il bar, la lettura, il lavoro o la sera prima di dormire e salva i tuoi mix.</li>
-<li>Tutti i suoni sono già nell'app: funzionano in background, a schermo spento e offline.</li>
-<li>Non serve un account e l'app non contiene pubblicità.</li>
-</ol>"""),
-   ("Salute e sicurezza", """<ol>
-<li>Pausa non è un dispositivo medico né una terapia. Non promette alcun effetto su sonno, concentrazione, rilassamento o salute e non serve a diagnosticare, curare o prevenire malattie.</li>
-<li>Tutti i suoni dell'app, compreso il tono binaurale, servono solo a creare atmosfera.</li>
-<li>Ascolta a volume moderato. Ascoltare a lungo ad alto volume può danneggiare l'udito.</li>
-<li>Non usare l'app mentre guidi, usi macchinari o in altre situazioni che richiedono attenzione.</li>
-</ol>"""),
-   ("Abbonamenti, acquisto a vita e prova gratuita", """<ol>
-<li>Le funzioni a pagamento si acquistano in-app tramite l'App Store o Google Play: un abbonamento annuale, un abbonamento mensile e un acquisto a vita una tantum.</li>
-<li>Un abbonamento si rinnova per lo stesso periodo fino alla disdetta; puoi annullarlo in qualsiasi momento nelle impostazioni degli abbonamenti dello store. Resta attivo fino alla fine del periodo pagato.</li>
-<li><strong>Prova gratuita:</strong> l'abbonamento annuale include una prova gratuita di 7 giorni. Prima di iniziare, l'app ti mostra la data in cui termina. Se non disdici almeno 24 ore prima della fine (App Store) o prima della fine (Google Play), diventa un abbonamento annuale a pagamento. Se consenti le notifiche, il dispositivo te lo ricorda 2 giorni prima della fine.</li>
-<li><strong>Acquisto a vita:</strong> si paga una volta e non si rinnova. Con lo stesso account dello store puoi recuperarlo dall'app con «Ripristina acquisti».</li>
-<li>I prezzi sono indicati nello store prima dell’acquisto e possono variare da paese a paese. Pagamenti e rimborsi seguono le regole e le procedure di ciascuno store. Per i contenuti digitali, se accetti l'inizio immediato dell'uso, il diritto di recesso può estinguersi nei limiti di legge; la procedura di rimborso dello store resta disponibile.</li>
-</ol>"""),
-   ("Uso della musica e dei suoni", """<ol>
-<li>La musica e i suoni dell'app ti sono concessi in licenza solo per l'ascolto personale e non commerciale all'interno dell'app. Vale anche con un abbonamento o con l'acquisto a vita.</li>
-<li>Non è consentito diffonderli per clienti o pubblico, ad esempio in negozi, bar, ristoranti o uffici. Questo uso commerciale non rientra in questi termini.</li>
-<li>Non è consentito registrare o estrarre la musica e i suoni per usarli altrove o darli ad altri.</li>
-</ol>"""),
-   ("Servizi esterni", """<p>I pagamenti nell'app passano dall'App Store e da Google Play. Sono separati dall'app e regolati dai propri termini e informative. Il fornitore non risponde del loro contenuto o della loro disponibilità.</p>"""),
-   ("Proprietà intellettuale", """<p>I diritti su logo, nome “Pausa”, grafica, testi e codice sorgente dell'app e sulla musica e i suoni in essa contenuti appartengono al fornitore o ai titolari che glieli hanno concessi in licenza. Senza consenso scritto preventivo non è consentito copiare, distribuire, trasmettere, pubblicare, decompilare o creare opere derivate.</p>"""),
-   ("Obblighi dell'utente", """<ol>
-<li>Non decompilare o analizzare l'app né aggirare il pagamento o i limiti d'uso.</li>
-<li>Non usare la musica e i suoni oltre i limiti descritti sopra.</li>
-<li>Non ostacolare il normale funzionamento dell'app.</li>
-<li>Rispettare la legge e questi termini.</li>
-</ol>"""),
-   ("Modifica e sospensione", """<p>Il fornitore può modificare o sospendere in tutto o in parte le funzioni dell'app per motivi organizzativi o tecnici, avvisando prima salvo urgenza. Cambiamenti degli store o del sistema operativo possono limitare le funzioni collegate.</p>"""),
-   ("Responsabilità", """<ol>
-<li>Il fornitore risponde senza limiti per dolo e colpa grave, per danni alla vita, al corpo o alla salute e ai sensi della legge sulla responsabilità del produttore.</li>
-<li>Per colpa lieve risponde solo in caso di violazione di obblighi contrattuali essenziali, nei limiti del danno tipico prevedibile alla conclusione del contratto.</li>
-<li>I mix salvati e le impostazioni restano solo sul dispositivo. Il fornitore non li conserva e non può recuperare mix persi per smarrimento del dispositivo, cancellazione o ripristino.</li>
-</ol>"""),
-   ("Legge applicabile e foro", """<p>Si applica la legge tedesca. Restano salve le norme imperative a tutela dei consumatori del paese in cui risiedi abitualmente (ad es. uno Stato UE). Per il resto è competente il foro della sede del fornitore (Dortmund, Germania).</p>"""),
-   ("Contatti", "<p>Per domande su questi termini scrivici:</p>" + _id_card("it")),
-  ],
- },
-}
+T['es']=dict(title='Pausa: condiciones de uso',h1='Condiciones de uso',meta=[('En vigor desde','26/12/2026'),('Versión','2.0'),('Titular','Vicino Labs')],
+lede='Estas condiciones regulan el uso de Pausa, una app de ambientes sonoros de Vicino Labs. Al instalar y usar la app, las aceptas.',footer='Estas condiciones están en vigor desde el 26 de diciembre de 2026 (versión 2.0).',s=[
+('Objeto',['Estas condiciones regulan el uso de la app móvil Pausa (“app”) ofrecida por Vicino Labs (“proveedor”).']),
+('Proveedor',['@op']),
+('Validez y cambios',[['Las condiciones se aplican desde su publicación en la app o por otro medio elegido por el proveedor.','El proveedor puede modificarlas dentro de la ley y anunciará con antelación la fecha y el motivo.','Si no aceptas las condiciones modificadas, puedes dejar de usar la app y eliminarla.']]),
+('Qué ofrece la app',[['<b>Lugares y sonidos:</b> elige un lugar y mezcla sonidos. Guardar tus propias mezclas forma parte de la suscripción.','<b>Tu sitio:</b> la dirección y la distancia de los sonidos cambian según el sitio que elijas en la cafetería.','<b>Tono binaural:</b> se genera en directo en tu dispositivo, con un tono distinto en cada oído. Necesitas auriculares.','<b>Temporizador de sueño:</b> pasado el tiempo elegido, el sonido baja poco a poco y se apaga.','<b>Respiración:</b> sigue el círculo y calma la respiración. El círculo es gratuito; algunos rituales guiados forman parte de la suscripción.','<b>Herramientas de escenario:</b> ponte en la sala de antemano, respira, afina y escucha tu primera nota.','<b>Tiempo, diario de pausas y widget para la pantalla de inicio</b>','Algunos sonidos se descargan de internet la primera vez. Después funcionan sin conexión.','Todo funciona sin iniciar sesión y sin anuncios. Si quieres, puedes entrar con un welegato ID a partir de los 16 años.']]),
+('Salud y seguridad',[['Pausa no es un producto sanitario ni una terapia. No promete ningún efecto sobre el sueño, la concentración, la relajación o la salud, y no sirve para diagnosticar, tratar ni prevenir enfermedades.','Todos los sonidos de la app, incluido el tono binaural, solo crean ambiente.','Si te mareas o te sientes mal durante un ejercicio de respiración, para y respira con normalidad.','Escucha a un volumen moderado. Escuchar fuerte durante mucho tiempo puede dañar el oído.','No uses la app mientras conduces, manejas máquinas o en otras situaciones que exijan tu atención.']]),
+('Suscripciones y prueba gratuita',[['Las funciones de pago se compran dentro de la app a través de App Store o Google Play, con una suscripción anual o mensual.','La suscripción se renueva por el mismo periodo hasta que la canceles; puedes hacerlo en cualquier momento en los ajustes de suscripciones de la tienda. Sigue activa hasta el final del periodo pagado y después se bloquean los sonidos y lugares de pago.','<b>Prueba gratuita:</b> durante 3 días desde la primera instalación, todas las funciones son gratuitas. No hace falta iniciar sesión ni dar un método de pago. Pasados los 3 días puedes seguir con las funciones gratuitas y no se te cobra nada automáticamente. La prueba se ofrece una vez por dispositivo.','<b>Suscripción e ID:</b> puedes suscribirte sin iniciar sesión. Si entras más tarde, la suscripción de este dispositivo se vincula a tu welegato ID y sirve también en otros dispositivos con el mismo ID. Una suscripción solo puede vincularse a un ID. Eliminar el ID no cancela la suscripción de la tienda: cancélala aparte en la tienda.','Los precios se muestran en la tienda antes de comprar y pueden variar según el país. Pagos y reembolsos siguen las normas y procesos de cada tienda. En los contenidos digitales, si aceptas que el uso empiece de inmediato, el derecho de desistimiento puede extinguirse dentro de lo que permite la ley; el proceso de reembolso de la tienda sigue disponible.']]),
+('Uso de la música y los sonidos',[['La música y los sonidos se te ceden solo para escucharlos de forma personal y no comercial dentro de la app. Esto vale también con suscripción.','No está permitido reproducirlos para clientes o público, por ejemplo en tiendas, cafeterías, restaurantes u oficinas. Ese uso comercial no está incluido en estas condiciones.','No está permitido grabar ni extraer la música y los sonidos para usarlos en otro lugar o pasarlos a otras personas.']]),
+('Servicios externos',['Los pagos se hacen a través de App Store y Google Play. Son independientes de la app y tienen sus propias condiciones y políticas de privacidad. El proveedor no responde de su contenido ni de su disponibilidad.','El tiempo es una previsión de MET Norway y puede diferir de la realidad. No la uses para decisiones que afecten a la seguridad.']),
+('Propiedad intelectual',['Los derechos sobre el logotipo, el nombre “Pausa”, el diseño, los textos y el código fuente de la app, y sobre la música y los sonidos que contiene, pertenecen al proveedor o a los titulares que se los han cedido. Salvo en los casos que permite la ley, no se puede copiar, distribuir, transmitir, publicar, descompilar ni crear obras derivadas sin consentimiento previo por escrito.']),
+('Tus obligaciones',[['No descompilar la app, salvo en los casos que permite la ley, ni eludir el pago o los límites de uso.','No usar la música y los sonidos más allá de lo descrito arriba.','No perturbar el funcionamiento normal de la app.','Cumplir la ley y estas condiciones.']]),
+('Cambios y cese',['El proveedor puede cambiar o suspender total o parcialmente las funciones por motivos organizativos o técnicos, avisando antes salvo urgencia. Los cambios en las tiendas o en el sistema operativo pueden limitar funciones relacionadas.']),
+('Responsabilidad',[['El proveedor responde sin límite por dolo y negligencia grave, por daños a la vida, el cuerpo o la salud, y según la ley alemana de responsabilidad por productos.','Por negligencia leve responde solo si incumple obligaciones contractuales esenciales, y hasta el daño típico previsible al celebrar el contrato.','Las mezclas guardadas y los ajustes están solo en tu dispositivo. El proveedor no los conserva y no puede recuperar mezclas perdidas por extravío del dispositivo, eliminación o restablecimiento.']]),
+('Ley aplicable y jurisdicción',['Se aplica la ley alemana. No se ven afectadas las normas imperativas de protección del consumidor del país donde resides habitualmente (por ejemplo, un Estado de la UE). En lo demás, son competentes los tribunales de la sede del proveedor (Dortmund, Alemania).']),
+('Contacto',['Si tienes preguntas sobre estas condiciones, escríbenos:','@card'])])
 
-for _d in TERMS.values():
-    assert len(_d["sections"]) == N, "update N (Contact section number)"
+T['ru']=dict(title='Pausa: условия использования',h1='Условия использования',meta=[('Действуют с','26.12.2026'),('Версия','2.0'),('Оператор','Vicino Labs')],
+lede='Эти условия регулируют использование Pausa, приложения со звуковой атмосферой от Vicino Labs. Устанавливая приложение и пользуясь им, вы с ними соглашаетесь.',footer='Условия действуют с 26 декабря 2026 года (версия 2.0).',s=[
+('Предмет',['Эти условия регулируют использование мобильного приложения Pausa («приложение»), которое предоставляет Vicino Labs («компания»).']),
+('Поставщик',['@op']),
+('Действие и изменения',[['Условия действуют с момента публикации в приложении или иным способом, выбранным компанией.','Компания может менять их в рамках закона и заранее сообщает дату и причину.','Если вы не согласны с изменениями, вы можете прекратить использование и удалить приложение.']]),
+('Что предлагает приложение',[['<b>Сцены и звуки:</b> выберите сцену и смешайте звуки. Сохранение собственных миксов входит в подписку.','<b>Ваше место:</b> направление и расстояние звуков меняются в зависимости от места, выбранного в кафе.','<b>Бинауральный тон:</b> создаётся прямо на устройстве, в каждом ухе свой тон. Нужны наушники.','<b>Таймер сна:</b> по истечении заданного времени звук плавно стихает и выключается.','<b>Дыхание:</b> следуйте за кругом и выровняйте дыхание. Круг бесплатный, некоторые ритуалы с подсказками входят в подписку.','<b>Инструменты для сцены:</b> заранее почувствовать зал, выровнять дыхание, настроиться и услышать первую ноту.','<b>Погода, журнал пауз и виджет для главного экрана</b>','Часть звуков загружается из интернета при первом использовании. После этого они играют и без интернета.','Всё работает без входа и без рекламы. При желании можно войти с welegato ID; вход доступен с 16 лет.']]),
+('Здоровье и безопасность',[['Pausa не является медицинским изделием или терапией. Приложение не обещает влияния на сон, концентрацию, расслабление или здоровье и не предназначено для диагностики, лечения или профилактики заболеваний.','Все звуки приложения, включая бинауральный тон, служат только для создания атмосферы.','Если во время дыхательного упражнения кружится голова или вам нехорошо, остановитесь и дышите как обычно.','Слушайте на умеренной громкости. Долгое громкое прослушивание может повредить слух.','Не пользуйтесь приложением за рулём, при работе с механизмами и в других ситуациях, требующих внимания.']]),
+('Подписки и бесплатный пробный период',[['Платные функции покупаются в приложении через App Store или Google Play: годовая или месячная подписка.','Подписка продлевается на тот же срок, пока вы её не отмените; сделать это можно в любое время в настройках подписок магазина. Она действует до конца оплаченного периода, после чего платные звуки и сцены закрываются.','<b>Пробный период:</b> в течение 3 дней после первой установки все функции бесплатны. Ни вход, ни способ оплаты не нужны. Через 3 дня можно продолжать пользоваться бесплатными функциями; автоматически ничего не списывается. Пробный период предоставляется один раз на устройство.','<b>Подписка и ID:</b> подписаться можно без входа. Если вы войдёте позже, подписка на этом устройстве привяжется к вашему welegato ID и будет действовать на других устройствах с тем же ID. Одну подписку можно привязать только к одному ID. Удаление ID не отменяет подписку в магазине: отмените её там отдельно.','Цены показываются в магазине до покупки и могут отличаться в разных странах. Оплата и возврат происходят по правилам соответствующего магазина. Если вы согласны на немедленное начало использования цифрового контента, право на отказ может прекратиться в пределах, допустимых законом; возврат через магазин остаётся возможным.']]),
+('Использование музыки и звуков',[['Музыка и звуки предоставляются вам только для личного некоммерческого прослушивания в приложении. Это относится и к подписке.','Нельзя включать их для клиентов или публики, например в магазинах, кафе, ресторанах или офисах. Такое коммерческое использование эти условия не охватывают.','Нельзя записывать или извлекать музыку и звуки, чтобы использовать их в другом месте или передавать другим.']]),
+('Внешние сервисы',['Оплата проходит через App Store и Google Play. Эти сервисы не являются частью приложения, для них действуют собственные условия и политики конфиденциальности. Компания не отвечает за их содержание и доступность.','Погода — это прогноз MET Norway, и он может отличаться от реальной погоды. Не полагайтесь на него в решениях, от которых зависит безопасность.']),
+('Интеллектуальная собственность',['Права на логотип, название «Pausa», дизайн, тексты и исходный код приложения, а также на музыку и звуки в нём принадлежат компании или правообладателям, предоставившим ей лицензию. Кроме случаев, разрешённых законом, без предварительного письменного согласия нельзя копировать, распространять, передавать, публиковать, декомпилировать или создавать производные произведения.']),
+('Ваши обязанности',[['Не декомпилировать приложение, кроме случаев, разрешённых законом, и не обходить оплату или ограничения использования.','Не использовать музыку и звуки за рамками, описанными выше.','Не мешать нормальной работе приложения.','Соблюдать закон и эти условия.']]),
+('Изменение и прекращение',['Компания может полностью или частично изменить или прекратить работу функций по организационным или техническим причинам и сообщит об этом заранее, кроме срочных случаев. Изменения в магазинах или операционной системе могут ограничить связанные функции.']),
+('Ответственность',[['Компания несёт неограниченную ответственность за умысел и грубую неосторожность, за вред жизни, телу или здоровью, а также по закону об ответственности за качество продукции.','При лёгкой неосторожности компания отвечает только за нарушение существенных договорных обязанностей и в пределах типичного ущерба, предвидимого при заключении договора.','Сохранённые миксы и настройки находятся только на вашем устройстве. Компания их не хранит и не может восстановить миксы, утраченные из-за потери устройства, удаления или сброса.']]),
+('Применимое право и подсудность',['Применяется право Германии. Императивные нормы о защите потребителей страны вашего постоянного проживания (например, государства ЕС) сохраняют силу. В остальном компетентны суды по месту нахождения компании (Дортмунд, Германия).']),
+('Контакты',['По вопросам об этих условиях пишите нам:','@card'])])
+
+T['zh']=dict(title='Pausa 使用条款',h1='使用条款',meta=[('生效日期','2026-12-26'),('版本','2.0'),('运营者','Vicino Labs')],
+lede='本条款是你与 Vicino Labs 就使用声音氛围应用 Pausa 达成的约定。安装并使用本应用，即表示你同意以下内容。',footer='本条款自 2026 年 12 月 26 日起生效（版本 2.0）。',s=[
+('目的',['本条款规定 Vicino Labs（以下称“公司”）提供的移动应用 Pausa（以下称“应用”）的使用事宜。']),
+('经营者信息',['@op']),
+('条款的效力与变更',[['本条款在应用内或以公司选定的其他方式公布后生效。','公司可在法律允许的范围内修改条款，并会提前告知生效日期和原因。','如果不同意修改后的条款，你可以停止使用并删除应用。']]),
+('服务内容',[['<b>场景与声音：</b>选择场景并混合声音。保存自己的混音属于订阅功能。','<b>选座位：</b>声音的方向和远近会随你在咖啡馆里选择的座位而变化。','<b>双耳节拍：</b>在设备上实时生成，左右耳听到不同的音。需要佩戴耳机。','<b>睡眠定时器：</b>到达设定时间后，声音会慢慢变小并停止。','<b>呼吸：</b>跟随圆圈调整呼吸。呼吸圆圈免费，部分引导仪式属于订阅功能。','<b>舞台工具：</b>提前感受音乐厅、调整呼吸、调音并听第一个音。','<b>天气、休息记录、主屏幕小组件</b>','部分声音在首次使用时从网上下载，之后离线也能播放。','无需登录即可使用全部功能，没有广告。如果愿意，可以用 welegato ID 登录；年满 16 周岁方可登录。']]),
+('健康与安全',[['Pausa 不是医疗器械，也不是治疗工具。它不承诺对睡眠、专注、放松或健康产生任何效果，也不用于诊断、治疗或预防疾病。','应用中的所有声音（包括双耳节拍）仅用于营造氛围。','呼吸练习时如果感到头晕或不适，请停下来，恢复正常呼吸。','请以适中的音量收听。长时间大音量收听可能损伤听力。','驾驶、操作机器或处于其他需要集中注意力的情况时，请勿使用本应用。']]),
+('订阅与免费试用',[['付费功能通过 App Store 或 Google Play 的应用内购买获得，分为年度订阅和月度订阅。','订阅会按相同周期自动续订，直到你取消；你可以随时在商店的订阅管理中取消。取消后，在已付费周期结束前仍可使用。订阅结束后，付费声音和场景将被锁定。','<b>免费试用：</b>首次安装后 3 天内可免费使用全部功能，无需登录，也无需付款方式。3 天后可以继续使用免费功能，不会自动扣费。每台设备只能试用一次。','<b>订阅与 ID：</b>不登录也可以订阅。之后登录时，此设备上的订阅会与你的 welegato ID 关联，在使用同一 ID 登录的其他设备上也能使用。一个订阅只能关联一个 ID。删除 ID 不会自动取消商店订阅，请在商店中另行取消。','价格在购买前显示于商店付款页面，可能因国家或地区而异。付款和退款按各商店的政策和流程办理。对于数字内容，如果你同意立即开始使用，撤回权可能在法律允许的范围内失效；商店的退款流程仍然可用。']]),
+('音乐和声音的使用范围',[['应用中的音乐和声音仅授权你个人在应用内进行非商业性收听。订阅期间同样如此。','不得在商店、咖啡馆、餐厅、办公室等场所向顾客或公众播放。此类商业使用不在本条款范围内。','不得录制或提取应用中的音乐和声音另作他用或提供给他人。']]),
+('外部服务',['应用的付款通过 App Store 和 Google Play 进行。这些服务独立于本应用，适用其各自的条款和隐私政策。公司对其内容和可用性不承担责任。','天气为 MET Norway 的预报，可能与实际情况不同。请勿将其用于涉及安全的决定。']),
+('知识产权',['应用的标志、“Pausa”名称、设计、文字、源代码以及应用中音乐和声音的权利，归公司或授权公司使用的权利人所有。除法律允许的情形外，未经事先书面同意，不得复制、分发、传输、出版、反向工程或制作衍生作品。']),
+('用户的义务',[['除法律允许的情形外，不对应用进行反向工程或反编译，也不规避付款或使用限制。','不超出上述范围使用应用中的音乐和声音。','不妨碍应用的正常运行。','遵守相关法律和本条款。']]),
+('服务的变更与中止',['公司可因运营或技术需要变更或中止应用的全部或部分功能，除紧急情况外会提前告知。商店或设备操作系统的变化可能使相关功能受限。']),
+('责任',[['对于故意或重大过失、对生命、身体或健康的损害，以及依据产品责任法的情形，公司依法承担无限责任。','对于轻微过失，公司仅在违反合同实质性义务时承担责任，并以订立合同时可预见的通常损失为限。','已保存的混音和设置只存放在设备上。公司不予保存，也无法恢复因设备丢失、删除应用或重置而丢失的混音。']]),
+('适用法律与管辖',['本条款适用德国法律。作为消费者，你依据经常居住国（例如欧盟成员国）强制性消费者保护规定享有的权利不受影响。其他情况下，由公司所在地（德国多特蒙德）的法院管辖。']),
+('联系方式',['如对本条款有疑问，请联系我们。','@card'])])
