@@ -1,7 +1,8 @@
 """끼아베(Chiave) 이용약관 본문 (ko/en/de/it) — chiave_legal.py가 HTML로 만든다.
 
 2026-11-06 버전 1.0 — 2026-11-06 운영자 승인, 게시. leggii_terms_content.py의 틀과 문구를 따랐다.
-요금제는 스캔 페이지 수: 7일 체험 3페이지(모두), Free 월 1, Pro 월 20, Pro+ 월 50.
+2026-12-26 버전 1.1 (대표님 승인): 무료 체험 7일 → 3일, 실제 앱과 같게.
+요금제는 스캔 페이지 수: 3일 체험 3페이지(모두), Free 월 1, Pro 월 20, Pro+ 월 50.
 가격은 약관에 적지 않음 (스토어 결제 화면이 표시, 2026-11-06 운영자 결정).
 책임 제한은 Leggii와 같은 독일법상 허용 범위.
 """
@@ -14,9 +15,9 @@ TERMS = {
  "ko": {
   "title": "끼아베(Chiave) 이용약관",
   "h1": "이용약관",
-  "meta": [("시행일", "2026.11.06"), ("버전", "1.0"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2026.12.26"), ("버전", "1.1"), ("운영자", "Vicino Labs")],
   "lede": "본 약관은 Vicino Labs가 만든 악보 앱 끼아베(Chiave)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.",
-  "footer": "본 약관은 2026년 11월 6일부터 시행됩니다 (버전 1.0).",
+  "footer": "본 약관은 2026년 12월 26일부터 시행됩니다 (버전 1.1). 이전 버전 1.0: 2026년 11월 6일.",
   "other": "개인정보처리방침 보기 →",
   "sections": [
    ("목적", "<p>본 약관은 Vicino Labs(이하 “회사”)가 제공하는 모바일 앱 끼아베(Chiave, 이하 “앱”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p>"),
@@ -34,7 +35,7 @@ TERMS = {
 <li>회원가입이 없으며, 악보는 이용자의 기기에만 저장됩니다.</li>
 </ol>"""),
    ("요금제와 구독", f"""<ol>
-<li><strong>무료 체험:</strong> 모든 이용자는 처음 <strong>7일 동안 3페이지</strong>를 스캔할 수 있습니다. 체험은 기기당 한 번이며, 앱을 다시 설치해도 반복되지 않습니다. 체험이 끝나면 무료 요금제가 적용되며 자동 결제는 없습니다.</li>
+<li><strong>무료 체험:</strong> 모든 이용자는 처음 <strong>3일 동안 3페이지</strong>를 스캔할 수 있습니다. 체험은 기기당 한 번이며, 앱을 다시 설치해도 반복되지 않습니다. 체험이 끝나면 무료 요금제가 적용되며 자동 결제는 없습니다.</li>
 <li><strong>Free:</strong> 매월 1페이지 스캔</li>
 <li><strong>Pro:</strong> 매월 20페이지 스캔, 배너 없음</li>
 <li><strong>Pro+:</strong> 매월 50페이지 스캔, 배너 없음</li>
@@ -72,9 +73,9 @@ TERMS = {
  "en": {
   "title": "Chiave Terms of Service",
   "h1": "Terms of Service",
-  "meta": [("Effective", "2026-11-06"), ("Version", "1.0"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2026-12-26"), ("Version", "1.1"), ("Operator", "Vicino Labs")],
   "lede": "These terms are the agreement between you and Vicino Labs for using Chiave, a sheet music app. By installing and using the app you agree to them.",
-  "footer": "These terms are effective from 6 November 2026 (version 1.0).",
+  "footer": "These terms are effective from 26 December 2026 (version 1.1). Previous version 1.0: 6 November 2026.",
   "other": "Privacy Policy →",
   "sections": [
    ("Scope", "<p>These terms govern the use of the mobile app Chiave (the “app”) provided by Vicino Labs (the “company”).</p>"),
@@ -92,7 +93,7 @@ TERMS = {
 <li>There is no sign-up; scores are stored only on your device.</li>
 </ol>"""),
    ("Plans and subscriptions", f"""<ol>
-<li><strong>Free trial:</strong> everyone can scan <strong>3 pages during the first 7 days</strong>. The trial is available once per device and does not restart when you reinstall the app. Afterwards the Free plan applies; there is no automatic payment.</li>
+<li><strong>Free trial:</strong> everyone can scan <strong>3 pages during the first 3 days</strong>. The trial is available once per device and does not restart when you reinstall the app. Afterwards the Free plan applies; there is no automatic payment.</li>
 <li><strong>Free:</strong> 1 scanned page per month</li>
 <li><strong>Pro:</strong> 20 scanned pages per month, no banner</li>
 <li><strong>Pro+:</strong> 50 scanned pages per month, no banner</li>
@@ -130,9 +131,9 @@ TERMS = {
  "de": {
   "title": "Chiave Nutzungsbedingungen",
   "h1": "Nutzungsbedingungen",
-  "meta": [("Gültig ab", "06.11.2026"), ("Version", "1.0"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.1"), ("Betreiber", "Vicino Labs")],
   "lede": "Diese Bedingungen regeln die Nutzung von Chiave, einer Noten-App von Vicino Labs. Mit Installation und Nutzung der App stimmen Sie ihnen zu.",
-  "footer": "Diese Bedingungen gelten ab dem 6. November 2026 (Version 1.0).",
+  "footer": "Diese Bedingungen gelten ab dem 26. Dezember 2026 (Version 1.1). Vorherige Version 1.0: 6. November 2026.",
   "other": "Datenschutzerklärung →",
   "sections": [
    ("Geltungsbereich", "<p>Diese Bedingungen regeln die Nutzung der mobilen App Chiave („App“) von Vicino Labs („Anbieter“).</p>"),
@@ -150,7 +151,7 @@ TERMS = {
 <li>Es gibt keine Registrierung; Noten werden nur auf Ihrem Gerät gespeichert.</li>
 </ol>"""),
    ("Tarife und Abos", f"""<ol>
-<li><strong>Testphase:</strong> Alle können in den ersten <strong>7 Tagen 3 Seiten</strong> scannen. Die Testphase gibt es einmal pro Gerät; sie beginnt bei Neuinstallation nicht neu. Danach gilt der Free-Tarif; es gibt keine automatische Zahlung.</li>
+<li><strong>Testphase:</strong> Alle können in den ersten <strong>3 Tagen 3 Seiten</strong> scannen. Die Testphase gibt es einmal pro Gerät; sie beginnt bei Neuinstallation nicht neu. Danach gilt der Free-Tarif; es gibt keine automatische Zahlung.</li>
 <li><strong>Free:</strong> 1 gescannte Seite pro Monat</li>
 <li><strong>Pro:</strong> 20 gescannte Seiten pro Monat, kein Banner</li>
 <li><strong>Pro+:</strong> 50 gescannte Seiten pro Monat, kein Banner</li>
@@ -188,9 +189,9 @@ TERMS = {
  "it": {
   "title": "Chiave — Termini di utilizzo",
   "h1": "Termini di utilizzo",
-  "meta": [("In vigore dal", "06.11.2026"), ("Versione", "1.0"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.1"), ("Gestore", "Vicino Labs")],
   "lede": "Questi termini regolano l'uso di Chiave, un'app per spartiti di Vicino Labs. Installando e usando l'app li accetti.",
-  "footer": "Questi termini sono in vigore dal 6 novembre 2026 (versione 1.0).",
+  "footer": "Questi termini sono in vigore dal 26 dicembre 2026 (versione 1.1). Versione precedente 1.0: 6 novembre 2026.",
   "other": "Informativa sulla privacy →",
   "sections": [
    ("Oggetto", "<p>Questi termini regolano l'uso dell'app mobile Chiave (“app”) fornita da Vicino Labs (“fornitore”).</p>"),
@@ -208,7 +209,7 @@ TERMS = {
 <li>Non c'è registrazione; gli spartiti restano solo sul tuo dispositivo.</li>
 </ol>"""),
    ("Piani e abbonamenti", f"""<ol>
-<li><strong>Prova gratuita:</strong> tutti possono scansionare <strong>3 pagine nei primi 7 giorni</strong>. La prova vale una volta per dispositivo e non riparte reinstallando l'app. Poi si applica il piano Free; non c'è alcun pagamento automatico.</li>
+<li><strong>Prova gratuita:</strong> tutti possono scansionare <strong>3 pagine nei primi 3 giorni</strong>. La prova vale una volta per dispositivo e non riparte reinstallando l'app. Poi si applica il piano Free; non c'è alcun pagamento automatico.</li>
 <li><strong>Free:</strong> 1 pagina scansionata al mese</li>
 <li><strong>Pro:</strong> 20 pagine scansionate al mese, niente banner</li>
 <li><strong>Pro+:</strong> 50 pagine scansionate al mese, niente banner</li>
