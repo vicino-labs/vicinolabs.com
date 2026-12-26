@@ -1,4 +1,4 @@
-import { COPY } from "./i18n.js?v=swiss211";
+import { COPY } from "./i18n.js?v=swiss212";
 // Full 8-language translations for static HTML sections (DE / KO / EN / IT / FR / ES / ZH / RU)
 export const STATIC_I18N = {
   de: {
@@ -12,15 +12,15 @@ export const STATIC_I18N = {
       ["Kann ich in einer anderen Sprache schreiben?", "Ja. Profiltexte und Chat-Nachrichten werden automatisch zwischen 8 Sprachen (DE, KO, EN, IT, FR, ES, ZH, RU) übersetzt — inklusive Originaltext."],
       ["Was passiert, wenn eine Anfrage abgelehnt oder nicht beantwortet wird?", "Punkte für Erstkontakte werden bei Ablehnung oder nach 48 Stunden ohne Antwort automatisch erstattet."],
       ["Wie werden Honorar und Bezahlung vereinbart?", "Direkt im Chat nach Annahme der Anfrage. welegato erhebt keine Provision auf Unterrichtshonorare."],
-      ["Gibt es auch Online-Unterricht außerhalb Europas?", "Ja. Mit dem Filter „Online“ finden Sie Lehrkräfte aus Deutschland, Österreich, Korea und weiteren Ländern für Online-Unterricht."]
+      ["Gibt es auch Online-Unterricht außerhalb Europas?", "Ja. Mit dem Filter „Online“ finden Sie Lehrkräfte aus Deutschland, Österreich, Italien und weiteren Ländern für Online-Unterricht."]
     ],
     seoTitle: "Nach Stadt & Instrument finden",
     momentsTitle: "Wann welegato hilft",
     proBannerTitle: "Sie unterrichten Musik?<br />Registrieren Sie sich als Profi",
     proBannerDesc: "Ob im Studium oder bereits auf der Bühne — die Registrierung ist kostenlos. Verifizierte Profile erhalten ein goldenes Siegel und erscheinen weiter oben.",
     proBannerBtn: "Als Pro registrieren →",
-    footerDesc: "We + Legato — verbunden durch Musik. welegato bringt Musiklernende und Lehrkräfte in Europa und Korea zusammen. Entwickelt von Vicino Labs.",
-    footerLoc: "Europa & Südkorea · Online überall",
+    footerDesc: "We + Legato — verbunden durch Musik. welegato bringt Musiklernende und Lehrkräfte in Deutschland und ganz Europa zusammen. Entwickelt von Vicino Labs.",
+    footerLoc: "Deutschland & Europa · Online überall",
     fCol1: "Service", fCol2: "Rechtliches", fCol3: "Kontakt",
     fLinks1: ["Klassik-Briefing", "Musik-Termine", "Musikstudium", "Studium in Österreich", "Studium in Italien"],
     fLinks2: ["Datenschutz", "AGB", "Impressum", "Verträge hier kündigen"],

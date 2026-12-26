@@ -1,20 +1,20 @@
-import { cityName, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss211";
+import { cityName, eventsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss212";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss211";
-import { ui } from "./ui_text.js?v=swiss211";
-import { initConsent, consentText } from "./features/consent.js?v=swiss211";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss211";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss211";
-import { errText } from "./errors.js?v=swiss211";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss211";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss211";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss211";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss211";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss211";
-import { applyHelpText } from "./help_text.js?v=swiss211";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss211";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss211";
-import { renderMusicCalendar } from "./features/calendar.js?v=swiss211";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss212";
+import { ui } from "./ui_text.js?v=swiss212";
+import { initConsent, consentText } from "./features/consent.js?v=swiss212";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss212";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss212";
+import { errText } from "./errors.js?v=swiss212";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss212";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss212";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss212";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss212";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss212";
+import { applyHelpText } from "./help_text.js?v=swiss212";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss212";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss212";
+import { renderMusicCalendar } from "./features/calendar.js?v=swiss212";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss211";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss211";
-import { openProRegister } from "./features/pro_register.js?v=swiss211";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss211";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss211";
-import { showReturnError } from "./features/account_settings.js?v=swiss211";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss211";
-import { openChatThread } from "./features/consults.js?v=swiss211";
-import { subscribeConversation } from "./features/realtime.js?v=swiss211";
-import { openRegionModal } from "./features/region.js?v=swiss211";
-import { openSupportSheet } from "./features/support.js?v=swiss211";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss212";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss212";
+import { openProRegister } from "./features/pro_register.js?v=swiss212";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss212";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss212";
+import { showReturnError } from "./features/account_settings.js?v=swiss212";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss212";
+import { openChatThread } from "./features/consults.js?v=swiss212";
+import { subscribeConversation } from "./features/realtime.js?v=swiss212";
+import { openRegionModal } from "./features/region.js?v=swiss212";
+import { openSupportSheet } from "./features/support.js?v=swiss212";
 const STUDY_PAGES = { ko: "/ko/music-study/", de: "/de/musikstudium/", en: "/en/study-music/", it: "/it/studiare-musica/", fr: "/fr/etudier-la-musique/" };
 
 const _navLang = (navigator.language || "").toLowerCase();
@@ -438,7 +438,8 @@ async function loadData() {
     hiddenProCount = typeof hiddenCnt === "number" ? hiddenCnt : (parseInt(hiddenCnt, 10) || 0);
     STORE.students = Array.isArray(students) ? students : [];
     STORE.jobs = Array.isArray(jobs) ? jobs : [];
-    STORE.events = Array.isArray(events) ? events : [];
+    STORE.allEvents = Array.isArray(events) ? events : [];
+    STORE.events = eventsFor(STORE.allEvents, lang);
     STORE.news = Array.isArray(news) ? news : [];
 
     const adminTotalPros = Array.isArray(adminProsList) ? adminProsList.length : 0;

@@ -97,7 +97,7 @@ export const HELP_TEXT = {
  "de": {
   "title": "Was suchen Sie?",
   "lead": "Klavier, Gesang, Geige oder Musiktheorie – für Kinder, Jugendliche und Erwachsene. Kein Platz an der Musikschule? Finden Sie Lehrkräfte und Musiker in Ihrer Stadt, sehen Sie sich Ausbildung und Werdegang an und fragen Sie unverbindlich an. Auch Korrepetition für Prüfungen und Vorspiele.",
-  "region": "In Deutschland, Österreich und Korea suchen Sie nach Stadt, in der Schweiz, Italien, Frankreich, Tschechien, Polen und Skandinavien nach Land. Online-Unterricht ist von überall möglich.",
+  "region": "In Deutschland und Österreich suchen Sie nach Stadt, in der Schweiz, Italien, Frankreich, Tschechien, Polen und Skandinavien nach Land. Online-Unterricht ist von überall möglich.",
   "fields": [
    [
     "Instrumentalunterricht",
@@ -386,11 +386,11 @@ export function applyHelpText(lang) {
   box.querySelector(".help-lead").textContent = t.lead;
   box.querySelector(".help-region").textContent = t.region;
   box.querySelectorAll(".help-field").forEach((a, i) => {
-    a.querySelector("b").textContent = t.fields[i][0];
-    a.querySelector("span").textContent = t.fields[i][1];
+    const off = a.dataset.cat === "interpretation" && lang !== "ko"; // 통역·정착 도움은 한국어에만(대표님)
+    a.querySelector("b").textContent = off ? "" : t.fields[i][0];
+    a.querySelector("span").textContent = off ? "" : t.fields[i][1];
   });
-  // 통역·정착 도움은 한국어·중국어에만(앱과 같다).
-  box.querySelector('[data-cat="interpretation"]').parentElement.hidden = !["ko", "zh"].includes(lang);
+  box.querySelector('[data-cat="interpretation"]').parentElement.hidden = lang !== "ko";
   box.querySelector(".help-play").setAttribute("src", box.querySelector(".help-play").getAttribute("src").replace(/google-play-[a-z-]+\.png/, `google-play-${lang === "zh" ? "zh-cn" : lang}.png`));
   box.querySelector(".help-play").parentElement.href = `https://play.google.com/store/apps/details?id=app.welegato.welegato&hl=${lang}`;
   box.querySelector(".help-ios").setAttribute("src", box.querySelector(".help-ios").getAttribute("src").replace(/app-store-[a-z]+\.svg/, `app-store-${lang}.svg`));
