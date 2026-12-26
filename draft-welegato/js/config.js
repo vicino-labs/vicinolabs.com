@@ -47,3 +47,7 @@ export const cityName = (c, lang) => (lang === "ko" || !c ? c : LATIN_CITY[Strin
 // 독일어 화면에서는 한국 안에서만 쓰이는 일정을 뺀다(대표님 2026-12-26). 안내 페이지는 _src/info_pages.py 의 DE_HIDE.
 const DE_HIDE_EVENTS = new Set(["68907070-10f8-49e2-933d-a614d0491f1b", "3f49bb77-330f-45bc-af3c-86da66d7d9d3", "d9e8734e-6bd0-4bb6-aca4-fc9fab1b943f", "c6105037-1569-4bbd-816f-de052c7ea6f2", "a81778e9-bc98-48b2-9b99-c9f35d96e401", "960efa20-1d6e-4ec8-9b44-c37be8e5c9e5"]);
 export const eventsFor = (list, lang) => (lang === "de" ? list.filter((e) => !DE_HIDE_EVENTS.has(e.id)) : list);
+// 한국 채용 공고도 독일어 화면에서는 숨긴다(t/jobs_lib.php wl_job_hidden 과 같게).
+// 국제적으로 뽑는 공고는 id 앞 8자리를 적어 남긴다(대표님 2026-12-26).
+const DE_KEEP_JOBS = new Set([]);
+export const jobsFor = (list, lang) => (lang === "de" ? list.filter((j) => j.country !== "KR" || DE_KEEP_JOBS.has(String(j.id).slice(0, 8))) : list);
