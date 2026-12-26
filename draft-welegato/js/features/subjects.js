@@ -1,8 +1,8 @@
 // 전공(무엇)과 하는 일(레슨·반주·연주)을 나누어 묻고 보여 준다. 저장 모양은 예전 그대로다:
 // category_labels(한국어 분야 이름) + instrument_ids. 앱의 lib/util/pro_subjects.dart 와 같은 규칙.
 // 「성악 레슨」 없이 반주·연주만 하는 성악가는 instrument_ids 에 "voice" 를 넣어 성악임을 남긴다.
-import { esc } from "../config.js?v=swiss219";
-import { PRO_TEXT, INSTRUMENT_IDS } from "./pro_text.js?v=swiss219";
+import { esc } from "../config.js?v=swiss220";
+import { PRO_TEXT, INSTRUMENT_IDS } from "./pro_text.js?v=swiss220";
 
 const LANGS = ["ko", "de", "en", "it", "fr", "zh", "es", "ru"];
 const T = {

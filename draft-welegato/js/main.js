@@ -1,20 +1,20 @@
-import { cityName, eventsFor, jobsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss219";
+import { cityName, eventNotOver, eventsFor, jobsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss220";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss219";
-import { ui } from "./ui_text.js?v=swiss219";
-import { initConsent, consentText } from "./features/consent.js?v=swiss219";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss219";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss219";
-import { errText } from "./errors.js?v=swiss219";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss219";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss219";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss219";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss219";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss219";
-import { applyHelpText } from "./help_text.js?v=swiss219";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss219";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss219";
-import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss219";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss220";
+import { ui } from "./ui_text.js?v=swiss220";
+import { initConsent, consentText } from "./features/consent.js?v=swiss220";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss220";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss220";
+import { errText } from "./errors.js?v=swiss220";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss220";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss220";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss220";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss220";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss220";
+import { applyHelpText } from "./help_text.js?v=swiss220";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss220";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss220";
+import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss220";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss219";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss219";
-import { openProRegister } from "./features/pro_register.js?v=swiss219";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss219";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss219";
-import { showReturnError } from "./features/account_settings.js?v=swiss219";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss219";
-import { openChatThread } from "./features/consults.js?v=swiss219";
-import { subscribeConversation } from "./features/realtime.js?v=swiss219";
-import { openRegionModal } from "./features/region.js?v=swiss219";
-import { openSupportSheet } from "./features/support.js?v=swiss219";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss220";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss220";
+import { openProRegister } from "./features/pro_register.js?v=swiss220";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss220";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss220";
+import { showReturnError } from "./features/account_settings.js?v=swiss220";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss220";
+import { openChatThread } from "./features/consults.js?v=swiss220";
+import { subscribeConversation } from "./features/realtime.js?v=swiss220";
+import { openRegionModal } from "./features/region.js?v=swiss220";
+import { openSupportSheet } from "./features/support.js?v=swiss220";
 const BLOG_TAB = { ko: ["블로그", "/ko/blog/"] }; // 블로그 메뉴: 글이 모인 언어만. _src/seo_pages.py 의 BLOG_TAB 과 같게
 const STUDY_PAGES = { ko: "/ko/music-study/", de: "/de/musikstudium/", en: "/en/study-music/", it: "/it/studiare-musica/", fr: "/fr/etudier-la-musique/" };
 
@@ -433,7 +433,7 @@ async function loadData() {
           }).catch(() => sbGet("lesson_requests?order=created_at.desc&limit=100").catch(() => []))
         : []),
       sbGet("job_posts?status=eq.approved&order=created_at.desc&limit=200&select=id,org_name,title,country,city,description,apply_url,deadline,starts_on,title_i18n,description_i18n").catch(() => []),
-      sbGet("music_events?hidden=eq.false&order=created_at.desc&limit=200&select=id,kind,name,name_i18n,organizer,country,city,apply_until,starts_on,details_i18n,url").catch(() => []),
+      sbGet("music_events?hidden=eq.false&order=created_at.desc&limit=200&select=id,kind,name,name_i18n,organizer,country,city,apply_from,apply_until,starts_on,ends_on,details_i18n,url").catch(() => []),
       sbGet("news_items?status=eq.published&order=published_at.desc&limit=200&select=id,kind,country,city,title_i18n,summary_i18n,source_name,source_url,source_date").catch(() => [])
     ]);
     // If refresh cleared dead session inside supabase.js, reflect it cleanly
@@ -442,7 +442,7 @@ async function loadData() {
     hiddenProCount = typeof hiddenCnt === "number" ? hiddenCnt : (parseInt(hiddenCnt, 10) || 0);
     STORE.students = Array.isArray(students) ? students : [];
     STORE.jobs = jobsFor(Array.isArray(jobs) ? jobs : [], lang);
-    STORE.allEvents = Array.isArray(events) ? events : [];
+    STORE.allEvents = (Array.isArray(events) ? events : []).filter(eventNotOver);
     STORE.events = eventsFor(STORE.allEvents, lang);
     STORE.news = Array.isArray(news) ? news : [];
 
