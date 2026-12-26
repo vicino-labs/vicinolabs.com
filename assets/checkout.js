@@ -12,17 +12,22 @@
 (function () {
   var SB = "https://zowwxefjkvklmzzzznvr.supabase.co", KEY = "sb_publishable_GWm8fIiIeGt33SiRdQbXAg_aUiwMUQz";
   var SKEY = "vl-session", PKEY = "vl-checkout";
-  var NAME = { leggii: "Leggii", prova: "Prova", chiave: "Chiave", squillo: "Squillo" };
+  var NAME = { leggii: "Leggii", prova: "Prova", chiave: "Chiave", squillo: "Squillo", pausa: "Pausa" };
   var TIER = {
     leggii: { "plus-10": "Plus" }, prova: { "plus-10": "Plus", "plus-50": "Plus 50GB" },
-    chiave: { "plus-10": "Pro", "plus-50": "Pro+" }, squillo: { "plus-10": "Pro" }
+    chiave: { "plus-10": "Pro", "plus-50": "Pro+" }, squillo: { "plus-10": "Pro" }, pausa: { "plus-10": "Edition" }
   };
   var PRICE = {
     leggii: { "plus-10-month": 399, "plus-10-year": 3999 },
     prova: { "plus-10-month": 499, "plus-10-year": 4999, "plus-50-month": 699, "plus-50-year": 6999 },
     chiave: { "plus-10-month": 999, "plus-10-year": 7999, "plus-50-month": 1999, "plus-50-year": 17999 },
-    squillo: { "plus-10-month": 499, "plus-10-year": 4999 }
+    squillo: { "plus-10-month": 499, "plus-10-year": 4999 },
+    pausa: { "plus-10-month": 399, "plus-10-year": 2999 }
   };
+  /* 보는 나라의 스토어 가격(2026-12-26, 파우자). <span data-region="pausa:month" data-fmt="월 {p}">.
+     여기 없는 나라는 페이지에 적힌 가격을 그대로 둔다. */
+  var REGION = { pausa: { KRW: { month: 5500, year: 43000 }, EUR: { month: 3.99, year: 29.99 },
+    USD: { month: 3.99, year: 24.99 }, GBP: { month: 3.99, year: 24.99 } } };
   /* 한 번 구매(렛지 Pro, 애플 가격 €12.99, 2026-12-17). 아이디에 붙어 모든 기기에서 열린다. */
   var ONCE = { leggii: { pro: { name: "Pro", cents: 1299 } } };
   var T = {
@@ -150,6 +155,25 @@
     } catch (e) { return true }
   }
   var EU = europe();
+  function money() {
+    try {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (z === "Asia/Seoul") return "KRW";
+      if (z === "Europe/London" || z === "Europe/Belfast") return "GBP";
+      if (/^America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Menominee|Indiana\/.+|Indianapolis|Kentucky\/.+|Louisville|North_Dakota\/.+)$/.test(z) || z === "Pacific/Honolulu") return "USD";
+    } catch (e) { return "" }
+    return EU ? "EUR" : "";
+  }
+  function regionPrices() {
+    var cur = money(); if (!cur) return;
+    document.querySelectorAll("[data-region]").forEach(function (el) {
+      var p = el.getAttribute("data-region").split(":"), v = ((REGION[p[0]] || {})[cur] || {})[p[1]]; if (!v) return;
+      var x = cur === "KRW" && lang === "ko" ? v.toLocaleString("ko-KR") + "원"
+        : new Intl.NumberFormat(LOC, { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", minimumFractionDigits: cur === "KRW" ? 0 : 2 }).format(v);
+      el.textContent = (el.getAttribute("data-fmt") || "{p}").replace("{p}", x);
+    });
+  }
+  regionPrices();
 
   /* ---- 위레가토 아이디 (Supabase Auth) ---- */
   function session() { try { return JSON.parse(localStorage.getItem(SKEY) || "null") } catch (e) { return null } }
