@@ -49,7 +49,7 @@ TERMS = {
 <li>구독은 해지할 때까지 같은 기간으로 자동 갱신됩니다. 해지는 홈페이지의 “나의 구독”에서 언제든 신청할 수 있습니다. 해지하면 <strong>다음 결제일에 자동 결제되지 않고</strong>, 이미 결제한 기간이 끝날 때까지 쓸 수 있습니다. 앱에서는 홈페이지 구독을 변경하거나 해지할 수 없습니다.</li>
 <li>지금 바로 구독을 시작하는 데 동의하시면 그에 따라 청약철회권이 사라집니다(독일 민법 제356조 제5항). 이 동의는 결제 전에 화면에서 받습니다.</li>
 <li>가격은 결제 화면에 표시되며, 소규모사업자로 부가가치세는 붙지 않습니다(독일 부가가치세법 제19조). 영수증은 이메일로 보내 드립니다.</li>
-<li>아이디를 삭제하기 전에 홈페이지 구독을 먼저 해지해 주세요. 아이디를 삭제한 뒤에는 “나의 구독”에 들어갈 수 없습니다.</li>
+<li>아이디를 삭제하면 홈페이지 구독도 바로 해지되고, 남은 기간은 환불되지 않습니다. 스토어에서 산 구독은 스토어에서 따로 해지해 주세요.</li>
 </ul></li>
 </ol>"""),
    ("Pro 백업", """<ol>
@@ -120,7 +120,7 @@ TERMS = {
 <li>The subscription renews automatically for the same period until you cancel. You can cancel at any time under “Your subscription” on the website. After that <strong>you are not charged again</strong>, and the subscription keeps working until the period you paid for ends. A website subscription cannot be changed or cancelled in the app.</li>
 <li>If you agree to start using the subscription right away, your right of withdrawal lapses accordingly (§ 356(5) German Civil Code). We ask for that agreement on screen before payment.</li>
 <li>Prices are shown at checkout and no VAT is added (small business, § 19 German VAT Act). The receipt is sent by email.</li>
-<li>Please cancel a website subscription before you delete your ID. Once the ID is deleted, you can no longer open “Your subscription”.</li>
+<li>If you delete your ID, a website subscription is cancelled right away, with no refund for the remaining period. A subscription bought in a store has to be cancelled in that store.</li>
 </ul></li>
 </ol>"""),
    ("Pro backup", """<ol>
@@ -191,7 +191,7 @@ TERMS = {
 <li>Das Abo verlängert sich automatisch um denselben Zeitraum, bis du kündigst. Kündigen kannst du jederzeit auf der Website unter „Mein Abo“. Danach wird <strong>nichts mehr abgebucht</strong>, und das Abo läuft bis zum Ende des bezahlten Zeitraums weiter. In der App lässt sich ein Website-Abo weder ändern noch kündigen.</li>
 <li>Wenn du der sofortigen Nutzung zustimmst, erlischt dein Widerrufsrecht entsprechend (§ 356 Abs. 5 BGB). Diese Zustimmung holen wir vor der Zahlung auf dem Bildschirm ein.</li>
 <li>Die Preise stehen auf der Zahlungsseite; Umsatzsteuer wird nicht berechnet (Kleinunternehmer, § 19 UStG). Die Rechnung kommt per E-Mail.</li>
-<li>Bitte kündige ein Website-Abo, bevor du deine ID löschst. Ist die ID gelöscht, kommst du nicht mehr in den Bereich „Mein Abo“.</li>
+<li>Wird die ID gelöscht, endet ein Website-Abo sofort; die Restlaufzeit wird nicht erstattet. Ein im Store gekauftes Abo muss dort gesondert gekündigt werden.</li>
 </ul></li>
 </ol>"""),
    ("Pro-Backup", """<ol>
@@ -262,7 +262,7 @@ TERMS = {
 <li>L'abbonamento si rinnova automaticamente per lo stesso periodo finché non lo disdici. Puoi disdirlo in qualsiasi momento sul sito, nella pagina del tuo abbonamento. Da quel momento <strong>non ti viene addebitato altro</strong> e l'abbonamento resta attivo fino alla fine del periodo già pagato. Dall'app un abbonamento del sito non si può né modificare né disdire.</li>
 <li>Se accetti di usare subito l'abbonamento, il diritto di recesso si estingue di conseguenza (§ 356, comma 5, del Codice civile tedesco). Chiediamo questo consenso a schermo prima del pagamento.</li>
 <li>I prezzi sono indicati nella pagina di pagamento e non viene applicata l'IVA (piccolo imprenditore, § 19 della legge tedesca sull'IVA). La ricevuta arriva via e-mail.</li>
-<li>Disdici l'abbonamento del sito prima di eliminare il tuo ID: dopo non potrai più aprire la pagina del tuo abbonamento.</li>
+<li>Se elimini il tuo ID, l'abbonamento del sito viene annullato subito, senza rimborso del periodo restante. Un abbonamento acquistato in uno store va disdetto a parte nello store.</li>
 </ul></li>
 </ol>"""),
    ("Backup Pro", """<ol>

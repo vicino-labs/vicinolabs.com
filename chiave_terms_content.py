@@ -50,7 +50,7 @@ TERMS = {
 <li>지금 바로 구독을 시작하는 데 동의하시면 그에 따라 청약철회권이 사라집니다(독일 민법 제356조 제5항). 이 동의는 결제 전에 화면에서 받습니다.</li>
 <li>요금제를 올리면(Pro → Pro+) 바로 바뀌고 남은 기간에 대한 차액만 결제됩니다.</li>
 <li>가격은 결제 화면에 표시되며, 소규모사업자로 부가가치세는 붙지 않습니다(독일 부가가치세법 제19조). 영수증은 이메일로 보내 드립니다.</li>
-<li>아이디를 삭제하기 전에 홈페이지 구독을 먼저 해지해 주세요. 아이디를 삭제한 뒤에는 “나의 구독”에 들어갈 수 없습니다.</li>
+<li>아이디를 삭제하면 홈페이지 구독도 바로 해지되고, 남은 기간은 환불되지 않습니다. 스토어에서 산 구독은 스토어에서 따로 해지해 주세요.</li>
 </ul></li>
 </ol>"""),
    ("악보 스캔", """<ol>
@@ -117,7 +117,7 @@ TERMS = {
 <li>If you agree to start using the subscription right away, your right of withdrawal lapses accordingly (§ 356(5) German Civil Code). We ask for that agreement on screen before payment.</li>
 <li>Moving up a plan (Pro → Pro+) takes effect at once, and only the difference for the remaining time is charged.</li>
 <li>Prices are shown at checkout and no VAT is added (small business, § 19 German VAT Act). The receipt is sent by email.</li>
-<li>Please cancel a website subscription before you delete your ID. Once the ID is deleted, you can no longer open “Your subscription”.</li>
+<li>If you delete your ID, a website subscription is cancelled right away, with no refund for the remaining period. A subscription bought in a store has to be cancelled in that store.</li>
 </ul></li>
 </ol>"""),
    ("Score scanning", """<ol>
@@ -184,7 +184,7 @@ TERMS = {
 <li>Wenn Sie der sofortigen Nutzung zustimmen, erlischt Ihr Widerrufsrecht entsprechend (§ 356 Abs. 5 BGB). Diese Zustimmung holen wir vor der Zahlung auf dem Bildschirm ein.</li>
 <li>Ein Wechsel nach oben (Pro → Pro+) gilt sofort; berechnet wird nur die Differenz für die restliche Zeit.</li>
 <li>Die Preise stehen auf der Zahlungsseite; Umsatzsteuer wird nicht berechnet (Kleinunternehmer, § 19 UStG). Die Rechnung kommt per E-Mail.</li>
-<li>Bitte kündigen Sie ein Website-Abo, bevor Sie Ihre ID löschen. Ist die ID gelöscht, kommen Sie nicht mehr in den Bereich „Mein Abo“.</li>
+<li>Wird die ID gelöscht, endet ein Website-Abo sofort; die Restlaufzeit wird nicht erstattet. Ein im Store gekauftes Abo muss dort gesondert gekündigt werden.</li>
 </ul></li>
 </ol>"""),
    ("Notenscan", """<ol>
@@ -251,7 +251,7 @@ TERMS = {
 <li>Se accetti di usare subito l'abbonamento, il diritto di recesso si estingue di conseguenza (§ 356, comma 5, del Codice civile tedesco). Chiediamo questo consenso a schermo prima del pagamento.</li>
 <li>Il passaggio a un piano superiore (Pro → Pro+) ha effetto immediato e paghi solo la differenza per il tempo restante.</li>
 <li>I prezzi sono indicati nella pagina di pagamento e non viene applicata l'IVA (piccolo imprenditore, § 19 della legge tedesca sull'IVA). La ricevuta arriva via e-mail.</li>
-<li>Disdici l'abbonamento del sito prima di eliminare il tuo ID: dopo non potrai più aprire la pagina del tuo abbonamento.</li>
+<li>Se elimini il tuo ID, l'abbonamento del sito viene annullato subito, senza rimborso del periodo restante. Un abbonamento acquistato in uno store va disdetto a parte nello store.</li>
 </ul></li>
 </ol>"""),
    ("Scansione degli spartiti", """<ol>

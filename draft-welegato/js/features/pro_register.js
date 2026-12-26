@@ -1,13 +1,13 @@
 // 선생님·연주자 처음 등록. 앱의 expert_application_screen 과 같은 규칙, 모양은 새 웹에 맞춤.
 // 전공과 하는 일을 나누어 묻는다(subjects.js). 악기 이름으로 찾는 학생에게 보이려면 악기가 꼭 있어야 한다.
-import { esc } from "../config.js?v=swiss214";
-import { getSession, sbGet, sbPost, sbRpc } from "../supabase.js?v=swiss214";
-import { getMyReferralStatus } from "./extras.js?v=swiss214";
-import { uploadAvatar } from "./profile_edit.js?v=swiss214";
-import { ensurePhoneVerified } from "./phone.js?v=swiss214";
-import { hasContactInfo } from "./contact_info.js?v=swiss214";
-import { readSubjects, writeSubjects, subjectFields, bindSubjects, missingSubjects } from "./subjects.js?v=swiss214";
-import { PRO_TEXT, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./pro_text.js?v=swiss214";
+import { esc } from "../config.js?v=swiss215";
+import { getSession, sbGet, sbPost, sbRpc } from "../supabase.js?v=swiss215";
+import { getMyReferralStatus } from "./extras.js?v=swiss215";
+import { uploadAvatar } from "./profile_edit.js?v=swiss215";
+import { ensurePhoneVerified } from "./phone.js?v=swiss215";
+import { hasContactInfo } from "./contact_info.js?v=swiss215";
+import { readSubjects, writeSubjects, subjectFields, bindSubjects, missingSubjects } from "./subjects.js?v=swiss215";
+import { PRO_TEXT, COUNTRY_NAMES, KR_CITIES, KR_REGIONS } from "./pro_text.js?v=swiss215";
 
 const MAIN = ["DE", "AT", "CH", "KR", "IT", "FR"];
 const MORE = ["NL", "BE", "LU", "GB", "IE", "ES", "PT", "CZ", "PL", "SK", "HU", "SI", "HR", "GR", "RO", "BG", "LI", "XN"];

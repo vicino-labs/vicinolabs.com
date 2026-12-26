@@ -24,9 +24,9 @@ TERMS = {
  "ko": {
   "title": "렛지 악보(Leggii) 이용약관",
   "h1": "이용약관",
-  "meta": [("시행일", "2026.11.25"), ("버전", "1.6"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2026.12.26"), ("버전", "1.7"), ("운영자", "Vicino Labs")],
   "lede": "본 약관은 Vicino Labs가 만든 악보 앱 렛지 악보(Leggii)를 이용하시는 분들과 저희 사이의 약속입니다. 앱을 설치하고 이용하시면 아래 내용에 동의하신 것으로 봅니다.",
-  "footer": "본 약관은 2026년 11월 25일부터 시행됩니다 (버전 1.6: 무료 체험 3일, 무료 버전의 악보·녹음·스캔 한도 명시). 이전 버전 1.5: 2026년 11월 19일(무료 요금제 범위 변경, AI 시간은 Leggii Plus로), 1.4: 2026년 11월 10일 공지(App Store 내용), 1.3: 2026년 11월 9일 공지, 1.2: 2026년 11월 6일, 1.1: 2026년 11월 5일, 1.0: 2026년 10월 22일.",
+  "footer": "본 약관은 2026년 12월 26일부터 시행됩니다 (버전 1.7: 아이디를 삭제하면 홈페이지 구독도 해지됨). 이전 버전 1.6: 2026년 11월 25일(무료 체험 3일, 무료 버전의 악보·녹음·스캔 한도 명시), 1.5: 2026년 11월 19일(무료 요금제 범위 변경, AI 시간은 Leggii Plus로), 1.4: 2026년 11월 10일 공지(App Store 내용), 1.3: 2026년 11월 9일 공지, 1.2: 2026년 11월 6일, 1.1: 2026년 11월 5일, 1.0: 2026년 10월 22일.",
   "other": "개인정보처리방침 보기 →",
   "sections": [
    ("목적", "<p>본 약관은 Vicino Labs(이하 “회사”)가 제공하는 모바일 앱 렛지 악보(Leggii, 이하 “앱”)의 이용에 관한 회사와 이용자의 권리·의무를 정합니다.</p>"),
@@ -85,7 +85,7 @@ TERMS = {
    ("위레가토 통합 아이디", """<ol>
 <li>로그인은 선택이며, 로그인하지 않아도 렛지의 기본 기능을 모두 쓸 수 있습니다.</li>
 <li>통합 아이디는 같은 회사가 운영하는 위레가토의 계정입니다. 아이디를 만들고 쓰는 데에는 <a href="https://welegato.com/legal/terms/" target="_blank" rel="noopener">위레가토 이용약관</a>이 함께 적용되며, 만 16세 이상만 로그인할 수 있습니다.</li>
-<li>설정 › 위레가토 통합 아이디 › 아이디 관리에서 아이디를 삭제할 수 있습니다. 삭제하면 이 아이디로 쓰던 모든 Vicino Labs 앱에서 함께 지워지며, Leggii Plus 구독은 별도로 스토어에서 해지해야 결제가 멈춥니다.</li>
+<li>설정 › 위레가토 통합 아이디 › 아이디 관리에서 아이디를 삭제할 수 있습니다. 삭제하면 이 아이디로 쓰던 모든 Vicino Labs 앱에서 함께 지워지며, 홈페이지에서 산 구독은 바로 해지되고 남은 기간은 환불되지 않습니다. 스토어에서 산 Leggii Plus 구독은 스토어에서 따로 해지해야 결제가 멈춥니다.</li>
 <li>계약 해지 방법은 설정 › 약관 및 정책 › 계약 해지(Verträge hier kündigen)에 모아 두었습니다.</li>
 </ol>"""),
    ("위레가토 채팅으로 보내기", """<ol>
@@ -115,9 +115,9 @@ TERMS = {
  "en": {
   "title": "Leggii Terms of Service",
   "h1": "Terms of Service",
-  "meta": [("Effective", "2026-11-25"), ("Version", "1.6"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2026-12-26"), ("Version", "1.7"), ("Operator", "Vicino Labs")],
   "lede": "These terms are the agreement between you and Vicino Labs for using Leggii, a sheet music app. By installing and using the app you agree to them.",
-  "footer": "These terms are effective from 25 November 2026 (version 1.6: a 3-day free trial, and the free version's score, recording and scan limits spelled out). Previous versions 1.5: 19 November 2026 (the free plan changes, AI time moves to Leggii Plus), 1.4: announced 10 November 2026 (App Store details), 1.3: announced 9 November 2026, 1.2: 6 November 2026, 1.1: 5 November 2026, 1.0: 22 October 2026.",
+  "footer": "These terms are effective from 26 December 2026 (version 1.7: deleting the ID also cancels website subscriptions). Previous versions 1.6: 25 November 2026 (a 3-day free trial, and the free version's score, recording and scan limits spelled out), 1.5: 19 November 2026 (the free plan changes, AI time moves to Leggii Plus), 1.4: announced 10 November 2026 (App Store details), 1.3: announced 9 November 2026, 1.2: 6 November 2026, 1.1: 5 November 2026, 1.0: 22 October 2026.",
   "other": "Privacy Policy →",
   "sections": [
    ("Scope", "<p>These terms govern the use of the mobile app Leggii (the “app”) provided by Vicino Labs (the “company”).</p>"),
@@ -176,7 +176,7 @@ TERMS = {
    ("welegato ID", """<ol>
 <li>Signing in is optional; all basic features of Leggii work without it.</li>
 <li>The ID is an account of welegato, run by the same company. Creating and using it is also governed by the <a href="https://welegato.com/legal/terms/" target="_blank" rel="noopener">welegato terms of use</a>; only people aged 16 or over can sign in.</li>
-<li>You can delete the ID in Settings › welegato ID › Manage ID. It is then removed from all Vicino Labs apps; a Leggii Plus subscription must be cancelled separately in the store to stop payments.</li>
+<li>You can delete the ID in Settings › welegato ID › Manage ID. It is then removed from all Vicino Labs apps; a subscription bought on our website is cancelled right away, with no refund for the remaining period. A Leggii Plus subscription bought in a store must be cancelled separately in that store to stop payments.</li>
 <li>How to end each contract is collected in Settings › Terms & policies › Cancel contracts (Verträge hier kündigen).</li>
 </ol>"""),
    ("Send to a welegato chat", """<ol>
@@ -206,9 +206,9 @@ TERMS = {
  "de": {
   "title": "Leggii Nutzungsbedingungen",
   "h1": "Nutzungsbedingungen",
-  "meta": [("Gültig ab", "25.11.2026"), ("Version", "1.6"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.7"), ("Betreiber", "Vicino Labs")],
   "lede": "Diese Bedingungen regeln die Nutzung von Leggii, einer Noten-App von Vicino Labs. Mit Installation und Nutzung der App stimmen Sie ihnen zu.",
-  "footer": "Diese Bedingungen gelten ab dem 25. November 2026 (Version 1.6: dreitägige Testphase; die Grenzen der kostenlosen Version für Noten, Aufnahmen und Scans ausdrücklich genannt). Vorherige Versionen 1.5: 19. November 2026 (Änderung des kostenlosen Umfangs, KI-Zeit gehört zu Leggii Plus), 1.4: angekündigt am 10. November 2026 (App-Store-Angaben), 1.3: angekündigt am 9. November 2026, 1.2: 6. November 2026, 1.1: 5. November 2026, 1.0: 22. Oktober 2026.",
+  "footer": "Diese Bedingungen gelten ab dem 26. Dezember 2026 (Version 1.7: Mit der ID endet auch ein Website-Abo). Vorherige Versionen 1.6: 25. November 2026 (dreitägige Testphase; die Grenzen der kostenlosen Version für Noten, Aufnahmen und Scans ausdrücklich genannt), 1.5: 19. November 2026 (Änderung des kostenlosen Umfangs, KI-Zeit gehört zu Leggii Plus), 1.4: angekündigt am 10. November 2026 (App-Store-Angaben), 1.3: angekündigt am 9. November 2026, 1.2: 6. November 2026, 1.1: 5. November 2026, 1.0: 22. Oktober 2026.",
   "other": "Datenschutzerklärung →",
   "sections": [
    ("Geltungsbereich", "<p>Diese Bedingungen regeln die Nutzung der mobilen App Leggii („App“) von Vicino Labs („Anbieter“).</p>"),
@@ -267,7 +267,7 @@ TERMS = {
    ("welegato-ID", """<ol>
 <li>Die Anmeldung ist freiwillig; alle Grundfunktionen von Leggii funktionieren ohne sie.</li>
 <li>Die ID ist ein Konto von welegato, einem Dienst desselben Unternehmens. Für Erstellung und Nutzung gelten zusätzlich die <a href="https://welegato.com/legal/terms/" target="_blank" rel="noopener">Nutzungsbedingungen von welegato</a>; anmelden können sich nur Personen ab 16 Jahren.</li>
-<li>Sie können die ID unter Einstellungen › welegato-ID › ID verwalten löschen. Sie wird dann in allen Apps von Vicino Labs entfernt; ein Leggii-Plus-Abo müssen Sie zusätzlich im Store kündigen, damit die Zahlungen enden.</li>
+<li>Sie können die ID unter Einstellungen › welegato-ID › ID verwalten löschen. Sie wird dann in allen Apps von Vicino Labs entfernt; ein auf unserer Website abgeschlossenes Abo endet dabei sofort, die Restlaufzeit wird nicht erstattet. Ein im Store gekauftes Leggii-Plus-Abo müssen Sie zusätzlich im Store kündigen, damit die Zahlungen enden.</li>
 <li>Wie Sie jeden Vertrag beenden, steht gesammelt unter Einstellungen › AGB & Richtlinien › Verträge hier kündigen.</li>
 </ol>"""),
    ("An welegato-Chat senden", """<ol>
@@ -297,9 +297,9 @@ TERMS = {
  "it": {
   "title": "Leggii — Termini di utilizzo",
   "h1": "Termini di utilizzo",
-  "meta": [("In vigore dal", "25.11.2026"), ("Versione", "1.6"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.7"), ("Gestore", "Vicino Labs")],
   "lede": "Questi termini regolano l'uso di Leggii, un'app per spartiti di Vicino Labs. Installando e usando l'app li accetti.",
-  "footer": "Questi termini sono in vigore dal 25 novembre 2026 (versione 1.6: prova gratuita di 3 giorni e limiti della versione gratuita per spartiti, registrazioni e scansioni indicati espressamente). Versioni precedenti 1.5: 19 novembre 2026 (cambia la versione gratuita, il tempo AI fa parte di Leggii Plus), 1.4: annunciata il 10 novembre 2026 (indicazioni App Store), 1.3: annunciata il 9 novembre 2026, 1.2: 6 novembre 2026, 1.1: 5 novembre 2026, 1.0: 22 ottobre 2026.",
+  "footer": "Questi termini sono in vigore dal 26 dicembre 2026 (versione 1.7: eliminando l'ID si annulla anche l'abbonamento del sito). Versioni precedenti 1.6: 25 novembre 2026 (prova gratuita di 3 giorni e limiti della versione gratuita per spartiti, registrazioni e scansioni indicati espressamente), 1.5: 19 novembre 2026 (cambia la versione gratuita, il tempo AI fa parte di Leggii Plus), 1.4: annunciata il 10 novembre 2026 (indicazioni App Store), 1.3: annunciata il 9 novembre 2026, 1.2: 6 novembre 2026, 1.1: 5 novembre 2026, 1.0: 22 ottobre 2026.",
   "other": "Informativa sulla privacy →",
   "sections": [
    ("Oggetto", "<p>Questi termini regolano l'uso dell'app mobile Leggii (“app”) fornita da Vicino Labs (“fornitore”).</p>"),
@@ -358,7 +358,7 @@ TERMS = {
    ("welegato ID", """<ol>
 <li>L'accesso è facoltativo; tutte le funzioni di base di Leggii funzionano anche senza.</li>
 <li>L'ID è un account di welegato, servizio della stessa società. Per crearlo e usarlo valgono anche i <a href="https://welegato.com/legal/terms/" target="_blank" rel="noopener">termini di welegato</a>; possono accedere solo persone dai 16 anni in su.</li>
-<li>Puoi eliminare l'ID in Impostazioni › welegato ID › Gestisci ID. Viene rimosso da tutte le app di Vicino Labs; un abbonamento Leggii Plus va disdetto a parte nello store perché i pagamenti si fermino.</li>
+<li>Puoi eliminare l'ID in Impostazioni › welegato ID › Gestisci ID. Viene rimosso da tutte le app di Vicino Labs; un abbonamento acquistato sul nostro sito viene annullato subito, senza rimborso del periodo restante. Un abbonamento Leggii Plus acquistato in uno store va disdetto a parte nello store perché i pagamenti si fermino.</li>
 <li>Come chiudere ogni contratto è riassunto in Impostazioni › Termini e informative › Disdici contratti (Verträge hier kündigen).</li>
 </ol>"""),
    ("Invia a una chat welegato", """<ol>
