@@ -100,6 +100,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/ko/squillo/</loc>
@@ -112,6 +115,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/ko/appoggio/</loc>
@@ -124,6 +130,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/ko/pianino/</loc>
@@ -136,6 +145,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/ko/nomio/</loc>
@@ -148,6 +160,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/en/</loc>
@@ -236,6 +251,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/en/squillo/</loc>
@@ -248,6 +266,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/en/appoggio/</loc>
@@ -260,6 +281,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/en/pianino/</loc>
@@ -272,6 +296,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/en/nomio/</loc>
@@ -284,6 +311,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/de/</loc>
@@ -372,6 +402,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/de/squillo/</loc>
@@ -384,6 +417,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/de/appoggio/</loc>
@@ -396,6 +432,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/de/pianino/</loc>
@@ -408,6 +447,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/de/nomio/</loc>
@@ -420,6 +462,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/it/</loc>
@@ -508,6 +553,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/it/squillo/</loc>
@@ -520,6 +568,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/it/appoggio/</loc>
@@ -532,6 +583,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/it/pianino/</loc>
@@ -544,6 +598,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/it/nomio/</loc>
@@ -556,6 +613,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/fr/</loc>
@@ -644,6 +704,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/fr/squillo/</loc>
@@ -656,6 +719,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/fr/appoggio/</loc>
@@ -668,6 +734,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/fr/pianino/</loc>
@@ -680,6 +749,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/fr/nomio/</loc>
@@ -692,6 +764,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/es/</loc>
@@ -780,6 +855,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/es/squillo/</loc>
@@ -792,6 +870,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/es/appoggio/</loc>
@@ -804,6 +885,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/es/pianino/</loc>
@@ -816,6 +900,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/es/nomio/</loc>
@@ -828,6 +915,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/ko/pausa/</loc>
@@ -840,6 +930,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/en/pausa/</loc>
@@ -852,6 +945,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/de/pausa/</loc>
@@ -864,6 +960,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/it/pausa/</loc>
@@ -876,6 +975,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/fr/pausa/</loc>
@@ -888,6 +990,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/es/pausa/</loc>
@@ -900,6 +1005,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/ko/blog/</loc>
@@ -1260,5 +1368,275 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://vicinolabs.com/tr/leggii/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://vicinolabs.com/ja/leggii/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vicinolabs.com/zh-Hant/leggii/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/nl/nomio/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/pt-BR/nomio/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/sv/nomio/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/nomio/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/nomio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/nomio/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/nl/pianino/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/pt-BR/pianino/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/sv/pianino/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/pianino/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pianino/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pianino/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/nl/squillo/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/pt-BR/squillo/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/sv/squillo/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/squillo/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/squillo/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/squillo/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/nl/prova/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/prova/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/prova/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/prova/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/prova/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/prova/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/pt-BR/prova/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/prova/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/prova/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/prova/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/prova/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/prova/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/sv/prova/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/prova/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/prova/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/prova/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/prova/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/prova/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/prova/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/prova/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/prova/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/prova/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/prova/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/nl/appoggio/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/pt-BR/appoggio/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/sv/appoggio/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/appoggio/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/appoggio/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/appoggio/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/nl/pausa/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/pt-BR/pausa/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/sv/pausa/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/en/pausa/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vicinolabs.com/nl/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vicinolabs.com/pt-BR/pausa/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vicinolabs.com/sv/pausa/"/>
   </url>
 </urlset>
