@@ -60,6 +60,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/leggii/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/leggii/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/leggii/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/ko/chiave/</loc>
@@ -72,6 +74,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/chiave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/chiave/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/chiave/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/ko/prova/</loc>
@@ -180,6 +184,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/leggii/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/leggii/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/leggii/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/en/chiave/</loc>
@@ -192,6 +198,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/chiave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/chiave/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/chiave/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/en/prova/</loc>
@@ -300,6 +308,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/leggii/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/leggii/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/leggii/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/de/chiave/</loc>
@@ -312,6 +322,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/chiave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/chiave/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/chiave/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/de/prova/</loc>
@@ -420,6 +432,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/leggii/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/leggii/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/leggii/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/it/chiave/</loc>
@@ -432,6 +446,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/chiave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/chiave/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/chiave/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/it/prova/</loc>
@@ -540,6 +556,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/leggii/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/leggii/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/leggii/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/fr/chiave/</loc>
@@ -552,6 +570,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/chiave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/chiave/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/chiave/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/fr/prova/</loc>
@@ -660,6 +680,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/leggii/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/leggii/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/leggii/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/es/chiave/</loc>
@@ -672,6 +694,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/chiave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/chiave/"/>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/chiave/"/>
   </url>
   <url>
     <loc>https://vicinolabs.com/es/prova/</loc>
@@ -844,5 +868,61 @@
   <url>
     <loc>https://vicinolabs.com/ko/blog/sheet-music-workflow/</loc>
     <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/pl/chiave/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/chiave/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/chiave/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/cs/chiave/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/chiave/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/chiave/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/chiave/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/pl/leggii/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/leggii/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/leggii/"/>
+  </url>
+  <url>
+    <loc>https://vicinolabs.com/cs/leggii/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vicinolabs.com/ko/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicinolabs.com/en/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vicinolabs.com/de/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://vicinolabs.com/it/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicinolabs.com/fr/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicinolabs.com/es/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicinolabs.com/de/leggii/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://vicinolabs.com/pl/leggii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vicinolabs.com/cs/leggii/"/>
   </url>
 </urlset>
