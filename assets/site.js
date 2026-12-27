@@ -8,13 +8,13 @@
     document.querySelectorAll("details.mobmenu[open]").forEach(function (d) {
       if (!d.contains(e.target)) d.open = false;
     });
-    document.querySelectorAll("details.prodmenu[open]").forEach(function (d) {
+    document.querySelectorAll("details.prodmenu[open], details.langmenu[open]").forEach(function (d) {
       if (!d.contains(e.target)) d.open = false;
     });
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    document.querySelectorAll("details.mobmenu[open], details.prodmenu[open]").forEach(function (d) {
+    document.querySelectorAll("details.mobmenu[open], details.prodmenu[open], details.langmenu[open]").forEach(function (d) {
       d.open = false;
       var s = d.querySelector("summary");
       if (s) s.focus();
