@@ -1,19 +1,19 @@
 // 계정 설정: 사진 · 이름 · 소개(프로 프로필은 마이페이지의 「프로 프로필 수정」에서) · 이메일 · 휴대폰 · 비밀번호 · 로그인 방법 연결.
 // 앱의 회원정보수정(account_info_edit_screen)과 같은 규칙. 이메일 변경은 웹에만 있다.
-import { APPLE_WEB, esc } from "../config.js?v=swiss223";
+import { APPLE_WEB, esc } from "../config.js?v=swiss224";
 import {
   getSession, sbGet, sbChange, reloadUser, changeUser, verifyEmailChange, linkUrl, unlinkIdentity
-} from "../supabase.js?v=swiss223";
-import { changePhone } from "./phone.js?v=swiss223";
-import { authError, passwordProblem } from "./auth.js?v=swiss223";
-import { mountPassword } from "./password_check.js?v=swiss223";
-import { AUTH_TEXT } from "./auth_text.js?v=swiss223";
-import { ACCOUNT_TEXT } from "./account_text.js?v=swiss223";
-import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss223";
-import { consentText } from "./consent.js?v=swiss223";
-import { pushText, pushSupported, pushOn, enablePush, disablePush } from "./push.js?v=swiss223";
-import { deleteMyAccount } from "./extras.js?v=swiss223";
-import { toast } from "./safety.js?v=swiss223";
+} from "../supabase.js?v=swiss224";
+import { changePhone } from "./phone.js?v=swiss224";
+import { authError, passwordProblem } from "./auth.js?v=swiss224";
+import { mountPassword } from "./password_check.js?v=swiss224";
+import { AUTH_TEXT } from "./auth_text.js?v=swiss224";
+import { ACCOUNT_TEXT } from "./account_text.js?v=swiss224";
+import { uploadAvatar, sbRestWrite } from "./profile_edit.js?v=swiss224";
+import { consentText } from "./consent.js?v=swiss224";
+import { pushText, pushSupported, pushOn, enablePush, disablePush } from "./push.js?v=swiss224";
+import { deleteMyAccount } from "./extras.js?v=swiss224";
+import { toast } from "./safety.js?v=swiss224";
 
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 

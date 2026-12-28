@@ -1424,3 +1424,41 @@ body.is-hero .nav:not(.is-scrolled) :is(.brand, .nav-right) { pointer-events: au
   .ws-top-opera .tabs-row .mode-tabs { flex-wrap: wrap !important; overflow-x: visible !important; gap: 0 18px !important; }
   .ws-top-opera .tabs-row .m-tab { min-height: 40px; }
 }
+
+/* 아이패드 검색 화면(2026-12-28 대표님): 제목·메뉴·검색칸·분야를 아래 목록과 같은 너비로 맞춘다 */
+@media (min-width: 601px) and (max-width: 1250px) {
+  .ws-top-opera .ws-head,
+  .ws-top-opera .search-pill { max-width: 100% !important; }
+  .ws-top-opera .tabs-row,
+  .ws-top-opera #quickCats { max-width: 100% !important; }
+  .ws-top-opera .tabs-row .mode-tabs { max-width: 100% !important; padding-left: 0 !important; background: none !important; box-shadow: none !important; border-color: transparent !important; }
+  .ws-top-opera .m-tab { white-space: nowrap; }
+  .ws-top-opera #quickCats { justify-content: flex-start !important; }
+  #wlNoticeBar.is-narrow { width: 100% !important; }
+  #results.grid { row-gap: 26px !important; }
+}
+/* 세로로 든 아이패드 미니·에어·프로 11: 메뉴가 잘리지 않게 하고, 자리가 있으니 분야도 바로 보여 준다 */
+@media (min-width: 601px) and (max-width: 900px) {
+  .ws-top-opera .loc-chip-standalone { display: none !important; }
+  .ws-top-opera .tabs-row .mode-tabs { flex-wrap: wrap !important; overflow-x: visible !important; gap: 0 20px !important; }
+  body[data-tab="pros"]:not(.is-filter-open) .ws-top-opera #quickCats { display: flex !important; }
+}
+/* 「둘러보기」로 내려왔을 때 작은 제목이 상단바에 가리지 않게 */
+@media (min-width: 601px) { body.is-hero #appView { scroll-margin-top: 40px; } }
+/* 로그인한 아이패드: 메뉴를 사진 위가 아니라 사진 아래 흰 바탕에 놓는다(휴대폰과 같은 방식) */
+@media (min-width: 821px) and (max-width: 1250px) {
+  body:not(.is-hero):not(.is-chat-tab) .ws-top-opera { padding-top: 0 !important; }
+  body:not(.is-hero) .ws-top-opera::before, body:not(.is-hero) .ws-top-opera::after { bottom: auto; height: 340px; }
+  body:not(.is-hero) .ws-top-opera::after { background: linear-gradient(180deg, rgba(14,10,9,0.42) 0%, rgba(14,10,9,0.06) 38%, rgba(14,10,9,0.62) 100%); }
+  body:not(.is-hero) .ws-top-opera .ws-head { height: 340px; display: flex; align-items: flex-end; margin-bottom: 10px !important; padding-bottom: 22px; }
+  body:not(.is-hero) .ws-top-opera .tabs-row { justify-content: space-between !important; }
+  body:not(.is-hero) .ws-top-opera .m-tab { color: var(--ink-soft); text-shadow: none; }
+  body:not(.is-hero) .ws-top-opera .m-tab[aria-selected="true"] { color: var(--wine); border-bottom-color: var(--wine); }
+  body:not(.is-hero) .ws-top-opera .m-tab .cnt, body:not(.is-hero) .ws-top-opera .m-tab[aria-selected="true"] .cnt { color: var(--wine) !important; text-shadow: none; }
+  body:not(.is-hero) .ws-top-opera .loc-chip-standalone { background: #F5EFE6 !important; border-color: #E2D6C3 !important; color: #2A201B !important; backdrop-filter: none !important; }
+}
+/* 메뉴 이름이 긴 언어도 한 줄에: 아이패드에서는 간격과 글자를 조금 줄인다 */
+@media (min-width: 601px) and (max-width: 1060px) { .ws-top-opera .tabs-row .mode-tabs:lang(fr) { gap: 0 14px !important; } .ws-top-opera .tabs-row .m-tab:lang(fr) { font-size: 0.8rem !important; } }
+@media (min-width: 601px) and (max-width: 900px) { .ws-top-opera .tabs-row .mode-tabs:lang(fr) { gap: 0 11px !important; } .ws-top-opera .tabs-row .m-tab:lang(fr) { font-size: 0.76rem !important; } }
+@media (min-width: 601px) and (max-width: 800px) { .ws-top-opera .tabs-row .mode-tabs { gap: 0 12px !important; } .ws-top-opera .tabs-row .m-tab { font-size: 0.8rem !important; } .ws-top-opera .tabs-row .mode-tabs:lang(fr) { gap: 0 8px !important; } .ws-top-opera .tabs-row .m-tab:lang(fr) { font-size: 0.7rem !important; } }
+@media (min-width: 1251px) { .ws-top-opera .tabs-row .mode-tabs:lang(fr) { gap: 18px !important; } }

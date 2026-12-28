@@ -1,7 +1,7 @@
 // All remaining welegato RPCs & Edge Functions (excluding Play Billing which is Android-only)
-import { SUPABASE_URL } from "../config.js?v=swiss223";
-import { safetyText } from "./safety.js?v=swiss223";
-import { sbRpc, sbGet, sbFn, sbChange, sbStorage, getSession } from "../supabase.js?v=swiss223";
+import { SUPABASE_URL } from "../config.js?v=swiss224";
+import { safetyText } from "./safety.js?v=swiss224";
+import { sbRpc, sbGet, sbFn, sbChange, sbStorage, getSession } from "../supabase.js?v=swiss224";
 
 export const ADMIN_EMAIL = "vicinolabs@gmail.com";
 
