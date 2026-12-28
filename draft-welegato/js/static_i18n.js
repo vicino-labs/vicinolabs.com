@@ -1,4 +1,4 @@
-import { COPY } from "./i18n.js?v=swiss221";
+import { COPY } from "./i18n.js?v=swiss222";
 // Full 8-language translations for static HTML sections (DE / KO / EN / IT / FR / ES / ZH / RU)
 export const STATIC_I18N = {
   de: {
@@ -8,7 +8,7 @@ export const STATIC_I18N = {
     faqTitle: "Häufige Fragen",
     faqs: [
       ["Ist welegato für Schüler wirklich kostenlos?", "Ja. Suche, Beratungsanfrage, Chat nach Annahme und Echtzeit-Übersetzung sind für Schüler komplett kostenlos — ohne Abo oder Vermittlungsgebühr."],
-      ["Wie erhält man das Verifizierungs-Siegel?", "Auf zwei Wegen: Durch Dokumentenprüfung (Abschlüsse, Nachweise) oder durch persönliche Bestätigung des welegato-Teams. Ein Klick auf das Siegel im Profil zeigt die genaue Methode."],
+      ["Wie erhält man das Geprüft-Abzeichen?", "Auf zwei Wegen: Durch Dokumentenprüfung (Abschlüsse, Nachweise) oder durch persönliche Prüfung durch den Betreiber von welegato. Ein Klick auf das Abzeichen im Profil zeigt die genaue Methode."],
       ["Kann ich in einer anderen Sprache schreiben?", "Ja. Profiltexte und Chat-Nachrichten werden automatisch zwischen 8 Sprachen (DE, KO, EN, IT, FR, ES, ZH, RU) übersetzt — inklusive Originaltext."],
       ["Was passiert, wenn eine Anfrage abgelehnt oder nicht beantwortet wird?", "Punkte für Erstkontakte werden bei Ablehnung oder nach 48 Stunden ohne Antwort automatisch erstattet."],
       ["Wie werden Honorar und Bezahlung vereinbart?", "Direkt im Chat nach Annahme der Anfrage. welegato erhebt keine Provision auf Unterrichtshonorare."],
@@ -17,7 +17,7 @@ export const STATIC_I18N = {
     seoTitle: "Nach Stadt & Instrument finden",
     momentsTitle: "Wann welegato hilft",
     proBannerTitle: "Sie unterrichten Musik?<br />Registrieren Sie sich als Profi",
-    proBannerDesc: "Ob im Studium oder bereits auf der Bühne — die Registrierung ist kostenlos. Verifizierte Profile erhalten ein goldenes Siegel und erscheinen weiter oben.",
+    proBannerDesc: "Ob im Studium oder bereits auf der Bühne — die Registrierung ist kostenlos. Geprüfte Profile erhalten ein goldenes Abzeichen und erscheinen weiter oben.",
     proBannerBtn: "Als Pro registrieren →",
     footerDesc: "We + Legato — verbunden durch Musik. welegato bringt Musiklernende und Lehrkräfte in Deutschland und ganz Europa zusammen. Entwickelt von Vicino Labs.",
     footerLoc: "Deutschland & Europa · Online überall",

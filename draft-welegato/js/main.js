@@ -1,20 +1,20 @@
-import { cityName, eventNotOver, eventsFor, jobsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss221";
+import { cityName, eventNotOver, eventsFor, jobsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss222";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss221";
-import { ui } from "./ui_text.js?v=swiss221";
-import { initConsent, consentText } from "./features/consent.js?v=swiss221";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss221";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss221";
-import { errText } from "./errors.js?v=swiss221";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss221";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss221";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss221";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss221";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss221";
-import { applyHelpText } from "./help_text.js?v=swiss221";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss221";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss221";
-import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss221";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss222";
+import { ui } from "./ui_text.js?v=swiss222";
+import { initConsent, consentText } from "./features/consent.js?v=swiss222";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss222";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss222";
+import { errText } from "./errors.js?v=swiss222";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss222";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss222";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss222";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss222";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss222";
+import { applyHelpText } from "./help_text.js?v=swiss222";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss222";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss222";
+import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss222";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss221";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss221";
-import { openProRegister } from "./features/pro_register.js?v=swiss221";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss221";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss221";
-import { showReturnError } from "./features/account_settings.js?v=swiss221";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss221";
-import { openChatThread } from "./features/consults.js?v=swiss221";
-import { subscribeConversation } from "./features/realtime.js?v=swiss221";
-import { openRegionModal } from "./features/region.js?v=swiss221";
-import { openSupportSheet } from "./features/support.js?v=swiss221";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss222";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss222";
+import { openProRegister } from "./features/pro_register.js?v=swiss222";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss222";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss222";
+import { showReturnError } from "./features/account_settings.js?v=swiss222";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss222";
+import { openChatThread } from "./features/consults.js?v=swiss222";
+import { subscribeConversation } from "./features/realtime.js?v=swiss222";
+import { openRegionModal } from "./features/region.js?v=swiss222";
+import { openSupportSheet } from "./features/support.js?v=swiss222";
 const BLOG_TAB = { ko: ["블로그", "/ko/blog/"] }; // 블로그 메뉴: 글이 모인 언어만. _src/seo_pages.py 의 BLOG_TAB 과 같게
 const STUDY_PAGES = { ko: "/ko/music-study/", de: "/de/musikstudium/", en: "/en/study-music/", it: "/it/studiare-musica/", fr: "/fr/etudier-la-musique/" };
 
@@ -534,10 +534,10 @@ function openProDetail(p) {
     : "";
   const verifiedLabel = p.verified_method === "documents"
     ? (ui(lang, "서류 심사 인증"))
-    : (ui(lang, "관리자 직접 확인"));
+    : (ui(lang, "운영자 직접 확인"));
   const verifiedDetail = p.verified_method === "documents"
     ? (ui(lang, "학위증·경력 증명 서류를 제출해 심사를 통과한 프로필입니다."))
-    : (ui(lang, "welegato 관리자가 직접 경력과 활동을 확인해 인증한 프로필입니다."));
+    : (ui(lang, "위레가토 운영자가 이 프로필을 직접 확인했습니다."));
   document.getElementById("detailBody").innerHTML = `
     <div class="pro-2col">
       <div>
@@ -1589,7 +1589,10 @@ function render() {
       const goldSealIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 9.2 4.1 5.8 3.9 4.7 7.2 2 9.5l1.2 3.3L2 16l2.7 2.3 1.1 3.3 3.4-.2L12 23.5l2.8-2.1 3.4.2 1.1-3.3L22 16l-1.2-3.2L22 9.5l-2.7-2.3-1.1-3.3-3.4.2L12 2zm-1.1 14.3-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>`;
       const badge = p.is_partner
         ? `<span class="c-badge" style="background:var(--wine);color:#FFFFFF;border-radius:999px;padding:4px 10px;">${esc(ui(lang, "제휴"))}</span>`
-        : (p.is_verified ? `<span class="c-badge is-gold">${goldSealIcon}<span>${esc((d.verified || "Verified").replace(/^✓\s*/, ""))}</span></span>` : "");
+        : "";
+      // 인증은 얼굴을 가리지 않게 이름 옆 금색 표시로(2026-12-28 대표님). 글자는 프로필에서.
+      const verLabel = esc((d.verified || "Verified").replace(/^✓\s*/, ""));
+      const seal = p.is_verified && !p.is_partner ? `<i class="c-seal" role="img" aria-label="${verLabel}" title="${verLabel}">${goldSealIcon}</i>` : "";
       const isFav = favIds.has(p.id);
       const favBtn = `<span class="c-fav${isFav ? " is-on" : ""}" data-fav-id="${esc(p.id)}" role="button" aria-pressed="${isFav}" aria-label="${esc(ui(lang, "찜하기"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 6.9 0l.5.6.5-.6a4.9 4.9 0 0 1 6.9 0 4.9 4.9 0 0 1 0 7Z"/></svg></span>`;
       const subLine = [countryLabel(p.country, lang), subjectLine(p, lang)].filter(Boolean).join(" · ");
@@ -1598,7 +1601,7 @@ function render() {
       const underText = (rawHeadline && (lang === "ko" || !hasHangul))
         ? rawHeadline
         : subjectNames(p, lang).works.join(" · ") || subjectLine(p, lang);
-      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><strong data-rom-id="${esc(p.id)}">${esc(name)}</strong><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
+      return `<button type="button" class="card press" data-pro-id="${esc(p.id)}"><div class="c-img${isLogo ? " is-logo" : ""}">${photo}${badge}${favBtn}<div class="c-img-scrim"><div class="c-nm"><strong data-rom-id="${esc(p.id)}">${esc(name)}</strong>${seal}</div><span>${esc(subLine)}</span></div></div><div class="c-body"><div class="c-cat">${esc(underText)}</div></div></button>`;
     };
     const partners = allPartners;
     const regular = shown;
