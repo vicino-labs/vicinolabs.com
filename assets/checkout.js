@@ -318,6 +318,7 @@
       h += '<p class="fine">' + esc(t.agree).replace("{terms}", '<a href="/' + S.app + '/terms/" target="_blank" rel="noopener">' + esc(t.terms) + "</a>").replace("{privacy}", '<a href="/' + S.app + '/privacy/" target="_blank" rel="noopener">' + esc(t.privacy) + "</a>") + "</p>";
       h += '<p class="fine">' + esc(t.renew) + " " + esc(t.vat) + "</p>";
       h += '<button class="btn" type="button" data-next>' + esc(t.next) + "</button>";
+      h += '<p class="fine" style="text-align:center;margin-top:14px"><button class="link" type="button" data-mine>' + esc((session() ? "" : t.login + " · ") + t.manage) + "</button></p>";
     } else if (S.step === 2) {
       var s = session();
       h = head(planLabel() + " · " + (S.once ? euro(ONCE[S.app][S.tier].cents) : euro(P[product()] || 0) + " " + (S.every === "year" ? t.py : t.pm)), t.s2) + steps(2);
@@ -351,9 +352,14 @@
     return fn("web-checkout", { app: S.app, action: "status" }).then(function (r) {
       if (r.ok) { S.status = r.j; var s = session(); if (s && r.j.email) { s.email = r.j.email; save(s) } }
       else if (r.j && r.j.error === "unauthorized") { save(null); S.status = null }
+      if (S.step === 2 && !S.waiver && session()) {
+        var own = S.status && (S.once ? S.status.pro : S.status.source === "web" || S.status.source === "store");
+        if (!own) S.step = 1;
+      }
       render();
     });
   }
+  function mine() { if (session()) refresh(); else render() }
   function pay() {
     S.busy = true; S.err = ""; render();
     var path = location.pathname.replace(/index\.html$/, "");
@@ -443,6 +449,7 @@
     if (b.hasAttribute("data-terms")) { S.terms = b.checked; if (S.terms) { var oe = dlg.querySelector(".err"); if (oe) oe.remove() } return }
     if (b.hasAttribute("data-waiver")) { S.waiver = b.checked; S.err = ""; return }
     if (b.hasAttribute("data-next")) { if (!S.waiver) { S.err = t.e.waiver; render(); return } S.step = 2; S.err = ""; refresh(); return }
+    if (b.hasAttribute("data-mine")) { S.step = 2; S.err = ""; S.note = ""; S.signup = false; mine(); return }
     if (b.hasAttribute("data-back")) { S.step = 1; S.err = ""; S.note = ""; render(); return }
     if (b.hasAttribute("data-toggle")) { S.email = ((dlg.querySelector("[data-email]") || {}).value || "").trim(); S.signup = !S.signup; S.err = ""; render(); return }
     if (b.hasAttribute("data-eye")) { eye(b); return }
@@ -458,7 +465,7 @@
       return;
     }
     if (b.hasAttribute("data-oauth")) {
-      try { localStorage.setItem(PKEY, JSON.stringify(S.step === 9 ? { acct: true } : { app: S.app, tier: S.tier, every: S.every, once: S.once, waiver: S.waiver })) } catch (er) { }
+      try { localStorage.setItem(PKEY, JSON.stringify(S.step === 9 ? { acct: true } : { app: S.app, tier: S.tier, every: S.every, once: S.once, waiver: S.waiver, mine: S.step === 2 && !S.waiver })) } catch (er) { }
       location.href = SB + "/auth/v1/authorize?provider=" + b.getAttribute("data-oauth") + "&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     }
   });
@@ -548,7 +555,11 @@
     history.replaceState(null, "", location.pathname + "#plans");
   } else if (pend && back && !pend.paid) {
     localStorage.removeItem(PKEY); S.app = pend.app; S.tier = pend.tier; S.every = pend.every; S.once = !!pend.once; S.waiver = !!pend.waiver;
-    S.step = S.waiver ? 2 : 1; render(); dlg.showModal(); if (S.step === 2) refresh();
+    S.step = S.waiver || pend.mine ? 2 : 1; render(); dlg.showModal(); if (S.step === 2) refresh();
+  } else if (/[?&]abo=1/.test(q)) {
+    history.replaceState(null, "", location.pathname + "#plans");
+    var first = document.querySelector("[data-checkout]");
+    if (first) { var fp = first.getAttribute("data-checkout").split(":"); open(fp[0], fp[1]); if (session()) { S.step = 2; refresh() } }
   } else if (/[?&]abbruch=1/.test(q)) {
     try { localStorage.removeItem(PKEY) } catch (e) { }
     history.replaceState(null, "", location.pathname + "#plans");
