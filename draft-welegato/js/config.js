@@ -56,3 +56,6 @@ export const eventsFor = (list, lang) => (lang === "de" ? list.filter((e) => !DE
 // 국제적으로 뽑는 공고는 id 앞 8자리를 적어 남긴다(대표님 2026-12-26).
 const DE_KEEP_JOBS = new Set(["d1ceb284"]);
 export const jobsFor = (list, lang) => (lang === "de" ? list.filter((j) => j.country !== "KR" || DE_KEEP_JOBS.has(String(j.id).slice(0, 8))) : list);
+// 언어를 정해 둔 소식(한국 소식은 ["ko"])은 그 언어에서만 보인다. 차례는 최근 호부터, 호 안에서는 정한 순서로. 앱 music_event_repository.dart 와 같게.
+export const newsFor = (list, lang) => list.filter((n) => !Array.isArray(n.locales) || !n.locales.length || n.locales.includes(lang))
+  .sort((a, b) => String(b.issue_week).localeCompare(String(a.issue_week)) || (a.sort_order || 0) - (b.sort_order || 0));

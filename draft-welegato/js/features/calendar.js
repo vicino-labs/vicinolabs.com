@@ -1,8 +1,8 @@
-import { countryLabel } from "./pro_text.js?v=swiss225";
-import { cityName } from "../config.js?v=swiss225";
-import { webUrl } from "../links.js?v=swiss225";
-import { getSession } from "../supabase.js?v=swiss225";
-import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss225";
+import { countryLabel } from "./pro_text.js?v=swiss226";
+import { cityName } from "../config.js?v=swiss226";
+import { webUrl } from "../links.js?v=swiss226";
+import { getSession } from "../supabase.js?v=swiss226";
+import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss226";
 // Music Calendar 2-column view (matches original app's MusicCalendarScreen)
 const calState = {
   year: new Date().getFullYear(),
@@ -153,7 +153,7 @@ export function renderMusicCalendar(box, events, opts) {
       ${p.note ? `<span class="cal-my-note">${esc(p.note)}</span>` : ""}
     </button>`).join("");
   const renderCard = (e, muted = false) => {
-    const title = pickI18n(e.name_i18n, lang, e.name || "");
+    const title = lang === "de" && e.name ? e.name : pickI18n(e.name_i18n, lang, e.name || "");
     const place = [cityName(e.city, lang), countryLabel(e.country, lang)].filter(Boolean).join(", ");
     const meta = [kindLbl(e.kind), place].filter(Boolean).join(" · ");
     const dead = parseDay(e.apply_until);
