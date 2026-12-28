@@ -54,5 +54,5 @@ const DE_HIDE_EVENTS = new Set(["68907070-10f8-49e2-933d-a614d0491f1b", "3f49bb7
 export const eventsFor = (list, lang) => (lang === "de" ? list.filter((e) => !DE_HIDE_EVENTS.has(e.id)) : list);
 // 한국 채용 공고도 독일어 화면에서는 숨긴다(t/jobs_lib.php wl_job_hidden 과 같게).
 // 국제적으로 뽑는 공고는 id 앞 8자리를 적어 남긴다(대표님 2026-12-26).
-const DE_KEEP_JOBS = new Set([]);
+const DE_KEEP_JOBS = new Set(["d1ceb284"]);
 export const jobsFor = (list, lang) => (lang === "de" ? list.filter((j) => j.country !== "KR" || DE_KEEP_JOBS.has(String(j.id).slice(0, 8))) : list);
