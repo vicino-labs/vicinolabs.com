@@ -1,20 +1,20 @@
-import { cityName, eventNotOver, eventsFor, jobsFor, newsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss227";
+import { cityName, eventNotOver, eventsFor, jobsFor, newsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss228";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss227";
-import { ui } from "./ui_text.js?v=swiss227";
-import { initConsent, consentText } from "./features/consent.js?v=swiss227";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss227";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss227";
-import { errText } from "./errors.js?v=swiss227";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss227";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss227";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss227";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss227";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss227";
-import { applyHelpText } from "./help_text.js?v=swiss227";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss227";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss227";
-import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss227";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss228";
+import { ui } from "./ui_text.js?v=swiss228";
+import { initConsent, consentText } from "./features/consent.js?v=swiss228";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss228";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss228";
+import { errText } from "./errors.js?v=swiss228";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss228";
+import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss228";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss228";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss228";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss228";
+import { applyHelpText } from "./help_text.js?v=swiss228";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss228";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss228";
+import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss228";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -32,17 +32,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss227";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss227";
-import { openProRegister } from "./features/pro_register.js?v=swiss227";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss227";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss227";
-import { showReturnError } from "./features/account_settings.js?v=swiss227";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss227";
-import { openChatThread } from "./features/consults.js?v=swiss227";
-import { subscribeConversation } from "./features/realtime.js?v=swiss227";
-import { openRegionModal } from "./features/region.js?v=swiss227";
-import { openSupportSheet } from "./features/support.js?v=swiss227";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss228";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss228";
+import { openProRegister } from "./features/pro_register.js?v=swiss228";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss228";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss228";
+import { showReturnError } from "./features/account_settings.js?v=swiss228";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss228";
+import { openChatThread, setupChatInput } from "./features/consults.js?v=swiss228";
+import { subscribeConversation } from "./features/realtime.js?v=swiss228";
+import { openRegionModal } from "./features/region.js?v=swiss228";
+import { openSupportSheet } from "./features/support.js?v=swiss228";
 const BLOG_TAB = { ko: ["블로그", "/ko/blog/"] }; // 블로그 메뉴: 글이 모인 언어만. _src/seo_pages.py 의 BLOG_TAB 과 같게
 const STUDY_PAGES = { ko: "/ko/music-study/", de: "/de/musikstudium/", en: "/en/study-music/", it: "/it/studiare-musica/", fr: "/fr/etudier-la-musique/" };
 
@@ -1186,7 +1186,7 @@ function render() {
         <div class="sc-blocked" id="scBlocked" hidden></div>
         <form class="split-chat-form" id="scForm">
           <button type="button" id="scClipBtn" class="sc-clip-btn press" title="${esc(ui(lang, "Vicino 클라우드 파일 공유"))}" aria-label="Share file">📎</button>
-          <input id="scInput" type="text" placeholder="${esc(d.chatPh)}" required />
+          <textarea id="scInput" rows="1" placeholder="${esc(d.chatPh)}" required></textarea>
           <button type="submit" class="btn btn-wine press" aria-label="${esc(d.chatSend)}">➤</button>
         </form>
       </div>
@@ -1527,6 +1527,8 @@ function render() {
     if (window.__wlRoomOpen || !window.matchMedia("(max-width: 820px)").matches) loadSplitMsgs(activeId);
     else closePrevRt();
     const scInputEl = document.getElementById("scInput");
+    const fitInput = setupChatInput(scInputEl);
+    let sending = false;
     scInputEl.addEventListener("input", () => {
       if (scInputEl.value.trim()) window.__wlRtSub?.pingTyping();
       else window.__wlRtSub?.stopTyping();
@@ -1535,17 +1537,23 @@ function render() {
     document.getElementById("scForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const txt = scInputEl.value.trim();
-      if (!txt || !await ensurePhoneVerified(lang, "message")) return;
-      scInputEl.value = "";
-      window.__wlRtSub?.stopTyping();
+      if (!txt || sending) return;
+      sending = true;
       try {
+        if (!await ensurePhoneVerified(lang, "message")) return;
+        scInputEl.value = "";
+        fitInput();
+        window.__wlRtSub?.stopTyping();
         const res = await sbPost("messages", { conversation_id: window.__wlActiveConvId, sender_id: session.user.id, content: txt });
         const inserted = Array.isArray(res) ? res[0] : res;
         if (inserted?.id && !currentMsgs.some((x) => x.id === inserted.id)) {
           currentMsgs.push(inserted);
           paintMsgs(true);
         }
-      } catch (err) { alert(errText(lang, err)); }
+      } catch (err) {
+        if (!scInputEl.value) { scInputEl.value = txt; fitInput(); } // 못 보낸 글은 되돌려 놓는다
+        alert(errText(lang, err));
+      } finally { sending = false; }
     });
     return;
   }
