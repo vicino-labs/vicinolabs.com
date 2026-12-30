@@ -1,8 +1,9 @@
-import { countryLabel } from "./pro_text.js?v=swiss228";
-import { cityName } from "../config.js?v=swiss228";
-import { webUrl } from "../links.js?v=swiss228";
-import { getSession } from "../supabase.js?v=swiss228";
-import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss228";
+import { countryLabel } from "./pro_text.js?v=swiss230";
+import { cityName } from "../config.js?v=swiss230";
+import { webUrl } from "../links.js?v=swiss230";
+import { getSession } from "../supabase.js?v=swiss230";
+import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss230";
+import { sortState, byNewest, newMark, postedLine, sortButtons, bindSort } from "./newest.js?v=swiss230";
 // Music Calendar 2-column view (matches original app's MusicCalendarScreen)
 const calState = {
   year: new Date().getFullYear(),
@@ -52,6 +53,8 @@ export function pickMasterclasses() {
 
 export function renderMusicCalendar(box, events, opts) {
   const { lang, esc, pickI18n, openAuth } = opts;
+  // 최신순은 달과 상관없이 전체 목록에서 본다. 달력으로 돌아가거나 날을 고르면 마감순.
+  if (sortState.events === "new") Object.assign(calState, { mode: "list", selectedDay: null });
   lastArgs = [box, events, opts];
   loadMine(redrawLast);
   const t = calText(lang);
@@ -133,7 +136,7 @@ export function renderMusicCalendar(box, events, opts) {
     return true;
   });
   const isClosed = (e) => { const p = parseDay(e.apply_until); return Boolean(p && p < todayIso); };
-  const openEvents = matched.filter((e) => !isClosed(e)).sort(byDate);
+  const openEvents = matched.filter((e) => !isClosed(e)).sort(sortState.events === "new" ? byNewest : byDate);
   const closedEvents = matched.filter(isClosed).sort(byDate).reverse();
   const needUpcoming = !calState.selectedDay && calState.mode === "calendar" && openEvents.length < 5;
   const openIds = new Set(openEvents.map((e) => e.id));
@@ -160,14 +163,15 @@ export function renderMusicCalendar(box, events, opts) {
     const start = parseDay(e.starts_on);
     const dateLine = [
       dead ? `${t.musicLegendDeadline} ${dead}` : "",
-      start ? `${t.musicEventDates} ${start}` : ""
+      start ? `${t.musicEventDates} ${start}` : "",
+      postedLine(e, lang, sortState.events)
     ].filter(Boolean).join("  ·  ");
     const tag = e.url ? "a" : "div";
     const href = e.url ? `href="${esc(webUrl(e.url))}" target="_blank" rel="noopener"` : "";
     const on = my.saves.has(e.id);
     return `<div class="cal-item"><${tag} ${href} class="press" style="display:block;border:1px solid #E9E0D1;border-radius:14px;background:${muted ? "#F7F3EC" : "#FFFFFF"};padding:15px 18px;text-decoration:none;color:var(--ink);opacity:${muted ? 0.8 : 1};box-shadow:0 2px 8px rgba(0,0,0,0.02);">
       <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">${esc(meta)}</div>
-      <strong style="display:block;font-size:0.95rem;line-height:1.38;margin-bottom:7px;padding-right:38px;">${esc(title)}</strong>
+      <strong style="display:block;font-size:0.95rem;line-height:1.38;margin-bottom:7px;padding-right:38px;">${newMark(e, lang)}${esc(title)}</strong>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <span style="font-size:0.78rem;color:var(--ink-soft);">${esc(dateLine)}</span>
         ${dDayBadge(e.apply_until, lang)}
@@ -239,12 +243,15 @@ export function renderMusicCalendar(box, events, opts) {
 
     <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
       ${calState.selectedDay ? `<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:#6B1D2A;font-weight:700;padding:0 2px;"><span>${esc(calState.selectedDay)}</span><button type="button" id="calClearDay" style="border:0;background:transparent;color:var(--muted);font-size:0.78rem;cursor:pointer;text-decoration:underline;">${t.webFullMonth}</button></div>` : ""}
-      ${personalHtml}
+      ${calState.kind === "personal" ? "" : sortButtons(lang, sortState.events)}
+      ${sortState.events === "new" && calState.kind !== "personal" ? "" : personalHtml}
       ${listHtml}
     </div>
   `;
 
   const redraw = () => renderMusicCalendar(box, events, opts);
+  const toDeadline = () => { sortState.events = "deadline"; };
+  bindSort(box, "events", sortState.events, redraw);
   const edited = (day) => {
     if (day) { calState.selectedDay = day; calState.year = +day.slice(0, 4); calState.month = +day.slice(5, 7) - 1; }
     redrawLast();
@@ -268,25 +275,25 @@ export function renderMusicCalendar(box, events, opts) {
     redraw();
   });
   document.getElementById("calPrev").addEventListener("click", () => {
-    calState.month--; if (calState.month < 0) { calState.month = 11; calState.year--; }
+    toDeadline(); calState.month--; if (calState.month < 0) { calState.month = 11; calState.year--; }
     calState.selectedDay = null; redraw();
   });
   document.getElementById("calNext").addEventListener("click", () => {
-    calState.month++; if (calState.month > 11) { calState.month = 0; calState.year++; }
+    toDeadline(); calState.month++; if (calState.month > 11) { calState.month = 0; calState.year++; }
     calState.selectedDay = null; redraw();
   });
   document.getElementById("calToday").addEventListener("click", () => {
-    const n = new Date(); calState.year = n.getFullYear(); calState.month = n.getMonth();
+    toDeadline(); const n = new Date(); calState.year = n.getFullYear(); calState.month = n.getMonth();
     calState.selectedDay = isoDate(n); redraw();
   });
   const clr = document.getElementById("calClearDay");
   if (clr) clr.addEventListener("click", () => { calState.selectedDay = null; redraw(); });
   box.querySelectorAll("[data-cal-day]").forEach((b) => b.addEventListener("click", () => {
-    const d = b.dataset.calDay;
+    toDeadline(); const d = b.dataset.calDay;
     calState.selectedDay = calState.selectedDay === d ? null : d;
     redraw();
   }));
   box.querySelectorAll("[data-cal-kind]").forEach((b) => b.addEventListener("click", () => { calState.kind = b.dataset.calKind; if (calState.kind === "personal") { calState.savedOnly = false; calState.country = "ALL"; } redraw(); }));
   box.querySelectorAll("[data-cal-c]").forEach((b) => b.addEventListener("click", () => { calState.country = b.dataset.calC; redraw(); }));
-  box.querySelectorAll("[data-cal-mode]").forEach((b) => b.addEventListener("click", () => { calState.mode = b.dataset.calMode; calState.selectedDay = null; redraw(); }));
+  box.querySelectorAll("[data-cal-mode]").forEach((b) => b.addEventListener("click", () => { calState.mode = b.dataset.calMode; if (calState.mode === "calendar") toDeadline(); calState.selectedDay = null; redraw(); }));
 }
