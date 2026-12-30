@@ -1,6 +1,6 @@
-import { ensurePhoneVerified } from "./phone.js?v=swiss231";
-import { esc } from "../config.js?v=swiss231";
-import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss231";
+import { ensurePhoneVerified } from "./phone.js?v=swiss232";
+import { esc } from "../config.js?v=swiss232";
+import { getSession, sbGet, sbPost, sbRpc, sbFn } from "../supabase.js?v=swiss232";
 
 // 채팅 입력칸: 글이 길어지면 위로 늘어난다. 컴퓨터에서는 Enter로 보내고 Shift+Enter로 줄을 바꾼다.
 // 휴대폰 자판의 Enter는 줄바꿈이다. 한글을 조합하는 중의 Enter는 보내지 않는다.

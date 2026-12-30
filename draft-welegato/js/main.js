@@ -1,21 +1,21 @@
-import { cityName, eventNotOver, eventsFor, jobsFor, newsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss231";
+import { cityName, eventNotOver, eventsFor, jobsFor, newsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss232";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss231";
-import { ui } from "./ui_text.js?v=swiss231";
-import { initConsent, consentText } from "./features/consent.js?v=swiss231";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss231";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss231";
-import { errText } from "./errors.js?v=swiss231";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss231";
-import { countryLabel, proCountries, proCountryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss231";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss231";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss231";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss231";
-import { applyHelpText } from "./help_text.js?v=swiss231";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss231";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss231";
-import { NEW_PRO_DAYS, jobSort, byNewest, byDeadline, newMark, postedLine, sortButtons, bindSort } from "./features/newest.js?v=swiss231";
-import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss231";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss232";
+import { ui } from "./ui_text.js?v=swiss232";
+import { initConsent, consentText } from "./features/consent.js?v=swiss232";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss232";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss232";
+import { errText } from "./errors.js?v=swiss232";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss232";
+import { countryLabel, proCountries, proCountryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss232";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss232";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss232";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss232";
+import { applyHelpText } from "./help_text.js?v=swiss232";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss232";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss232";
+import { NEW_PRO_DAYS, jobSort, byNewest, byDeadline, newMark, postedLine, sortButtons, bindSort } from "./features/newest.js?v=swiss232";
+import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss232";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -33,17 +33,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss231";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss231";
-import { openProRegister } from "./features/pro_register.js?v=swiss231";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss231";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss231";
-import { showReturnError } from "./features/account_settings.js?v=swiss231";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss231";
-import { openChatThread, setupChatInput } from "./features/consults.js?v=swiss231";
-import { subscribeConversation } from "./features/realtime.js?v=swiss231";
-import { openRegionModal } from "./features/region.js?v=swiss231";
-import { openSupportSheet } from "./features/support.js?v=swiss231";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss232";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss232";
+import { openProRegister } from "./features/pro_register.js?v=swiss232";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss232";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss232";
+import { showReturnError } from "./features/account_settings.js?v=swiss232";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss232";
+import { openChatThread, setupChatInput } from "./features/consults.js?v=swiss232";
+import { subscribeConversation } from "./features/realtime.js?v=swiss232";
+import { openRegionModal } from "./features/region.js?v=swiss232";
+import { openSupportSheet } from "./features/support.js?v=swiss232";
 const BLOG_TAB = { ko: ["블로그", "/ko/blog/"] }; // 블로그 메뉴: 글이 모인 언어만. _src/seo_pages.py 의 BLOG_TAB 과 같게
 const STUDY_PAGES = { ko: "/ko/music-study/", de: "/de/musikstudium/", en: "/en/study-music/", it: "/it/studiare-musica/", fr: "/fr/etudier-la-musique/" };
 
@@ -2056,9 +2056,13 @@ document.addEventListener("dragstart", (e) => {
 window.addEventListener("wl:open-chat", (e) => {
   const d = e.detail || {};
   if (d.id) {
+    // 관리자 콘솔에서 눌렀을 때 콘솔이 채팅을 가리지 않게 닫는다 (내 페이지로 돌아가지 않음)
+    window.__wlDetailBack = null;
+    closeDetail();
     window.__wlActiveConvId = d.id;
-    tab = "chat";
-    render();
+    window.__wlRoomOpen = true; // 휴대폰에서도 목록이 아니라 그 대화방이 바로 열린다
+    showView("app");
+    jumpTab("chat");
   }
 });
 

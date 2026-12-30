@@ -1,7 +1,7 @@
 // All remaining welegato RPCs & Edge Functions (excluding Play Billing which is Android-only)
-import { SUPABASE_URL } from "../config.js?v=swiss231";
-import { safetyText } from "./safety.js?v=swiss231";
-import { sbRpc, sbGet, sbFn, sbChange, sbStorage, getSession } from "../supabase.js?v=swiss231";
+import { SUPABASE_URL } from "../config.js?v=swiss232";
+import { safetyText } from "./safety.js?v=swiss232";
+import { sbRpc, sbGet, sbFn, sbChange, sbStorage, getSession } from "../supabase.js?v=swiss232";
 
 export const ADMIN_EMAIL = "vicinolabs@gmail.com";
 
@@ -263,7 +263,6 @@ export async function openAdminModal(openSheetFn, esc, lang = "ko") {
               try {
                 const cid = await sbRpc("find_conversation_with", { other_user: u.id }).catch(() => null);
                 if (cid) {
-                  document.getElementById("detailClose")?.click();
                   window.dispatchEvent(new CustomEvent("wl:open-chat", { detail: { id: cid, otherId: u.id, name: nm } }));
                 } else {
                   const msg = prompt(isKo ? `${nm}님에게 보낼 첫 메시지를 입력하세요:` : `First message to ${nm}:`);
