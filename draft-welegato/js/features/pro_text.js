@@ -11,6 +11,12 @@ ru: {"expertApplicationTitle":"Регистрация специалиста","e
 };
 export const INSTRUMENT_IDS = ["violin","viola","cello","doubleBass","piano","organ","harpsichord","guitar","harp","flute","oboe","clarinet","bassoon","saxophone","trumpet","horn","trombone","tuba","euphonium","percussion","accordion","mandolin","guzheng"];
 // 나라 약자 대신 그 언어의 이름(앱과 같은 표, 없으면 브라우저 이름).
+// 나라 전체를 두 곳 이상 고른 선생님은 그 나라들, 아니면 대표 나라 하나(2026-12-30 대표님, t/lib.php wl_countries 와 같게).
+export function proCountries(p) {
+  const whole = [...new Set((Array.isArray(p.locations) ? p.locations : []).filter((l) => l?.k === "country" && l.c).map((l) => l.c))];
+  return whole.length > 1 ? whole : [p.country].filter(Boolean);
+}
+export const proCountryLabel = (p, lang) => proCountries(p).map((c) => countryLabel(c, lang)).join(" · ");
 export function countryLabel(code, lang) {
   if (!code) return "";
   if (COUNTRY_NAMES[code]?.[lang]) return COUNTRY_NAMES[code][lang];

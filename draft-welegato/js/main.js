@@ -1,21 +1,21 @@
-import { cityName, eventNotOver, eventsFor, jobsFor, newsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss230";
+import { cityName, eventNotOver, eventsFor, jobsFor, newsFor, PUBLIC_PRO_LIMIT, PUBLIC_PREVIEW_LIMIT, PREFERRED_COUNTRY, esc, pickI18n, prioritizeAndShuffle } from "./config.js?v=swiss231";
 window.__welegatoCountry = PREFERRED_COUNTRY;
-import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss230";
-import { ui } from "./ui_text.js?v=swiss230";
-import { initConsent, consentText } from "./features/consent.js?v=swiss230";
-import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss230";
-import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss230";
-import { errText } from "./errors.js?v=swiss230";
-import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss230";
-import { countryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss230";
-import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss230";
-import { matchesPro, categoryOf } from "./pro_search.js?v=swiss230";
-import { applyStaticI18n } from "./static_i18n.js?v=swiss230";
-import { applyHelpText } from "./help_text.js?v=swiss230";
-import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss230";
-import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss230";
-import { NEW_PRO_DAYS, jobSort, byNewest, byDeadline, newMark, postedLine, sortButtons, bindSort } from "./features/newest.js?v=swiss230";
-import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss230";
+import { COPY, SUPPORTED_LANGS } from "./i18n.js?v=swiss231";
+import { ui } from "./ui_text.js?v=swiss231";
+import { initConsent, consentText } from "./features/consent.js?v=swiss231";
+import { startPush, removePushToken, closePushBar } from "./features/push.js?v=swiss231";
+import { youtubeHtml, mountYoutube, stopYoutube } from "./features/youtube.js?v=swiss231";
+import { errText } from "./errors.js?v=swiss231";
+import { CATS as PRO_CATS, readLink, searchText, keepForLogin, takeKept, webUrl } from "./links.js?v=swiss231";
+import { countryLabel, proCountries, proCountryLabel, PRO_TEXT, INSTRUMENT_IDS } from "./features/pro_text.js?v=swiss231";
+import { subjectNames, subjectLine } from "./features/subjects.js?v=swiss231";
+import { matchesPro, categoryOf } from "./pro_search.js?v=swiss231";
+import { applyStaticI18n } from "./static_i18n.js?v=swiss231";
+import { applyHelpText } from "./help_text.js?v=swiss231";
+import { syncLocaleToDb, checkBlockStatus, markLessonRequestsSeen, isAdminSession } from "./features/extras.js?v=swiss231";
+import { loadBlocked, clearBlocked, isBlocked, unblockUser, openSafetyMenu, safetyText, toast, dialog } from "./features/safety.js?v=swiss231";
+import { NEW_PRO_DAYS, jobSort, byNewest, byDeadline, newMark, postedLine, sortButtons, bindSort } from "./features/newest.js?v=swiss231";
+import { renderMusicCalendar, masterclassLabel, pickMasterclasses } from "./features/calendar.js?v=swiss231";
 // 휴대폰 목록은 작은 사진(480px, <uid>/thumb/)을 받는다. 없으면 큰 사진, 그것도 없으면 대신 쓰는 그림.
 // 공개 프로필 사진은 welegato.com 서버가 줄여서 보관한다(/t/foto/…, Supabase 사용량을 늘리지 않게).
 const cardPhoto = (url, fb, slug) => {
@@ -33,17 +33,17 @@ const trCat = (lbl) => {
 const langName = (code) => {
   try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch { return code; }
 };
-import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss230";
-import { ensurePhoneVerified } from "./features/phone.js?v=swiss230";
-import { openProRegister } from "./features/pro_register.js?v=swiss230";
-import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss230";
-import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss230";
-import { showReturnError } from "./features/account_settings.js?v=swiss230";
-import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss230";
-import { openChatThread, setupChatInput } from "./features/consults.js?v=swiss230";
-import { subscribeConversation } from "./features/realtime.js?v=swiss230";
-import { openRegionModal } from "./features/region.js?v=swiss230";
-import { openSupportSheet } from "./features/support.js?v=swiss230";
+import { loadStoredSession, saveSession, getSession, consumeOAuthCallback, consumeSiteTicket, sbGet, sbPost, sbRpc, sbFn } from "./supabase.js?v=swiss231";
+import { ensurePhoneVerified } from "./features/phone.js?v=swiss231";
+import { openProRegister } from "./features/pro_register.js?v=swiss231";
+import { openAuthModal, closeAuthModal, afterSignIn } from "./features/auth.js?v=swiss231";
+import { openWalletSheet, openMyPageSheet } from "./features/account.js?v=swiss231";
+import { showReturnError } from "./features/account_settings.js?v=swiss231";
+import { bindConsultViews, consultsHtml, visibleConsults } from "./features/consult_list.js?v=swiss231";
+import { openChatThread, setupChatInput } from "./features/consults.js?v=swiss231";
+import { subscribeConversation } from "./features/realtime.js?v=swiss231";
+import { openRegionModal } from "./features/region.js?v=swiss231";
+import { openSupportSheet } from "./features/support.js?v=swiss231";
 const BLOG_TAB = { ko: ["블로그", "/ko/blog/"] }; // 블로그 메뉴: 글이 모인 언어만. _src/seo_pages.py 의 BLOG_TAB 과 같게
 const STUDY_PAGES = { ko: "/ko/music-study/", de: "/de/musikstudium/", en: "/en/study-music/", it: "/it/studiare-musica/", fr: "/fr/etudier-la-musique/" };
 
@@ -294,7 +294,7 @@ function updateCountryOptions() {
   const sel = document.getElementById("countrySelect");
   const prev = sel.value;
   const set = new Set();
-  (STORE[tab] || []).forEach((r) => { if (r.country) set.add(r.country); });
+  (STORE[tab] || []).forEach((r) => proCountries(r).forEach((c) => set.add(c)));
   const opts = [...set].sort();
   sel.innerHTML = `<option value="ALL">${esc(COPY[lang].allCountries)}</option>` +
     opts.map((c) => `<option value="${esc(c)}">${esc(countryLabel(c, lang))}</option>`).join("");
@@ -527,7 +527,7 @@ function openProDetail(p) {
   const name = (lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "Musician";
   document.getElementById("dHeadTitle").textContent = name;
   const subj = subjectNames(p, lang);
-  const loc = [countryLabel(p.country, lang), cityName(p.postal_code, lang)].filter(Boolean).join(" · ");
+  const loc = [proCountryLabel(p, lang), cityName(p.postal_code, lang)].filter(Boolean).join(" · ");
   const ytId = ytEmbedId(p.youtube_url);
   const ytEmbedHtml = ytId
     ? `${youtubeHtml(ytId)}
@@ -699,7 +699,7 @@ function openConsultSheet(p) {
   document.getElementById("dHeadTitle").textContent = ui(lang, "상담 신청하기 →").replace(/\s*→$/, "");
   document.getElementById("detailBody").innerHTML = `
     <button type="button" class="cs-pro press" id="csPro"><img ${cardPhoto(p.photo_path, fb, p.public_profile && p.public_slug)} alt="" />
-      <span><strong>${esc(name)}</strong><small>${esc([subjectLine(p, lang), [countryLabel(p.country, lang), cityName(p.postal_code, lang)].filter(Boolean).join(" ")].filter(Boolean).join(" · "))}</small></span></button>
+      <span><strong>${esc(name)}</strong><small>${esc([subjectLine(p, lang), [proCountryLabel(p, lang), cityName(p.postal_code, lang)].filter(Boolean).join(" ")].filter(Boolean).join(" · "))}</small></span></button>
     <div id="csBox"></div>
     <p class="auth-hint" style="margin-top:10px;">${esc(ui(lang, "학생 무료 · 부담 없이 문의"))}</p>`;
   document.getElementById("detailFoot").innerHTML = "";
@@ -1041,7 +1041,7 @@ function render() {
         <img ${cardPhoto(p.photo_path, fb, p.public_profile && p.public_slug)} alt="${esc(name)}" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 76px;background:var(--surface);" />
         <div style="flex:1;min-width:0;">
           <strong style="display:block;font-size:1rem;">${esc(name)}</strong>
-          <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([countryLabel(p.country, lang), subjectLine(p, lang)].filter(Boolean).join(" · "))}</span>
+          <span style="display:block;font-size:0.82rem;color:var(--muted);">${esc([proCountryLabel(p, lang), subjectLine(p, lang)].filter(Boolean).join(" · "))}</span>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline press" data-unfav-id="${esc(p.id)}" style="padding:6px 12px;font-size:0.78rem;">${esc(ui(lang, "삭제"))}</button>
             <button type="button" class="btn btn-wine press" data-pro-id="${esc(p.id)}" style="padding:6px 14px;font-size:0.78rem;">${esc(ui(lang, "프로필 · 문의"))}</button>
@@ -1567,7 +1567,7 @@ function render() {
   }
 
   let items = (STORE[tab] || []).slice();
-  if (country !== "ALL") items = items.filter((r) => r.country === country);
+  if (country !== "ALL") items = items.filter((r) => r.country === country || proCountries(r).includes(country));
   if (tab === "pros") items = items.filter((p) => !isBlocked(p.id));
 
   renderNoticeBar();
@@ -1607,7 +1607,7 @@ function render() {
       const seal = p.is_verified && !p.is_partner ? `<i class="c-seal" role="img" aria-label="${verLabel}" title="${verLabel}">${goldSealIcon}</i>` : "";
       const isFav = favIds.has(p.id);
       const favBtn = `<span class="c-fav${isFav ? " is-on" : ""}" data-fav-id="${esc(p.id)}" role="button" aria-pressed="${isFav}" aria-label="${esc(ui(lang, "찜하기"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 6.9 0l.5.6.5-.6a4.9 4.9 0 0 1 6.9 0 4.9 4.9 0 0 1 0 7Z"/></svg></span>`;
-      const subLine = [countryLabel(p.country, lang), subjectLine(p, lang)].filter(Boolean).join(" · ");
+      const subLine = [proCountryLabel(p, lang), subjectLine(p, lang)].filter(Boolean).join(" · ");
       const rawHeadline = p.headline || "";
       const hasHangul = /[가-힣]/.test(rawHeadline);
       const underText = (rawHeadline && (lang === "ko" || !hasHangul))
@@ -1626,7 +1626,7 @@ function render() {
               <div class="partner-gal-meta" style="min-width:0;">
                 <span class="partner-gal-badge" style="display:inline-block;font-size:0.72rem;font-weight:700;color:var(--wine);background:var(--wine-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;">✓ ${esc(ui(lang, "공식 제휴"))}</span>
                 <strong data-rom-id="${esc(p.id)}" style="display:block;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc((lang === "ko" ? (p.display_name || p.display_name_latin) : (p.display_name_latin || p.display_name)) || "")}</strong>
-                <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([countryLabel(p.country, lang), subjectLine(p, lang)].filter(Boolean).join(" · "))}</span>
+                <span style="display:block;color:var(--muted);font-size:0.8rem;margin-top:2px;">${esc([proCountryLabel(p, lang), subjectLine(p, lang)].filter(Boolean).join(" · "))}</span>
               </div>
             </button>`).join("")}
           </div>
