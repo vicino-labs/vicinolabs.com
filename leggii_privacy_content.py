@@ -46,9 +46,9 @@ PRIVACY = {
  "ko": {
   "title": "렛지 악보(Leggii) 개인정보처리방침",
   "h1": "개인정보처리방침",
-  "meta": [("시행일", "2026.11.19"), ("버전", "1.5"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2027.01.01"), ("버전", "1.6"), ("운영자", "Vicino Labs")],
   "lede": "Vicino Labs가 만든 악보 앱 렛지 악보(Leggii)의 기본 기능은 회원가입 없이 기기 안에서만 동작하며, 악보·필기·녹음은 이용자의 기기에 저장됩니다. AI 레슨 분석, 구매 확인, 선택 로그인(위레가토 통합 아이디), 렛지 클라우드(Plus), 렛지에게 물어보기를 쓸 때만 저희 서버(EU)와 아래 서비스를 거칩니다. 앱이 다루는 정보를 정확하게 적어 둡니다.",
-  "footer": "본 방침은 2026년 11월 19일부터 시행됩니다 (버전 1.5: 한국어 “서재”를 “보관함”으로). 이전 버전 1.4: 2026년 11월 10일, 1.3: 2026년 11월 9일, 1.2: 2026년 11월 6일, 1.1: 2026년 11월 5일, 1.0: 2026년 10월 22일.",
+  "footer": "본 방침은 2027년 1월 1일부터 시행됩니다 (버전 1.6). 이번 변경: Google Gemini가 답할 수 없을 때 도우미가 Anthropic Claude로 답하는 내용을 더했습니다. 이전 버전 1.5: 2026년 11월 19일, 1.4: 2026년 11월 10일, 1.3: 2026년 11월 9일, 1.2: 2026년 11월 6일, 1.1: 2026년 11월 5일, 1.0: 2026년 10월 22일.",
   "other": "이용약관 보기 →",
   "sections": [
    ("처리자(운영자) 정보", _op_ref("ko") + "<p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p>"),
@@ -123,11 +123,13 @@ PRIVACY = {
 </ul>
 <p>처리 근거: 구독한 서비스의 제공(GDPR 제6조 제1항 b호).</p>"""),
    ("렛지에게 물어보기", """<p>도우미에 질문하면 질문, 앱 언어, 지금 보고 있는 화면 이름, 최근 대화 몇 개를 저희 서버와 Google Gemini API로 보내 답을 만듭니다. <strong>질문 내용은 저장하지 않습니다.</strong> 악보 찾기는 기기 안에서만 하며 악보 제목은 보내지 않습니다.</p>
+<p>Google Gemini API가 답할 수 없을 때에는 같은 내용을 Anthropic의 Claude API로 보내 답을 만듭니다. Anthropic은 이 내용을 모델 학습에 쓰지 않으며, 원칙적으로 30일 안에 지웁니다. 이용 정책 위반이 의심되는 내용이나 법에서 정한 경우에는 더 오래 보관할 수 있습니다.</p>
 <p>무료 버전은 하루 10회, Pro·Plus·무료 체험은 하루 30회까지 쓸 수 있도록, 남용 방지를 위해 설치 번호의 해시, 시각, 질문 길이, 언어, 제안된 동작의 종류를 <strong>30일</strong> 보관한 뒤 지웁니다. 처리 근거: 요청한 기능의 제공(b호), 남용 방지(f호).</p>"""),
    ("AI 답 신고", """<p>렛지에게 물어보기의 답이나 AI 레슨 분석 결과가 부적절하거나 틀렸다고 생각되면 <strong>신고</strong>할 수 있습니다. 신고할 때만 신고한 AI 글(물어보기는 질문과 답), 고른 이유, 적은 의견, 앱 언어와 버전, 설치 번호의 해시를 저희 서버로 보내고, 담당자에게 알림 메일이 갑니다. 신고는 검토와 AI 품질 개선에만 쓰며 <strong>180일</strong> 보관한 뒤 지웁니다. 남용 방지를 위해 설치당 하루 10건까지 받습니다. 처리 근거: 서비스 개선과 부적절한 AI 출력 대응을 위한 정당한 이익(f호).</p>"""),
    ("서비스 제공자(수탁자)와 국외 이전", """<ul>
 <li><strong>Supabase</strong> — 서버와 데이터베이스, EU(독일 프랑크푸르트) 데이터센터 (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">방침</a>)</li>
 <li><strong>Google</strong> — Gemini API(AI 분석·도우미), Google Play 결제와 구매 확인, 글자 인식(ML Kit)</li>
+<li><strong>Anthropic Ireland, Limited</strong> — Claude API(도우미, Google Gemini API가 답할 수 없을 때만). 데이터는 미국에 저장되며 유럽, 아시아, 호주에서도 처리될 수 있습니다 (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">방침</a>)</li>
 <li><strong>Cloudflare</strong> — 렛지 클라우드의 파일 저장(R2, Plus), 이메일 로그인의 자동 가입 방지(Turnstile)</li>
 <li><strong>Apple</strong> — App Store 결제와 구매 확인, Apple로 로그인(iPhone·iPad)</li>
 <li><strong>Stripe</strong> — 홈페이지에서 산 구독의 카드 결제, Stripe Payments Europe, Ltd.(아일랜드 더블린) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">방침</a>)</li>
@@ -150,9 +152,9 @@ PRIVACY = {
  "en": {
   "title": "Leggii Privacy Policy",
   "h1": "Privacy Policy",
-  "meta": [("Effective", "2026-11-19"), ("Version", "1.5"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2027-01-01"), ("Version", "1.6"), ("Operator", "Vicino Labs")],
   "lede": "The basic features of Leggii, a sheet music app made by Vicino Labs, work without an account and only on your device; your scores, notes and recordings are stored there. Only AI lesson analysis, purchase checks, the optional sign-in (welegato ID), the Leggii cloud (Plus) and Ask Leggii go through our server (EU) and the services below. Here is exactly what the app handles.",
-  "footer": "This policy is effective from 19 November 2026 (version 1.5: wording only). Previous versions 1.4: 10 November 2026, 1.3: 9 November 2026, 1.2: 6 November 2026, 1.1: 5 November 2026, 1.0: 22 October 2026.",
+  "footer": "This policy is effective from 1 January 2027 (version 1.6). What changed: the assistant may answer through Anthropic Claude when Google Gemini cannot. Previous version 1.5: 19 November 2026, 1.4: 10 November 2026, 1.3: 9 November 2026, 1.2: 6 November 2026, 1.1: 5 November 2026, 1.0: 22 October 2026.",
   "other": "Terms of Service →",
   "sections": [
    ("Data controller", _op_ref("en") + "<p>Vicino Labs is the “controller” under the EU General Data Protection Regulation (GDPR) for any personal data processed in connection with this app.</p>"),
@@ -227,11 +229,13 @@ PRIVACY = {
 </ul>
 <p>Legal basis: providing the subscribed service (Art. 6(1)(b) GDPR).</p>"""),
    ("Ask Leggii", """<p>When you ask the assistant, your question, the app language, the name of the screen you are on and a few recent messages go to our server and the Google Gemini API to write the answer. <strong>Questions are not stored.</strong> Finding a score happens on the device; score titles are not sent.</p>
+<p>If the Google Gemini API cannot answer, the same content is sent to Anthropic's Claude API to write the answer. Anthropic does not use it to train its models and, as a rule, deletes it within 30 days. Content suspected of breaching its usage policy, or content the law requires it to keep, may be stored longer.</p>
 <p>To keep it free with 10 questions a day (30 with Pro, Plus or the trial), a hash of the install number, the time, the question length, the language and the kinds of suggested actions are kept for <strong>30 days</strong> to prevent abuse, then deleted. Legal basis: providing the feature you asked for (b), preventing abuse (f).</p>"""),
    ("Reporting an AI answer", """<p>If an Ask Leggii answer or an AI lesson analysis seems offensive or wrong, you can <strong>report</strong> it. Only then do the reported AI text (for Ask Leggii, the question and the answer), the reason you chose, your comment, the app language and version and a hash of the install number go to our server, and our team gets a notification mail. Reports are used only for review and to improve the AI, and are kept for <strong>180 days</strong>, then deleted. To prevent abuse we accept up to 10 reports a day per install. Legal basis: our legitimate interest in improving the service and handling inappropriate AI output (f).</p>"""),
    ("Service providers (processors) and transfers", """<ul>
 <li><strong>Supabase</strong> — server and database, EU data centre (Frankfurt, Germany) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">policy</a>)</li>
 <li><strong>Google</strong> — Gemini API (AI analysis, assistant), Google Play payments and purchase checks, text recognition (ML Kit)</li>
+<li><strong>Anthropic Ireland, Limited</strong> — Claude API (assistant, only when the Google Gemini API cannot answer). Data is stored in the USA and may also be processed in Europe, Asia and Australia (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">policy</a>)</li>
 <li><strong>Cloudflare</strong> — file storage of the Leggii cloud (R2, Plus), protection against automated email sign-ups (Turnstile)</li>
 <li><strong>Apple</strong> — App Store payments and purchase checks, Sign in with Apple (iPhone, iPad)</li>
 <li><strong>Stripe</strong> — card payments for subscriptions bought on our website, Stripe Payments Europe, Ltd. (Dublin, Ireland) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">policy</a>)</li>
@@ -254,9 +258,9 @@ PRIVACY = {
  "de": {
   "title": "Leggii Datenschutzerklärung",
   "h1": "Datenschutzerklärung",
-  "meta": [("Gültig ab", "19.11.2026"), ("Version", "1.5"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "01.01.2027"), ("Version", "1.6"), ("Betreiber", "Vicino Labs")],
   "lede": "Die Grundfunktionen von Leggii, einer Noten-App von Vicino Labs, funktionieren ohne Konto und nur auf Ihrem Gerät; Noten, Notizen und Aufnahmen werden dort gespeichert. Nur die KI-Unterrichtsanalyse, Kaufprüfungen, die freiwillige Anmeldung (welegato-ID), die Leggii Cloud (Plus) und „Leggii fragen“ laufen über unseren Server (EU) und die unten genannten Dienste. Hier steht genau, welche Daten die App verarbeitet.",
-  "footer": "Diese Erklärung gilt ab dem 19. November 2026 (Version 1.5: nur Formulierung). Vorherige Versionen 1.4: 10. November 2026, 1.3: 9. November 2026, 1.2: 6. November 2026, 1.1: 5. November 2026, 1.0: 22. Oktober 2026.",
+  "footer": "Diese Erklärung gilt ab dem 1. Januar 2027 (Version 1.6). Neu: Der Assistent kann über Anthropic Claude antworten, wenn Google Gemini nicht antworten kann. Vorherige Version 1.5: 19. November 2026, 1.4: 10. November 2026, 1.3: 9. November 2026, 1.2: 6. November 2026, 1.1: 5. November 2026, 1.0: 22. Oktober 2026.",
   "other": "Nutzungsbedingungen →",
   "sections": [
    ("Verantwortlicher", _op_ref("de") + "<p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für Verarbeitungen im Zusammenhang mit dieser App.</p>"),
@@ -331,11 +335,13 @@ PRIVACY = {
 </ul>
 <p>Rechtsgrundlage: Erbringung des abonnierten Dienstes (Art. 6 Abs. 1 lit. b DSGVO).</p>"""),
    ("Leggii fragen", """<p>Wenn Sie den Assistenten fragen, gehen Ihre Frage, die App-Sprache, der Name des geöffneten Bildschirms und einige letzte Nachrichten an unseren Server und die Gemini-API von Google, um die Antwort zu schreiben. <strong>Fragen werden nicht gespeichert.</strong> Noten werden auf dem Gerät gesucht; Titel werden nicht gesendet.</p>
+<p>Kann die Gemini-API von Google nicht antworten, senden wir dieselben Inhalte an die Claude-API von Anthropic, um die Antwort zu schreiben. Anthropic verwendet sie nicht zum Training seiner Modelle und löscht sie in der Regel innerhalb von 30 Tagen. Bei Verdacht auf einen Verstoß gegen die Nutzungsrichtlinien oder bei gesetzlichen Pflichten kann die Speicherung länger dauern.</p>
 <p>Damit der Dienst kostenlos bleibt (10 Fragen pro Tag, mit Pro, Plus oder der Testphase 30), speichern wir zum Missbrauchsschutz einen Hash der Installationsnummer, Zeitpunkt, Länge der Frage, Sprache und die Art der vorgeschlagenen Aktionen für <strong>30 Tage</strong> und löschen sie dann. Rechtsgrundlage: Bereitstellung der Funktion (lit. b), Missbrauchsschutz (lit. f).</p>"""),
    ("KI-Antworten melden", """<p>Wenn eine Antwort von „Leggii fragen“ oder eine KI-Unterrichtsanalyse anstößig oder falsch wirkt, können Sie sie <strong>melden</strong>. Nur dann gehen der gemeldete KI-Text (bei „Leggii fragen“ Frage und Antwort), der gewählte Grund, Ihr Kommentar, App-Sprache und -Version sowie ein Hash der Installationsnummer an unseren Server, und unser Team erhält eine Benachrichtigung per E-Mail. Meldungen dienen nur der Prüfung und der Verbesserung der KI und werden <strong>180 Tage</strong> gespeichert und dann gelöscht. Zum Missbrauchsschutz nehmen wir bis zu 10 Meldungen pro Tag und Installation an. Rechtsgrundlage: berechtigtes Interesse an der Verbesserung des Dienstes und am Umgang mit unangemessenen KI-Ausgaben (lit. f).</p>"""),
    ("Dienstleister (Auftragsverarbeiter) und Übermittlungen", """<ul>
 <li><strong>Supabase</strong> – Server und Datenbank, EU-Rechenzentrum (Frankfurt) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Erklärung</a>)</li>
 <li><strong>Google</strong> – Gemini-API (KI-Analyse, Assistent), Google-Play-Zahlungen und Kaufprüfung, Texterkennung (ML Kit)</li>
+<li><strong>Anthropic Ireland, Limited</strong> – Claude-API (Assistent, nur wenn die Gemini-API von Google nicht antworten kann). Die Daten werden in den USA gespeichert und können auch in Europa, Asien und Australien verarbeitet werden (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutz</a>)</li>
 <li><strong>Cloudflare</strong> – Dateispeicher der Leggii Cloud (R2, Plus), Schutz vor automatischen E-Mail-Registrierungen (Turnstile)</li>
 <li><strong>Apple</strong> – App-Store-Zahlungen und Kaufprüfung, Mit Apple anmelden (iPhone, iPad)</li>
 <li><strong>Stripe</strong> – Kartenzahlungen für auf der Website abgeschlossene Abos, Stripe Payments Europe, Ltd. (Dublin, Irland) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">Erklärung</a>)</li>
@@ -358,9 +364,9 @@ PRIVACY = {
  "it": {
   "title": "Leggii — Informativa sulla privacy",
   "h1": "Informativa sulla privacy",
-  "meta": [("In vigore dal", "19.11.2026"), ("Versione", "1.5"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "01.01.2027"), ("Versione", "1.6"), ("Gestore", "Vicino Labs")],
   "lede": "Le funzioni di base di Leggii, un'app per spartiti di Vicino Labs, funzionano senza account e solo sul tuo dispositivo; spartiti, annotazioni e registrazioni restano lì. Solo l'analisi AI delle lezioni, la verifica degli acquisti, l'accesso facoltativo (welegato ID), il cloud di Leggii (Plus) e «Chiedi a Leggii» passano dal nostro server (UE) e dai servizi indicati sotto. Ecco esattamente quali dati tratta l'app.",
-  "footer": "Questa informativa è in vigore dal 19 novembre 2026 (versione 1.5: solo formulazione). Versioni precedenti 1.4: 10 novembre 2026, 1.3: 9 novembre 2026, 1.2: 6 novembre 2026, 1.1: 5 novembre 2026, 1.0: 22 ottobre 2026.",
+  "footer": "Questa informativa è in vigore dal 1° gennaio 2027 (versione 1.6). Novità: l'assistente può rispondere tramite Anthropic Claude quando Google Gemini non può farlo. Versione precedente 1.5: 19 novembre 2026, 1.4: 10 novembre 2026, 1.3: 9 novembre 2026, 1.2: 6 novembre 2026, 1.1: 5 novembre 2026, 1.0: 22 ottobre 2026.",
   "other": "Termini di utilizzo →",
   "sections": [
    ("Titolare del trattamento", _op_ref("it") + "<p>Vicino Labs è il titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) per i dati trattati in relazione a questa app.</p>"),
@@ -435,11 +441,13 @@ PRIVACY = {
 </ul>
 <p>Base giuridica: fornitura del servizio in abbonamento (art. 6, par. 1, lett. b GDPR).</p>"""),
    ("Chiedi a Leggii", """<p>Quando fai una domanda all'assistente, la domanda, la lingua dell'app, il nome della schermata aperta e alcuni messaggi recenti vanno al nostro server e all'API Gemini di Google per scrivere la risposta. <strong>Le domande non vengono salvate.</strong> La ricerca degli spartiti avviene sul dispositivo; i titoli non vengono inviati.</p>
+<p>Se l'API Gemini di Google non può rispondere, gli stessi contenuti vengono inviati all'API Claude di Anthropic per scrivere la risposta. Anthropic non li usa per addestrare i propri modelli e, di norma, li cancella entro 30 giorni. In caso di sospetta violazione delle sue regole d'uso o di obblighi di legge, la conservazione può durare più a lungo.</p>
 <p>Per mantenerlo gratuito con 10 domande al giorno (30 con Pro, Plus o la prova), per prevenire abusi conserviamo per <strong>30 giorni</strong> un hash del numero di installazione, il momento, la lunghezza della domanda, la lingua e il tipo di azioni proposte, poi li cancelliamo. Base giuridica: fornire la funzione (lett. b), prevenire abusi (lett. f).</p>"""),
    ("Segnalare una risposta AI", """<p>Se una risposta di «Chiedi a Leggii» o un'analisi AI della lezione ti sembra offensiva o sbagliata, puoi <strong>segnalarla</strong>. Solo allora il testo AI segnalato (per «Chiedi a Leggii», domanda e risposta), il motivo scelto, il tuo commento, lingua e versione dell'app e un hash del numero di installazione vanno al nostro server, e il nostro team riceve un'email di avviso. Le segnalazioni servono solo per la verifica e per migliorare l'AI e sono conservate per <strong>180 giorni</strong>, poi cancellate. Per prevenire abusi accettiamo fino a 10 segnalazioni al giorno per installazione. Base giuridica: legittimo interesse a migliorare il servizio e a gestire risposte AI inappropriate (lett. f).</p>"""),
    ("Fornitori di servizi (responsabili) e trasferimenti", """<ul>
 <li><strong>Supabase</strong> — server e database, data center UE (Francoforte) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">informativa</a>)</li>
 <li><strong>Google</strong> — API Gemini (analisi AI, assistente), pagamenti e verifica acquisti di Google Play, riconoscimento del testo (ML Kit)</li>
+<li><strong>Anthropic Ireland, Limited</strong> — API Claude (assistente, solo quando l'API Gemini di Google non può rispondere). I dati sono conservati negli USA e possono essere trattati anche in Europa, Asia e Australia (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">informativa</a>)</li>
 <li><strong>Cloudflare</strong> — archiviazione dei file del cloud di Leggii (R2, Plus), protezione dalle registrazioni email automatiche (Turnstile)</li>
 <li><strong>Apple</strong> — pagamenti e verifica acquisti App Store, Accedi con Apple (iPhone, iPad)</li>
 <li><strong>Stripe</strong> — pagamenti con carta per gli abbonamenti sottoscritti sul sito, Stripe Payments Europe, Ltd. (Dublino, Irlanda) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">informativa</a>)</li>

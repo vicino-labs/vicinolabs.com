@@ -1,5 +1,7 @@
 """끼아베(Chiave) 개인정보처리방침 본문 (ko/en/de/it) — chiave_legal.py가 HTML로 만든다.
 
+주의(2027-01-01): 공개된 chiave/privacy/index.html(1.6)이 이 파일(1.2)보다 새것이다. 이 파일로 다시 만들면 1.3~1.6의 구독 내용 등이 사라진다.
+
 2026-11-06 버전 1.0 — 2026-11-06 운영자 승인, 게시.
 2026-11-21 버전 1.2 — 녹음 피아노 듣기(서버)와 쪽 전체 읽기 서버를 적음. 1.1 은 "듣고 적기는
 기기 안에서만, 보내지 않음"이라고만 적어 사실과 달라졌다(피아노는 Cloud Run 으로 간다).
@@ -71,7 +73,7 @@ PRIVACY = {
 <li>요금제의 페이지 수를 세기 위해 기기 식별값의 <strong>해시</strong>만 서버에 저장합니다.</li>
 <li>광고 네트워크와 분석·추적 도구가 없습니다. 무료 요금제 화면 아래의 링크는 같은 회사 서비스 welegato를 알리는 자체 배너입니다.</li>
 <li><strong>위레가토 통합 아이디</strong> 로그인은 선택입니다. 로그인하면 계정 정보는 위레가토 개인정보처리방침에 따라 처리됩니다.</li>
-<li><strong>끼아베에게 물어보기</strong>에 질문하면 질문이 저희 서버와 Google Gemini를 거칩니다. 질문 내용은 저장하지 않습니다.</li>
+<li><strong>끼아베에게 물어보기</strong>에 질문하면 질문이 저희 서버와 Google Gemini를 거칩니다. Gemini가 답할 수 없을 때에는 Anthropic Claude를 거칩니다. 질문 내용은 저장하지 않습니다.</li>
 <li><strong>소리로 적기</strong>는 노래나 한 줄 악기를 기기 안에서만 음표로 바꿉니다. <strong>피아노</strong>를 고를 때만 녹음이 저희 듣기 서버(EU)를 거치고, 서버는 녹음을 저장하지 않습니다. 위치 정보는 쓰지 않습니다.</li>
 </ul></div>"""),
    ("기기에 저장되는 정보", """<ul>
@@ -100,6 +102,7 @@ PRIVACY = {
 </ul>
 <p>처리 근거: 이용자가 요청한 기능의 제공(GDPR 제6조 제1항 b호), 서버 기록은 서비스 운영과 남용 방지를 위한 정당한 이익(f호). Google의 처리는 <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 따릅니다.</p>"""),
    ("끼아베에게 물어보기", """<p>도우미에 질문하면 질문, 앱 언어, 지금 보고 있는 화면 이름, 최근 대화 몇 개, 그리고 악보 안에서 물을 때는 지금 악보의 조표·박자·음자리표와 바로 앞 음 이름을 저희 서버와 Google Gemini API로 보내 답을 만듭니다. <strong>질문 내용은 저장하지 않습니다.</strong></p>
+<p>Google Gemini API가 답할 수 없을 때에는 같은 내용을 Anthropic의 Claude API로 보내 답을 만듭니다. Anthropic은 이 내용을 모델 학습에 쓰지 않으며, 원칙적으로 30일 안에 지웁니다. 이용 정책 위반이 의심되는 내용이나 법에서 정한 경우에는 더 오래 보관할 수 있습니다.</p>
 <p>무료로 하루 30회까지 쓸 수 있도록, 남용 방지를 위해 기기 식별값의 해시, 시각, 질문 길이, 언어, 제안된 동작의 종류를 <strong>30일</strong> 보관한 뒤 지웁니다. 처리 근거: 요청한 기능의 제공(b호), 남용 방지(f호).</p>"""),
    ("AI 답 신고", """<p>끼아베에게 물어보기의 답이 부적절하거나 틀렸다고 생각되면 <strong>신고</strong>할 수 있습니다. 신고할 때만 신고한 AI 답, 고른 이유, 적은 의견, 앱 언어와 버전, 기기 식별값의 해시를 저희 서버로 보내고, 담당자에게 알림 메일이 갑니다. 신고는 검토와 AI 품질 개선에만 쓰며 <strong>180일</strong> 보관한 뒤 지웁니다. 남용 방지를 위해 기기당 하루 10건까지 받습니다. 처리 근거: 서비스 개선과 부적절한 AI 출력 대응을 위한 정당한 이익(f호).</p>"""),
    ("요금제와 기기 식별값", f"""<p>요금제는 스캔한 악보 페이지 수로 셉니다. 페이지 수를 세고, 앱을 다시 설치해 무료 체험을 반복하는 것을 막기 위해 기기 식별값을 씁니다.</p>
@@ -131,6 +134,7 @@ PRIVACY = {
    ("서비스 제공자(수탁자)와 국외 이전", """<ul>
 <li><strong>Supabase</strong> — 서버(Edge Function)와 데이터베이스, 로그인(위레가토 통합 아이디), EU(독일 프랑크푸르트) 데이터센터 (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">방침</a>)</li>
 <li><strong>Google</strong> — Gemini API(악보 스캔·도우미), Cloud Run(악보 읽기 서버와 녹음 듣기 서버, EU 벨기에), Google Play 결제, Google 로그인</li>
+<li><strong>Anthropic Ireland, Limited</strong> — Claude API(도우미, Google Gemini API가 답할 수 없을 때만). 데이터는 미국에 저장되며 유럽, 아시아, 호주에서도 처리될 수 있습니다 (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">방침</a>)</li>
 <li><strong>Apple</strong> — App Store 결제, Apple로 로그인(iPhone·iPad)</li>
 <li><strong>Kakao</strong> — 카카오 로그인</li>
 <li><strong>Cloudflare</strong> — 이메일 로그인의 자동 가입 방지(Turnstile)</li>
@@ -165,7 +169,7 @@ PRIVACY = {
 <li>To count pages for your plan, only a <strong>hash</strong> of a device identifier is stored on our server.</li>
 <li>No ad networks and no analytics or tracking tools. The link at the bottom of the screen on the Free plan is our own banner for welegato, a service of the same company.</li>
 <li>Signing in with a <strong>welegato ID</strong> is optional. If you sign in, account data is handled under the welegato privacy policy.</li>
-<li>Questions you ask <strong>Ask Chiave</strong> go through our server and Google Gemini. Questions are not stored.</li>
+<li>Questions you ask <strong>Ask Chiave</strong> go through our server and Google Gemini, or Anthropic Claude if Gemini cannot answer. Questions are not stored.</li>
 <li><strong>Writing by sound</strong> turns a voice or single-line instrument into notes on your device only. Only when you choose <strong>piano</strong> does the recording go through our listening server (EU), which does not store it. The app does not use your location.</li>
 </ul></div>"""),
    ("Data stored on your device", """<ul>
@@ -194,6 +198,7 @@ PRIVACY = {
 </ul>
 <p>Legal basis: providing the feature you asked for (Art. 6(1)(b) GDPR); for the server log, our legitimate interest in running the service and preventing abuse (f). Google processes data under the <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>"""),
    ("Ask Chiave", """<p>When you ask the assistant, your question, the app language, the name of the screen you are on, a few recent messages and, when you ask inside a score, the score's key signature, time signature, clef and the name of the note before the insert point go to our server and the Google Gemini API to write the answer. <strong>Questions are not stored.</strong></p>
+<p>If the Google Gemini API cannot answer, the same content is sent to Anthropic's Claude API to write the answer. Anthropic does not use it to train its models and, as a rule, deletes it within 30 days. Content suspected of breaching its usage policy, or content the law requires it to keep, may be stored longer.</p>
 <p>To keep it free with up to 30 questions a day, a hash of the device identifier, the time, the question length, the language and the kinds of suggested actions are kept for <strong>30 days</strong> to prevent abuse, then deleted. Legal basis: providing the feature you asked for (b), preventing abuse (f).</p>"""),
    ("Reporting an AI answer", """<p>If an Ask Chiave answer seems offensive or wrong, you can <strong>report</strong> it. Only then do the reported answer, the reason you chose, your comment, the app language and version and a hash of the device identifier go to our server, and our team gets a notification mail. Reports are used only for review and to improve the AI, and are kept for <strong>180 days</strong>, then deleted. To prevent abuse we accept up to 10 reports a day per device. Legal basis: our legitimate interest in improving the service and handling inappropriate AI output (f).</p>"""),
    ("Plans and device identifier", f"""<p>Plans are counted in scanned score pages. To count pages and to stop the free trial from being repeated by reinstalling the app, a device identifier is used.</p>
@@ -225,6 +230,7 @@ PRIVACY = {
    ("Service providers (processors) and transfers", """<ul>
 <li><strong>Supabase</strong> — server (Edge Function), database and sign-in (welegato ID), EU data centre (Frankfurt, Germany) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">policy</a>)</li>
 <li><strong>Google</strong> — Gemini API (score scanning, assistant), Cloud Run (the score-reading and recording-listening servers, EU, Belgium), Google Play payments, Google sign-in</li>
+<li><strong>Anthropic Ireland, Limited</strong> — Claude API (assistant, only when the Google Gemini API cannot answer). Data is stored in the USA and may also be processed in Europe, Asia and Australia (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">policy</a>)</li>
 <li><strong>Apple</strong> — App Store payments, Sign in with Apple (iPhone, iPad)</li>
 <li><strong>Kakao</strong> — Kakao sign-in</li>
 <li><strong>Cloudflare</strong> — protection against automated email sign-ups (Turnstile)</li>
@@ -259,7 +265,7 @@ PRIVACY = {
 <li>Um die Seiten Ihres Tarifs zu zählen, speichern wir nur einen <strong>Hash</strong> einer Gerätekennung.</li>
 <li>Keine Werbenetzwerke und keine Analyse- oder Tracking-Tools. Der Link unten im Bildschirm im Free-Tarif ist unser eigenes Banner für welegato, einen Dienst desselben Unternehmens.</li>
 <li>Die Anmeldung mit einer <strong>welegato-ID</strong> ist freiwillig. Wenn Sie sich anmelden, gelten für die Kontodaten die Datenschutzhinweise von welegato.</li>
-<li>Fragen an <strong>„Chiave fragen“</strong> gehen über unseren Server und Google Gemini. Fragen werden nicht gespeichert.</li>
+<li>Fragen an <strong>„Chiave fragen“</strong> gehen über unseren Server und Google Gemini oder, wenn Gemini nicht antworten kann, Anthropic Claude. Fragen werden nicht gespeichert.</li>
 <li><strong>Per Klang schreiben</strong> wandelt Gesang oder ein einstimmiges Instrument nur auf dem Gerät in Noten um. Nur wenn Sie <strong>Klavier</strong> wählen, läuft die Aufnahme über unseren Hörserver (EU), der sie nicht speichert. Die App nutzt keinen Standort.</li>
 </ul></div>"""),
    ("Auf dem Gerät gespeicherte Daten", """<ul>
@@ -288,6 +294,7 @@ PRIVACY = {
 </ul>
 <p>Rechtsgrundlage: Bereitstellung der gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO); für das Server-Protokoll unser berechtigtes Interesse am Betrieb des Dienstes und am Missbrauchsschutz (lit. f). Google verarbeitet die Daten nach der <a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>"""),
    ("Chiave fragen", """<p>Wenn Sie den Assistenten fragen, gehen Ihre Frage, die App-Sprache, der Name des geöffneten Bildschirms, einige letzte Nachrichten und – wenn Sie in einer Partitur fragen – Vorzeichen, Taktart, Schlüssel und der Name der Note vor der Einfügestelle an unseren Server und die Gemini-API von Google, um die Antwort zu schreiben. <strong>Fragen werden nicht gespeichert.</strong></p>
+<p>Kann die Gemini-API von Google nicht antworten, senden wir dieselben Inhalte an die Claude-API von Anthropic, um die Antwort zu schreiben. Anthropic verwendet sie nicht zum Training seiner Modelle und löscht sie in der Regel innerhalb von 30 Tagen. Bei Verdacht auf einen Verstoß gegen die Nutzungsrichtlinien oder bei gesetzlichen Pflichten kann die Speicherung länger dauern.</p>
 <p>Damit der Dienst mit bis zu 30 Fragen pro Tag kostenlos bleibt, speichern wir zum Missbrauchsschutz einen Hash der Gerätekennung, Zeitpunkt, Länge der Frage, Sprache und die Art der vorgeschlagenen Aktionen für <strong>30 Tage</strong> und löschen sie dann. Rechtsgrundlage: Bereitstellung der Funktion (lit. b), Missbrauchsschutz (lit. f).</p>"""),
    ("KI-Antworten melden", """<p>Wenn eine Antwort von „Chiave fragen“ anstößig oder falsch wirkt, können Sie sie <strong>melden</strong>. Nur dann gehen die gemeldete Antwort, der gewählte Grund, Ihr Kommentar, App-Sprache und -Version sowie ein Hash der Gerätekennung an unseren Server, und unser Team erhält eine Benachrichtigung per E-Mail. Meldungen dienen nur der Prüfung und der Verbesserung der KI und werden <strong>180 Tage</strong> gespeichert und dann gelöscht. Zum Missbrauchsschutz nehmen wir bis zu 10 Meldungen pro Tag und Gerät an. Rechtsgrundlage: berechtigtes Interesse an der Verbesserung des Dienstes und am Umgang mit unangemessenen KI-Ausgaben (lit. f).</p>"""),
    ("Tarife und Gerätekennung", f"""<p>Tarife werden in gescannten Notenseiten gezählt. Um Seiten zu zählen und zu verhindern, dass die Testphase durch Neuinstallation wiederholt wird, verwendet die App eine Gerätekennung.</p>
@@ -319,6 +326,7 @@ PRIVACY = {
    ("Dienstleister (Auftragsverarbeiter) und Übermittlungen", """<ul>
 <li><strong>Supabase</strong> – Server (Edge Function), Datenbank und Anmeldung (welegato-ID), EU-Rechenzentrum (Frankfurt) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Erklärung</a>)</li>
 <li><strong>Google</strong> – Gemini-API (Notenscan, Assistent), Cloud Run (Notenlese- und Hörserver, EU, Belgien), Google-Play-Zahlungen, Google-Anmeldung</li>
+<li><strong>Anthropic Ireland, Limited</strong> – Claude-API (Assistent, nur wenn die Gemini-API von Google nicht antworten kann). Die Daten werden in den USA gespeichert und können auch in Europa, Asien und Australien verarbeitet werden (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutz</a>)</li>
 <li><strong>Apple</strong> – App-Store-Zahlungen, „Mit Apple anmelden“ (iPhone, iPad)</li>
 <li><strong>Kakao</strong> – Kakao-Anmeldung</li>
 <li><strong>Cloudflare</strong> – Schutz vor automatischen E-Mail-Registrierungen (Turnstile)</li>
@@ -353,7 +361,7 @@ PRIVACY = {
 <li>Per contare le pagine del tuo piano salviamo sul server solo un <strong>hash</strong> di un identificativo del dispositivo.</li>
 <li>Nessuna rete pubblicitaria e nessuno strumento di analisi o tracciamento. Il link in fondo allo schermo nel piano Free è il nostro banner per welegato, un servizio della stessa società.</li>
 <li>L'accesso con un <strong>welegato ID</strong> è facoltativo. Se accedi, i dati dell'account sono trattati secondo l'informativa privacy di welegato.</li>
-<li>Le domande a <strong>«Chiedi a Chiave»</strong> passano dal nostro server e da Google Gemini. Le domande non vengono salvate.</li>
+<li>Le domande a <strong>«Chiedi a Chiave»</strong> passano dal nostro server e da Google Gemini o, se Gemini non può rispondere, da Anthropic Claude. Le domande non vengono salvate.</li>
 <li><strong>Scrivere col suono</strong> trasforma il canto o uno strumento a una voce in note solo sul dispositivo. Solo se scegli il <strong>pianoforte</strong> la registrazione passa dal nostro server di ascolto (UE), che non la conserva. L'app non usa la posizione.</li>
 </ul></div>"""),
    ("Dati salvati sul dispositivo", """<ul>
@@ -382,6 +390,7 @@ PRIVACY = {
 </ul>
 <p>Base giuridica: fornire la funzione richiesta (art. 6, par. 1, lett. b GDPR); per il registro del server, il nostro legittimo interesse a gestire il servizio e prevenire abusi (lett. f). Google tratta i dati secondo l'<a href="{GOOGLE_PRIVACY}" target="_blank" rel="noopener">informativa privacy di Google</a>.</p>"""),
    ("Chiedi a Chiave", """<p>Quando fai una domanda all'assistente, la domanda, la lingua dell'app, il nome della schermata aperta, alcuni messaggi recenti e, se chiedi dentro uno spartito, armatura di chiave, tempo, chiave e il nome della nota prima del punto di inserimento vanno al nostro server e all'API Gemini di Google per scrivere la risposta. <strong>Le domande non vengono salvate.</strong></p>
+<p>Se l'API Gemini di Google non può rispondere, gli stessi contenuti vengono inviati all'API Claude di Anthropic per scrivere la risposta. Anthropic non li usa per addestrare i propri modelli e, di norma, li cancella entro 30 giorni. In caso di sospetta violazione delle sue regole d'uso o di obblighi di legge, la conservazione può durare più a lungo.</p>
 <p>Per mantenerlo gratuito con fino a 30 domande al giorno, per prevenire abusi conserviamo per <strong>30 giorni</strong> un hash dell'identificativo del dispositivo, il momento, la lunghezza della domanda, la lingua e il tipo di azioni proposte, poi li cancelliamo. Base giuridica: fornire la funzione (lett. b), prevenire abusi (lett. f).</p>"""),
    ("Segnalare una risposta AI", """<p>Se una risposta di «Chiedi a Chiave» ti sembra offensiva o sbagliata, puoi <strong>segnalarla</strong>. Solo allora la risposta segnalata, il motivo scelto, il tuo commento, lingua e versione dell'app e un hash dell'identificativo del dispositivo vanno al nostro server, e il nostro team riceve un'email di avviso. Le segnalazioni servono solo per la verifica e per migliorare l'AI e sono conservate per <strong>180 giorni</strong>, poi cancellate. Per prevenire abusi accettiamo fino a 10 segnalazioni al giorno per dispositivo. Base giuridica: legittimo interesse a migliorare il servizio e a gestire risposte AI inappropriate (lett. f).</p>"""),
    ("Piani e identificativo del dispositivo", f"""<p>I piani si contano in pagine di spartito scansionate. Per contare le pagine e impedire che la prova gratuita si ripeta reinstallando l'app, si usa un identificativo del dispositivo.</p>
@@ -413,6 +422,7 @@ PRIVACY = {
    ("Fornitori di servizi (responsabili) e trasferimenti", """<ul>
 <li><strong>Supabase</strong> — server (Edge Function), database e accesso (welegato ID), data center UE (Francoforte) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">informativa</a>)</li>
 <li><strong>Google</strong> — API Gemini (scansione degli spartiti, assistente), Cloud Run (server di lettura degli spartiti e di ascolto delle registrazioni, UE, Belgio), pagamenti Google Play, accesso con Google</li>
+<li><strong>Anthropic Ireland, Limited</strong> — API Claude (assistente, solo quando l'API Gemini di Google non può rispondere). I dati sono conservati negli USA e possono essere trattati anche in Europa, Asia e Australia (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">informativa</a>)</li>
 <li><strong>Apple</strong> — pagamenti App Store, accesso con Apple (iPhone, iPad)</li>
 <li><strong>Kakao</strong> — accesso con Kakao</li>
 <li><strong>Cloudflare</strong> — protezione dalle registrazioni email automatiche (Turnstile)</li>

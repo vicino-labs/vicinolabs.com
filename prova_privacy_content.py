@@ -38,9 +38,9 @@ PRIVACY = {
  "ko": {
   "title": "프로바(Prova) 개인정보처리방침",
   "h1": "개인정보처리방침",
-  "meta": [("시행일", "2026.12.26"), ("버전", "1.3"), ("운영자", "Vicino Labs")],
+  "meta": [("시행일", "2027.01.01"), ("버전", "1.4"), ("운영자", "Vicino Labs")],
   "lede": "Vicino Labs가 만든 프로바(Prova)는 레슨과 연습을 녹음·녹화하고, 테이크를 비교하고, 오디션·콩쿠르 제출 영상을 점검하는 앱입니다. 녹음과 영상은 이용자의 기기에만 저장되며, 계정 없이 쓸 수 있습니다. 위레가토 통합 아이디로 로그인해 AI 분석, 클라우드, 구독을 쓸 때와 “프로바에게 물어보기”를 쓸 때만 저희 서버(EU)와 아래 서비스를 거칩니다. 앱이 다루는 정보를 정확하게 적어 둡니다.",
-  "footer": "본 방침은 2026년 12월 26일부터 시행됩니다 (버전 1.3). 이전 버전 1.2: 2026년 11월 10일, 1.1: 2026년 11월 9일, 1.0: 2026년 11월 7일. 이번 변경: 홈페이지에서 산 구독에 관한 내용을 더했습니다.",
+  "footer": "본 방침은 2027년 1월 1일부터 시행됩니다 (버전 1.4). 이번 변경: Google Gemini가 답할 수 없을 때 도우미가 Anthropic Claude로 답하는 내용을 더했습니다. 이전 버전 1.3: 2026년 12월 26일, 1.2: 2026년 11월 10일, 1.1: 2026년 11월 9일, 1.0: 2026년 11월 7일.",
   "other": "이용약관 보기 →",
   "sections": [
    ("처리자(운영자) 정보", _op_ref("ko") + "<p>Vicino Labs는 EU 일반개인정보보호규정(GDPR)상 이 앱과 관련된 개인정보 처리의 “컨트롤러(controller)”입니다.</p>"),
@@ -111,12 +111,14 @@ PRIVACY = {
 </ul>
 <p>처리 근거: 계약의 이행(제6조 제1항 b호), 법적 의무(c호), 남용 방지(f호). Stripe의 처리에는 <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe 개인정보처리방침</a>이 적용됩니다.</p>"""),
    ("프로바에게 물어보기", """<p>도우미에 질문하면 질문, 앱 언어, 지금 보고 있는 화면 이름, 최근 대화 몇 개를 저희 서버와 Google Gemini API로 보내 답을 만듭니다. 로그인하지 않아도 쓸 수 있고, <strong>질문 내용은 저장하지 않습니다.</strong> 녹음·영상과 테이크 제목은 보내지 않으며, 테이크 고르기는 기기 안에서만 합니다.</p>
+<p>Google Gemini API가 답할 수 없을 때에는 같은 내용을 Anthropic의 Claude API로 보내 답을 만듭니다. Anthropic은 이 내용을 모델 학습에 쓰지 않으며, 원칙적으로 30일 안에 지웁니다. 이용 정책 위반이 의심되는 내용이나 법에서 정한 경우에는 더 오래 보관할 수 있습니다.</p>
 <p>무료로 하루 30회까지 쓸 수 있도록, 남용 방지를 위해 설치 번호의 해시, 시각, 질문 길이, 언어, 제안된 동작의 종류를 <strong>30일</strong> 보관한 뒤 지웁니다. 처리 근거: 요청한 기능의 제공(b호), 남용 방지(f호).</p>"""),
    ("AI 답 신고", """<p>프로바에게 물어보기의 답이나 AI 분석 결과가 부적절하거나 틀렸다고 생각되면 <strong>신고</strong>할 수 있습니다. 신고할 때만 신고한 AI 글(물어보기는 질문과 답), 고른 이유, 적은 의견, 앱 언어, 설치 번호의 해시를 저희 서버로 보내고, 담당자에게 알림 메일이 갑니다. 신고는 검토와 AI 품질 개선에만 쓰며 <strong>180일</strong> 보관한 뒤 지웁니다. 남용 방지를 위해 설치당 하루 10건까지 받습니다. 처리 근거: 서비스 개선과 부적절한 AI 출력 대응을 위한 정당한 이익(f호).</p>"""),
    ("서비스 제공자(수탁자)와 국외 이전", """<p>아래 업체는 로그인하거나 AI 분석·클라우드·구독·프로바에게 물어보기를 쓸 때만 관여합니다. 로그인 없이 녹음만 하는 경우에는 어떤 업체에도 정보가 가지 않습니다.</p>
 <ul>
 <li><strong>Supabase</strong> — 로그인(Supabase Auth), 서버와 데이터베이스, EU(독일 프랑크푸르트) 데이터센터 (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">방침</a>)</li>
 <li><strong>Google</strong> — Gemini API(AI 분석·도우미), Google Play 결제와 구매 확인, Google 로그인</li>
+<li><strong>Anthropic Ireland, Limited</strong> — Claude API(도우미, Google Gemini API가 답할 수 없을 때만). 데이터는 미국에 저장되며 유럽, 아시아, 호주에서도 처리될 수 있습니다 (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">방침</a>)</li>
 <li><strong>Cloudflare</strong> — 클라우드의 파일 저장(R2, Plus), 이메일 로그인의 자동 가입 방지(Turnstile)</li>
 <li><strong>Apple</strong> — App Store 결제(iPhone·iPad)</li>
 <li><strong>Stripe</strong> — 홈페이지에서 산 구독의 카드 결제, Stripe Payments Europe, Ltd.(아일랜드 더블린) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">방침</a>)</li>
@@ -136,9 +138,9 @@ PRIVACY = {
  "en": {
   "title": "Prova Privacy Policy",
   "h1": "Privacy Policy",
-  "meta": [("Effective", "2026-12-26"), ("Version", "1.3"), ("Operator", "Vicino Labs")],
+  "meta": [("Effective", "2027-01-01"), ("Version", "1.4"), ("Operator", "Vicino Labs")],
   "lede": "Prova, made by Vicino Labs, records and films your lessons and practice, lets you compare takes and helps you check audition and competition videos. Recordings and videos are stored only on your device, and you can use it without an account. Only when you sign in with a welegato ID to use AI analysis, the cloud or a subscription, or when you use Ask Prova, does anything go through our server (EU) and the services below. Here is exactly what the app handles.",
-  "footer": "This policy is effective from 26 December 2026 (version 1.3). Previous versions 1.2: 10 November 2026, 1.1: 9 November 2026, 1.0: 7 November 2026. What changed: details on subscriptions bought on our website were added.",
+  "footer": "This policy is effective from 1 January 2027 (version 1.4). What changed: the assistant may answer through Anthropic Claude when Google Gemini cannot. Previous version 1.3: 26 December 2026, 1.2: 10 November 2026, 1.1: 9 November 2026, 1.0: 7 November 2026.",
   "other": "Terms of Service →",
   "sections": [
    ("Data controller", _op_ref("en") + "<p>Vicino Labs is the “controller” under the EU General Data Protection Regulation (GDPR) for any personal data processed in connection with this app.</p>"),
@@ -209,12 +211,14 @@ PRIVACY = {
 </ul>
 <p>Legal bases: performance of the contract (Art. 6(1)(b)), legal obligation (c), preventing abuse (f). Stripe’s processing is covered by the <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe privacy policy</a>.</p>"""),
    ("Ask Prova", """<p>When you ask the assistant, your question, the app language, the name of the screen you are on and a few recent messages go to our server and the Google Gemini API to write the answer. It works without signing in, and <strong>questions are not stored.</strong> No recordings, videos or take titles are sent; picking a take happens on the device.</p>
+<p>If the Google Gemini API cannot answer, the same content is sent to Anthropic's Claude API to write the answer. Anthropic does not use it to train its models and, as a rule, deletes it within 30 days. Content suspected of breaching its usage policy, or content the law requires it to keep, may be stored longer.</p>
 <p>To keep it free with up to 30 questions a day, a hash of the install number, the time, the question length, the language and the kinds of suggested actions are kept for <strong>30 days</strong> to prevent abuse, then deleted. Legal basis: providing the feature you asked for (b), preventing abuse (f).</p>"""),
    ("Reporting an AI answer", """<p>If an Ask Prova answer or an AI analysis seems offensive or wrong, you can <strong>report</strong> it. Only then do the reported AI text (for Ask Prova, the question and the answer), the reason you chose, your comment, the app language and a hash of the install number go to our server, and our team gets a notification mail. Reports are used only for review and to improve the AI, and are kept for <strong>180 days</strong>, then deleted. To prevent abuse we accept up to 10 reports a day per install. Legal basis: our legitimate interest in improving the service and handling inappropriate AI output (f).</p>"""),
    ("Service providers (processors) and transfers", """<p>These providers are involved only when you sign in or use AI analysis, the cloud, a subscription or Ask Prova. If you only record without signing in, no data goes to any of them.</p>
 <ul>
 <li><strong>Supabase</strong> — sign-in (Supabase Auth), server and database, EU data centre (Frankfurt, Germany) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">policy</a>)</li>
 <li><strong>Google</strong> — Gemini API (AI analysis and assistant), Google Play payments and purchase checks, Google sign-in</li>
+<li><strong>Anthropic Ireland, Limited</strong> — Claude API (assistant, only when the Google Gemini API cannot answer). Data is stored in the USA and may also be processed in Europe, Asia and Australia (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">policy</a>)</li>
 <li><strong>Cloudflare</strong> — file storage of the cloud (R2, Plus), protection against automated email sign-ups (Turnstile)</li>
 <li><strong>Apple</strong> — App Store payments (iPhone, iPad)</li>
 <li><strong>Stripe</strong> — card payments for subscriptions bought on our website, Stripe Payments Europe, Ltd. (Dublin, Ireland) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">policy</a>)</li>
@@ -234,9 +238,9 @@ PRIVACY = {
  "de": {
   "title": "Prova Datenschutzerklärung",
   "h1": "Datenschutzerklärung",
-  "meta": [("Gültig ab", "26.12.2026"), ("Version", "1.3"), ("Betreiber", "Vicino Labs")],
+  "meta": [("Gültig ab", "01.01.2027"), ("Version", "1.4"), ("Betreiber", "Vicino Labs")],
   "lede": "Prova von Vicino Labs nimmt Unterricht und Üben auf und filmt sie, lässt Sie Takes vergleichen und hilft beim Prüfen von Bewerbungsvideos für Vorspiele und Wettbewerbe. Aufnahmen und Videos werden nur auf Ihrem Gerät gespeichert; ein Konto brauchen Sie dafür nicht. Nur wenn Sie sich mit einer welegato-ID anmelden, um KI-Analyse, Cloud oder ein Abo zu nutzen, oder „Prova fragen“ verwenden, laufen Daten über unseren Server (EU) und die unten genannten Dienste. Hier steht genau, welche Daten die App verarbeitet.",
-  "footer": "Diese Erklärung gilt ab dem 26. Dezember 2026 (Version 1.3). Frühere Versionen 1.2: 10. November 2026, 1.1: 9. November 2026, 1.0: 7. November 2026. Neu: Angaben zu auf unserer Website abgeschlossenen Abos.",
+  "footer": "Diese Erklärung gilt ab dem 1. Januar 2027 (Version 1.4). Neu: Der Assistent kann über Anthropic Claude antworten, wenn Google Gemini nicht antworten kann. Vorherige Version 1.3: 26. Dezember 2026, 1.2: 10. November 2026, 1.1: 9. November 2026, 1.0: 7. November 2026.",
   "other": "Nutzungsbedingungen →",
   "sections": [
    ("Verantwortlicher", _op_ref("de") + "<p>Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) für Verarbeitungen im Zusammenhang mit dieser App.</p>"),
@@ -307,12 +311,14 @@ PRIVACY = {
 </ul>
 <p>Rechtsgrundlagen: Vertragserfüllung (Art. 6 Abs. 1 lit. b), rechtliche Verpflichtung (lit. c), Missbrauchsabwehr (lit. f). Für die Verarbeitung durch Stripe gilt die <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Stripe</a>.</p>"""),
    ("Prova fragen", """<p>Wenn Sie den Assistenten fragen, gehen Ihre Frage, die App-Sprache, der Name des geöffneten Bildschirms und einige letzte Nachrichten an unseren Server und die Gemini-API von Google, um die Antwort zu schreiben. Das geht auch ohne Anmeldung, und <strong>Fragen werden nicht gespeichert.</strong> Aufnahmen, Videos und Take-Titel werden nicht gesendet; Takes werden auf dem Gerät ausgewählt.</p>
+<p>Kann die Gemini-API von Google nicht antworten, senden wir dieselben Inhalte an die Claude-API von Anthropic, um die Antwort zu schreiben. Anthropic verwendet sie nicht zum Training seiner Modelle und löscht sie in der Regel innerhalb von 30 Tagen. Bei Verdacht auf einen Verstoß gegen die Nutzungsrichtlinien oder bei gesetzlichen Pflichten kann die Speicherung länger dauern.</p>
 <p>Damit der Dienst mit bis zu 30 Fragen pro Tag kostenlos bleibt, speichern wir zum Missbrauchsschutz einen Hash der Installationsnummer, Zeitpunkt, Länge der Frage, Sprache und die Art der vorgeschlagenen Aktionen für <strong>30 Tage</strong> und löschen sie dann. Rechtsgrundlage: Bereitstellung der Funktion (lit. b), Missbrauchsschutz (lit. f).</p>"""),
    ("KI-Antworten melden", """<p>Wenn eine Antwort von „Prova fragen“ oder eine KI-Analyse anstößig oder falsch wirkt, können Sie sie <strong>melden</strong>. Nur dann gehen der gemeldete KI-Text (bei „Prova fragen“ Frage und Antwort), der gewählte Grund, Ihr Kommentar, die App-Sprache sowie ein Hash der Installationsnummer an unseren Server, und unser Team erhält eine Benachrichtigung per E-Mail. Meldungen dienen nur der Prüfung und der Verbesserung der KI und werden <strong>180 Tage</strong> gespeichert und dann gelöscht. Zum Missbrauchsschutz nehmen wir bis zu 10 Meldungen pro Tag und Installation an. Rechtsgrundlage: berechtigtes Interesse an der Verbesserung des Dienstes und am Umgang mit unangemessenen KI-Ausgaben (lit. f).</p>"""),
    ("Dienstleister (Auftragsverarbeiter) und Übermittlungen", """<p>Diese Anbieter sind nur beteiligt, wenn Sie sich anmelden oder KI-Analyse, Cloud, ein Abo oder „Prova fragen“ nutzen. Nehmen Sie nur ohne Anmeldung auf, gehen an keinen von ihnen Daten.</p>
 <ul>
 <li><strong>Supabase</strong> – Anmeldung (Supabase Auth), Server und Datenbank, EU-Rechenzentrum (Frankfurt) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Erklärung</a>)</li>
 <li><strong>Google</strong> – Gemini-API (KI-Analyse und Assistent), Google-Play-Zahlungen und Kaufprüfung, Google-Anmeldung</li>
+<li><strong>Anthropic Ireland, Limited</strong> – Claude-API (Assistent, nur wenn die Gemini-API von Google nicht antworten kann). Die Daten werden in den USA gespeichert und können auch in Europa, Asien und Australien verarbeitet werden (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutz</a>)</li>
 <li><strong>Cloudflare</strong> – Dateispeicher der Cloud (R2, Plus), Schutz vor automatischen E-Mail-Registrierungen (Turnstile)</li>
 <li><strong>Apple</strong> – App-Store-Zahlungen (iPhone, iPad)</li>
 <li><strong>Stripe</strong> – Kartenzahlungen für auf der Website abgeschlossene Abos, Stripe Payments Europe, Ltd. (Dublin, Irland) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">Erklärung</a>)</li>
@@ -332,9 +338,9 @@ PRIVACY = {
  "it": {
   "title": "Prova — Informativa sulla privacy",
   "h1": "Informativa sulla privacy",
-  "meta": [("In vigore dal", "26.12.2026"), ("Versione", "1.3"), ("Gestore", "Vicino Labs")],
+  "meta": [("In vigore dal", "01.01.2027"), ("Versione", "1.4"), ("Gestore", "Vicino Labs")],
   "lede": "Prova, di Vicino Labs, registra e filma lezioni e studio, ti fa confrontare le take e ti aiuta a controllare i video per audizioni e concorsi. Registrazioni e video restano solo sul tuo dispositivo e puoi usarla senza account. Solo quando accedi con un welegato ID per usare l'analisi AI, il cloud o un abbonamento, o quando usi «Chiedi a Prova», qualcosa passa dal nostro server (UE) e dai servizi indicati sotto. Ecco esattamente quali dati tratta l'app.",
-  "footer": "Questa informativa è in vigore dal 26 dicembre 2026 (versione 1.3). Versioni precedenti 1.2: 10 novembre 2026, 1.1: 9 novembre 2026, 1.0: 7 novembre 2026. Novità: informazioni sugli abbonamenti sottoscritti sul nostro sito.",
+  "footer": "Questa informativa è in vigore dal 1° gennaio 2027 (versione 1.4). Novità: l'assistente può rispondere tramite Anthropic Claude quando Google Gemini non può farlo. Versione precedente 1.3: 26 dicembre 2026, 1.2: 10 novembre 2026, 1.1: 9 novembre 2026, 1.0: 7 novembre 2026.",
   "other": "Termini di utilizzo →",
   "sections": [
    ("Titolare del trattamento", _op_ref("it") + "<p>Vicino Labs è il titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) per i dati trattati in relazione a questa app.</p>"),
@@ -405,12 +411,14 @@ PRIVACY = {
 </ul>
 <p>Basi giuridiche: esecuzione del contratto (art. 6, par. 1, lett. b), obbligo legale (lett. c), prevenzione degli abusi (lett. f). Al trattamento di Stripe si applica l'<a href="https://stripe.com/privacy" target="_blank" rel="noopener">informativa privacy di Stripe</a>.</p>"""),
    ("Chiedi a Prova", """<p>Quando fai una domanda all'assistente, la domanda, la lingua dell'app, il nome della schermata aperta e alcuni messaggi recenti vanno al nostro server e all'API Gemini di Google per scrivere la risposta. Funziona anche senza accesso e <strong>le domande non vengono salvate.</strong> Registrazioni, video e titoli delle take non vengono inviati; la scelta della take avviene sul dispositivo.</p>
+<p>Se l'API Gemini di Google non può rispondere, gli stessi contenuti vengono inviati all'API Claude di Anthropic per scrivere la risposta. Anthropic non li usa per addestrare i propri modelli e, di norma, li cancella entro 30 giorni. In caso di sospetta violazione delle sue regole d'uso o di obblighi di legge, la conservazione può durare più a lungo.</p>
 <p>Per mantenerlo gratuito con fino a 30 domande al giorno, per prevenire abusi conserviamo per <strong>30 giorni</strong> un hash del numero di installazione, il momento, la lunghezza della domanda, la lingua e il tipo di azioni proposte, poi li cancelliamo. Base giuridica: fornire la funzione (lett. b), prevenire abusi (lett. f).</p>"""),
    ("Segnalare una risposta AI", """<p>Se una risposta di «Chiedi a Prova» o un'analisi AI ti sembra offensiva o sbagliata, puoi <strong>segnalarla</strong>. Solo allora il testo AI segnalato (per «Chiedi a Prova», domanda e risposta), il motivo scelto, il tuo commento, la lingua dell'app e un hash del numero di installazione vanno al nostro server, e il nostro team riceve un'email di avviso. Le segnalazioni servono solo per la verifica e per migliorare l'AI e sono conservate per <strong>180 giorni</strong>, poi cancellate. Per prevenire abusi accettiamo fino a 10 segnalazioni al giorno per installazione. Base giuridica: legittimo interesse a migliorare il servizio e a gestire risposte AI inappropriate (lett. f).</p>"""),
    ("Fornitori di servizi (responsabili) e trasferimenti", """<p>Questi fornitori intervengono solo quando accedi o usi l'analisi AI, il cloud o un abbonamento o «Chiedi a Prova». Se registri soltanto, senza accesso, nessun dato va a nessuno di loro.</p>
 <ul>
 <li><strong>Supabase</strong> — accesso (Supabase Auth), server e database, data center UE (Francoforte) (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">informativa</a>)</li>
 <li><strong>Google</strong> — API Gemini (analisi AI e assistente), pagamenti e verifica acquisti di Google Play, accesso con Google</li>
+<li><strong>Anthropic Ireland, Limited</strong> — API Claude (assistente, solo quando l'API Gemini di Google non può rispondere). I dati sono conservati negli USA e possono essere trattati anche in Europa, Asia e Australia (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">informativa</a>)</li>
 <li><strong>Cloudflare</strong> — archiviazione dei file del cloud (R2, Plus), protezione dalle registrazioni email automatiche (Turnstile)</li>
 <li><strong>Apple</strong> — pagamenti App Store (iPhone, iPad)</li>
 <li><strong>Stripe</strong> — pagamenti con carta per gli abbonamenti sottoscritti sul sito, Stripe Payments Europe, Ltd. (Dublino, Irlanda) (<a href="https://stripe.com/privacy" target="_blank" rel="noopener">informativa</a>)</li>
