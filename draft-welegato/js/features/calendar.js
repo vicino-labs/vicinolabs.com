@@ -1,9 +1,11 @@
-import { countryLabel } from "./pro_text.js?v=swiss233";
-import { cityName } from "../config.js?v=swiss233";
-import { webUrl } from "../links.js?v=swiss233";
-import { getSession } from "../supabase.js?v=swiss233";
-import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss233";
-import { sortState, byNewest, newMark, postedLine, sortButtons, bindSort } from "./newest.js?v=swiss233";
+import { countryLabel } from "./pro_text.js?v=swiss234";
+import { cityName } from "../config.js?v=swiss234";
+import { webUrl } from "../links.js?v=swiss234";
+import { getSession } from "../supabase.js?v=swiss234";
+import { my, calText, loadMine, toggleSave, personalOn, timeRange, personalKind, openPersonalEditor } from "./my_calendar.js?v=swiss234";
+import { sortState, byNewest, newMark, postedLine, sortButtons, bindSort } from "./newest.js?v=swiss234";
+import { openReading, bindReading } from "./reading.js?v=swiss234";
+const OFFICIAL = { ko: "공식 안내 보기 ↗", de: "Offizielle Seite ↗", en: "Official page ↗", it: "Pagina ufficiale ↗", fr: "Page officielle ↗", es: "Página oficial ↗", zh: "查看官方页面 ↗", ru: "Официальная страница ↗" };
 // Music Calendar 2-column view (matches original app's MusicCalendarScreen)
 const calState = {
   year: new Date().getFullYear(),
@@ -52,7 +54,7 @@ export function pickMasterclasses() {
 }
 
 export function renderMusicCalendar(box, events, opts) {
-  const { lang, esc, pickI18n, openAuth } = opts;
+  const { lang, esc, pickI18n, openAuth, linkText, head } = opts;
   // 최신순은 달과 상관없이 전체 목록에서 본다. 달력으로 돌아가거나 날을 고르면 마감순.
   if (sortState.events === "new") Object.assign(calState, { mode: "list", selectedDay: null });
   lastArgs = [box, events, opts];
@@ -166,10 +168,10 @@ export function renderMusicCalendar(box, events, opts) {
       start ? `${t.musicEventDates} ${start}` : "",
       postedLine(e, lang, sortState.events)
     ].filter(Boolean).join("  ·  ");
-    const tag = e.url ? "a" : "div";
-    const href = e.url ? `href="${esc(webUrl(e.url))}" target="_blank" rel="noopener"` : "";
+    const tag = webUrl(e.url) ? "a" : "button";
+    const href = webUrl(e.url) ? `href="${esc(webUrl(e.url))}"` : "";
     const on = my.saves.has(e.id);
-    return `<div class="cal-item"><${tag} ${href} class="press" style="display:block;border:1px solid #E9E0D1;border-radius:14px;background:${muted ? "#F7F3EC" : "#FFFFFF"};padding:15px 18px;text-decoration:none;color:var(--ink);opacity:${muted ? 0.8 : 1};box-shadow:0 2px 8px rgba(0,0,0,0.02);">
+    return `<div class="cal-item"><${tag} ${href} data-read="${esc(e.id)}" class="press cal-open" style="display:block;width:100%;text-align:left;font:inherit;border:1px solid #E9E0D1;border-radius:14px;background:${muted ? "#F7F3EC" : "#FFFFFF"};padding:15px 18px;text-decoration:none;color:var(--ink);opacity:${muted ? 0.8 : 1};box-shadow:0 2px 8px rgba(0,0,0,0.02);">
       <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">${esc(meta)}</div>
       <strong style="display:block;font-size:0.95rem;line-height:1.38;margin-bottom:7px;padding-right:38px;">${newMark(e, lang)}${esc(title)}</strong>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -263,6 +265,18 @@ export function renderMusicCalendar(box, events, opts) {
   box.querySelectorAll("[data-my]").forEach((b) => b.addEventListener("click", () => {
     openPersonalEditor({ item: my.personal.find((x) => x.id === b.dataset.my), lang, esc, onDone: () => edited(null) });
   }));
+  bindReading(box, (id) => {
+    const e = events.find((x) => String(x.id) === id);
+    if (!e) return;
+    const span = (a, b) => [parseDay(a), parseDay(b)].filter((x, i, all) => x && all.indexOf(x) === i).join(" – ");
+    const until = parseDay(e.apply_until), from = parseDay(e.apply_from);
+    openReading({
+      head: head || "", title: lang === "de" && e.name ? e.name : pickI18n(e.name_i18n, lang, e.name || ""),
+      meta: [kindLbl(e.kind), e.organizer, [cityName(e.city, lang), countryLabel(e.country, lang)].filter(Boolean).join(", ")].filter(Boolean).join(" · "),
+      lines: [from && until ? `${t.musicApply} ${span(from, until)}` : until && `${t.musicLegendDeadline} ${until}`, e.starts_on && `${t.musicEventDates} ${span(e.starts_on, e.ends_on)}`],
+      html: linkText(pickI18n(e.details_i18n, lang, "") || ""), url: webUrl(e.url), button: OFFICIAL[lang] || OFFICIAL.en,
+    }, esc);
+  });
   box.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", async () => {
     if (!signedIn) { openAuth(); return; }
     b.disabled = true;

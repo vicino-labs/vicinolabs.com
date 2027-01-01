@@ -1473,3 +1473,9 @@ body.is-hero .nav:not(.is-scrolled) :is(.brand, .nav-right) { pointer-events: au
 .sort-row button + button { border-left: 1px solid #D9CEC0; }
 .sort-row button.is-on { background: #EDE3D5; font-weight: 700; }
 .sort-row button:focus-visible { outline: 2px solid var(--wine); outline-offset: -2px; }
+
+/* 채용·일정·소식 상세: 우리가 적은 내용 */
+.reading-meta { margin: 0 0 6px; font-size: 0.8rem; color: var(--muted); }
+.reading h2 { margin: 0 0 14px; font-size: 1.2rem; line-height: 1.4; color: var(--ink); }
+.reading-dates { list-style: none; margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #F7F1E7; font-size: 0.86rem; font-weight: 600; color: var(--ink); display: grid; gap: 4px; }
+.reading-text { white-space: pre-line; overflow-wrap: anywhere; font-size: 0.94rem; line-height: 1.7; color: var(--ink); }
