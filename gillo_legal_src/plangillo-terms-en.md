@@ -40,12 +40,12 @@ External websites and apps are subject to their own terms and privacy policies.
 ## 9. Your obligations
 Please do not interfere with the normal operation of the App, and comply with the law and these Terms.
 
-## 10. Prices and subscription
-1. Suggested routes, information on sights, train times and the checklist are free. You can save one trip with all features at no charge.
-2. Saving two or more trips requires a monthly or yearly subscription.
+## 10. Prices and Premium
+1. Browsing suggested routes and cities and searching train times are free. The checklist and notices about works and closures are free as well. You can save your first trip with up to two cities at no charge and see the details for those two cities.
+2. All other cities and trips require Premium. Premium gives you access to the information and planning features in the App. Flights and accommodation are not included.
 3. The store's payment screen shows the price before you buy. It may differ by country. Google Play or the Apple App Store processes the payment.
-4. The subscription renews automatically for the same period until you cancel. You can cancel at any time in the store's subscription settings and keep using it until the end of the period you have paid for.
-5. When a subscription ends, your saved trips are not deleted. You can still view all of them and continue to edit one.
+4. Premium is available as a one-month pass, a monthly subscription or a yearly subscription. The one-month pass is a single payment and does not renew automatically. Monthly and yearly subscriptions renew automatically for the same period until you cancel. You can cancel a subscription at any time in the store's subscription settings and keep using it until the end of the period you have paid for.
+5. When a one-month pass or subscription ends, your saved trips are not deleted. You can still view all of them and continue to edit one.
 6. Refunds follow the policy and process of the store that took the payment. If you agree that the service starts immediately after purchase, your right of withdrawal may expire to the extent permitted by law (section 356(5) of the German Civil Code). Your statutory consumer rights are not affected.
 
 ## 11. Changes to the service and these Terms

@@ -40,12 +40,12 @@ Für externe Websites und Apps gelten deren eigene Bedingungen und Datenschutzer
 ## 9. Pflichten der Nutzerinnen und Nutzer
 Bitte stören Sie den normalen Betrieb der App nicht und halten Sie die Gesetze und diese Bedingungen ein.
 
-## 10. Preise und Abo
-1. Empfohlene Routen, Informationen zu Sehenswürdigkeiten, Zugzeiten und Packliste sind kostenlos. Eine Reise können Sie kostenlos mit allen Funktionen speichern.
-2. Für zwei oder mehr gespeicherte Reisen ist ein Monats- oder Jahresabo erforderlich.
+## 10. Preise und Premium
+1. Empfohlene Routen und Städte können Sie kostenlos ansehen, auch die Zugsuche ist kostenlos. Packliste und Hinweise zu Bauarbeiten und Schließungen sind ebenfalls kostenlos. Ihre erste Reise können Sie mit bis zu zwei Städten kostenlos speichern und zu diesen beiden Städten alle Einzelheiten ansehen.
+2. Für alle weiteren Städte und Reisen benötigen Sie Premium. Premium umfasst die Informationen und Planungsfunktionen der App. Flüge und Unterkünfte sind nicht enthalten.
 3. Der Preis wird vor dem Kauf im Store angezeigt und kann sich je nach Land unterscheiden. Die Zahlung wickelt Google Play oder der Apple App Store ab.
-4. Das Abo verlängert sich automatisch um denselben Zeitraum, bis Sie kündigen. Kündigen können Sie jederzeit in der Aboverwaltung des Stores. Die Nutzung bleibt bis zum Ende des bezahlten Zeitraums möglich.
-5. Endet das Abo, werden Ihre gespeicherten Reisen nicht gelöscht. Sie können weiterhin alle ansehen und eine davon bearbeiten.
+4. Premium gibt es als Monatspass, als Monatsabo und als Jahresabo. Den Monatspass bezahlen Sie einmal, er verlängert sich nicht automatisch. Monats- und Jahresabo verlängern sich automatisch um denselben Zeitraum, bis Sie kündigen. Ein Abo können Sie jederzeit in der Aboverwaltung des Stores kündigen. Die Nutzung bleibt bis zum Ende des bezahlten Zeitraums möglich.
+5. Endet der Monatspass oder das Abo, werden Ihre gespeicherten Reisen nicht gelöscht. Sie können weiterhin alle ansehen und eine davon bearbeiten.
 6. Erstattungen richten sich nach den Regeln des Stores, über den Sie bezahlt haben. Wenn Sie zustimmen, dass die Leistung sofort nach dem Kauf beginnt, kann Ihr Widerrufsrecht im gesetzlich zulässigen Rahmen erlöschen (§ 356 Abs. 5 BGB). Ihre gesetzlichen Verbraucherrechte bleiben unberührt.
 
 ## 11. Änderung des Dienstes und der Bedingungen

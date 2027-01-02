@@ -37,13 +37,13 @@ Nehmen Sie das Telefon während der Fahrt nicht in die Hand und bedienen Sie die
 ## 8. Externe Dienste
 Die Karte verwendet Google Maps. Für externe Websites und Apps gelten deren eigene Bedingungen und Datenschutzerklärungen.
 
-## 9. Abo
+## 9. Premium
 1. Verkehrsregeln, Verkehrszeichen, Hilfe bei Unfall und Panne, Notrufe, das Durchgeben des Standorts, Pflichtausrüstung, Informationen zu Vignetten und Maut sowie die Erinnerung an die Parkzeit sind kostenlos.
-2. Spritpreise in der Nähe (Deutschland, Österreich, Frankreich, Italien), die Karte der Umweltzonen, Grenzhinweise und die Erinnerung am Tag vor Ablauf der Vignette, Mietwagenprotokolle und Autokosten sind im Monats- oder Jahresabo enthalten. Welche Funktionen dazugehören, steht auf der Aboseite der App.
+2. Spritpreise in der Nähe (Deutschland, Österreich, Frankreich, Italien), die Karte der Umweltzonen, Grenzhinweise und die Erinnerung am Tag vor Ablauf der Vignette, Mietwagenprotokolle und Autokosten gehören zu Premium. Welche Funktionen dazugehören, steht auf der Bezahlseite der App.
 3. Der Preis wird vor dem Kauf im Store angezeigt und kann sich je nach Land unterscheiden. Die Zahlung wickelt Google Play oder der Apple App Store ab.
-4. Das Abo verlängert sich automatisch um denselben Zeitraum, bis Sie kündigen. Kündigen können Sie jederzeit in der Aboverwaltung des Stores. Die Funktionen stehen Ihnen dann bis zum Ende des bezahlten Zeitraums zur Verfügung.
-5. Beim ersten Abo können Sie im Store eine kostenlose Testphase von drei Tagen erhalten. Sie gilt einmal je Store-Konto, und der Store entscheidet, ob sie Ihnen zusteht. Nach der Testphase wird der auf der Aboseite genannte Betrag automatisch abgebucht. Wenn Sie vorher kündigen, wird nichts abgebucht. Im App Store müssen Sie spätestens 24 Stunden vor dem Ende kündigen.
-6. Endet das Abo, werden Ihre Aufzeichnungen nicht gelöscht. Sie können sie weiterhin ansehen und exportieren.
+4. Premium gibt es als Monatspass, als Monatsabo und als Jahresabo. Den Monatspass bezahlen Sie einmal, er verlängert sich nicht automatisch. Monats- und Jahresabo verlängern sich automatisch um denselben Zeitraum, bis Sie kündigen. Ein Abo können Sie jederzeit in der Aboverwaltung des Stores kündigen. Die Funktionen stehen Ihnen dann bis zum Ende des bezahlten Zeitraums zur Verfügung.
+5. Die kostenlose Testphase von drei Tagen gibt es nur beim Jahresabo. Sie können sie beim ersten Abo im Store erhalten. Sie gilt einmal je Store-Konto, und der Store entscheidet, ob sie Ihnen zusteht. Nach der Testphase wird der auf der Bezahlseite genannte Betrag automatisch abgebucht. Wenn Sie vorher kündigen, wird nichts abgebucht. Im App Store müssen Sie spätestens 24 Stunden vor dem Ende kündigen.
+6. Endet der Monatspass oder das Abo, werden Ihre Aufzeichnungen nicht gelöscht. Sie können sie weiterhin ansehen und exportieren.
 7. Erstattungen richten sich nach den Regeln des Stores, über den Sie bezahlt haben. Wenn Sie zustimmen, dass die Leistung sofort nach dem Kauf beginnt, kann Ihr Widerrufsrecht im gesetzlich zulässigen Rahmen erlöschen (§ 356 Abs. 5 BGB). Ihre gesetzlichen Verbraucherrechte bleiben unberührt.
 
 ## 10. Geistiges Eigentum

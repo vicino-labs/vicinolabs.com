@@ -37,13 +37,13 @@ Do not hold your phone or use the App while driving. Use it after you have stopp
 ## 8. External services
 The map uses Google Maps. External websites and apps are subject to their own terms and privacy policies.
 
-## 9. Subscription
+## 9. Premium
 1. Traffic rules, road signs, help after an accident or breakdown, emergency calls, sharing your location, required equipment, information on vignettes and tolls, and the parking timer are free.
-2. Fuel prices nearby (Germany, Austria, France, Italy), the map of environmental zones, border alerts and a reminder on the day before your vignette ends, rental car records and the logbook require a monthly or yearly subscription. The subscription screen shows which features are included.
+2. Fuel prices nearby (Germany, Austria, France, Italy), the map of environmental zones, border alerts and a reminder on the day before your vignette ends, rental car records and the logbook are part of Premium. The payment screen shows which features are included.
 3. The store's payment screen shows the price before you buy. It may differ by country. Google Play or the Apple App Store processes the payment.
-4. The subscription renews automatically for the same period until you cancel. You can cancel at any time in the store's subscription settings and keep using the features until the end of the period you have paid for.
-5. New subscribers may receive a three-day free trial from the store. It is available once per store account, and the store decides whether you are eligible. When the trial ends, the amount shown on the subscription screen is charged automatically. You will not be charged if you cancel before then. In the App Store, you must cancel at least 24 hours before the trial ends.
-6. When a subscription ends, your records are not deleted. You can still view and export them.
+4. Premium is available as a one-month pass, a monthly subscription or a yearly subscription. The one-month pass is a single payment and does not renew automatically. Monthly and yearly subscriptions renew automatically for the same period until you cancel. You can cancel a subscription at any time in the store's subscription settings and keep using the features until the end of the period you have paid for.
+5. The three-day free trial is only offered with the yearly subscription. New subscribers may receive it from the store. It is available once per store account, and the store decides whether you are eligible. When the trial ends, the amount shown on the payment screen is charged automatically. You will not be charged if you cancel before then. In the App Store, you must cancel at least 24 hours before the trial ends.
+6. When a one-month pass or subscription ends, your records are not deleted. You can still view and export them.
 7. Refunds follow the policy and process of the store that took the payment. If you agree that the service starts immediately after purchase, your right of withdrawal may expire to the extent permitted by law (section 356(5) of the German Civil Code). Your statutory consumer rights are not affected.
 
 ## 10. Intellectual property
