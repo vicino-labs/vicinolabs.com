@@ -1,6 +1,6 @@
 {"version":1,"apps":[
-{"key":"plangillo","play":"","appstore":"","web":"https://vicinolabs.com/"},
-{"key":"eurogillo","play":"","appstore":"","web":"https://vicinolabs.com/"},
-{"key":"moneygillo","play":"","appstore":"","web":"https://vicinolabs.com/"},
+{"key":"plangillo","play":"","appstore":"","web":"https://vicinolabs.com/plangillo/terms/"},
+{"key":"eurogillo","play":"","appstore":"","web":"https://vicinolabs.com/eurogillo/terms/"},
+{"key":"moneygillo","play":"","appstore":"","web":"https://vicinolabs.com/moneygillo/terms/"},
 {"key":"pausa","play":"com.vicinolabs.pausa","appstore":"6834372937","web":"https://vicinolabs.com/en/pausa/"}
 ]}
