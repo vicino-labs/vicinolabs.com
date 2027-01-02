@@ -29,7 +29,7 @@ Vicino Labs is the controller for the processing of personal data under the EU G
 - Accident records: time, place, direction of travel, what happened, the other vehicle's licence plate and insurer, police station and case number (if you enter them)
 - The countries and dates for which a border alert was sent (kept for seven days), and countries you have muted
 - What you agreed to about location, the date, and the version of the text you saw
-- Subscription status: type, whether it renews automatically, when it was last checked, and the end date of a free trial started on this phone
+- Status of your subscription or one-month pass: type, whether it renews automatically, when it ends, when it was last checked with the store, and the end date of a free trial started on this phone
 
 You can use the app without entering any of this. If you delete the app, what it has stored on your phone is deleted too. Legal basis: providing the features you request (Art. 6(1)(b) GDPR).
 
@@ -91,11 +91,11 @@ Your parking spot, the last 30 minutes of your location, accident records, renta
 
 If you export the logbook as a CSV file, the file goes to the app or person you choose. It is not sent to a server of ours.
 
-## 9. Subscription
-Google Play or the Apple App Store handles the payment and your card details, and we do not receive them. The app checks with the store whether your subscription is active and stores the result only on this phone. The end of a free trial is calculated from the time it started. This information is not sent to a server of ours. Legal basis: performance of a contract (Art. 6(1)(b) GDPR).
+## 9. Subscription and one-month pass
+Google Play or the Apple App Store handles the payment and your card details, and we do not receive them. The app checks with the store whether your subscription or one-month pass is valid and stores the result only on this phone. The end of a free trial is calculated from the time it started. This information is not sent to a server of ours. Legal basis: performance of a contract (Art. 6(1)(b) GDPR).
 
 ## 10. Recipients
-Recipients are the services listed in section 4, Google Maps, ML Kit (Google) on Android, and Google Play or the Apple App Store for subscriptions. As these are internet connections, your IP address is transmitted as well. If data is processed outside the EU/EEA, this is based on the grounds provided by law, such as the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework. If you open external websites, for example for fuel prices in Switzerland or to buy a vignette, their own privacy policies apply.
+Recipients are the services listed in section 4, Google Maps, ML Kit (Google) on Android, and Google Play or the Apple App Store for subscriptions and one-month passes. As these are internet connections, your IP address is transmitted as well. If data is processed outside the EU/EEA, this is based on the grounds provided by law, such as the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework. If you open external websites, for example for fuel prices in Switzerland or to buy a vignette, their own privacy policies apply.
 
 The list of recommended apps is loaded from our website (GitHub Pages). As with any website, your IP address is transmitted. None of your records are sent (Art. 6(1)(f) GDPR).
 

@@ -29,7 +29,7 @@ Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO
 - Unfallnotizen: Zeit, Ort, Fahrtrichtung, Hergang, Kennzeichen und Versicherung der anderen Beteiligten, Polizeidienststelle und Aktenzeichen (wenn Sie diese eingeben)
 - Länder und Tage, für die ein Grenzhinweis gesendet wurde (sieben Tage lang), sowie Länder, für die Sie Hinweise abgeschaltet haben
 - Ihre Einwilligung zur Standortnutzung, das Datum und die Fassung des angezeigten Textes
-- Abostatus: Art, automatische Verlängerung, letzte Prüfung und Ende einer auf diesem Telefon gestarteten Testphase
+- Status von Abo und Monatspass: Art, automatische Verlängerung, Ablaufdatum, letzte Prüfung beim Store und Ende einer auf diesem Telefon gestarteten Testphase
 
 Sie können die App auch ohne diese Angaben nutzen. Wenn Sie die App löschen, werden die auf dem Telefon gespeicherten Daten mitgelöscht. Rechtsgrundlage: Bereitstellung der von Ihnen gewünschten Funktionen (Art. 6 Abs. 1 lit. b DSGVO).
 
@@ -91,11 +91,11 @@ Parkplatz, Standorte der letzten 30 Minuten, Unfallnotizen, Mietwagenprotokolle,
 
 Wenn Sie Ihre Autokosten als CSV-Datei exportieren, geht die Datei an die App oder Person, die Sie auswählen. An einen Server von uns wird sie nicht gesendet.
 
-## 9. Abo
-Zahlung und Kartendaten verarbeitet Google Play oder der Apple App Store. Wir erhalten sie nicht. Die App prüft beim Store, ob Ihr Abo aktiv ist, und speichert das Ergebnis nur auf diesem Telefon. Das Ende einer Testphase wird aus ihrem Beginn berechnet. Diese Angaben werden nicht an einen Server von uns gesendet. Rechtsgrundlage: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).
+## 9. Abo und Monatspass
+Zahlung und Kartendaten verarbeitet Google Play oder der Apple App Store. Wir erhalten sie nicht. Die App prüft beim Store, ob Ihr Abo oder Monatspass gültig ist, und speichert das Ergebnis nur auf diesem Telefon. Das Ende einer Testphase wird aus ihrem Beginn berechnet. Diese Angaben werden nicht an einen Server von uns gesendet. Rechtsgrundlage: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).
 
 ## 10. Empfänger
-Empfänger sind die in Abschnitt 4 genannten Dienste, Google Maps, unter Android ML Kit (Google) sowie für Abos Google Play und der Apple App Store. Bei jeder Internetverbindung wird auch die IP-Adresse übermittelt. Findet eine Verarbeitung außerhalb der EU oder des EWR statt, erfolgt sie auf den gesetzlich vorgesehenen Grundlagen, etwa den EU-Standardvertragsklauseln oder dem EU-US Data Privacy Framework. Wenn Sie externe Websites öffnen, zum Beispiel für Spritpreise in der Schweiz oder den Kauf einer Vignette, gelten deren Datenschutzerklärungen.
+Empfänger sind die in Abschnitt 4 genannten Dienste, Google Maps, unter Android ML Kit (Google) sowie für Abos und Monatspässe Google Play und der Apple App Store. Bei jeder Internetverbindung wird auch die IP-Adresse übermittelt. Findet eine Verarbeitung außerhalb der EU oder des EWR statt, erfolgt sie auf den gesetzlich vorgesehenen Grundlagen, etwa den EU-Standardvertragsklauseln oder dem EU-US Data Privacy Framework. Wenn Sie externe Websites öffnen, zum Beispiel für Spritpreise in der Schweiz oder den Kauf einer Vignette, gelten deren Datenschutzerklärungen.
 
 Die Liste der empfohlenen Apps wird von unserer Website (GitHub Pages) geladen. Wie beim Öffnen jeder Website wird dabei Ihre IP-Adresse übermittelt. Ihre Aufzeichnungen werden nicht gesendet (Art. 6 Abs. 1 lit. f DSGVO).
 

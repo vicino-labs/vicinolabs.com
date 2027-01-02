@@ -20,7 +20,7 @@ Vicino Labs is the controller for the processing of personal data under the EU G
 - The passport name and booking name entered for the name check, and the days entered for calculating your stay (if you enter them)
 - Bookings you paste in: dates, times, places, booking number, cancellation details, number of people and the full text you pasted
 - Language and display settings, the last weather received, and downloaded texts and photos
-- Subscription status: monthly or yearly, and when it was last checked with the store
+- Status of your subscription or one-month pass: type, when it ends, and when it was last checked with the store
 
 Booking texts may contain names or phone numbers. You can remove anything you do not need before pasting. The comparison of passport name and booking name works only on your phone. Both names are stored only there and are deleted when you clear the fields.
 
@@ -41,8 +41,8 @@ Your phone looks up train times itself in timetables that are included in the ap
 ## 8. Downloading texts and photos
 Up to once a day, the app checks for new material and downloads city texts and photos, day trip information and train timetables. It also downloads the texts for cities in your saved itineraries in advance. The download addresses come from Supabase (Frankfurt, Germany) and the files from Cloudflare's storage. Both receive your IP address and the file name, which shows the city and language of the text. Your name, travel dates, itinerary and bookings are not sent. We do not use this information to identify you or to build a usage history, and server access logs are kept only for a short time for secure operation. Legal basis: providing the feature you request (Art. 6(1)(b) GDPR) and our legitimate interest in secure operation (Art. 6(1)(f)).
 
-## 9. Subscription
-Google Play or the Apple App Store handles the payment and your card details, and we do not receive them. The app checks with the store whether your subscription is active, stores the result only on this phone and does not send it to a server of ours. Legal basis: performance of a contract (Art. 6(1)(b) GDPR).
+## 9. Subscription and one-month pass
+Google Play or the Apple App Store handles the payment and your card details, and we do not receive them. The app checks with the store whether your subscription or one-month pass is valid, stores the result only on this phone and does not send it to a server of ours. Legal basis: performance of a contract (Art. 6(1)(b) GDPR).
 
 ## 10. Buttons that open other services
 Nothing is transmitted until you tap a button. After that, the privacy policy of the company concerned applies.
@@ -57,7 +57,7 @@ Nothing is transmitted until you tap a button. After that, the privacy policy of
 We currently receive no commission through these buttons. If we start a partnership, we will say so in this policy and at the button.
 
 ## 11. Recipients
-Recipients are MET Norway (Norway) for the weather, Supabase and Cloudflare for texts and photos, and Google Play and the Apple App Store for subscriptions. Norway belongs to the European Economic Area (EEA). If data is processed outside the EU/EEA, this is based on the grounds provided by law, such as the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework. Other connections are made only when you tap one of the buttons above.
+Recipients are MET Norway (Norway) for the weather, Supabase and Cloudflare for texts and photos, and Google Play and the Apple App Store for subscriptions and one-month passes. Norway belongs to the European Economic Area (EEA). If data is processed outside the EU/EEA, this is based on the grounds provided by law, such as the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework. Other connections are made only when you tap one of the buttons above.
 
 The list of recommended apps is loaded from our website (GitHub Pages). As with any website, your IP address is transmitted. None of your records are sent (Art. 6(1)(f) GDPR).
 

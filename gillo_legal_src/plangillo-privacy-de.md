@@ -20,7 +20,7 @@ Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO
 - Die für den Namensvergleich eingegebenen Namen aus Reisepass und Buchung sowie die Tage für die Berechnung der Aufenthaltsdauer (wenn Sie diese eingeben)
 - Eingefügte Buchungen: Datum, Uhrzeit, Ort, Buchungsnummer, Angaben zur Stornierung, Personenzahl und der gesamte eingefügte Text
 - Sprach- und Anzeigeeinstellungen, das zuletzt geladene Wetter, heruntergeladene Texte und Fotos
-- Abostatus: monatlich oder jährlich und die letzte Prüfung beim Store
+- Status von Abo und Monatspass: Art, Ablaufdatum und letzte Prüfung beim Store
 
 Buchungstexte können Namen oder Telefonnummern enthalten. Was Sie nicht brauchen, können Sie vor dem Einfügen entfernen. Der Vergleich der Namen läuft nur auf Ihrem Telefon. Beide Namen werden nur dort gespeichert und gelöscht, sobald Sie die Felder leeren.
 
@@ -41,8 +41,8 @@ Zugzeiten sucht Ihr Telefon selbst in Fahrplänen, die in der App enthalten sind
 ## 8. Herunterladen von Texten und Fotos
 Die App prüft höchstens einmal am Tag, ob es neue Inhalte gibt, und lädt Texte und Fotos zu Städten, Ausflugstipps und Zugfahrpläne herunter. Auch die Texte zu Städten in Ihren gespeicherten Reisen werden vorab geladen. Die Adressen zum Herunterladen kommen von Supabase (Frankfurt am Main), die Dateien aus dem Speicher von Cloudflare. Beide erhalten Ihre IP-Adresse und den Dateinamen, aus dem Stadt und Sprache des Textes hervorgehen. Ihr Name, Reisedaten, Reiseplan und Buchungen werden nicht gesendet. Wir nutzen diese Angaben nicht, um Sie zu erkennen oder Ihre Nutzung nachzuverfolgen. Zugriffsprotokolle der Server bleiben nur kurze Zeit für den sicheren Betrieb erhalten. Rechtsgrundlage: Bereitstellung der gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).
 
-## 9. Abo
-Zahlung und Kartendaten verarbeitet Google Play oder der Apple App Store. Wir erhalten sie nicht. Die App prüft beim Store, ob Ihr Abo aktiv ist, speichert das Ergebnis nur auf diesem Telefon und sendet es nicht an einen Server von uns. Rechtsgrundlage: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).
+## 9. Abo und Monatspass
+Zahlung und Kartendaten verarbeitet Google Play oder der Apple App Store. Wir erhalten sie nicht. Die App prüft beim Store, ob Ihr Abo oder Monatspass gültig ist, speichert das Ergebnis nur auf diesem Telefon und sendet es nicht an einen Server von uns. Rechtsgrundlage: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).
 
 ## 10. Schaltflächen zu anderen Diensten
 Bevor Sie auf eine Schaltfläche tippen, wird nichts übermittelt. Danach gilt die Datenschutzerklärung des jeweiligen Unternehmens.
@@ -57,7 +57,7 @@ Bevor Sie auf eine Schaltfläche tippen, wird nichts übermittelt. Danach gilt d
 Derzeit erhalten wir über diese Schaltflächen keine Provision. Sollten wir eine Partnerschaft beginnen, weisen wir hier und an der Schaltfläche darauf hin.
 
 ## 11. Empfänger
-Empfänger sind MET Norway (Norwegen) für das Wetter, Supabase und Cloudflare für Texte und Fotos sowie Google Play und der Apple App Store für Abos. Norwegen gehört zum Europäischen Wirtschaftsraum (EWR). Findet eine Verarbeitung außerhalb der EU oder des EWR statt, erfolgt sie auf den gesetzlich vorgesehenen Grundlagen, etwa den EU-Standardvertragsklauseln oder dem EU-US Data Privacy Framework. Weitere Verbindungen entstehen nur, wenn Sie selbst auf eine der genannten Schaltflächen tippen.
+Empfänger sind MET Norway (Norwegen) für das Wetter, Supabase und Cloudflare für Texte und Fotos sowie Google Play und der Apple App Store für Abos und Monatspässe. Norwegen gehört zum Europäischen Wirtschaftsraum (EWR). Findet eine Verarbeitung außerhalb der EU oder des EWR statt, erfolgt sie auf den gesetzlich vorgesehenen Grundlagen, etwa den EU-Standardvertragsklauseln oder dem EU-US Data Privacy Framework. Weitere Verbindungen entstehen nur, wenn Sie selbst auf eine der genannten Schaltflächen tippen.
 
 Die Liste der empfohlenen Apps wird von unserer Website (GitHub Pages) geladen. Wie beim Öffnen jeder Website wird dabei Ihre IP-Adresse übermittelt. Ihre Aufzeichnungen werden nicht gesendet (Art. 6 Abs. 1 lit. f DSGVO).
 
