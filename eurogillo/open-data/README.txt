@@ -67,8 +67,13 @@ How it was made
    hours are "closed" or "off", portable toilets, campsites for groups, scouts
    or backcountry camping, and campsites that do not accept motorhomes or
    caravans.
-4. Merged duplicates: places near a border that are in two country files, and the same place mapped both as a point and as an area
-   (same type, very close together). The entry with more details was kept.
+4. Merged duplicates: places that appear in two country files (same
+   OpenStreetMap ID), and places of the same type that are very close together.
+   With the same name: under 250 m for service and rest areas, 150 m for
+   campsites, 80 m for motorhome sites, 60 m for car parks, 30 m for dump
+   stations, 15 m for toilets and water points. If one or both have no name,
+   the same limits apply, but never more than 60 m. Places with two different
+   names were not merged. The entry with more details was kept.
 5. Kept only the six fields above and split the result into 1 degree cells.
 
 OpenStreetMap is edited by volunteers. Places may be missing, closed or
