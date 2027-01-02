@@ -211,7 +211,7 @@ PRIVACY = f"""<h1>Datenschutzerklärung</h1>
 <h2>Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Beschwerde bei einer Aufsichtsbehörde, z. B. der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
 <h2 id="verantwortlicher">Verantwortlicher</h2>
-<p style="color:var(--soft);font-size:14px">Vicino Labs, Inh. Jeong-Hwan Lee, Ruhrallee 41, 44139 Dortmund, Deutschland · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p style="color:var(--soft);font-size:14px">Vicino Labs (Einzelunternehmen) · <a href="mailto:{EMAIL}">{EMAIL}</a> · Name und Anschrift: <a href="/impressum/">Impressum</a></p>
 <p style="color:var(--soft);font-size:14px">Our apps have their own privacy policies, linked in each app and on its website.</p>"""
 
 def write(path, html):

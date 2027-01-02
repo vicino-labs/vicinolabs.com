@@ -21,18 +21,18 @@ META = {"ko": ("시행일", "판", "운영자"), "en": ("Effective", "Version", 
 DATE = {"ko": "2027년 1월 2일", "en": "2 January 2027", "de": "2. Januar 2027"}
 MG_DATE = {"ko": "머니길로 1.7.0부터", "en": "from MoneyGillo 1.7.0", "de": "ab MoneyGillo 1.7.0"}
 CARD = {
-    "ko": ("상호", "Vicino Labs (독일 개인사업자, Einzelunternehmen)", "대표자", "주소", "Ruhrallee 41, 44139 Dortmund, 독일", "이메일", "Impressum"),
-    "en": ("Trading name", "Vicino Labs (sole proprietorship, Einzelunternehmen)", "Owner", "Address", "Ruhrallee 41, 44139 Dortmund, Germany", "Email", "Legal notice"),
-    "de": ("Firma", "Vicino Labs (Einzelunternehmen)", "Inhaber", "Anschrift", "Ruhrallee 41, 44139 Dortmund, Deutschland", "E-Mail", "Impressum"),
+    "ko": ("상호", "Vicino Labs (독일 개인사업자, Einzelunternehmen)", "이메일", "Impressum"),
+    "en": ("Trading name", "Vicino Labs (sole proprietorship, Einzelunternehmen)", "Email", "Legal notice"),
+    "de": ("Firma", "Vicino Labs (Einzelunternehmen)", "E-Mail", "Impressum"),
 }
 ASK = {"ko": "궁금하신 점이나 요청은 아래로 보내 주세요.", "en": "For questions or requests, please contact us.", "de": "Bei Fragen oder Anliegen erreichen Sie uns hier."}
 
 
 def card(l):
     c = CARD[l]
-    return (f'<p>{ASK[l]}</p><div class="id-card"><dt>{c[0]}</dt><dd>{c[1]}</dd><dt>{c[2]}</dt><dd>Jeong-Hwan Lee</dd>'
-            f'<dt>{c[3]}</dt><dd>{c[4]}</dd><dt>{c[5]}</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd>'
-            f'<dt>{c[6]}</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div>')
+    # 성함과 주소는 Impressum 에만 (대표님 2027-01-02)
+    return (f'<p>{ASK[l]}</p><div class="id-card"><dt>{c[0]}</dt><dd>{c[1]}</dd><dt>{c[2]}</dt><dd><a href="mailto:contact@vicinolabs.com">contact@vicinolabs.com</a></dd>'
+            f'<dt>{c[3]}</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div>')
 
 
 def inline(t):
