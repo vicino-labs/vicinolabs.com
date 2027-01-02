@@ -19,8 +19,7 @@ _ID = {
 
 def _id_card(lang):
     t, name, owner, addr, mail = _ID[lang]
-    return (f'<div class="id-card"><dt>{t}</dt><dd>{name}</dd><dt>{owner}</dt><dd>Jeong-Hwan Lee</dd>'
-            f'<dt>{addr}</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd>'
+    return (f'<div class="id-card"><dt>{t}</dt><dd>{name}</dd>'
             f'<dt>{mail}</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>'
             f'<dt>Impressum</dt><dd><a href="/impressum/">vicinolabs.com/impressum</a></dd></div>')
 

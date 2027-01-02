@@ -31,7 +31,7 @@ CARD = dict(
  zh=('商号', 'Vicino Labs（个人企业，Einzelunternehmen）', '经营者', '地址', '邮箱'))
 def card(l):
     a, n, o, ad, m = CARD[l]
-    return (f'<div class="id-card"><dt>{a}</dt><dd>{n}</dd><dt>{o}</dt><dd>Jeong-Hwan Lee</dd><dt>{ad}</dt><dd>Ruhrallee 41, 44139 Dortmund, Germany</dd>'
+    return (f'<div class="id-card"><dt>{a}</dt><dd>{n}</dd>'
             f'<dt>{m}</dt><dd>{MAIL}</dd><dt>Impressum</dt><dd><a href="../../impressum/">vicinolabs.com/impressum</a></dd></div>')
 def inl(t):
     t = t.replace('<b>', '<strong>').replace('</b>', '</strong>').replace('<M>', MAIL)
