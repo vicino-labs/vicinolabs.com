@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-MoneyGillo ist ein Haushaltsbuch für mehrere Währungen von Vicino Labs. Wir möchten möglichst genau erklären, wie mit Ihren Daten umgegangen wird. Aufzeichnungen wie Ausgaben und Einnahmen werden nicht an uns gesendet, und wir betreiben für diese App keinen Server. MoneyGillo ist der neue Name von Nomio.
+MoneyGillo ist ein Haushaltsbuch für mehrere Währungen von Vicino Labs. Wir möchten möglichst genau erklären, wie mit Ihren Daten umgegangen wird. Aufzeichnungen wie Ausgaben und Einnahmen werden nicht an uns gesendet, und wir betreiben keinen Server, der sie empfängt. MoneyGillo ist der neue Name von Nomio.
 
 ## 1. Verantwortlicher
 @owner
@@ -20,7 +20,7 @@ Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO
 - App-Einstellungen (Sprache, Basiswährung, Design, Schriftgröße, App-Sperre usw.) und die zuletzt geladenen Wechselkurse
 - Ob Sie Premium gekauft haben (nur ein Merkmal „gekauft“)
 
-Diese Daten liegen im privaten Speicher der App auf Ihrem Gerät (SQLite-Datenbank und App-Ordner). Wenn Sie die Datensicherung von Google oder iCloud eingeschaltet haben, können sie auch in der Telefonsicherung Ihres eigenen Kontos enthalten sein. Für MoneyGillo betreiben wir keinen Server, wir können die Daten weder einsehen noch erhalten. Sie werden gelöscht, wenn Sie die App deinstallieren oder die Zurücksetzen-Funktionen in den Einstellungen nutzen. Rechtsgrundlage: Bereitstellung der App-Funktionen (Art. 6 Abs. 1 lit. b DSGVO).
+Diese Daten liegen im privaten Speicher der App auf Ihrem Gerät (SQLite-Datenbank und App-Ordner). Wenn Sie die Datensicherung von Google oder iCloud eingeschaltet haben, können sie auch in der Telefonsicherung Ihres eigenen Kontos enthalten sein. Wir betreiben keinen Server, der diese Daten empfängt, und können sie weder einsehen noch erhalten. Sie werden gelöscht, wenn Sie die App deinstallieren oder die Zurücksetzen-Funktionen in den Einstellungen nutzen. Rechtsgrundlage: Bereitstellung der App-Funktionen (Art. 6 Abs. 1 lit. b DSGVO).
 
 ## 4. Wechselkurse
 Um aktuelle Kurse anzuzeigen, ruft die App die Kurse Ihrer Basiswährung bei **open.er-api.com** (ExchangeRate-API) ab. Die Anfrage enthält nur Währungscodes; technisch bedingt werden dabei aber die **IP-Adresse** Ihres Geräts und grundlegende Verbindungsdaten an den Dienst übermittelt und nach dessen Datenschutzerklärung verarbeitet. Geladene Kurse werden für die Offline-Nutzung auf dem Gerät gespeichert. Rechtsgrundlage: berechtigtes Interesse an korrekten Umrechnungen (Art. 6 Abs. 1 lit. f DSGVO).
@@ -69,6 +69,8 @@ Wenn Sie die App-Sperre aktivieren, nutzt die App die Biometrie (Fingerabdruck, 
 
 ## 13. Empfänger und Drittlandübermittlung
 Ihre Finanzdaten geben wir an niemanden weiter. Nur in den oben beschriebenen Fällen verarbeiten folgende Dienste Daten nach ihren eigenen Richtlinien: Google (Werbung, In-App-Kauf, Drive-Backup, ML Kit, Google Fonts), Apple (In-App-Kauf, iOS, iCloud-Backup) und ExchangeRate-API (Wechselkurse). Übermittlungen in Länder außerhalb der EU (z. B. die USA) erfolgen auf Grundlage des EU-US Data Privacy Framework oder der EU-Standardvertragsklauseln.
+
+Die Liste der empfohlenen Apps wird von unserer Website (GitHub Pages) geladen. Wie beim Öffnen jeder Website wird dabei Ihre IP-Adresse übermittelt. Ihre Aufzeichnungen werden nicht gesendet (Art. 6 Abs. 1 lit. f DSGVO).
 
 ## 14. Speicherdauer und Löschung
 Daten auf Ihrem Gerät bleiben gespeichert, bis Sie sie löschen (Zurücksetzen, Buchungen löschen, App deinstallieren). Ein Google-Drive- oder iCloud-Backup bleibt in Ihrem Drive bzw. iCloud Drive, bis Sie es wie oben beschrieben löschen. Werbebezogene Daten unterliegen den Speicherfristen von Google.

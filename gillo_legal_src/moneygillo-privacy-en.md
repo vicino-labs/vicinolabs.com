@@ -1,6 +1,6 @@
 # Privacy Policy
 
-MoneyGillo is a multi-currency budgeting app made by Vicino Labs. We would like to be as precise as possible about how your information is handled. Records such as your income and expenses are not sent to us, and we do not run a server for this app. MoneyGillo is the new name of Nomio.
+MoneyGillo is a multi-currency budgeting app made by Vicino Labs. We would like to be as precise as possible about how your information is handled. Records such as your income and expenses are not sent to us, and we do not run a server that receives them. MoneyGillo is the new name of Nomio.
 
 ## 1. Data controller
 @owner
@@ -20,7 +20,7 @@ Vicino Labs is the “controller” under the EU General Data Protection Regulat
 - App settings (language, base currency, theme, font size, app lock, etc.) and the most recently downloaded exchange rates
 - Whether you bought Premium (a “purchased” flag only)
 
-This information stays in the app's private storage on your device (an SQLite database and the app folder). If you have switched on Google or iCloud backup on your phone, it may also be included in the phone backup of your own account. MoneyGillo has no server of ours, so we can neither see nor receive it. It is deleted when you uninstall the app or use the reset options in Settings. Legal basis: providing the app's features (Art. 6(1)(b) GDPR).
+This information stays in the app's private storage on your device (an SQLite database and the app folder). If you have switched on Google or iCloud backup on your phone, it may also be included in the phone backup of your own account. We run no server that receives this information, so we can neither see nor receive it. It is deleted when you uninstall the app or use the reset options in Settings. Legal basis: providing the app's features (Art. 6(1)(b) GDPR).
 
 ## 4. Exchange rates
 To show current rates, the app requests rates for your base currency from **open.er-api.com** (ExchangeRate-API). The request contains only currency codes, but as with any internet request your device's **IP address** and basic connection data reach that service and are processed under its own privacy policy. Downloaded rates are stored on your device for offline use. Legal basis: our legitimate interest in accurate conversions (Art. 6(1)(f) GDPR).
@@ -69,6 +69,8 @@ If you turn on app lock, the app uses your device's biometrics (fingerprint, Fac
 
 ## 13. Recipients and international transfers
 We don't pass your financial records to anyone. Only in the cases described above do the following services process data under their own policies: Google (ads, in-app purchase, Drive backup, ML Kit, Google Fonts), Apple (in-app purchase, iOS, iCloud backup) and ExchangeRate-API (exchange rates). Transfers outside the EU (e.g. to the USA) rely on the EU-U.S. Data Privacy Framework or the EU Standard Contractual Clauses.
+
+The list of recommended apps is loaded from our website (GitHub Pages). As with any website, your IP address is transmitted. None of your records are sent (Art. 6(1)(f) GDPR).
 
 ## 14. Retention and deletion
 Data on your device is kept until you delete it (reset options, deleting entries, uninstalling the app). A Google Drive or iCloud backup stays in your Drive or iCloud Drive until you delete it as described above. Ad-related data follows Google's retention policies.

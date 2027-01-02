@@ -7,7 +7,7 @@ EuroGillo ist eine App für alle, die in Europa Auto fahren. Sie erklärt Regeln
 Vicino Labs ist Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO).
 
 ## 2. Das Wichtigste in Kürze
-- Es gibt kein Benutzerkonto, und wir fragen weder nach Ihrem Namen noch nach Ihrer E-Mail-Adresse. Auf eigenen Servern sammeln wir keine Daten über Sie.
+- Es gibt kein Benutzerkonto, und wir fragen weder nach Ihrem Namen noch nach Ihrer E-Mail-Adresse. Ihre Aufzeichnungen werden nicht an unsere Server gesendet.
 - Ihr Standort wird nur gelesen, während Sie die App nutzen, und nach dem Tippen auf „Fahrt starten“, bis der Fahrtmodus endet. Den Zugriff „Immer erlauben“ fordern wir nicht an.
 - Beim Laden von Wetter, Spritpreisen, Karten und Adressen geht der Standort direkt an die unten genannten Dienste, nicht über uns.
 - Parkplatz, Standorte der letzten 30 Minuten, Unfallnotizen, Mietwagenprotokolle, Fotos und Familienkontakte liegen nur auf Ihrem Telefon und werden auch nicht in die Datensicherung aufgenommen.
@@ -96,6 +96,8 @@ Zahlung und Kartendaten verarbeitet Google Play oder der Apple App Store. Wir er
 
 ## 10. Empfänger
 Empfänger sind die in Abschnitt 4 genannten Dienste, Google Maps, unter Android ML Kit (Google) sowie für Abos Google Play und der Apple App Store. Bei jeder Internetverbindung wird auch die IP-Adresse übermittelt. Findet eine Verarbeitung außerhalb der EU oder des EWR statt, erfolgt sie auf den gesetzlich vorgesehenen Grundlagen, etwa den EU-Standardvertragsklauseln oder dem EU-US Data Privacy Framework. Wenn Sie externe Websites öffnen, zum Beispiel für Spritpreise in der Schweiz oder den Kauf einer Vignette, gelten deren Datenschutzerklärungen.
+
+Die Liste der empfohlenen Apps wird von unserer Website (GitHub Pages) geladen. Wie beim Öffnen jeder Website wird dabei Ihre IP-Adresse übermittelt. Ihre Aufzeichnungen werden nicht gesendet (Art. 6 Abs. 1 lit. f DSGVO).
 
 ## 11. Kinder und Jugendliche
 EuroGillo ist für Menschen gedacht, die selbst fahren, und richtet sich nicht an Personen unter 16 Jahren.

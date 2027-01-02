@@ -59,6 +59,8 @@ We currently receive no commission through these buttons. If we start a partners
 ## 11. Recipients
 Recipients are MET Norway (Norway) for the weather, Supabase and Cloudflare for texts and photos, and Google Play and the Apple App Store for subscriptions. Norway belongs to the European Economic Area (EEA). If data is processed outside the EU/EEA, this is based on the grounds provided by law, such as the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework. Other connections are made only when you tap one of the buttons above.
 
+The list of recommended apps is loaded from our website (GitHub Pages). As with any website, your IP address is transmitted. None of your records are sent (Art. 6(1)(f) GDPR).
+
 ## 12. Children and young people
 PlanGillo is not directed at children.
 

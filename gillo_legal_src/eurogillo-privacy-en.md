@@ -7,7 +7,7 @@ EuroGillo is an app for people driving in Europe. It explains each country's rul
 Vicino Labs is the controller for the processing of personal data under the EU General Data Protection Regulation (GDPR).
 
 ## 2. At a glance
-- There is no account, and we do not ask for your name or email address. We do not collect any data about you on a server of our own.
+- There is no account, and we do not ask for your name or email address. Your records are not sent to a server of ours.
 - Your location is read only while you are using the app and, if you tap “Start driving”, until driving mode stops. We never ask for “Always allow”.
 - When the app loads weather, fuel prices, maps or addresses, the location goes directly to the services listed below. It does not pass through us.
 - Your parking spot, the last 30 minutes of your location, accident records, rental car records, photos and family contacts are stored only on your phone and are not included in backups.
@@ -96,6 +96,8 @@ Google Play or the Apple App Store handles the payment and your card details, an
 
 ## 10. Recipients
 Recipients are the services listed in section 4, Google Maps, ML Kit (Google) on Android, and Google Play or the Apple App Store for subscriptions. As these are internet connections, your IP address is transmitted as well. If data is processed outside the EU/EEA, this is based on the grounds provided by law, such as the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework. If you open external websites, for example for fuel prices in Switzerland or to buy a vignette, their own privacy policies apply.
+
+The list of recommended apps is loaded from our website (GitHub Pages). As with any website, your IP address is transmitted. None of your records are sent (Art. 6(1)(f) GDPR).
 
 ## 11. Children and young people
 EuroGillo is made for people who drive and is not directed at anyone under 16.

@@ -59,6 +59,8 @@ Derzeit erhalten wir über diese Schaltflächen keine Provision. Sollten wir ein
 ## 11. Empfänger
 Empfänger sind MET Norway (Norwegen) für das Wetter, Supabase und Cloudflare für Texte und Fotos sowie Google Play und der Apple App Store für Abos. Norwegen gehört zum Europäischen Wirtschaftsraum (EWR). Findet eine Verarbeitung außerhalb der EU oder des EWR statt, erfolgt sie auf den gesetzlich vorgesehenen Grundlagen, etwa den EU-Standardvertragsklauseln oder dem EU-US Data Privacy Framework. Weitere Verbindungen entstehen nur, wenn Sie selbst auf eine der genannten Schaltflächen tippen.
 
+Die Liste der empfohlenen Apps wird von unserer Website (GitHub Pages) geladen. Wie beim Öffnen jeder Website wird dabei Ihre IP-Adresse übermittelt. Ihre Aufzeichnungen werden nicht gesendet (Art. 6 Abs. 1 lit. f DSGVO).
+
 ## 12. Kinder und Jugendliche
 PlanGillo richtet sich nicht an Kinder.
 
