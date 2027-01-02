@@ -49,7 +49,7 @@ Your location is read only if you allow it. If you do not, you can still choose 
 | You tap directions to a petrol station, charger or car park | The place you selected | The app you choose (Google Maps or Waze) |
 | You look up a distance in Google Maps from the calculator | The two cities you selected | Google Maps |
 
-If you have allowed location access, it is sent when you open the fuel screen, when you first open the map with fuel prices switched on, and when you tap “Fuel prices nearby” or “Search again”. If you tap “Search this area” on the map, the app sends the centre of the map you are looking at, reduced to about 1 km, and not your own location. We store neither the location sent nor the prices received.
+If you have allowed location access, it is sent when you open the fuel screen, when you first open the map with fuel prices switched on, and when you tap “Fuel prices nearby” or “Search again”. If you tap “Search this area” on the map, the app sends the centre of the map you are looking at, reduced to about 1 km, and not your own location. The location sent and the prices received are not stored. Only the time of the last request is kept on your phone, so that prices are not requested too often.
 
 Charging stations come from data included in the app, so no location is sent for them.
 

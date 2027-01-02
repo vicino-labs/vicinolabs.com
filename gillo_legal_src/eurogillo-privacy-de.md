@@ -49,7 +49,7 @@ Der Standort wird nur gelesen, wenn Sie es erlauben. Andernfalls können Sie ein
 | Sie öffnen die Route zu einer Tankstelle, Ladestation oder einem Parkplatz | Der ausgewählte Ort | Die von Ihnen gewählte App (Google Maps oder Waze) |
 | Sie sehen im Rechner eine Entfernung in Google Maps nach | Die beiden ausgewählten Städte | Google Maps |
 
-Wenn Sie den Zugriff erlaubt haben, wird der Standort gesendet, sobald Sie die Spritpreise öffnen, die Karte mit eingeschalteten Spritpreisen zum ersten Mal öffnen oder auf „Preise in der Nähe“ oder „Erneut suchen“ tippen. Tippen Sie auf der Karte auf „Hier suchen“, wird nicht Ihr Standort gesendet, sondern die Mitte des angezeigten Kartenausschnitts, auf etwa 1 km vergröbert. Gesendete Standorte und empfangene Preise speichern wir nicht.
+Wenn Sie den Zugriff erlaubt haben, wird der Standort gesendet, sobald Sie die Spritpreise öffnen, die Karte mit eingeschalteten Spritpreisen zum ersten Mal öffnen oder auf „Preise in der Nähe“ oder „Erneut suchen“ tippen. Tippen Sie auf der Karte auf „Hier suchen“, wird nicht Ihr Standort gesendet, sondern die Mitte des angezeigten Kartenausschnitts, auf etwa 1 km vergröbert. Gesendete Standorte und empfangene Preise werden nicht gespeichert. Nur der Zeitpunkt der letzten Abfrage bleibt auf Ihrem Telefon, damit Preise nicht zu oft abgefragt werden.
 
 Ladestationen stammen aus Daten, die in der App enthalten sind. Dafür wird kein Standort gesendet.
 
