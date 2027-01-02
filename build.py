@@ -185,11 +185,10 @@ IMPRESSUM = f"""<h1 style="font-size:28px">Impressum</h1>
 <dt>Kontaktformular</dt><dd><a href="https://welegato.com/kontakt/?lang=de" target="_blank" rel="noopener">welegato.com/kontakt</a></dd>
 <dt>Handelsregister</dt><dd>entfällt (nicht eingetragenes Einzelunternehmen)</dd>
 <dt>Umsatzsteuer</dt><dd>Kleinunternehmer gemäß § 19 UStG – es wird keine Umsatzsteuer berechnet.</dd>
-<dt>Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV</dt><dd>Jeong-Hwan Lee, Anschrift wie oben</dd>
+<dt>Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV</dt><dd>Inhaber, Name und Anschrift wie oben</dd>
 </dl>
 <h2>Verbraucherstreitbeilegung</h2>
-<p>Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-<p style="color:var(--soft);font-size:14px">Legal notice (German law). The operator is Vicino Labs, a sole proprietorship of Jeong-Hwan Lee, Ruhrallee 41, 44139 Dortmund, Germany.</p>"""
+<p>Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>"""
 
 PRIVACY = f"""<h1>Datenschutzerklärung</h1>
 <p class="lead">Stand: 27.09.2026</p>
