@@ -15,8 +15,8 @@ you credit OpenStreetMap contributors and keep the same licence.
 
 Contents
 --------
-eurogillo-osm-places-2026-12-31.zip contains the same data files that are in
-the EuroGillo app. No data from any other source has been added to them.
+This text describes the OpenStreetMap data in the EuroGillo app and how it was
+made from the original. No data from any other source has been added to it.
 
 Countries: Austria, Belgium, Croatia, Czech Republic, France, Germany,
 Hungary, Italy, Netherlands, Poland, Slovenia, Switzerland.

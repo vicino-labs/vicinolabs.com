@@ -49,7 +49,7 @@ Die Karte verwendet Google Maps. Für externe Websites und Apps gelten deren eig
 ## 10. Geistiges Eigentum
 1. Die Rechte an Name, Symbol, Gestaltung, Texten und Quellcode der App liegen bei uns oder den jeweiligen Rechteinhabern.
 2. Für Abbildungen von Verkehrszeichen und öffentliche Daten gelten die Nutzungsbedingungen der jeweiligen Stellen. Die Quellen sind in der App angegeben.
-3. Die Standorte von Rastplätzen, Toiletten, Campingplätzen und ähnlichen Orten stammen von OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL 1.0). Die in der App enthaltenen Daten können Sie unter derselben Lizenz [hier herunterladen](https://vicinolabs.com/eurogillo/open-data/).
+3. Die Standorte von Rastplätzen, Toiletten, Campingplätzen und ähnlichen Orten stammen von OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL 1.0). Die Kartendaten finden Sie unter [openstreetmap.org](https://www.openstreetmap.org/copyright). Wie wir die Orte ausgewählt haben, steht [auf dieser Seite](https://vicinolabs.com/eurogillo/open-data/).
 4. Die Spritpreise in Deutschland stammen von [Tankerkönig](https://www.tankerkoenig.de) (CC BY 4.0).
 5. Einige Fotos wurden mit KI erstellt.
 

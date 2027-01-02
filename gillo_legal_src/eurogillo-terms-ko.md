@@ -51,7 +51,7 @@
 ## 10. 지적재산권
 1. 앱의 이름과 아이콘, 디자인, 문구, 소스코드에 대한 권리는 회사 또는 그 권리자에게 있습니다.
 2. 표지판 그림과 공공 자료에는 각 제공 기관의 이용 조건이 적용됩니다. 출처는 앱 안에 적습니다.
-3. 휴게소, 화장실, 캠핑장 같은 장소의 위치는 OpenStreetMap에서 가져왔습니다(© OpenStreetMap contributors, ODbL 1.0). 앱에 든 이 자료는 같은 조건으로 [여기에서 내려받을 수 있습니다](https://vicinolabs.com/eurogillo/open-data/).
+3. 휴게소, 화장실, 캠핑장 같은 장소의 위치는 OpenStreetMap에서 가져왔습니다(© OpenStreetMap contributors, ODbL 1.0). 지도 자료는 [openstreetmap.org](https://www.openstreetmap.org/copyright)에서 볼 수 있고, 필요한 장소를 추린 방법은 [이 안내](https://vicinolabs.com/eurogillo/open-data/)에 적었습니다.
 4. 독일의 주유소 가격은 [Tankerkönig](https://www.tankerkoenig.de)의 자료입니다(CC BY 4.0).
 5. 일부 사진은 AI로 생성되었습니다.
 

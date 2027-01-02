@@ -49,7 +49,7 @@ The map uses Google Maps. External websites and apps are subject to their own te
 ## 10. Intellectual property
 1. The rights to the App's name, icon, design, texts and source code belong to us or to the respective rights holders.
 2. Road sign images and public data are subject to the terms of the organisations that provide them. Sources are listed in the App.
-3. The locations of places such as rest areas, toilets and campsites come from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0). The data included in the App can be [downloaded here](https://vicinolabs.com/eurogillo/open-data/) under the same licence.
+3. The locations of places such as rest areas, toilets and campsites come from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0). The map data is available at [openstreetmap.org](https://www.openstreetmap.org/copyright), and [this page](https://vicinolabs.com/eurogillo/open-data/) describes how we selected the places.
 4. Fuel prices in Germany come from [Tankerkönig](https://www.tankerkoenig.de) (CC BY 4.0).
 5. Some photos were generated with AI.
 
