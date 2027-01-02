@@ -233,6 +233,9 @@ write("/datenschutz/", page("de", "/datenschutz/", "Datenschutzerklärung — Vi
 # Nomio 개인정보처리방침·이용약관 (/nomio/privacy/, /nomio/terms/) — nomio_legal.py
 import nomio_legal
 nomio_legal.build(os.path.dirname(os.path.abspath(__file__)))
+# 길로 세 앱 개인정보처리방침·이용약관 — gillo_legal.py (2027-01-02)
+import gillo_legal
+gillo_legal.build(os.path.dirname(os.path.abspath(__file__)))
 # Appoggio 개인정보처리방침·이용약관 (/appoggio/privacy/, /appoggio/terms/) — appoggio_legal.py
 import appoggio_legal
 appoggio_legal.build(os.path.dirname(os.path.abspath(__file__)))
